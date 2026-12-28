@@ -1,21 +1,23 @@
 from collections import defaultdict
 
-from llm_linguistics.chart import recognize
+from llm_linguistics.chart import first_characters, recognize
 from workspace.exp_2.grammar import Grammar as ChartGrammar
 
 from .lexicon import PARTICLES, build_lexicon
 
 
 class Grammar(ChartGrammar):
-    def __init__(self):
+    def __init__(self, *, semantic_cases: bool = True):
+        self.semantic_cases = semantic_cases
         self.lexicon = build_lexicon()
         self.lexicon["N_LOC"] = self.lexicon["N_PLACE"] - self.lexicon["N_VEHICLE"]
         self.rules = defaultdict(list)
         self._define_current()
         self.rules = dict(self.rules)
+        self.first = first_characters(self.rules, self.lexicon)
 
     def accepts(self, sentence: str) -> bool:
-        return recognize(self.normalize(sentence), self.rules, self.lexicon)
+        return recognize(self.normalize(sentence), self.rules, self.lexicon, first=self.first)
 
     def _arguments(self, frame: str, polarity: str) -> str:
         """Finite local case inventory; frames also restrict semantic roles."""
@@ -34,6 +36,19 @@ class Grammar(ChartGrammar):
             adjuncts.append("DAT_RECIP")
         elif frame not in ("J", "R"):
             adjuncts.extend(("DAT_RECIP", "DAT_OTHER"))
+        if not self.semantic_cases:
+            adjuncts = [
+                "ARG",
+                "INST",
+                "GOAL",
+                "LOC",
+                "GOAL_VEHICLE",
+                "PURPOSE",
+                "DAT_RECIP",
+                "DAT_OTHER",
+            ]
+            if acc is not None:
+                acc = "ACC"
 
         def state(nom: int, obj: int, locked: int) -> str:
             return f"{args}_{nom}_{obj}_{locked}"

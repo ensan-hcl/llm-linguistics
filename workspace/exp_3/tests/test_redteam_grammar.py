@@ -27,3 +27,8 @@ from workspace.exp_3.grammar import Grammar
 )
 def test_grammar(sentence: str, expected: bool) -> None:
     assert Grammar().accepts(sentence) == expected
+
+
+def test_semantic_case_ablation() -> None:
+    assert not Grammar().accepts("子どもが母を走っている。")
+    assert Grammar(semantic_cases=False).accepts("子どもが母を走っている。")

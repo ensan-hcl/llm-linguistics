@@ -17,10 +17,10 @@ WORKSPACE = ROOT.parent
 def get_grammar(name: str) -> Baseline:
     if name == "baseline":
         return Baseline()
-    if name == "current":
+    if name in ("current", "structural"):
         from .grammar import Grammar
 
-        return Grammar()
+        return Grammar(semantic_cases=name == "current")
     raise ValueError(f"Unknown theory: {name}")
 
 
@@ -71,6 +71,9 @@ def prepare(args: argparse.Namespace) -> None:
     if args.theory != "baseline":
         baseline = Baseline()
         theories["baseline"] = lambda sentence: float(baseline.accepts(sentence))
+    if args.theory == "current":
+        structural = get_grammar("structural")
+        theories["structural"] = lambda sentence: float(structural.accepts(sentence))
     run = freeze_challenge(
         directory,
         load_proposals(paths),

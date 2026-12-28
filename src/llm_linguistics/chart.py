@@ -20,11 +20,46 @@ class State:
         return State(self.lhs, self.rhs, self.dot + 1, self.origin)
 
 
+def first_characters(
+    rules: Mapping[str, Sequence[Rule]], lexicon: Mapping[str, Collection[str]]
+) -> dict[Rule, frozenset[str]]:
+    """Compute nullable-aware FIRST sets; empty string denotes nullability."""
+    first: dict[str, set[str]] = {symbol: set() for symbol in rules}
+    for alternatives in rules.values():
+        for rule in alternatives:
+            for symbol in rule:
+                if symbol not in first:
+                    words = lexicon.get(symbol[1:], ()) if symbol.startswith("@") else (symbol,)
+                    first[symbol] = {word[:1] for word in words}
+
+    def sequence(rule: Rule) -> set[str]:
+        result: set[str] = set()
+        for symbol in rule:
+            result.update(first[symbol] - {""})
+            if "" not in first[symbol]:
+                return result
+        result.add("")
+        return result
+
+    changed = True
+    while changed:
+        changed = False
+        for symbol, alternatives in rules.items():
+            old_size = len(first[symbol])
+            for rule in alternatives:
+                first[symbol].update(sequence(rule))
+            changed |= old_size != len(first[symbol])
+    return {
+        rule: frozenset(sequence(rule)) for alternatives in rules.values() for rule in alternatives
+    }
+
+
 def recognize(
     text: str,
     rules: Mapping[str, Sequence[Rule]],
     lexicon: Mapping[str, Collection[str]],
     root: str = "ROOT",
+    first: Mapping[Rule, frozenset[str]] | None = None,
 ) -> bool:
     """Earley recognition over characters with latent segmentation."""
     n = len(text)
@@ -60,7 +95,12 @@ def recognize(
                     insert(position, parent.advance())
             elif symbol in rules:
                 for rhs in rules[symbol]:
-                    insert(position, State(symbol, rhs, origin=position))
+                    if (
+                        first is None
+                        or "" in first[rhs]
+                        or text[position : position + 1] in first[rhs]
+                    ):
+                        insert(position, State(symbol, rhs, origin=position))
                 if symbol in nullable[position]:
                     insert(position, state.advance())
             else:

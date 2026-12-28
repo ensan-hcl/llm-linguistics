@@ -23,7 +23,7 @@ independent red-team agents; their hypothesized labels are not observations.
    ```
 
 The frozen score measures adversarial generalization, not representative accuracy.
-Regression scores on observed cases are in-sample.
+Regression scores on observed cases are in-sample. From round 3, frozen predictions also include an ablation of semantic case selection (\`structural\`).
 
 ## Manual evaluation
 
