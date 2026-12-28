@@ -1,0 +1,29 @@
+[project]
+name = "llm-linguistics"
+version = "0.1.0"
+description = "Executable theories of LLM language"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+llm-linguistics = "llm_linguistics.cli:main"
+
+[dependency-groups]
+dev = ["pytest==9.0.2", "ruff==0.16.8", "ty==0.0.83"]
+
+[build-system]
+requires = ["hatchling>=1.30,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_linguistics"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

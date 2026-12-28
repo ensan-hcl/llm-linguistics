@@ -1,0 +1,166 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "agent",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 42,
+  "repeats": 1,
+  "batch_size": 24,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The key is missing.",
+      "condition": "no_attractor"
+    },
+    {
+      "id": "i002",
+      "sentence": "The key are missing.",
+      "condition": "no_attractor"
+    },
+    {
+      "id": "i003",
+      "sentence": "The key on the cabinet is missing.",
+      "condition": "same_number"
+    },
+    {
+      "id": "i004",
+      "sentence": "The key on the cabinet are missing.",
+      "condition": "same_number"
+    },
+    {
+      "id": "i005",
+      "sentence": "The key on the cabinets is missing.",
+      "condition": "different_number"
+    },
+    {
+      "id": "i006",
+      "sentence": "The key on the cabinets are missing.",
+      "condition": "different_number"
+    },
+    {
+      "id": "i007",
+      "sentence": "The keys is missing.",
+      "condition": "no_attractor"
+    },
+    {
+      "id": "i008",
+      "sentence": "The keys are missing.",
+      "condition": "no_attractor"
+    },
+    {
+      "id": "i009",
+      "sentence": "The keys on the cabinet is missing.",
+      "condition": "different_number"
+    },
+    {
+      "id": "i010",
+      "sentence": "The keys on the cabinet are missing.",
+      "condition": "different_number"
+    },
+    {
+      "id": "i011",
+      "sentence": "The keys on the cabinets is missing.",
+      "condition": "same_number"
+    },
+    {
+      "id": "i012",
+      "sentence": "The keys on the cabinets are missing.",
+      "condition": "same_number"
+    },
+    {
+      "id": "i013",
+      "sentence": "The label is dirty.",
+      "condition": "no_attractor"
+    },
+    {
+      "id": "i014",
+      "sentence": "The label are dirty.",
+      "condition": "no_attractor"
+    },
+    {
+      "id": "i015",
+      "sentence": "The label under the bottle is dirty.",
+      "condition": "same_number"
+    },
+    {
+      "id": "i016",
+      "sentence": "The label under the bottle are dirty.",
+      "condition": "same_number"
+    },
+    {
+      "id": "i017",
+      "sentence": "The label under the bottles is dirty.",
+      "condition": "different_number"
+    },
+    {
+      "id": "i018",
+      "sentence": "The label under the bottles are dirty.",
+      "condition": "different_number"
+    },
+    {
+      "id": "i019",
+      "sentence": "The labels is dirty.",
+      "condition": "no_attractor"
+    },
+    {
+      "id": "i020",
+      "sentence": "The labels are dirty.",
+      "condition": "no_attractor"
+    },
+    {
+      "id": "i021",
+      "sentence": "The labels under the bottle is dirty.",
+      "condition": "different_number"
+    },
+    {
+      "id": "i022",
+      "sentence": "The labels under the bottle are dirty.",
+      "condition": "different_number"
+    },
+    {
+      "id": "i023",
+      "sentence": "The labels under the bottles is dirty.",
+      "condition": "same_number"
+    },
+    {
+      "id": "i024",
+      "sentence": "The labels under the bottles are dirty.",
+      "condition": "same_number"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i016",
+        "i006",
+        "i019",
+        "i024",
+        "i014",
+        "i011",
+        "i018",
+        "i012",
+        "i015",
+        "i017",
+        "i002",
+        "i013",
+        "i022",
+        "i007",
+        "i010",
+        "i003",
+        "i023",
+        "i005",
+        "i020",
+        "i008",
+        "i009",
+        "i001",
+        "i004",
+        "i021"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i016\": \"The label under the bottle are dirty.\", \"i006\": \"The key on the cabinets are missing.\", \"i019\": \"The labels is dirty.\", \"i024\": \"The labels under the bottles are dirty.\", \"i014\": \"The label are dirty.\", \"i011\": \"The keys on the cabinets is missing.\", \"i018\": \"The label under the bottles are dirty.\", \"i012\": \"The keys on the cabinets are missing.\", \"i015\": \"The label under the bottle is dirty.\", \"i017\": \"The label under the bottles is dirty.\", \"i002\": \"The key are missing.\", \"i013\": \"The label is dirty.\", \"i022\": \"The labels under the bottle are dirty.\", \"i007\": \"The keys is missing.\", \"i010\": \"The keys on the cabinet are missing.\", \"i003\": \"The key on the cabinet is missing.\", \"i023\": \"The labels under the bottles is dirty.\", \"i005\": \"The key on the cabinets is missing.\", \"i020\": \"The labels are dirty.\", \"i008\": \"The keys are missing.\", \"i009\": \"The keys on the cabinet is missing.\", \"i001\": \"The key is missing.\", \"i004\": \"The key on the cabinet are missing.\", \"i021\": \"The labels under the bottle is dirty.\"}"
+    }
+  ]
+}

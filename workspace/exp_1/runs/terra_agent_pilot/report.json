@@ -1,0 +1,212 @@
+{
+  "coverage": {
+    "requests": 1,
+    "expected_requests": 1,
+    "items": 24,
+    "expected_items": 24,
+    "judgments": 24,
+    "expected_judgments": 24
+  },
+  "items": {
+    "i001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i006": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i007": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i008": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i009": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i010": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i011": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i012": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i013": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i014": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i015": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i016": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i017": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i018": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i019": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i020": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i021": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i022": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i023": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i024": {
+      "n": 1,
+      "grammaticality": 1
+    }
+  },
+  "theories": {
+    "head_agreement": {
+      "residual_bits": -0.0,
+      "zero_probability_judgments": 0,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 1,
+      "brier": 0.0,
+      "by_condition": {
+        "different_number": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 8,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "no_attractor": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 8,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "same_number": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 8,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "nearest_noun": {
+      "residual_bits": null,
+      "zero_probability_judgments": 8,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.6666666666666666,
+      "brier": 0.3333333333333333,
+      "by_condition": {
+        "different_number": {
+          "residual_bits": null,
+          "zero_probability_judgments": 8,
+          "items": 8,
+          "judgments": 8,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "no_attractor": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 8,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "same_number": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 8,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "uninformative": {
+      "residual_bits": 24.0,
+      "zero_probability_judgments": 0,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.5,
+      "brier": 0.25,
+      "by_condition": {
+        "different_number": {
+          "residual_bits": 8.0,
+          "zero_probability_judgments": 0,
+          "items": 8,
+          "judgments": 8,
+          "accuracy": 0.5,
+          "brier": 0.25
+        },
+        "no_attractor": {
+          "residual_bits": 8.0,
+          "zero_probability_judgments": 0,
+          "items": 8,
+          "judgments": 8,
+          "accuracy": 0.5,
+          "brier": 0.25
+        },
+        "same_number": {
+          "residual_bits": 8.0,
+          "zero_probability_judgments": 0,
+          "items": 8,
+          "judgments": 8,
+          "accuracy": 0.5,
+          "brier": 0.25
+        }
+      }
+    }
+  }
+}
