@@ -1,5 +1,6 @@
 from collections import defaultdict
 
+from llm_linguistics.chart import recognize
 from workspace.exp_2.grammar import Grammar as ChartGrammar
 
 from .lexicon import PARTICLES, build_lexicon
@@ -11,6 +12,9 @@ class Grammar(ChartGrammar):
         self.rules = defaultdict(list)
         self._define_current()
         self.rules = dict(self.rules)
+
+    def accepts(self, sentence: str) -> bool:
+        return recognize(self.normalize(sentence), self.rules, self.lexicon)
 
     def _arguments(self, frame: str, polarity: str) -> str:
         """Local case and polarity constraints, shared by all clause forms."""

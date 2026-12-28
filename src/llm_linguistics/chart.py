@@ -1,0 +1,69 @@
+from collections import defaultdict, deque
+from collections.abc import Collection, Mapping, Sequence
+from dataclasses import dataclass
+from functools import cache
+
+Rule = tuple[str, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class State:
+    lhs: str
+    rhs: Rule
+    dot: int = 0
+    origin: int = 0
+
+    def next(self) -> str | None:
+        return self.rhs[self.dot] if self.dot < len(self.rhs) else None
+
+    def advance(self) -> "State":
+        return State(self.lhs, self.rhs, self.dot + 1, self.origin)
+
+
+def recognize(
+    text: str,
+    rules: Mapping[str, Sequence[Rule]],
+    lexicon: Mapping[str, Collection[str]],
+    root: str = "ROOT",
+) -> bool:
+    """Earley recognition over characters with latent segmentation."""
+    n = len(text)
+    chart: list[set[State]] = [set() for _ in range(n + 1)]
+    agenda: list[deque[State]] = [deque() for _ in range(n + 1)]
+    waiting: list[dict[str, list[State]]] = [defaultdict(list) for _ in range(n + 1)]
+    nullable: list[set[str]] = [set() for _ in range(n + 1)]
+
+    def insert(position: int, state: State) -> None:
+        if state in chart[position]:
+            return
+        chart[position].add(state)
+        agenda[position].append(state)
+        symbol = state.next()
+        if symbol is not None and symbol in rules:
+            waiting[position][symbol].append(state)
+        elif symbol is None and state.origin == position:
+            nullable[position].add(state.lhs)
+
+    @cache
+    def ends(symbol: str, position: int) -> tuple[int, ...]:
+        words = lexicon.get(symbol[1:], ()) if symbol.startswith("@") else (symbol,)
+        return tuple(position + len(word) for word in words if text.startswith(word, position))
+
+    start = State("$", (root,))
+    insert(0, start)
+    for position in range(n + 1):
+        while agenda[position]:
+            state = agenda[position].popleft()
+            symbol = state.next()
+            if symbol is None:
+                for parent in tuple(waiting[state.origin].get(state.lhs, ())):
+                    insert(position, parent.advance())
+            elif symbol in rules:
+                for rhs in rules[symbol]:
+                    insert(position, State(symbol, rhs, origin=position))
+                if symbol in nullable[position]:
+                    insert(position, state.advance())
+            else:
+                for end in ends(symbol, position):
+                    insert(end, state.advance())
+    return start.advance() in chart[n]

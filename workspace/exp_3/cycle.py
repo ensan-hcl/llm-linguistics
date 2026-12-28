@@ -45,8 +45,19 @@ def prepare(args: argparse.Namespace) -> None:
     if directory.exists():
         raise ValueError(f"Round already exists: {directory}")
     dirty = subprocess.check_output(
-        ["git", "status", "--porcelain", "--", "grammar.py", "lexicon.py", "cycle.py"],
-        cwd=ROOT,
+        [
+            "git",
+            "status",
+            "--porcelain",
+            "--",
+            "src/llm_linguistics",
+            "workspace/exp_2/grammar.py",
+            "workspace/exp_2/morphology.py",
+            "workspace/exp_3/grammar.py",
+            "workspace/exp_3/lexicon.py",
+            "workspace/exp_3/cycle.py",
+        ],
+        cwd=ROOT.parents[1],
         text=True,
     )
     if dirty:
