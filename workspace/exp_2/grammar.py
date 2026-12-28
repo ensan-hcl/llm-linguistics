@@ -2,7 +2,7 @@ from collections import defaultdict, deque
 from dataclasses import dataclass
 from functools import cache
 
-from morphology import build_lexicon
+from .morphology import build_lexicon
 
 # A chart recognizes a character-string directly; token boundaries are latent.
 # Terminals are literal strings or @lexical categories.
