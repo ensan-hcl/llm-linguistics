@@ -23,6 +23,15 @@ from workspace.exp_3.grammar import Grammar
         ("駅に着いた前に電話した。", False),
         ("先生は答えに教えた。", False),
         ("どの店が料理がおいしいですか。", True),
+        ("学校で会議がある。", True),
+        ("学校へ会議がある。", False),
+        ("机の上で地図がある。", False),
+        ("窓が閉めてある。", True),
+        ("窓が閉まってある。", False),
+        ("母は京都に荷物を送った。", True),
+        ("弟は本を読まなくてはいけない。", True),
+        ("本を読むしかない。", True),
+        ("明日駅に行こうけど、その店には行かない。", False),
     ],
 )
 def test_grammar(sentence: str, expected: bool) -> None:

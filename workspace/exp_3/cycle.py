@@ -240,14 +240,14 @@ def main() -> None:
         (directory / "vocabulary.md").write_text(vocabulary_markdown() + "\n", encoding="utf-8")
         print(directory)
     elif args.command == "vocabulary":
-        from .lexicon import build_lexicon, vocabulary
+        from .lexicon import vocabulary
 
         if args.format == "markdown":
             print(vocabulary_markdown())
         elif args.format == "surfaces":
             print(
                 json.dumps(
-                    {key: sorted(values) for key, values in build_lexicon().items()},
+                    {key: sorted(values) for key, values in get_grammar("current").lexicon.items()},
                     ensure_ascii=False,
                     indent=2,
                 )
