@@ -1,6 +1,7 @@
 import argparse
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 from llm_linguistics.collection import load_responses, pending
@@ -224,8 +225,8 @@ def main() -> None:
     regress.add_argument("output", type=Path)
     regress.add_argument("--theory", default="current", choices=["baseline", "current"])
     judge = commands.add_parser("judge")
-    judge.add_argument("sentences", nargs="+")
-    judge.add_argument("--theory", default="current", choices=["baseline", "current"])
+    judge.add_argument("sentences", nargs="*")
+    judge.add_argument("--theory", default="current", choices=["baseline", "structural", "current"])
     commands.add_parser("snapshot")
     commands.add_parser("stats")
     vocab = commands.add_parser("vocabulary")
@@ -240,7 +241,10 @@ def main() -> None:
         regressions(args)
     elif args.command == "judge":
         grammar = get_grammar(args.theory)
-        for sentence in args.sentences:
+        for sentence in args.sentences or sys.stdin:
+            sentence = sentence.strip()
+            if not sentence:
+                continue
             print(
                 json.dumps(
                     {
@@ -249,7 +253,8 @@ def main() -> None:
                         "surface_coverage": grammar.segmentable(sentence),
                     },
                     ensure_ascii=False,
-                )
+                ),
+                flush=True,
             )
     elif args.command == "stats":
         print(

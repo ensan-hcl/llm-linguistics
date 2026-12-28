@@ -33,4 +33,6 @@ Regression scores on observed cases are in-sample. From round 3, frozen predicti
 uv run python -m workspace.exp_3.cycle vocabulary --format markdown
 uv run python -m workspace.exp_3.cycle vocabulary --format surfaces
 uv run python -m workspace.exp_3.cycle judge '家を出た。' '家を読んだ。'
+# Or enter one sentence per line; Ctrl-D to exit.
+uv run python -m workspace.exp_3.cycle judge
 ```
