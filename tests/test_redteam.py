@@ -51,3 +51,7 @@ def test_challenge_blinds_oracle_and_freezes_predictions(tmp_path):
     assert report["challenge"]["surface_covered_counterexamples"] == 1
     assert report["challenge"]["surface_gap_counterexamples"] == 1
     assert report["challenge"]["red_conjecture_disagreements"] == 0
+
+    by_source = report["challenge"]["by_source"]
+    assert by_source["red-a"]["theories"]["grammar"]["accuracy"] == 0.5
+    assert by_source["red-a"]["theories"]["grammar"]["pair_accuracy"] == 0.0

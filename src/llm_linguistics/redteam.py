@@ -118,6 +118,33 @@ def score_challenge(directory: Path) -> dict:
     ]
     covered = [key for key, values in metadata.items() if values["surface_coverage"]]
     mismatches = sum(metadata[key]["conjecture"] != judgment for key, judgment in observed.items())
+    groups: dict[str, list[str]] = {}
+    for key, values in metadata.items():
+        groups.setdefault(values["source"], []).append(key)
+    by_source = {}
+    for source, keys in groups.items():
+        pairs = {}
+        for key in keys:
+            pairs.setdefault(metadata[key]["pair"], []).append(key)
+        by_source[source] = {
+            "items": len(keys),
+            "pairs": len(pairs),
+            "conjecture_disagreements": sum(
+                metadata[key]["conjecture"] != observed[key] for key in keys
+            ),
+            "theories": {
+                name: {
+                    "accuracy": sum((values[key] >= 0.5) == observed[key] for key in keys)
+                    / len(keys),
+                    "pair_accuracy": sum(
+                        all((values[key] >= 0.5) == observed[key] for key in pair)
+                        for pair in pairs.values()
+                    )
+                    / len(pairs),
+                }
+                for name, values in predictions.items()
+            },
+        }
     report["challenge"] = {
         "active": active,
         "theory_revision": challenge["theory_revision"],
@@ -127,6 +154,7 @@ def score_challenge(directory: Path) -> dict:
         "surface_covered_items": len(covered),
         "surface_covered_counterexamples": sum(1 for error in errors if error["surface_coverage"]),
         "surface_gap_counterexamples": sum(not error["surface_coverage"] for error in errors),
+        "by_source": by_source,
         "errors": errors,
     }
     write_json(directory / "report.json", report)
