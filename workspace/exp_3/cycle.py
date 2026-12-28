@@ -89,10 +89,10 @@ def prepare(args: argparse.Namespace) -> None:
     print(f"{len(run.items)} items / {len(run.requests)} requests; {directory}")
 
 
-def regressions(args: argparse.Namespace) -> None:
+def regressions(args: argparse.Namespace, *, theory_revision: str | None = None) -> None:
     current = get_grammar(args.theory)
     baseline = Baseline()
-    result = {"theory_revision": revision(), "runs": {}}
+    result = {"theory_revision": theory_revision or revision(), "runs": {}}
     for path in run_paths():
         run = Run.load(path)
         if pending(path, run):
@@ -123,7 +123,7 @@ def regressions(args: argparse.Namespace) -> None:
     write_json(args.output, result)
 
 
-def vocabulary_markdown() -> str:
+def vocabulary_markdown(theory_revision: str | None = None) -> str:
     from collections import defaultdict
 
     from .lexicon import vocabulary
@@ -151,7 +151,7 @@ def vocabulary_markdown() -> str:
     lines = [
         "# 利用可能な語彙（Exp. 3）",
         "",
-        f"理論コミット: `{revision()}`",
+        f"理論コミット: `{theory_revision or revision()}`",
         "",
         "語彙辞書から自動生成。見出し語の列挙であり、活用形・派生形は実装で生成される。",
         "語彙の分節が可能であっても、文法性は構文制約によって判定される。",
@@ -234,10 +234,16 @@ def main() -> None:
                 )
             )
     elif args.command == "snapshot":
-        directory = ROOT / "evaluations" / revision()[:12]
+        theory_revision = revision()
+        directory = ROOT / "evaluations" / theory_revision[:12]
         directory.mkdir(parents=True, exist_ok=False)
-        regressions(argparse.Namespace(theory="current", output=directory / "regression.json"))
-        (directory / "vocabulary.md").write_text(vocabulary_markdown() + "\n", encoding="utf-8")
+        regressions(
+            argparse.Namespace(theory="current", output=directory / "regression.json"),
+            theory_revision=theory_revision,
+        )
+        (directory / "vocabulary.md").write_text(
+            vocabulary_markdown(theory_revision) + "\n", encoding="utf-8"
+        )
         print(directory)
     elif args.command == "vocabulary":
         from .lexicon import vocabulary
