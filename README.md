@@ -50,6 +50,21 @@ no universal encoding or complexity measure is assumed.
 - `workspace/exp_1/`: controlled English subject–verb agreement; tests head
   agreement against nearest-noun agreement. Includes a 24-item batch pilot
   from GPT-6.1 Terra, not 24 independent sessions.
+- `workspace/exp_2/`: Japanese grammaticality, 100 positive/negative
+  pairs across ten phenomena; compositional morphology and chart recognition
+  with case/polarity ablations. A separate 40-sentence transfer diagnostic uses
+  predictions frozen before observation.
+
+Generate a new Japanese collection run and freeze theory predictions:
+
+```sh
+uv run python -m workspace.exp_2.design --output workspace/exp_2/runs/replicate
+uv run python -m workspace.exp_2.analyze --run workspace/exp_2/runs/replicate --predict-only
+uv run llm-linguistics pending workspace/exp_2/runs/replicate
+```
+
+After recording all judgments, run the same analysis command without
+`--predict-only`. Recorded judgments and predictions are never overwritten.
 
 To generate a fresh copy of the experimental inputs, run
 `uv run python workspace/exp_1/design.py --output NEW_DIRECTORY`.

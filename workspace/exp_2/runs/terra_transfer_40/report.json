@@ -1,0 +1,943 @@
+{
+  "coverage": {
+    "requests": 2,
+    "expected_requests": 2,
+    "items": 40,
+    "expected_items": 40,
+    "judgments": 40,
+    "expected_judgments": 40
+  },
+  "items": {
+    "j001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "j002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "j003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "j004": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "j005": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "j006": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "j007": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "j008": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "j009": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "j010": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "j011": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "j012": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "j013": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "j014": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "j015": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "j016": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "j017": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "j018": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "j019": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "j020": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "j021": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "j022": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "j023": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "j024": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "j025": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "j026": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "j027": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "j028": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "j029": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "j030": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "j031": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "j032": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "j033": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "j034": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "j035": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "j036": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "j037": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "j038": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "j039": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "j040": {
+      "n": 1,
+      "grammaticality": 1
+    }
+  },
+  "theories": {
+    "uninformative": {
+      "residual_bits": 40.0,
+      "zero_probability_judgments": 0,
+      "items": 40,
+      "judgments": 40,
+      "accuracy": 0.5,
+      "brier": 0.25,
+      "by_condition": {
+        "open_vocabulary": {
+          "residual_bits": 10.0,
+          "zero_probability_judgments": 0,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 0.5,
+          "brier": 0.25
+        },
+        "recombination": {
+          "residual_bits": 20.0,
+          "zero_probability_judgments": 0,
+          "items": 20,
+          "judgments": 20,
+          "accuracy": 0.5,
+          "brier": 0.25
+        },
+        "structural_extension": {
+          "residual_bits": 10.0,
+          "zero_probability_judgments": 0,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 0.5,
+          "brier": 0.25
+        }
+      }
+    },
+    "lexical_coverage": {
+      "residual_bits": null,
+      "zero_probability_judgments": 14,
+      "items": 40,
+      "judgments": 40,
+      "accuracy": 0.65,
+      "brier": 0.35,
+      "by_condition": {
+        "open_vocabulary": {
+          "residual_bits": null,
+          "zero_probability_judgments": 5,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "recombination": {
+          "residual_bits": null,
+          "zero_probability_judgments": 5,
+          "items": 20,
+          "judgments": 20,
+          "accuracy": 0.75,
+          "brier": 0.25
+        },
+        "structural_extension": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 0.6,
+          "brier": 0.4
+        }
+      }
+    },
+    "phrase_structure": {
+      "residual_bits": null,
+      "zero_probability_judgments": 10,
+      "items": 40,
+      "judgments": 40,
+      "accuracy": 0.75,
+      "brier": 0.25,
+      "by_condition": {
+        "open_vocabulary": {
+          "residual_bits": null,
+          "zero_probability_judgments": 5,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "recombination": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 20,
+          "judgments": 20,
+          "accuracy": 0.9,
+          "brier": 0.1
+        },
+        "structural_extension": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 0.7,
+          "brier": 0.3
+        }
+      }
+    },
+    "case": {
+      "residual_bits": null,
+      "zero_probability_judgments": 10,
+      "items": 40,
+      "judgments": 40,
+      "accuracy": 0.75,
+      "brier": 0.25,
+      "by_condition": {
+        "open_vocabulary": {
+          "residual_bits": null,
+          "zero_probability_judgments": 5,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "recombination": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 20,
+          "judgments": 20,
+          "accuracy": 0.95,
+          "brier": 0.05
+        },
+        "structural_extension": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 0.6,
+          "brier": 0.4
+        }
+      }
+    },
+    "case_and_polarity": {
+      "residual_bits": null,
+      "zero_probability_judgments": 9,
+      "items": 40,
+      "judgments": 40,
+      "accuracy": 0.775,
+      "brier": 0.225,
+      "by_condition": {
+        "open_vocabulary": {
+          "residual_bits": null,
+          "zero_probability_judgments": 5,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "recombination": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 20,
+          "judgments": 20,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "structural_extension": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 0.6,
+          "brier": 0.4
+        }
+      }
+    },
+    "uniform_deviation_1pct": {
+      "residual_bits": 60.244192368521084,
+      "zero_probability_judgments": 0,
+      "items": 40,
+      "judgments": 40,
+      "accuracy": 0.775,
+      "brier": 0.2206,
+      "by_condition": {
+        "open_vocabulary": {
+          "residual_bits": 33.291778797349195,
+          "zero_probability_judgments": 0,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 0.5,
+          "brier": 0.4901
+        },
+        "recombination": {
+          "residual_bits": 0.2899913939023018,
+          "zero_probability_judgments": 0,
+          "items": 20,
+          "judgments": 20,
+          "accuracy": 1,
+          "brier": 0.0001000000000000001
+        },
+        "structural_extension": {
+          "residual_bits": 26.662422177269587,
+          "zero_probability_judgments": 0,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 0.6,
+          "brier": 0.3921
+        }
+      }
+    }
+  },
+  "design_agreement": 1.0,
+  "grammar_size": {
+    "productions": 181,
+    "lexical_categories": 60,
+    "generated_surface_entries": 9988,
+    "noun_lemmas": 91,
+    "verb_lemmas": 73,
+    "adjective_lemmas": 25
+  },
+  "confusion": {
+    "uninformative": {
+      "true_positive": 20,
+      "true_negative": 0,
+      "false_positive": 20,
+      "false_negative": 0
+    },
+    "lexical_coverage": {
+      "true_positive": 15,
+      "true_negative": 11,
+      "false_positive": 9,
+      "false_negative": 5
+    },
+    "phrase_structure": {
+      "true_positive": 14,
+      "true_negative": 16,
+      "false_positive": 4,
+      "false_negative": 6
+    },
+    "case": {
+      "true_positive": 13,
+      "true_negative": 17,
+      "false_positive": 3,
+      "false_negative": 7
+    },
+    "case_and_polarity": {
+      "true_positive": 13,
+      "true_negative": 18,
+      "false_positive": 2,
+      "false_negative": 7
+    },
+    "uniform_deviation_1pct": {
+      "true_positive": 13,
+      "true_negative": 18,
+      "false_positive": 2,
+      "false_negative": 7
+    }
+  },
+  "errors": {
+    "uninformative": [
+      {
+        "id": "j031",
+        "sentence": "何を食べたを教えてください。",
+        "condition": "structural_extension",
+        "terra": false,
+        "prediction": 0.5
+      },
+      {
+        "id": "j029",
+        "sentence": "水を飲むてから映画を見た。",
+        "condition": "recombination",
+        "terra": false,
+        "prediction": 0.5
+      },
+      {
+        "id": "j009",
+        "sentence": "昨日は弟が家を出るた。",
+        "condition": "structural_extension",
+        "terra": false,
+        "prediction": 0.5
+      },
+      {
+        "id": "j007",
+        "sentence": "庭に花を二つ咲いた。",
+        "condition": "recombination",
+        "terra": false,
+        "prediction": 0.5
+      },
+      {
+        "id": "j033",
+        "sentence": "会議が終わったあとで同僚とを昼食を取った。",
+        "condition": "open_vocabulary",
+        "terra": false,
+        "prediction": 0.5
+      },
+      {
+        "id": "j038",
+        "sentence": "手紙を母が昨日書った。",
+        "condition": "recombination",
+        "terra": false,
+        "prediction": 0.5
+      },
+      {
+        "id": "j030",
+        "sentence": "新しい時計は古いなかった。",
+        "condition": "recombination",
+        "terra": false,
+        "prediction": 0.5
+      },
+      {
+        "id": "j018",
+        "sentence": "この映画は昨日見るました。",
+        "condition": "recombination",
+        "terra": false,
+        "prediction": 0.5
+      },
+      {
+        "id": "j028",
+        "sentence": "彼の説明はとても分かりやすいかった。",
+        "condition": "open_vocabulary",
+        "terra": false,
+        "prediction": 0.5
+      },
+      {
+        "id": "j024",
+        "sentence": "父に手紙を本を渡した。",
+        "condition": "structural_extension",
+        "terra": false,
+        "prediction": 0.5
+      },
+      {
+        "id": "j020",
+        "sentence": "犬が吠えるていたので窓を閉めた。",
+        "condition": "open_vocabulary",
+        "terra": false,
+        "prediction": 0.5
+      },
+      {
+        "id": "j021",
+        "sentence": "学校で先生が教えたを弟は知っている。",
+        "condition": "recombination",
+        "terra": false,
+        "prediction": 0.5
+      },
+      {
+        "id": "j026",
+        "sentence": "妹が読んだの本を父が買った。",
+        "condition": "recombination",
+        "terra": false,
+        "prediction": 0.5
+      },
+      {
+        "id": "j015",
+        "sentence": "母には一度も話した。",
+        "condition": "recombination",
+        "terra": false,
+        "prediction": 0.5
+      },
+      {
+        "id": "j025",
+        "sentence": "新幹線に乗るの前に切符を買った。",
+        "condition": "open_vocabulary",
+        "terra": false,
+        "prediction": 0.5
+      },
+      {
+        "id": "j035",
+        "sentence": "弟は医者だ人に会った。",
+        "condition": "structural_extension",
+        "terra": false,
+        "prediction": 0.5
+      },
+      {
+        "id": "j005",
+        "sentence": "母の作っての料理を食べた。",
+        "condition": "structural_extension",
+        "terra": false,
+        "prediction": 0.5
+      },
+      {
+        "id": "j002",
+        "sentence": "雨が降っているても駅まで歩く。",
+        "condition": "recombination",
+        "terra": false,
+        "prediction": 0.5
+      },
+      {
+        "id": "j023",
+        "sentence": "母は台所で野菜を切るている。",
+        "condition": "open_vocabulary",
+        "terra": false,
+        "prediction": 0.5
+      },
+      {
+        "id": "j006",
+        "sentence": "父を駅で待つていた。",
+        "condition": "recombination",
+        "terra": false,
+        "prediction": 0.5
+      }
+    ],
+    "lexical_coverage": [
+      {
+        "id": "j031",
+        "sentence": "何を食べたを教えてください。",
+        "condition": "structural_extension",
+        "terra": false,
+        "prediction": 1.0
+      },
+      {
+        "id": "j007",
+        "sentence": "庭に花を二つ咲いた。",
+        "condition": "recombination",
+        "terra": false,
+        "prediction": 1.0
+      },
+      {
+        "id": "j036",
+        "sentence": "犬が吠えていたので窓を閉めた。",
+        "condition": "open_vocabulary",
+        "terra": true,
+        "prediction": 0.0
+      },
+      {
+        "id": "j010",
+        "sentence": "新幹線に乗る前に切符を買った。",
+        "condition": "open_vocabulary",
+        "terra": true,
+        "prediction": 0.0
+      },
+      {
+        "id": "j030",
+        "sentence": "新しい時計は古いなかった。",
+        "condition": "recombination",
+        "terra": false,
+        "prediction": 1.0
+      },
+      {
+        "id": "j024",
+        "sentence": "父に手紙を本を渡した。",
+        "condition": "structural_extension",
+        "terra": false,
+        "prediction": 1.0
+      },
+      {
+        "id": "j021",
+        "sentence": "学校で先生が教えたを弟は知っている。",
+        "condition": "recombination",
+        "terra": false,
+        "prediction": 1.0
+      },
+      {
+        "id": "j026",
+        "sentence": "妹が読んだの本を父が買った。",
+        "condition": "recombination",
+        "terra": false,
+        "prediction": 1.0
+      },
+      {
+        "id": "j003",
+        "sentence": "彼の説明はとても分かりやすかった。",
+        "condition": "open_vocabulary",
+        "terra": true,
+        "prediction": 0.0
+      },
+      {
+        "id": "j040",
+        "sentence": "母は台所で野菜を切っている。",
+        "condition": "open_vocabulary",
+        "terra": true,
+        "prediction": 0.0
+      },
+      {
+        "id": "j015",
+        "sentence": "母には一度も話した。",
+        "condition": "recombination",
+        "terra": false,
+        "prediction": 1.0
+      },
+      {
+        "id": "j004",
+        "sentence": "会議が終わったあとで同僚と昼食を取った。",
+        "condition": "open_vocabulary",
+        "terra": true,
+        "prediction": 0.0
+      },
+      {
+        "id": "j035",
+        "sentence": "弟は医者だ人に会った。",
+        "condition": "structural_extension",
+        "terra": false,
+        "prediction": 1.0
+      },
+      {
+        "id": "j005",
+        "sentence": "母の作っての料理を食べた。",
+        "condition": "structural_extension",
+        "terra": false,
+        "prediction": 1.0
+      }
+    ],
+    "phrase_structure": [
+      {
+        "id": "j007",
+        "sentence": "庭に花を二つ咲いた。",
+        "condition": "recombination",
+        "terra": false,
+        "prediction": 1.0
+      },
+      {
+        "id": "j036",
+        "sentence": "犬が吠えていたので窓を閉めた。",
+        "condition": "open_vocabulary",
+        "terra": true,
+        "prediction": 0.0
+      },
+      {
+        "id": "j010",
+        "sentence": "新幹線に乗る前に切符を買った。",
+        "condition": "open_vocabulary",
+        "terra": true,
+        "prediction": 0.0
+      },
+      {
+        "id": "j024",
+        "sentence": "父に手紙を本を渡した。",
+        "condition": "structural_extension",
+        "terra": false,
+        "prediction": 1.0
+      },
+      {
+        "id": "j003",
+        "sentence": "彼の説明はとても分かりやすかった。",
+        "condition": "open_vocabulary",
+        "terra": true,
+        "prediction": 0.0
+      },
+      {
+        "id": "j040",
+        "sentence": "母は台所で野菜を切っている。",
+        "condition": "open_vocabulary",
+        "terra": true,
+        "prediction": 0.0
+      },
+      {
+        "id": "j015",
+        "sentence": "母には一度も話した。",
+        "condition": "recombination",
+        "terra": false,
+        "prediction": 1.0
+      },
+      {
+        "id": "j022",
+        "sentence": "何を食べたか教えてください。",
+        "condition": "structural_extension",
+        "terra": true,
+        "prediction": 0.0
+      },
+      {
+        "id": "j004",
+        "sentence": "会議が終わったあとで同僚と昼食を取った。",
+        "condition": "open_vocabulary",
+        "terra": true,
+        "prediction": 0.0
+      },
+      {
+        "id": "j035",
+        "sentence": "弟は医者だ人に会った。",
+        "condition": "structural_extension",
+        "terra": false,
+        "prediction": 1.0
+      }
+    ],
+    "case": [
+      {
+        "id": "j019",
+        "sentence": "昨日は弟が家を出た。",
+        "condition": "structural_extension",
+        "terra": true,
+        "prediction": 0.0
+      },
+      {
+        "id": "j036",
+        "sentence": "犬が吠えていたので窓を閉めた。",
+        "condition": "open_vocabulary",
+        "terra": true,
+        "prediction": 0.0
+      },
+      {
+        "id": "j010",
+        "sentence": "新幹線に乗る前に切符を買った。",
+        "condition": "open_vocabulary",
+        "terra": true,
+        "prediction": 0.0
+      },
+      {
+        "id": "j024",
+        "sentence": "父に手紙を本を渡した。",
+        "condition": "structural_extension",
+        "terra": false,
+        "prediction": 1.0
+      },
+      {
+        "id": "j003",
+        "sentence": "彼の説明はとても分かりやすかった。",
+        "condition": "open_vocabulary",
+        "terra": true,
+        "prediction": 0.0
+      },
+      {
+        "id": "j040",
+        "sentence": "母は台所で野菜を切っている。",
+        "condition": "open_vocabulary",
+        "terra": true,
+        "prediction": 0.0
+      },
+      {
+        "id": "j015",
+        "sentence": "母には一度も話した。",
+        "condition": "recombination",
+        "terra": false,
+        "prediction": 1.0
+      },
+      {
+        "id": "j022",
+        "sentence": "何を食べたか教えてください。",
+        "condition": "structural_extension",
+        "terra": true,
+        "prediction": 0.0
+      },
+      {
+        "id": "j004",
+        "sentence": "会議が終わったあとで同僚と昼食を取った。",
+        "condition": "open_vocabulary",
+        "terra": true,
+        "prediction": 0.0
+      },
+      {
+        "id": "j035",
+        "sentence": "弟は医者だ人に会った。",
+        "condition": "structural_extension",
+        "terra": false,
+        "prediction": 1.0
+      }
+    ],
+    "case_and_polarity": [
+      {
+        "id": "j019",
+        "sentence": "昨日は弟が家を出た。",
+        "condition": "structural_extension",
+        "terra": true,
+        "prediction": 0.0
+      },
+      {
+        "id": "j036",
+        "sentence": "犬が吠えていたので窓を閉めた。",
+        "condition": "open_vocabulary",
+        "terra": true,
+        "prediction": 0.0
+      },
+      {
+        "id": "j010",
+        "sentence": "新幹線に乗る前に切符を買った。",
+        "condition": "open_vocabulary",
+        "terra": true,
+        "prediction": 0.0
+      },
+      {
+        "id": "j024",
+        "sentence": "父に手紙を本を渡した。",
+        "condition": "structural_extension",
+        "terra": false,
+        "prediction": 1.0
+      },
+      {
+        "id": "j003",
+        "sentence": "彼の説明はとても分かりやすかった。",
+        "condition": "open_vocabulary",
+        "terra": true,
+        "prediction": 0.0
+      },
+      {
+        "id": "j040",
+        "sentence": "母は台所で野菜を切っている。",
+        "condition": "open_vocabulary",
+        "terra": true,
+        "prediction": 0.0
+      },
+      {
+        "id": "j022",
+        "sentence": "何を食べたか教えてください。",
+        "condition": "structural_extension",
+        "terra": true,
+        "prediction": 0.0
+      },
+      {
+        "id": "j004",
+        "sentence": "会議が終わったあとで同僚と昼食を取った。",
+        "condition": "open_vocabulary",
+        "terra": true,
+        "prediction": 0.0
+      },
+      {
+        "id": "j035",
+        "sentence": "弟は医者だ人に会った。",
+        "condition": "structural_extension",
+        "terra": false,
+        "prediction": 1.0
+      }
+    ],
+    "uniform_deviation_1pct": [
+      {
+        "id": "j019",
+        "sentence": "昨日は弟が家を出た。",
+        "condition": "structural_extension",
+        "terra": true,
+        "prediction": 0.01
+      },
+      {
+        "id": "j036",
+        "sentence": "犬が吠えていたので窓を閉めた。",
+        "condition": "open_vocabulary",
+        "terra": true,
+        "prediction": 0.01
+      },
+      {
+        "id": "j010",
+        "sentence": "新幹線に乗る前に切符を買った。",
+        "condition": "open_vocabulary",
+        "terra": true,
+        "prediction": 0.01
+      },
+      {
+        "id": "j024",
+        "sentence": "父に手紙を本を渡した。",
+        "condition": "structural_extension",
+        "terra": false,
+        "prediction": 0.99
+      },
+      {
+        "id": "j003",
+        "sentence": "彼の説明はとても分かりやすかった。",
+        "condition": "open_vocabulary",
+        "terra": true,
+        "prediction": 0.01
+      },
+      {
+        "id": "j040",
+        "sentence": "母は台所で野菜を切っている。",
+        "condition": "open_vocabulary",
+        "terra": true,
+        "prediction": 0.01
+      },
+      {
+        "id": "j022",
+        "sentence": "何を食べたか教えてください。",
+        "condition": "structural_extension",
+        "terra": true,
+        "prediction": 0.01
+      },
+      {
+        "id": "j004",
+        "sentence": "会議が終わったあとで同僚と昼食を取った。",
+        "condition": "open_vocabulary",
+        "terra": true,
+        "prediction": 0.01
+      },
+      {
+        "id": "j035",
+        "sentence": "弟は医者だ人に会った。",
+        "condition": "structural_extension",
+        "terra": false,
+        "prediction": 0.99
+      }
+    ]
+  }
+}
