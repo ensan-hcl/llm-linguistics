@@ -26,6 +26,10 @@ def test_challenge_blinds_oracle_and_freezes_predictions(tmp_path):
     assert len(run.items) == 4
     assert len(run.requests) == 2
     for request in run.requests:
+        assert len(request.item_ids) == 2
+        sentences = {item.sentence for item in run.items if item.id in request.item_ids}
+        assert len(sentences & {"A.", "B."}) == 1
+        assert len(sentences & {"C.", "D."}) == 1
         assert "secret theory" not in request.prompt
         assert "red-a" not in request.prompt
         assert "Old." not in request.prompt

@@ -35,18 +35,20 @@ def freeze_challenge(
     batch_size: int = 20,
     language: str = "ja",
     variety: str = "現代標準日本語",
+    normalize: Callable[[str], str] = str.strip,
 ) -> Run:
     if active not in theories:
         raise ValueError("Active theory is missing.")
-    seen = {sentence.strip() for sentence in previous}
+    seen = {normalize(sentence) for sentence in previous}
     valid: list[Proposal] = []
     excluded: list[dict] = []
     for proposal in proposals:
         good, bad = proposal.good.strip(), proposal.bad.strip()
-        if not good or not bad or good == bad or {good, bad} & seen:
+        keys = {normalize(good), normalize(bad)}
+        if "" in keys or len(keys) != 2 or keys & seen:
             excluded.append({**asdict(proposal), "reason": "non-novel or incomplete pair"})
             continue
-        seen.update((good, bad))
+        seen.update(keys)
         valid.append(Proposal(proposal.phenomenon, good, bad, proposal.rationale, proposal.source))
     if not valid:
         raise ValueError("No novel challenge pairs.")

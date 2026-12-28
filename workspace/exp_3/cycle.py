@@ -78,6 +78,7 @@ def prepare(args: argparse.Namespace) -> None:
         active=args.theory,
         revision=revision(),
         coverage=grammar.segmentable,
+        normalize=grammar.normalize,
         previous=previous,
         seed=args.seed,
         batch_size=args.batch_size,
