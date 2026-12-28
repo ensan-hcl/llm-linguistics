@@ -17,6 +17,7 @@ class Grammar(ChartGrammar):
         self.lexicon = build_lexicon()
         self.lexicon["N_LOC"] = self.lexicon["N_PLACE"] - self.lexicon["N_VEHICLE"]
         self.rules = defaultdict(list)
+        self._argument_table: dict[tuple, str] = {}
         self._define_current()
         self.rules = dict(self.rules)
         used = {
@@ -98,6 +99,20 @@ class Grammar(ChartGrammar):
             nom_type = "NOM"
             if acc is not None:
                 acc = "ACC"
+
+        signature = (
+            max_nom,
+            acc,
+            neg,
+            tuple(sorted(adjuncts)),
+            nom_type,
+            controlled,
+            frame == "E_EVENT",
+            frame in ("E", "E_EVENT"),
+        )
+        if signature in self._argument_table:
+            return self._argument_table[signature]
+        self._argument_table[signature] = args
 
         def state(nom: int, obj: int, locked: int) -> str:
             return f"{args}_{nom}_{obj}_{locked}"
