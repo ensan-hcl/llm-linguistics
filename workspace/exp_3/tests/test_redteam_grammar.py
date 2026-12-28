@@ -45,6 +45,12 @@ def grammar() -> Grammar:
         ("父が寝ながら母は料理した。", False),
         ("学校の前を歩いた。", True),
         ("春になったと庭の花が咲く。", False),
+        ("彼は学生ながら先生よりも日本語が上手だ。", True),
+        ("部屋の窓に名前が書いてある。", True),
+        ("部屋の窓で名前が書いてある。", False),
+        ("私は弟に手紙を読んでしまわれた。", True),
+        ("二冊の学生しか来なかった。", False),
+        ("二人の学生しか来なかった。", True),
     ],
 )
 def test_grammar(grammar: Grammar, sentence: str, expected: bool) -> None:

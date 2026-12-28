@@ -308,6 +308,9 @@ ORDINARY_NOUNS = set(NOUNS) - set().union(*TEMPORAL_NOUNS.values())
 NOUN_CLASSES = {
     "N_PLACE": PLACE_NOUNS,
     "N_PATH": PLACE_NOUNS | {"窓"},
+    "N_SURFACE": ORDINARY_NOUNS & {"窓", "紙", "机", "壁", "黒板", "地図", "ノート"},
+    "N_INSTRUMENT": ORDINARY_NOUNS & {"ペン", "鉛筆", "筆", "カメラ", "道具", "テープ", "はさみ"},
+    "N_BOOK": ORDINARY_NOUNS & {"本", "雑誌", "ノート", "辞書", "教科書"},
     "N_MOBILE": (ORDINARY_NOUNS - PLACE_NOUNS) | VEHICLE_NOUNS,
     "N_TIME": TIME_NOUNS,
     "N_EVENT": EVENT_NOUNS,
@@ -470,6 +473,7 @@ COUNTERS = (
     "人前",
 )
 HUMAN_COUNTERS = {"人"}
+BOOK_COUNTERS = {"冊"}
 PATH_VERBS = {
     "歩く",
     "行く",
@@ -721,8 +725,11 @@ def build_lexicon() -> dict[str, set[str]]:
         "NA_STAT": STATIVE_NA_ADJECTIVES,
         "WH": WH,
         "NUM": NUMBERS,
-        "COUNTER": tuple(counter for counter in COUNTERS if counter not in HUMAN_COUNTERS),
+        "COUNTER": tuple(
+            counter for counter in COUNTERS if counter not in HUMAN_COUNTERS | BOOK_COUNTERS
+        ),
         "COUNTER_HUMAN": HUMAN_COUNTERS,
+        "COUNTER_BOOK": BOOK_COUNTERS,
         "COP_plain_pos": ("だ", "だった", "である"),
         "COP_nonpast_pos": ("だ", "である"),
         "COP_plain_neg": ("ではない", "ではなかった", "じゃない", "じゃなかった"),

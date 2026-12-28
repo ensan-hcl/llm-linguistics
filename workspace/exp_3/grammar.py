@@ -57,18 +57,24 @@ class Grammar(ChartGrammar):
             nom_type = "NOM_MOBILE"
         elif frame == "E_EVENT":
             nom_type = "NOM_EVENT"
+        elif frame in ("B", "BI"):
+            nom_type = "NOM_RECIPIENT"
         if frame not in ("E", "E_EVENT", "RES"):
             adjuncts.append("LINK_TE")
         if frame not in ("G", "E", "E_EVENT", "RES"):
             adjuncts.append("LINK_NONVERBAL")
         if frame in ("Q", "QH"):
             adjuncts.append("QUOTE")
-        if frame != "E":
+        if frame == "RES":
+            adjuncts.append("RES_INST")
+        elif frame != "E":
             adjuncts.append("INST")
         if frame not in ("G", "E", "RES"):
             adjuncts.append("LOC")
         if frame not in ("E", "E_EVENT", "R", "C", "L", "J", "W", "K", "B", "BI", "F", "RES"):
             adjuncts.append("GOAL")
+            if frame not in MOTION:
+                adjuncts.append("GOAL_RECIP")
             if frame != "D":
                 adjuncts.append("GOAL_VEHICLE")
         if frame in ("G", "P", "D", "M"):
@@ -78,7 +84,7 @@ class Grammar(ChartGrammar):
         elif frame == "X":
             adjuncts.extend(("DAT_RECIP", "DAT_PLACE"))
         elif frame == "RES":
-            adjuncts.append("DAT_PLACE")
+            adjuncts.extend(("DAT_PLACE", "DAT_SURFACE"))
         elif frame not in ("J", "R", "W", "K"):
             adjuncts.extend(("DAT_RECIP", "DAT_OTHER"))
         if not self.semantic_cases:
@@ -95,6 +101,9 @@ class Grammar(ChartGrammar):
                 "LINK_TE",
                 "LINK_NONVERBAL",
                 "QUOTE",
+                "GOAL_RECIP",
+                "DAT_SURFACE",
+                "RES_INST",
             ]
             nom_type = "NOM"
             if acc is not None:
@@ -161,11 +170,19 @@ class Grammar(ChartGrammar):
             "_PATH",
             "_MOBILE",
             "_HUMAN",
+            "_SURFACE",
+            "_INSTRUMENT",
+            "_BOOK",
         ):
             np = f"NP_CORE{kind}"
             add(np, f"@N{kind}")
             add(np, "@DET", np)
-            add(np, "NP", "の", np)
+            add(np, "NP_GENITIVE", "の", np)
+            add(np, "COUNT_OTHER", "の", np)
+            if kind == "_HUMAN":
+                add(np, "COUNT_HUMAN", "の", np)
+            if kind == "_BOOK":
+                add(np, "COUNT_BOOK", "の", np)
             add(np, "@WH", "の", np)
             add(np, "CLAUSE_adnom", np)
             for coordinator in ("と", "や"):
@@ -177,6 +194,14 @@ class Grammar(ChartGrammar):
                 add(np, "NP", case, "の", np)
         add("NP_CORE_PATH", "NP_CORE_PLACE", "の", "@N_BEFORE")
         add("NP_CORE_PATH", "NP_CORE_PLACE", "の", "@N_AFTER")
+        add("NP_CORE", "NP_CORE_HUMAN")
+        add("NP_CORE", "NP_CORE_BOOK")
+        for kind in ("_MOBILE", "_RECIPIENT", "_OTHER"):
+            add(f"NP_CORE{kind}", "NP_CORE_HUMAN")
+        for kind in ("_MOBILE", "_OTHER"):
+            add(f"NP_CORE{kind}", "NP_CORE_BOOK")
+        add("NP_GENITIVE", "NP_CORE")
+        add("NP_GENITIVE", "CLAUSE_adnom", "の")
         add("NP", "NP_CORE")
         add("NP", "COUNT")
         add("NP", "CLAUSE_adnom", "の")
@@ -188,6 +213,8 @@ class Grammar(ChartGrammar):
             add("NP", "@DET", relation)
         add("COUNT", "COUNT_OTHER")
         add("COUNT", "COUNT_HUMAN")
+        add("COUNT", "COUNT_BOOK")
+        add("COUNT_BOOK", "@NUM", "@COUNTER_BOOK")
         add("COUNT_OTHER", "@NUM", "@COUNTER")
         add("COUNT_HUMAN", "@NUM", "@COUNTER_HUMAN")
 
@@ -202,7 +229,7 @@ class Grammar(ChartGrammar):
         self._nominals()
 
         for particle in PARTICLES:
-            if particle in ("に", "で", "へ"):
+            if particle in ("に", "で", "へ", "へも", "へは"):
                 continue
             category = {"が": "NOM", "は": "TOPIC", "には": "TOPIC"}.get(particle, "ARG")
             add(category, "NP", particle)
@@ -218,6 +245,8 @@ class Grammar(ChartGrammar):
         add("DAT_TIME", "CLAUSE_nonpast", "@N_BEFORE", "に")
         add("DAT_TIME", "CLAUSE_past", "@N_AFTER", "に")
         add("DAT_PLACE", "NP_CORE_PLACE", "に")
+        add("DAT_SURFACE", "NP_CORE_SURFACE", "に")
+        add("RES_INST", "NP_CORE_INSTRUMENT", "で")
         add("DAT_RECIP", "NP_CORE_RECIPIENT", "に")
         add("DAT_RECIP", "誰", "に")
         # For unrestricted frames the union covers all NP types. Restricted
@@ -226,15 +255,18 @@ class Grammar(ChartGrammar):
         add("LOC", "NP_CORE_LOC", "で")
         add("INST", "NP_CORE_OTHER", "で")
         add("INST", "NP_CORE_VEHICLE", "で")
-        add("GOAL", "NP_CORE_LOC", "へ")
-        add("GOAL", "NP_CORE_RECIPIENT", "へ")
-        add("GOAL_VEHICLE", "NP_CORE_VEHICLE", "へ")
+        for marker in ("へ", "へも", "へは"):
+            add("GOAL", "NP_CORE_LOC", marker)
+            add("GOAL_RECIP", "NP_CORE_RECIPIENT", marker)
+            add("GOAL_VEHICLE", "NP_CORE_VEHICLE", marker)
         add("NOM", "@WH", "も", "が")
         add("NOM_MOBILE", "NP_CORE_MOBILE", "が")
         add("NOM_MOBILE", "@WH", "が")
         add("NOM", "NP_CORE_HUMAN", "が", "COUNT_HUMAN")
         add("NOM_MOBILE", "NP_CORE_HUMAN", "が", "COUNT_HUMAN")
         add("NOM_EVENT", "NP_CORE_EVENT", "が")
+        add("NOM_RECIPIENT", "NP_CORE_RECIPIENT", "が")
+        add("NOM_RECIPIENT", "誰", "が")
         add("TOPIC_EVENT", "NP_CORE_EVENT", "は")
         add("ACC", "NP", "を")
         add("ACC", "@WH", "を")
@@ -245,6 +277,8 @@ class Grammar(ChartGrammar):
         add("ARG", "@WH", "でも")
         add("ARG", "@ADV")
         add("ARG", "COUNT_OTHER")
+        add("ARG", "COUNT_BOOK")
+        add("ARG", "NP", "ながら")
         add("ARG", "@NA", "に")
         add("ARG", "@NA_STAT", "に")
 
@@ -346,6 +380,7 @@ class Grammar(ChartGrammar):
                         for focus in ((), ("は",), ("も",)):
                             add(verb, f"VERB_{frame}_te_pos", *focus, f"@AUX_{form}_{polarity}")
                         add(verb, f"VERB_{frame}_stem_pos", f"@COMPOUND_{form}_{polarity}")
+                        add(verb, f"VERB_{frame}_te_pos", f"@AUX_PASS_{form}_{polarity}")
                         if frame in (*INTRANSITIVE, *MOTION):
                             add(verb, f"VERB_{frame}_stem_pos", f"@COMPOUND_I_{form}_{polarity}")
                         inputs = (
