@@ -190,6 +190,7 @@ def main() -> None:
     judge = commands.add_parser("judge")
     judge.add_argument("sentences", nargs="+")
     judge.add_argument("--theory", default="current", choices=["baseline", "current"])
+    commands.add_parser("snapshot")
     vocab = commands.add_parser("vocabulary")
     vocab.add_argument("--format", choices=["json", "markdown", "surfaces"], default="json")
     args = cli.parse_args()
@@ -213,6 +214,12 @@ def main() -> None:
                     ensure_ascii=False,
                 )
             )
+    elif args.command == "snapshot":
+        directory = ROOT / "evaluations" / revision()[:12]
+        directory.mkdir(parents=True, exist_ok=False)
+        regressions(argparse.Namespace(theory="current", output=directory / "regression.json"))
+        (directory / "vocabulary.md").write_text(vocabulary_markdown() + "\n", encoding="utf-8")
+        print(directory)
     elif args.command == "vocabulary":
         from .lexicon import build_lexicon, vocabulary
 

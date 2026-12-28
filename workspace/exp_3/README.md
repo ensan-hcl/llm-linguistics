@@ -27,6 +27,8 @@ Regression scores on observed cases are in-sample.
 
 ## Manual evaluation
 
+`cycle snapshot` archives the current regression report and vocabulary at its theory revision.
+
 ```sh
 uv run python -m workspace.exp_3.cycle vocabulary --format markdown
 uv run python -m workspace.exp_3.cycle vocabulary --format surfaces
