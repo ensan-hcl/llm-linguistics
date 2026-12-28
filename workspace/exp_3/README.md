@@ -1,6 +1,7 @@
 # Japanese grammar: adversarial cycles
 
-Run from the repository root. Every round uses novel candidate pairs proposed by
+Run from the repository root. If uv dependency resolution is unavailable, use
+`PYTHONPATH=src:. python3 -m workspace.exp_3.cycle` with Python 3.12 or later. Every round uses novel candidate pairs proposed by
 independent red-team agents; their hypothesized labels are not observations.
 
 1. Place JSON arrays of `{phenomenon, good, bad, rationale}` in
@@ -22,8 +23,11 @@ independent red-team agents; their hypothesized labels are not observations.
    uv run python -m workspace.exp_3.cycle regression /tmp/regression-REV.json
    ```
 
-The frozen score measures adversarial generalization, not representative accuracy.
-Regression scores on observed cases are in-sample. From round 3, frozen predictions also include an ablation of semantic case selection (\`structural\`).
+Frozen scores measure adversarial generalization, not representative accuracy. From
+round 3, predictions also include a semantic case-selection ablation (`structural`).
+From round 4, `blind.json` is a separate control: the author sees only vocabulary
+and prior sentences, never the theory or observations. Scores are separated by proposal
+source. Regression scores on observed cases are in-sample.
 
 ## Manual evaluation
 
