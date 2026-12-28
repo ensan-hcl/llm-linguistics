@@ -1,7 +1,6 @@
 import argparse
 from pathlib import Path
 
-
 from llm_linguistics.collection import load_responses
 from llm_linguistics.data import Run, read_json, write_json
 from llm_linguistics.evaluation import evaluate

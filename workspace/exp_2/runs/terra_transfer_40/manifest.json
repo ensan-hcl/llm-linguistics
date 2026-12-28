@@ -1,0 +1,269 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "agent",
+  "language": "ja",
+  "variety": "現代標準日本語",
+  "prompt_variant": "direct",
+  "seed": 2026122902,
+  "repeats": 1,
+  "batch_size": 20,
+  "items": [
+    {
+      "id": "j031",
+      "sentence": "何を食べたを教えてください。",
+      "condition": "structural_extension"
+    },
+    {
+      "id": "j029",
+      "sentence": "水を飲むてから映画を見た。",
+      "condition": "recombination"
+    },
+    {
+      "id": "j009",
+      "sentence": "昨日は弟が家を出るた。",
+      "condition": "structural_extension"
+    },
+    {
+      "id": "j032",
+      "sentence": "父に手紙と本を渡した。",
+      "condition": "structural_extension"
+    },
+    {
+      "id": "j007",
+      "sentence": "庭に花を二つ咲いた。",
+      "condition": "recombination"
+    },
+    {
+      "id": "j017",
+      "sentence": "妹が読んだ本を父が買った。",
+      "condition": "recombination"
+    },
+    {
+      "id": "j033",
+      "sentence": "会議が終わったあとで同僚とを昼食を取った。",
+      "condition": "open_vocabulary"
+    },
+    {
+      "id": "j019",
+      "sentence": "昨日は弟が家を出た。",
+      "condition": "structural_extension"
+    },
+    {
+      "id": "j038",
+      "sentence": "手紙を母が昨日書った。",
+      "condition": "recombination"
+    },
+    {
+      "id": "j036",
+      "sentence": "犬が吠えていたので窓を閉めた。",
+      "condition": "open_vocabulary"
+    },
+    {
+      "id": "j010",
+      "sentence": "新幹線に乗る前に切符を買った。",
+      "condition": "open_vocabulary"
+    },
+    {
+      "id": "j030",
+      "sentence": "新しい時計は古いなかった。",
+      "condition": "recombination"
+    },
+    {
+      "id": "j008",
+      "sentence": "庭に花が二つ咲いた。",
+      "condition": "recombination"
+    },
+    {
+      "id": "j013",
+      "sentence": "この映画は昨日見ました。",
+      "condition": "recombination"
+    },
+    {
+      "id": "j034",
+      "sentence": "母の作った料理を食べた。",
+      "condition": "structural_extension"
+    },
+    {
+      "id": "j018",
+      "sentence": "この映画は昨日見るました。",
+      "condition": "recombination"
+    },
+    {
+      "id": "j028",
+      "sentence": "彼の説明はとても分かりやすいかった。",
+      "condition": "open_vocabulary"
+    },
+    {
+      "id": "j024",
+      "sentence": "父に手紙を本を渡した。",
+      "condition": "structural_extension"
+    },
+    {
+      "id": "j020",
+      "sentence": "犬が吠えるていたので窓を閉めた。",
+      "condition": "open_vocabulary"
+    },
+    {
+      "id": "j027",
+      "sentence": "手紙を母が昨日書いた。",
+      "condition": "recombination"
+    },
+    {
+      "id": "j021",
+      "sentence": "学校で先生が教えたを弟は知っている。",
+      "condition": "recombination"
+    },
+    {
+      "id": "j039",
+      "sentence": "水を飲んでから映画を見た。",
+      "condition": "recombination"
+    },
+    {
+      "id": "j037",
+      "sentence": "弟は医者だった人に会った。",
+      "condition": "structural_extension"
+    },
+    {
+      "id": "j026",
+      "sentence": "妹が読んだの本を父が買った。",
+      "condition": "recombination"
+    },
+    {
+      "id": "j003",
+      "sentence": "彼の説明はとても分かりやすかった。",
+      "condition": "open_vocabulary"
+    },
+    {
+      "id": "j011",
+      "sentence": "雨が降っていても駅まで歩く。",
+      "condition": "recombination"
+    },
+    {
+      "id": "j040",
+      "sentence": "母は台所で野菜を切っている。",
+      "condition": "open_vocabulary"
+    },
+    {
+      "id": "j016",
+      "sentence": "学校で先生が教えたことを弟は知っている。",
+      "condition": "recombination"
+    },
+    {
+      "id": "j015",
+      "sentence": "母には一度も話した。",
+      "condition": "recombination"
+    },
+    {
+      "id": "j022",
+      "sentence": "何を食べたか教えてください。",
+      "condition": "structural_extension"
+    },
+    {
+      "id": "j004",
+      "sentence": "会議が終わったあとで同僚と昼食を取った。",
+      "condition": "open_vocabulary"
+    },
+    {
+      "id": "j025",
+      "sentence": "新幹線に乗るの前に切符を買った。",
+      "condition": "open_vocabulary"
+    },
+    {
+      "id": "j035",
+      "sentence": "弟は医者だ人に会った。",
+      "condition": "structural_extension"
+    },
+    {
+      "id": "j014",
+      "sentence": "新しい時計は古くなかった。",
+      "condition": "recombination"
+    },
+    {
+      "id": "j005",
+      "sentence": "母の作っての料理を食べた。",
+      "condition": "structural_extension"
+    },
+    {
+      "id": "j002",
+      "sentence": "雨が降っているても駅まで歩く。",
+      "condition": "recombination"
+    },
+    {
+      "id": "j001",
+      "sentence": "父を駅で待っていた。",
+      "condition": "recombination"
+    },
+    {
+      "id": "j012",
+      "sentence": "母には一度も話さなかった。",
+      "condition": "recombination"
+    },
+    {
+      "id": "j023",
+      "sentence": "母は台所で野菜を切るている。",
+      "condition": "open_vocabulary"
+    },
+    {
+      "id": "j006",
+      "sentence": "父を駅で待つていた。",
+      "condition": "recombination"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "j020",
+        "j038",
+        "j017",
+        "j028",
+        "j033",
+        "j008",
+        "j031",
+        "j021",
+        "j029",
+        "j040",
+        "j012",
+        "j001",
+        "j018",
+        "j034",
+        "j011",
+        "j035",
+        "j030",
+        "j019",
+        "j024",
+        "j010"
+      ],
+      "prompt": "以下の各文は、現代標準日本語として文法的に成立しますか？\n自身の言語的直観のみに基づいて判断してください。ツール、プログラム、コード、インターネット、ファイル、他のエージェント、その他の外部情報源を一切使用しないでください。意味のもっともらしさ、事実性、頻度、文体の好みではなく文法性を判断してください。各文は独立に、与えられたままの文として判断し、修正しないでください。各IDに対し文法的ならtrue、非文法的ならfalseを対応させたJSONオブジェクトのみを返してください。判断理由は不要です。\n\n{\"j020\": \"犬が吠えるていたので窓を閉めた。\", \"j038\": \"手紙を母が昨日書った。\", \"j017\": \"妹が読んだ本を父が買った。\", \"j028\": \"彼の説明はとても分かりやすいかった。\", \"j033\": \"会議が終わったあとで同僚とを昼食を取った。\", \"j008\": \"庭に花が二つ咲いた。\", \"j031\": \"何を食べたを教えてください。\", \"j021\": \"学校で先生が教えたを弟は知っている。\", \"j029\": \"水を飲むてから映画を見た。\", \"j040\": \"母は台所で野菜を切っている。\", \"j012\": \"母には一度も話さなかった。\", \"j001\": \"父を駅で待っていた。\", \"j018\": \"この映画は昨日見るました。\", \"j034\": \"母の作った料理を食べた。\", \"j011\": \"雨が降っていても駅まで歩く。\", \"j035\": \"弟は医者だ人に会った。\", \"j030\": \"新しい時計は古いなかった。\", \"j019\": \"昨日は弟が家を出た。\", \"j024\": \"父に手紙を本を渡した。\", \"j010\": \"新幹線に乗る前に切符を買った。\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "j014",
+        "j026",
+        "j002",
+        "j025",
+        "j037",
+        "j006",
+        "j005",
+        "j032",
+        "j039",
+        "j003",
+        "j004",
+        "j022",
+        "j007",
+        "j016",
+        "j013",
+        "j027",
+        "j015",
+        "j009",
+        "j023",
+        "j036"
+      ],
+      "prompt": "以下の各文は、現代標準日本語として文法的に成立しますか？\n自身の言語的直観のみに基づいて判断してください。ツール、プログラム、コード、インターネット、ファイル、他のエージェント、その他の外部情報源を一切使用しないでください。意味のもっともらしさ、事実性、頻度、文体の好みではなく文法性を判断してください。各文は独立に、与えられたままの文として判断し、修正しないでください。各IDに対し文法的ならtrue、非文法的ならfalseを対応させたJSONオブジェクトのみを返してください。判断理由は不要です。\n\n{\"j014\": \"新しい時計は古くなかった。\", \"j026\": \"妹が読んだの本を父が買った。\", \"j002\": \"雨が降っているても駅まで歩く。\", \"j025\": \"新幹線に乗るの前に切符を買った。\", \"j037\": \"弟は医者だった人に会った。\", \"j006\": \"父を駅で待つていた。\", \"j005\": \"母の作っての料理を食べた。\", \"j032\": \"父に手紙と本を渡した。\", \"j039\": \"水を飲んでから映画を見た。\", \"j003\": \"彼の説明はとても分かりやすかった。\", \"j004\": \"会議が終わったあとで同僚と昼食を取った。\", \"j022\": \"何を食べたか教えてください。\", \"j007\": \"庭に花を二つ咲いた。\", \"j016\": \"学校で先生が教えたことを弟は知っている。\", \"j013\": \"この映画は昨日見ました。\", \"j027\": \"手紙を母が昨日書いた。\", \"j015\": \"母には一度も話した。\", \"j009\": \"昨日は弟が家を出るた。\", \"j023\": \"母は台所で野菜を切るている。\", \"j036\": \"犬が吠えていたので窓を閉めた。\"}"
+    }
+  ]
+}
