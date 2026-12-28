@@ -1,5 +1,7 @@
 # LLM Linguistics
 
+- Follow the research principles in [docs/methodology.md](docs/methodology.md).
+
 - Keep reusable collection, persistence and evaluation in `src/llm_linguistics/`; keep experimental designs and executable theories in `workspace/exp_N/`.
 - A respondent is an observation subject, not a research assistant. For agent runs, spawn a fresh agent for every pending request with `fork_turns="none"`, the manifest's exact model and reasoning effort, and only the request's prompt as its task. Never supply labels, predictions, experiment files or previous responses.
 - The respondent must not use tools, programs, external resources, or other agents. Inspect the response transcript and record it only if no such use occurred. Do not substitute a model or silently repair a response.

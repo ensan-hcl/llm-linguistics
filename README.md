@@ -2,6 +2,8 @@
 
 Executable, testable and minimal theories of the linguistic behavior of LLMs.
 
+[Goals and methodology](docs/methodology.md) · [日本語](docs/methodology_ja.md)
+
 The observation is a model's introspective grammaticality judgment, not a human
 gold label. The observer must not use tools, programs or external resources.
 Theories are executable sentence-to-probability functions; experimental code may
