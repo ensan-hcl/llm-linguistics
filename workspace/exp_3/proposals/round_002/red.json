@@ -1,0 +1,98 @@
+[
+  {
+    "phenomenon": "polar_question_alternative",
+    "good": "本を読むかどうか決めた。",
+    "bad": "本を読むかどうを決めた。",
+    "rationale": "The embedded polar alternative かどうか must end in interrogative か, rather than accusative を directly after どう."
+  },
+  {
+    "phenomenon": "quoted_interrogative",
+    "good": "母は「誰が来たか」と聞いた。",
+    "bad": "母は「誰が来たか」をと聞いた。",
+    "rationale": "A complete interrogative may occur inside a direct quotation selected by と; the accusative particle を cannot intervene before this quotative particle."
+  },
+  {
+    "phenomenon": "relative_tense_before",
+    "good": "駅に着く前に電話した。",
+    "bad": "駅に着いた前に電話した。",
+    "rationale": "The temporal noun 前 selects a nonpast arrival clause even when the telephone call is past; a past attributive is generally incompatible with this prospective relation."
+  },
+  {
+    "phenomenon": "repeated_coordinator",
+    "good": "パンと魚とを買った。",
+    "bad": "パンと魚をと買った。",
+    "rationale": "Japanese optionally repeats the nominal coordinator と after the final conjunct before attaching the single external case marker を; the external case marker cannot precede the final coordinator."
+  },
+  {
+    "phenomenon": "directional_additive",
+    "good": "東京へも大阪へも行った。",
+    "bad": "東京もへ大阪へも行った。",
+    "rationale": "Additive も follows the directional case marker へ on each parallel phrase."
+  },
+  {
+    "phenomenon": "benefactive_orientation",
+    "good": "私が弟に本を読んであげた。",
+    "bad": "私が弟に本を読んでくれた。",
+    "rationale": "On a neutral speaker-centered reading, てあげる describes an outward benefit from the first-person agent, whereas てくれる orients the benefit toward the speaker's side and does not normally license that first-person agent."
+  },
+  {
+    "phenomenon": "conditional_directive",
+    "good": "駅に着いたら電話してください。",
+    "bad": "駅に着くと電話してください。",
+    "rationale": "The たら conditional permits an imperative/request as its consequent; conditional と ordinarily introduces a nonvolitional or habitual consequence, not a request."
+  },
+  {
+    "phenomenon": "path_indirect_passive",
+    "good": "私は犬に庭を走られた。",
+    "bad": "私は犬を庭を走られた。",
+    "rationale": "An adversity passive of a motion predicate can retain the original path marked を while introducing the dog as a dative agent, rather than as a second accusative."
+  },
+  {
+    "phenomenon": "case_genitive_stack",
+    "good": "昨日の会議での説明を忘れた。",
+    "bad": "昨日の会議でを説明を忘れた。",
+    "rationale": "An event-location case phrase can modify a noun via the following genitive の; replacing that genitive with を cannot create an attributive phrase."
+  },
+  {
+    "phenomenon": "clausal_comparative",
+    "good": "本を読むよりも映画を見る方が好きだ。",
+    "bad": "本を読みよりも映画を見る方が好きだ。",
+    "rationale": "Comparative よりも may take a full plain-form clause, but not normally a bare verbal stem with its overt accusative argument."
+  },
+  {
+    "phenomenon": "completion_compound",
+    "good": "本を読み終わった。",
+    "bad": "本を読む終わった。",
+    "rationale": "The completion compound 読み終わる selects the first verb's continuative stem, rather than the finite nonpast."
+  },
+  {
+    "phenomenon": "path_case_semantics",
+    "good": "子どもが庭を走っている。",
+    "bad": "子どもが母を走っている。",
+    "rationale": "Motion 走る licenses accusative path phrases but not an ordinary animate theme; the progressive auxiliary does not change that restriction."
+  },
+  {
+    "phenomenon": "negative_desiderative_linker",
+    "good": "父に何も言わないでほしい。",
+    "bad": "父に何も言わなくてほしい。",
+    "rationale": "A wish that an action not be performed normally takes the negative connective ないで before ほしい, not the causal or conjunctive negative form なくて; 何も is licensed by the embedded negation."
+  },
+  {
+    "phenomenon": "matrix_existential_polarity",
+    "good": "何も食べるものがない。",
+    "bad": "何も食べるものがある。",
+    "rationale": "Matrix existential negation can license 何も preceding an entire nominative phrase containing an affirmative relative clause; this differs from licensing an NPI trapped inside that clause."
+  },
+  {
+    "phenomenon": "polite_causal_clause",
+    "good": "来週は母が帰りますので電話します。",
+    "bad": "来週は母が帰りますだので電話します。",
+    "rationale": "The causal conjunction ので can follow a polite verbal predicate directly; inserting the declarative copula だ after the polite verb is ungrammatical."
+  },
+  {
+    "phenomenon": "aspectual_focus_stack",
+    "good": "昨日は雨が降ってはいた。",
+    "bad": "昨日は雨が降るはいた。",
+    "rationale": "Contrastive は can intervene between a verbal te-form and the progressive auxiliary いる, but not between a finite nonpast verb and that auxiliary."
+  }
+]
