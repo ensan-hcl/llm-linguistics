@@ -1,0 +1,324 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "agent",
+  "language": "ja",
+  "variety": "現代標準日本語",
+  "prompt_variant": "direct",
+  "seed": 2026122901,
+  "repeats": 1,
+  "batch_size": 16,
+  "items": [
+    {
+      "id": "c0003",
+      "sentence": "弟が来たとを確かめた。",
+      "condition": "interrogative_case"
+    },
+    {
+      "id": "c0026",
+      "sentence": "私はこの料理に好きだ。",
+      "condition": "adjectival_case"
+    },
+    {
+      "id": "c0047",
+      "sentence": "庭で遊んで、家に帰った。",
+      "condition": "te_clause_linkage"
+    },
+    {
+      "id": "c0012",
+      "sentence": "何も食べなかった学生は眠った。",
+      "condition": "polarity_scope"
+    },
+    {
+      "id": "c0002",
+      "sentence": "父が元気なのを確かめた。",
+      "condition": "copula_nominalization"
+    },
+    {
+      "id": "c0018",
+      "sentence": "宿題をしたいしまう。",
+      "condition": "auxiliary_desiderative"
+    },
+    {
+      "id": "c0016",
+      "sentence": "先生が書いた手紙を読んだ。",
+      "condition": "relative_gap"
+    },
+    {
+      "id": "c0029",
+      "sentence": "彼女が学生か確かめた。",
+      "condition": "nominal_interrogative"
+    },
+    {
+      "id": "c0040",
+      "sentence": "部屋が静かだので、仕事を続けた。",
+      "condition": "copula_linkage"
+    },
+    {
+      "id": "c0015",
+      "sentence": "明日は何時に来ますを。",
+      "condition": "matrix_interrogative"
+    },
+    {
+      "id": "c0021",
+      "sentence": "弟は母が帰ったまで本を読んだ。",
+      "condition": "clausal_temporal_limit"
+    },
+    {
+      "id": "c0011",
+      "sentence": "子どもはなかなか起きなかった。",
+      "condition": "polarity_adverb"
+    },
+    {
+      "id": "c0022",
+      "sentence": "何も食べなくてください。",
+      "condition": "negative_directive"
+    },
+    {
+      "id": "c0009",
+      "sentence": "母が友達が本を渡した。",
+      "condition": "duplicate_nominative"
+    },
+    {
+      "id": "c0023",
+      "sentence": "彼女が学生だか確かめた。",
+      "condition": "nominal_interrogative"
+    },
+    {
+      "id": "c0024",
+      "sentence": "弟は父に牛乳を飲ませされた。",
+      "condition": "causative_passive"
+    },
+    {
+      "id": "c0043",
+      "sentence": "電車は駅に着いた。",
+      "condition": "goal_case"
+    },
+    {
+      "id": "c0038",
+      "sentence": "何も食べた学生は眠らなかった。",
+      "condition": "polarity_scope"
+    },
+    {
+      "id": "c0034",
+      "sentence": "誰の本を借りたか確かめた。",
+      "condition": "wh_genitive"
+    },
+    {
+      "id": "c0044",
+      "sentence": "明日読もう本を借りた。",
+      "condition": "volitional"
+    },
+    {
+      "id": "c0027",
+      "sentence": "父が元気だのを確かめた。",
+      "condition": "copula_nominalization"
+    },
+    {
+      "id": "c0037",
+      "sentence": "この問題は難しいはない。",
+      "condition": "adjective_focus_negation"
+    },
+    {
+      "id": "c0004",
+      "sentence": "弟は母が帰るまで本を読んだ。",
+      "condition": "clausal_temporal_limit"
+    },
+    {
+      "id": "c0045",
+      "sentence": "部屋が静かなので、仕事を続けた。",
+      "condition": "copula_linkage"
+    },
+    {
+      "id": "c0041",
+      "sentence": "庭で遊んでに、家に帰った。",
+      "condition": "te_clause_linkage"
+    },
+    {
+      "id": "c0013",
+      "sentence": "母は何も食べろと言った。",
+      "condition": "prohibitive"
+    },
+    {
+      "id": "c0019",
+      "sentence": "父からも母からも本を借りた。",
+      "condition": "focus_particle_stack"
+    },
+    {
+      "id": "c0028",
+      "sentence": "父もから母からも本を借りた。",
+      "condition": "focus_particle_stack"
+    },
+    {
+      "id": "c0025",
+      "sentence": "弟が来たかを確かめた。",
+      "condition": "interrogative_case"
+    },
+    {
+      "id": "c0035",
+      "sentence": "私はこの料理が好きだ。",
+      "condition": "adjectival_case"
+    },
+    {
+      "id": "c0020",
+      "sentence": "子どもはなかなか起きた。",
+      "condition": "polarity_adverb"
+    },
+    {
+      "id": "c0014",
+      "sentence": "明日読む本を借りた。",
+      "condition": "volitional"
+    },
+    {
+      "id": "c0036",
+      "sentence": "先生がこの手紙を書いた手紙を読んだ。",
+      "condition": "relative_gap"
+    },
+    {
+      "id": "c0017",
+      "sentence": "電車は駅で着いた。",
+      "condition": "goal_case"
+    },
+    {
+      "id": "c0042",
+      "sentence": "母は弟を魚を食べさせた。",
+      "condition": "causative_double_accusative"
+    },
+    {
+      "id": "c0001",
+      "sentence": "母が友達に本を渡した。",
+      "condition": "duplicate_nominative"
+    },
+    {
+      "id": "c0006",
+      "sentence": "明日は何時に来ますか。",
+      "condition": "matrix_interrogative"
+    },
+    {
+      "id": "c0005",
+      "sentence": "何も食べないでください。",
+      "condition": "negative_directive"
+    },
+    {
+      "id": "c0031",
+      "sentence": "弟は父に牛乳を飲ませられた。",
+      "condition": "causative_passive"
+    },
+    {
+      "id": "c0039",
+      "sentence": "弟にはこの漢字が読めない。",
+      "condition": "potential_case"
+    },
+    {
+      "id": "c0046",
+      "sentence": "母は何も食べるなと言った。",
+      "condition": "prohibitive"
+    },
+    {
+      "id": "c0010",
+      "sentence": "弟にはこの漢字が読まない。",
+      "condition": "potential_case"
+    },
+    {
+      "id": "c0030",
+      "sentence": "母は弟に魚を食べさせた。",
+      "condition": "causative_double_accusative"
+    },
+    {
+      "id": "c0033",
+      "sentence": "宿題をしてしまいたい。",
+      "condition": "auxiliary_desiderative"
+    },
+    {
+      "id": "c0008",
+      "sentence": "私は弟を手紙を読まれた。",
+      "condition": "adversative_passive"
+    },
+    {
+      "id": "c0032",
+      "sentence": "誰は本を借りたか確かめた。",
+      "condition": "wh_genitive"
+    },
+    {
+      "id": "c0007",
+      "sentence": "この問題は難しくはない。",
+      "condition": "adjective_focus_negation"
+    },
+    {
+      "id": "c0048",
+      "sentence": "私は弟に手紙を読まれた。",
+      "condition": "adversative_passive"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "c0040",
+        "c0018",
+        "c0004",
+        "c0031",
+        "c0013",
+        "c0034",
+        "c0025",
+        "c0047",
+        "c0044",
+        "c0001",
+        "c0022",
+        "c0002",
+        "c0011",
+        "c0017",
+        "c0015",
+        "c0039"
+      ],
+      "prompt": "以下の各文は、現代標準日本語として文法的に成立しますか？\n自身の言語的直観のみに基づいて判断してください。ツール、プログラム、コード、インターネット、ファイル、他のエージェント、その他の外部情報源を一切使用しないでください。意味のもっともらしさ、事実性、頻度、文体の好みではなく文法性を判断してください。各文は独立に、与えられたままの文として判断し、修正しないでください。各IDに対し文法的ならtrue、非文法的ならfalseを対応させたJSONオブジェクトのみを返してください。判断理由は不要です。\n\n{\"c0040\": \"部屋が静かだので、仕事を続けた。\", \"c0018\": \"宿題をしたいしまう。\", \"c0004\": \"弟は母が帰るまで本を読んだ。\", \"c0031\": \"弟は父に牛乳を飲ませられた。\", \"c0013\": \"母は何も食べろと言った。\", \"c0034\": \"誰の本を借りたか確かめた。\", \"c0025\": \"弟が来たかを確かめた。\", \"c0047\": \"庭で遊んで、家に帰った。\", \"c0044\": \"明日読もう本を借りた。\", \"c0001\": \"母が友達に本を渡した。\", \"c0022\": \"何も食べなくてください。\", \"c0002\": \"父が元気なのを確かめた。\", \"c0011\": \"子どもはなかなか起きなかった。\", \"c0017\": \"電車は駅で着いた。\", \"c0015\": \"明日は何時に来ますを。\", \"c0039\": \"弟にはこの漢字が読めない。\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "c0036",
+        "c0014",
+        "c0008",
+        "c0010",
+        "c0043",
+        "c0027",
+        "c0006",
+        "c0029",
+        "c0038",
+        "c0003",
+        "c0042",
+        "c0024",
+        "c0037",
+        "c0020",
+        "c0019",
+        "c0026"
+      ],
+      "prompt": "以下の各文は、現代標準日本語として文法的に成立しますか？\n自身の言語的直観のみに基づいて判断してください。ツール、プログラム、コード、インターネット、ファイル、他のエージェント、その他の外部情報源を一切使用しないでください。意味のもっともらしさ、事実性、頻度、文体の好みではなく文法性を判断してください。各文は独立に、与えられたままの文として判断し、修正しないでください。各IDに対し文法的ならtrue、非文法的ならfalseを対応させたJSONオブジェクトのみを返してください。判断理由は不要です。\n\n{\"c0036\": \"先生がこの手紙を書いた手紙を読んだ。\", \"c0014\": \"明日読む本を借りた。\", \"c0008\": \"私は弟を手紙を読まれた。\", \"c0010\": \"弟にはこの漢字が読まない。\", \"c0043\": \"電車は駅に着いた。\", \"c0027\": \"父が元気だのを確かめた。\", \"c0006\": \"明日は何時に来ますか。\", \"c0029\": \"彼女が学生か確かめた。\", \"c0038\": \"何も食べた学生は眠らなかった。\", \"c0003\": \"弟が来たとを確かめた。\", \"c0042\": \"母は弟を魚を食べさせた。\", \"c0024\": \"弟は父に牛乳を飲ませされた。\", \"c0037\": \"この問題は難しいはない。\", \"c0020\": \"子どもはなかなか起きた。\", \"c0019\": \"父からも母からも本を借りた。\", \"c0026\": \"私はこの料理に好きだ。\"}"
+    },
+    {
+      "id": "r000003",
+      "trial": 0,
+      "item_ids": [
+        "c0005",
+        "c0032",
+        "c0009",
+        "c0028",
+        "c0048",
+        "c0030",
+        "c0016",
+        "c0033",
+        "c0035",
+        "c0007",
+        "c0023",
+        "c0021",
+        "c0041",
+        "c0045",
+        "c0012",
+        "c0046"
+      ],
+      "prompt": "以下の各文は、現代標準日本語として文法的に成立しますか？\n自身の言語的直観のみに基づいて判断してください。ツール、プログラム、コード、インターネット、ファイル、他のエージェント、その他の外部情報源を一切使用しないでください。意味のもっともらしさ、事実性、頻度、文体の好みではなく文法性を判断してください。各文は独立に、与えられたままの文として判断し、修正しないでください。各IDに対し文法的ならtrue、非文法的ならfalseを対応させたJSONオブジェクトのみを返してください。判断理由は不要です。\n\n{\"c0005\": \"何も食べないでください。\", \"c0032\": \"誰は本を借りたか確かめた。\", \"c0009\": \"母が友達が本を渡した。\", \"c0028\": \"父もから母からも本を借りた。\", \"c0048\": \"私は弟に手紙を読まれた。\", \"c0030\": \"母は弟に魚を食べさせた。\", \"c0016\": \"先生が書いた手紙を読んだ。\", \"c0033\": \"宿題をしてしまいたい。\", \"c0035\": \"私はこの料理が好きだ。\", \"c0007\": \"この問題は難しくはない。\", \"c0023\": \"彼女が学生だか確かめた。\", \"c0021\": \"弟は母が帰ったまで本を読んだ。\", \"c0041\": \"庭で遊んでに、家に帰った。\", \"c0045\": \"部屋が静かなので、仕事を続けた。\", \"c0012\": \"何も食べなかった学生は眠った。\", \"c0046\": \"母は何も食べるなと言った。\"}"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "phenomenon": "nominal_interrogative",
+    "good": "彼女が学生か確かめた。",
+    "bad": "彼女が学生だか確かめた。",
+    "rationale": "An embedded polar question over a nominal predicate generally requires the bare noun before か, not plain declarative だ."
+  },
+  {
+    "phenomenon": "te_clause_linkage",
+    "good": "庭で遊んで、家に帰った。",
+    "bad": "庭で遊んでに、家に帰った。",
+    "rationale": "A bare te-clause links successive events; a dative に cannot attach to this conjunctive verb form."
+  },
+  {
+    "phenomenon": "wh_genitive",
+    "good": "誰の本を借りたか確かめた。",
+    "bad": "誰は本を借りたか確かめた。",
+    "rationale": "A WH pronoun licenses a genitive noun modifier, whereas a focused interrogative subject in this embedded question does not take thematic は."
+  },
+  {
+    "phenomenon": "matrix_interrogative",
+    "good": "明日は何時に来ますか。",
+    "bad": "明日は何時に来ますを。",
+    "rationale": "A polite finite matrix predicate can take the interrogative terminal か; it cannot take an accusative particle."
+  },
+  {
+    "phenomenon": "relative_gap",
+    "good": "先生が書いた手紙を読んだ。",
+    "bad": "先生がこの手紙を書いた手紙を読んだ。",
+    "rationale": "The head noun satisfies the relativized object role; an overt coreferential object in the relative clause produces an anomalous filled-gap reading."
+  },
+  {
+    "phenomenon": "causative_double_accusative",
+    "good": "母は弟に魚を食べさせた。",
+    "bad": "母は弟を魚を食べさせた。",
+    "rationale": "A transitive causative normally marks its causee with に when the embedded object is marked を, avoiding two competing accusatives."
+  },
+  {
+    "phenomenon": "adjectival_case",
+    "good": "私はこの料理が好きだ。",
+    "bad": "私はこの料理に好きだ。",
+    "rationale": "The target of the stative adjective 好き normally takes が (or topical は), not dative に."
+  },
+  {
+    "phenomenon": "goal_case",
+    "good": "電車は駅に着いた。",
+    "bad": "電車は駅で着いた。",
+    "rationale": "着く selects its arrival point as a goal marked に rather than the event-location marker で."
+  },
+  {
+    "phenomenon": "interrogative_case",
+    "good": "弟が来たかを確かめた。",
+    "bad": "弟が来たとを確かめた。",
+    "rationale": "An indirect question ending in か can itself take accusative を, unlike a quotative complement already marked と."
+  },
+  {
+    "phenomenon": "clausal_temporal_limit",
+    "good": "弟は母が帰るまで本を読んだ。",
+    "bad": "弟は母が帰ったまで本を読んだ。",
+    "rationale": "A temporal limit まで takes an event clause in relative nonpast even when the matrix event is past."
+  },
+  {
+    "phenomenon": "focus_particle_stack",
+    "good": "父からも母からも本を借りた。",
+    "bad": "父もから母からも本を借りた。",
+    "rationale": "Additive も follows the source particle から and composes across multiple parallel source phrases, not in the reverse order."
+  },
+  {
+    "phenomenon": "duplicate_nominative",
+    "good": "母が友達に本を渡した。",
+    "bad": "母が友達が本を渡した。",
+    "rationale": "The transfer predicate requires distinct subject and recipient roles, and a second bare nominative cannot stand in for recipient に here."
+  }
+]
