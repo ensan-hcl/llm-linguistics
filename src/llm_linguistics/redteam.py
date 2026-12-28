@@ -1,0 +1,131 @@
+from collections.abc import Callable, Iterable, Mapping, Sequence
+from dataclasses import asdict, dataclass
+from pathlib import Path
+from random import Random
+
+from .collection import load_responses, prepare
+from .data import Item, Run, read_json, write_json
+from .evaluation import evaluate
+from .theory import Theory, predict
+
+
+@dataclass(frozen=True)
+class Proposal:
+    phenomenon: str
+    good: str
+    bad: str
+    rationale: str
+    source: str
+
+
+def load_proposals(paths: Iterable[Path]) -> list[Proposal]:
+    return [Proposal(**row, source=path.name) for path in paths for row in read_json(path)]
+
+
+def freeze_challenge(
+    directory: Path,
+    proposals: Sequence[Proposal],
+    theories: Mapping[str, Theory],
+    *,
+    active: str,
+    revision: str,
+    coverage: Callable[[str], bool],
+    previous: Iterable[str],
+    seed: int,
+    batch_size: int = 20,
+    language: str = "ja",
+    variety: str = "現代標準日本語",
+) -> Run:
+    if active not in theories:
+        raise ValueError("Active theory is missing.")
+    seen = {sentence.strip() for sentence in previous}
+    valid: list[Proposal] = []
+    excluded: list[dict] = []
+    for proposal in proposals:
+        good, bad = proposal.good.strip(), proposal.bad.strip()
+        if not good or not bad or good == bad or {good, bad} & seen:
+            excluded.append({**asdict(proposal), "reason": "non-novel or incomplete pair"})
+            continue
+        seen.update((good, bad))
+        valid.append(Proposal(proposal.phenomenon, good, bad, proposal.rationale, proposal.source))
+    if not valid:
+        raise ValueError("No novel challenge pairs.")
+    rng = Random(seed)
+    identities = [f"c{i:04}" for i in range(1, 2 * len(valid) + 1)]
+    rng.shuffle(identities)
+    items: list[Item] = []
+    metadata = {}
+    for pair, proposal in enumerate(valid, start=1):
+        for sentence, conjecture in ((proposal.good, True), (proposal.bad, False)):
+            key = identities.pop()
+            items.append(Item(key, sentence, proposal.phenomenon))
+            metadata[key] = {
+                "pair": f"p{pair:03}",
+                "source": proposal.source,
+                "rationale": proposal.rationale,
+                "conjecture": conjecture,
+                "surface_coverage": coverage(sentence),
+            }
+    rng.shuffle(items)
+    predictions = predict(items, theories)
+    run = prepare(
+        items,
+        language=language,
+        variety=variety,
+        seed=seed,
+        batch_size=min(batch_size, len(valid)),
+        separate_groups={key: str(values["pair"]) for key, values in metadata.items()},
+    )
+    # All theory predictions and red-team conjectures are frozen before observation.
+    write_json(
+        directory / "challenge.json",
+        {
+            "active": active,
+            "theory_revision": revision,
+            "metadata": metadata,
+            "excluded": excluded,
+        },
+    )
+    write_json(directory / "predictions.json", predictions)
+    run.save(directory)
+    return run
+
+
+def score_challenge(directory: Path) -> dict:
+    run = Run.load(directory)
+    observations = load_responses(directory, run)
+    predictions = read_json(directory / "predictions.json")
+    challenge = read_json(directory / "challenge.json")
+    report = evaluate(run, observations, predictions)
+    active = challenge["active"]
+    metadata = challenge["metadata"]
+    observed = {key: value for response in observations for key, value in response.answers.items()}
+    if run.repeats != 1:
+        raise ValueError("Challenge reports currently require one judgment per item.")
+    errors = [
+        {
+            "id": item.id,
+            "sentence": item.sentence,
+            "condition": item.condition,
+            "observed": observed[item.id],
+            "prediction": predictions[active][item.id],
+            **metadata[item.id],
+        }
+        for item in run.items
+        if (predictions[active][item.id] >= 0.5) != observed[item.id]
+    ]
+    covered = [key for key, values in metadata.items() if values["surface_coverage"]]
+    mismatches = sum(metadata[key]["conjecture"] != judgment for key, judgment in observed.items())
+    report["challenge"] = {
+        "active": active,
+        "theory_revision": challenge["theory_revision"],
+        "pairs": len(run.items) // 2,
+        "red_conjecture_disagreements": mismatches,
+        "counterexamples": len(errors),
+        "surface_covered_items": len(covered),
+        "surface_covered_counterexamples": sum(1 for error in errors if error["surface_coverage"]),
+        "surface_gap_counterexamples": sum(not error["surface_coverage"] for error in errors),
+        "errors": errors,
+    }
+    write_json(directory / "report.json", report)
+    return report
