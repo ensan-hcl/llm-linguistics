@@ -1,0 +1,34 @@
+# Japanese grammar: adversarial cycles
+
+Run from the repository root. Every round uses novel candidate pairs proposed by
+independent red-team agents; their hypothesized labels are not observations.
+
+1. Place JSON arrays of `{phenomenon, good, bad, rationale}` in
+   `proposals/round_NNN/`. Give the red team the current implementation and
+   previously observed sentences; ask it to target failures, preferably with known vocabulary.
+2. Commit the theory, then freeze predictions and randomized, pair-separated prompts.
+
+   ```sh
+   uv run python -m workspace.exp_3.cycle prepare round_NNN --seed 2026122901
+   uv run llm-linguistics pending workspace/exp_3/rounds/round_NNN
+   ```
+
+3. Commit the frozen artifacts. Query a fresh exact-model respondent per prompt as
+   specified in AGENTS.md. Record its unmodified response with `llm-linguistics record`.
+4. Score, revise theory, commit, run regressions and repeat on fresh proposals.
+
+   ```sh
+   uv run python -m workspace.exp_3.cycle score round_NNN
+   uv run python -m workspace.exp_3.cycle regression /tmp/regression-REV.json
+   ```
+
+The frozen score measures adversarial generalization, not representative accuracy.
+Regression scores on observed cases are in-sample.
+
+## Manual evaluation
+
+```sh
+uv run python -m workspace.exp_3.cycle vocabulary --format markdown
+uv run python -m workspace.exp_3.cycle vocabulary --format surfaces
+uv run python -m workspace.exp_3.cycle judge '家を出た。' '家を読んだ。'
+```

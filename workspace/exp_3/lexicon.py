@@ -239,11 +239,14 @@ NA_ADJECTIVES = tuple(
         ]
     )
 )
+STATIVE_NA_ADJECTIVES = tuple(
+    lemma for lemma in NA_ADJECTIVES if lemma in {"好き", "嫌い", "得意", "苦手"}
+)
 DETERMINERS = tuple(dict.fromkeys([*base.DET, "どの", "こんな", "そんな", "あんな", "各"]))
 ADVERBS = tuple(
     dict.fromkeys(
         [
-            *base.ADVERBS,
+            *(word for word in base.ADVERBS if word != "なかなか"),
             *[
                 "とても",
                 "すぐ",
@@ -286,7 +289,10 @@ ADVERBS = tuple(
         ]
     )
 )
-NEGATIVE_ADVERBS = tuple(dict.fromkeys([*base.NEGATIVE_ADVERBS, "めったに", "ろくに", "少しも"]))
+NEGATIVE_ADVERBS = tuple(
+    dict.fromkeys([*base.NEGATIVE_ADVERBS, "めったに", "ろくに", "少しも", "なかなか"])
+)
+SCALAR_ADVERBS = ("なかなか",)
 WH = ("誰", "どこ", "何", "いつ")
 NUMBERS = (*base.NUMBERS, "百", "千", "万", "何")
 COUNTERS = (
@@ -358,7 +364,7 @@ COMPOUNDS = {
     "直す": "godan",
     "過ぎる": "ichidan",
 }
-STEM_ADJECTIVES = ("やすい", "にくい", "たい")
+STEM_ADJECTIVES = ("やすい", "にくい")
 PARTICLES = (
     "が",
     "は",
@@ -429,13 +435,40 @@ def verb_forms(forms: base.Inflection) -> dict[str, set[str]]:
     result = base.verb_forms(forms)
     result["adnom_pos"] = {forms.plain, forms.past}
     result["adnom_neg"] = result["plain_neg"].copy()
+    result["nonpast_pos"] = {forms.plain}
+    result["directive_neg"] = {forms.plain + "な"}
+    result["naide_neg"] = {forms.negative + "で"}
+    if forms.plain == "来る":
+        imperative = {"来い"}
+    elif forms.plain == "くる":
+        imperative = {"こい"}
+    elif forms.plain == "くれる":
+        imperative = {"くれ"}
+    elif forms.plain.endswith("する") and forms.stem == forms.plain[:-2] + "し":
+        imperative = {forms.stem + "ろ", forms.plain[:-2] + "せよ"}
+    elif forms.plain == forms.stem + "る":
+        imperative = {forms.stem + "ろ", forms.stem + "よ"}
+    else:
+        imperative = {forms.conditional[:-1]}
+    result["directive_pos"] = imperative
     return result
 
 
 def adjective_forms(lemma: str) -> dict[str, set[str]]:
-    result = base.adjective_forms("よい" if lemma == "いい" else lemma)
+    inflection_base = "よい" if lemma == "いい" else lemma
+    result = base.adjective_forms(inflection_base)
+    focused = inflection_base[:-1] + "くは"
+    result["plain_neg"].update((focused + "ない", focused + "なかった"))
+    result["polite_neg"].update(
+        focused + suffix
+        for suffix in ("ないです", "なかったです", "ありません", "ありませんでした")
+    )
+    result["te_neg"].add(focused + "なくて")
+    result["cond_neg"].update((focused + "なければ", focused + "なかったら"))
+    result["nonpast_pos"] = {inflection_base}
     if lemma == "いい":
         result["plain_pos"].add("いい")
+        result["nonpast_pos"].add("いい")
     result["adnom_pos"] = result["plain_pos"].copy()
     result["adnom_neg"] = result["plain_neg"].copy()
     return result
@@ -448,11 +481,14 @@ def build_lexicon() -> dict[str, set[str]]:
         "DET": DETERMINERS,
         "ADV": ADVERBS,
         "NEG_ADV": NEGATIVE_ADVERBS,
-        "NA": NA_ADJECTIVES,
+        "SCALE_ADV": SCALAR_ADVERBS,
+        "NA": tuple(lemma for lemma in NA_ADJECTIVES if lemma not in STATIVE_NA_ADJECTIVES),
+        "NA_STAT": STATIVE_NA_ADJECTIVES,
         "WH": WH,
         "NUM": NUMBERS,
         "COUNTER": COUNTERS,
         "COP_plain_pos": ("だ", "だった", "である"),
+        "COP_nonpast_pos": ("だ", "である"),
         "COP_plain_neg": ("ではない", "ではなかった", "じゃない", "じゃなかった"),
         "COP_adnom_pos": ("だった", "である"),
         "COP_adnom_neg": ("ではない", "ではなかった", "じゃない", "じゃなかった"),
@@ -464,6 +500,7 @@ def build_lexicon() -> dict[str, set[str]]:
         "COP_cond_neg": ("ではなければ", "ではなかったら"),
         "NA_adnom_pos": ("な", "だった", "である"),
         "NA_adnom_neg": ("ではない", "ではなかった", "じゃない", "じゃなかった"),
+        "REQUEST": ("ください",),
     }.items():
         lex[key].update(values)
 
@@ -475,17 +512,20 @@ def build_lexicon() -> dict[str, set[str]]:
         forms = inflect(entry.lemma, entry.kind)
         derived = [(entry.frame, forms)]
         if entry.lemma != "ある":
+            causative = inflect(forms.causative, "ichidan")
             # Passive may retain an object in an indirect-passive construction.
             derived += [
                 ("I", inflect(forms.passive, "ichidan")),
-                (entry.frame, inflect(forms.potential, "ichidan")),
-                ("T", inflect(forms.causative, "ichidan")),
+                ("S" if entry.frame == "T" else entry.frame, inflect(forms.potential, "ichidan")),
+                ("T", causative),
+                (entry.frame, inflect(causative.passive, "ichidan")),
             ]
             if entry.frame == "T":
                 derived.append(("T", inflect(forms.passive, "ichidan")))
-        for frame, conjugation in derived:
+        for frame, conjugation in dict.fromkeys(derived):
             update(f"V{frame}", verb_forms(conjugation))
-            update(f"V{frame}", adjective_forms(conjugation.stem + "たい"))
+            stative_frame = "S" if frame == "T" else frame
+            update(f"V{stative_frame}", adjective_forms(conjugation.stem + "たい"))
 
     for lemma in I_ADJECTIVES:
         update("A", adjective_forms(lemma))
@@ -505,7 +545,6 @@ def build_lexicon() -> dict[str, set[str]]:
         if lemma != "いる":
             update("AUX", verb_forms(inflect(forms.potential, "ichidan")))
     update("AUX", adjective_forms("ほしい"))
-    lex["AUX_polite_pos"].add("ください")
     for lemma, kind in COMPOUNDS.items():
         update("COMPOUND", verb_forms(inflect(lemma, kind)))
     for lemma in STEM_ADJECTIVES:
@@ -521,9 +560,11 @@ def vocabulary() -> dict:
         ],
         "i_adjectives": sorted(I_ADJECTIVES),
         "na_adjectives": sorted(NA_ADJECTIVES),
+        "stative_na_adjectives": sorted(STATIVE_NA_ADJECTIVES),
         "determiners": sorted(DETERMINERS),
         "adverbs": sorted(ADVERBS),
         "negative_adverbs": sorted(NEGATIVE_ADVERBS),
+        "scalar_adverbs": sorted(SCALAR_ADVERBS),
         "interrogatives": list(WH),
         "numerals": list(NUMBERS),
         "counters": list(COUNTERS),

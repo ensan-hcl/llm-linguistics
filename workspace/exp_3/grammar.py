@@ -12,12 +12,42 @@ class Grammar(ChartGrammar):
         self._define_current()
         self.rules = dict(self.rules)
 
+    def _arguments(self, frame: str, polarity: str) -> str:
+        """Local case and polarity constraints, shared by all clause forms."""
+        args = f"ARGS_{frame}_{polarity}"
+        max_nom = 2 if frame in ("S", "J") else 1
+        max_acc = int(frame in ("T", "P", "S"))
+        neg = polarity == "neg"
+
+        def state(nom: int, acc: int, locked: int) -> str:
+            return f"{args}_{nom}_{acc}_{locked}"
+
+        self.add(state(0, 0, 0))
+        for nom in range(max_nom + 1):
+            for acc in range(max_acc + 1):
+                for locked in range(2 if neg else 1):
+                    here = state(nom, acc, locked)
+                    self.add(args, here)
+                    self.add(here, here, "ARG")
+                    if frame != "J":
+                        self.add(here, here, "DAT")
+                    if not locked:
+                        self.add(here, here, "TOPIC")
+                        if nom < max_nom:
+                            self.add(state(nom + 1, acc, locked), here, "NOM")
+                    if acc < max_acc:
+                        self.add(state(nom, acc + 1, locked), here, "ACC")
+                    if neg:
+                        self.add(state(nom, acc, 1), here, "NPI")
+        return args
+
     def _define_current(self) -> None:
         add = self.add
-        for form in ("plain", "polite"):
+        for form in ("plain", "polite", "directive"):
             add("ROOT", f"CLAUSE_{form}")
-            for particle in ("か", "ね", "よ", "よね", "かな"):
+            for particle in ("ね", "よ", "よね", "かな"):
                 add("ROOT", f"CLAUSE_{form}", particle)
+        add("ROOT", "QUESTION")
         add("NP", "@N")
         add("NP", "COUNT")
         add("NP", "@DET", "NP")
@@ -32,22 +62,38 @@ class Grammar(ChartGrammar):
         add("COUNT", "@NUM", "@COUNTER")
 
         for particle in PARTICLES:
-            add("ARG", "NP", particle)
+            category = {"が": "NOM", "は": "TOPIC", "には": "TOPIC", "に": "DAT"}.get(
+                particle, "ARG"
+            )
+            add(category, "NP", particle)
         for particle in ("が", "に", "で", "へ", "と", "から", "まで"):
-            add("ARG", "@WH", particle)
-        add("ARG", "@WH", "も", "が")
+            category = {"が": "NOM", "に": "DAT"}.get(particle, "ARG")
+            add(category, "@WH", particle)
+        add("NOM", "@WH", "も", "が")
+        add("ACC", "NP", "を")
+        add("ACC", "@WH", "を")
+        add("ACC", "QUESTION", "を")
         add("ARG", "@WH", "でも")
         add("ARG", "@ADV")
         add("ARG", "COUNT")
         add("ARG", "@NA", "に")
-        for conjunction in ("と", "か", "から", "けれど", "けど"):
+        add("ARG", "@NA_STAT", "に")
+
+        # Indirect questions permit a bare nominal; declarative だ is excluded.
+        add("QUESTION", "CLAUSE_adnom", "か")
+        add("QUESTION", "CLAUSE_polite", "か")
+        add("QUESTION", "CLAUSE_bare", "か")
+        add("ARG", "QUESTION")
+        for conjunction in ("と", "から", "けれど", "けど"):
             add("ARG", "CLAUSE_plain", conjunction)
-        for conjunction in ("か", "と", "から", "けれど"):
+        add("ARG", "CLAUSE_directive", "と")
+        for conjunction in ("と", "から", "けれど"):
             add("ARG", "CLAUSE_polite", conjunction)
         for conjunction in ("ように", "ので", "のに"):
             add("ARG", "CLAUSE_adnom", conjunction)
         for conjunction in ("ので", "のに"):
             add("ARG", "NP", "な", conjunction)
+        add("ARG", "CLAUSE_nonpast", "まで")
         add("ARG", "CLAUSE_te")
         add("ARG", "CLAUSE_te", "から")
         add("ARG", "CLAUSE_te", "も")
@@ -59,40 +105,43 @@ class Grammar(ChartGrammar):
         for particle in ("に", "で", "へ", "から", "まで"):
             add("NPI", "NP", particle, "しか")
 
-        forms = ("plain", "adnom", "polite", "te", "cond", "stem")
-        for frame in ("I", "T", "P"):
+        forms = ("plain", "adnom", "polite", "te", "cond", "stem", "nonpast", "directive", "naide")
+        for frame in ("I", "T", "P", "S", "J"):
             for polarity in ("pos", "neg"):
-                args = f"ARGS_{frame}_{polarity}"
-                zero = f"{args}_0"
-                one = f"{args}_1"
-                add(zero)
-                add(zero, zero, "ARG")
-                add(args, zero)
-                if frame in ("T", "P"):
-                    # At most one accusative phrase per clause; WH phrases share the constraint.
-                    add(one, zero, "NP", "を")
-                    add(one, zero, "@WH", "を")
-                    add(one, one, "ARG")
-                    add(args, one)
-                if polarity == "neg":
-                    add(zero, zero, "NPI")
-                    if frame in ("T", "P"):
-                        add(one, one, "NPI")
+                args = self._arguments(frame, polarity)
                 for form in forms:
-                    if form == "stem" and polarity == "neg":
+                    if (form == "stem" and polarity == "neg") or (
+                        form == "naide" and polarity == "pos"
+                    ):
                         continue
                     clause = f"CLAUSE_{form}"
                     pred = f"PRED_{frame}_{form}_{polarity}"
                     verb = f"VERB_{frame}_{form}_{polarity}"
                     add(clause, args, pred)
-                    add(pred, verb)
-                    add(verb, f"@V{frame}_{form}_{polarity}")
-                    add(verb, f"VERB_{frame}_te_pos", f"@AUX_{form}_{polarity}")
-                    add(verb, f"VERB_{frame}_stem_pos", f"@COMPOUND_{form}_{polarity}")
-                    if polarity == "neg":
-                        add(verb, f"VERB_{frame}_te_neg", f"@AUX_{form}_pos")
-                    if frame == "I" and form != "stem":
-                        add(pred, f"@A_{form}_{polarity}")
-                        add(pred, "NP", f"@COP_{form}_{polarity}")
+                    if frame != "J":
+                        add(pred, verb)
+                        add(verb, f"@V{frame}_{form}_{polarity}")
+                        add(verb, f"VERB_{frame}_te_pos", f"@AUX_{form}_{polarity}")
+                        add(verb, f"VERB_{frame}_stem_pos", f"@COMPOUND_{form}_{polarity}")
+                        if polarity == "neg":
+                            add(verb, f"VERB_{frame}_naide_neg", f"@AUX_{form}_pos")
+                        if form == "polite":
+                            if polarity == "pos":
+                                add(verb, f"VERB_{frame}_te_pos", "@REQUEST")
+                            else:
+                                add(verb, f"VERB_{frame}_naide_neg", "@REQUEST")
+                    if frame in ("I", "J") and form not in ("stem", "directive", "naide"):
+                        if frame == "I":
+                            add(pred, f"@A_{form}_{polarity}")
+                            add(pred, "NP", f"@COP_{form}_{polarity}")
                         cop = "NA" if form == "adnom" else "COP"
-                        add(pred, "@NA", f"@{cop}_{form}_{polarity}")
+                        na = "@NA" if frame == "I" else "@NA_STAT"
+                        add(pred, na, f"@{cop}_{form}_{polarity}")
+                        if polarity == "pos":
+                            if frame == "I":
+                                add(clause, args, "@SCALE_ADV", f"@A_{form}_{polarity}")
+                            add(clause, args, "@SCALE_ADV", na, f"@{cop}_{form}_{polarity}")
+                if frame in ("I", "J") and polarity == "pos":
+                    if frame == "I":
+                        add("CLAUSE_bare", args, "NP")
+                    add("CLAUSE_bare", args, "@NA" if frame == "I" else "@NA_STAT")

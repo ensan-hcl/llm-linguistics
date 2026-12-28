@@ -42,6 +42,15 @@ def run_paths() -> list[Path]:
 
 def prepare(args: argparse.Namespace) -> None:
     directory = ROOT / "rounds" / args.round
+    if directory.exists():
+        raise ValueError(f"Round already exists: {directory}")
+    dirty = subprocess.check_output(
+        ["git", "status", "--porcelain", "--", "grammar.py", "lexicon.py", "cycle.py"],
+        cwd=ROOT,
+        text=True,
+    )
+    if dirty:
+        raise ValueError("Commit the executable theory and cycle code before freezing.")
     paths = sorted((ROOT / "proposals" / args.round).glob("*.json"))
     grammar = get_grammar(args.theory)
     previous = [
@@ -99,6 +108,61 @@ def regressions(args: argparse.Namespace) -> None:
     write_json(args.output, result)
 
 
+def vocabulary_markdown() -> str:
+    from collections import defaultdict
+
+    from .lexicon import vocabulary
+
+    labels = {
+        "nouns": "名詞",
+        "i_adjectives": "イ形容詞",
+        "na_adjectives": "ナ形容詞",
+        "stative_na_adjectives": "主格対象を取るナ形容詞",
+        "determiners": "連体詞",
+        "adverbs": "副詞",
+        "negative_adverbs": "否定極性表現",
+        "scalar_adverbs": "程度副詞",
+        "interrogatives": "疑問詞",
+        "numerals": "数",
+        "counters": "助数詞",
+        "particles": "格・焦点助詞",
+        "auxiliaries": "補助動詞",
+        "compound_verbs": "複合動詞後項",
+        "stem_adjectives": "動詞語幹に付く形容詞",
+    }
+    data = vocabulary()
+    grammar = get_grammar("current")
+    lines = [
+        "# 利用可能な語彙（Exp. 3）",
+        "",
+        f"理論コミット: `{revision()}`",
+        "",
+        "語彙辞書から自動生成。見出し語の列挙であり、活用形・派生形は実装で生成される。",
+        "語彙の分節が可能であっても、文法性は構文制約によって判定される。",
+        "",
+        "## 動詞（活用型・基本格フレーム別）",
+    ]
+    groups: dict[tuple[str, str], list[str]] = defaultdict(list)
+    for entry in data["verbs"]:
+        groups[(entry["conjugation"], entry["frame"])].append(entry["lemma"])
+    for (kind, frame), words in sorted(groups.items()):
+        lines.extend(["", f"**{kind} / {frame} ({len(words)})**", "", "、".join(words)])
+    for key, label in labels.items():
+        words = data[key]
+        lines.extend(["", f"## {label}（{len(words)}）", "", "、".join(words)])
+    terminals = sorted(
+        {
+            token
+            for rules in grammar.rules.values()
+            for rule in rules
+            for token in rule
+            if token not in grammar.rules and not token.startswith("@")
+        }
+    )
+    lines.extend(["", "## 構文の固定文字列", "", "、".join(terminals)])
+    return "\n".join(lines)
+
+
 def main() -> None:
     cli = argparse.ArgumentParser()
     commands = cli.add_subparsers(dest="command", required=True)
@@ -115,7 +179,8 @@ def main() -> None:
     judge = commands.add_parser("judge")
     judge.add_argument("sentences", nargs="+")
     judge.add_argument("--theory", default="current", choices=["baseline", "current"])
-    commands.add_parser("vocabulary")
+    vocab = commands.add_parser("vocabulary")
+    vocab.add_argument("--format", choices=["json", "markdown", "surfaces"], default="json")
     args = cli.parse_args()
     if args.command == "prepare":
         prepare(args)
@@ -138,9 +203,20 @@ def main() -> None:
                 )
             )
     elif args.command == "vocabulary":
-        from .lexicon import vocabulary
+        from .lexicon import build_lexicon, vocabulary
 
-        print(json.dumps(vocabulary(), ensure_ascii=False, indent=2))
+        if args.format == "markdown":
+            print(vocabulary_markdown())
+        elif args.format == "surfaces":
+            print(
+                json.dumps(
+                    {key: sorted(values) for key, values in build_lexicon().items()},
+                    ensure_ascii=False,
+                    indent=2,
+                )
+            )
+        else:
+            print(json.dumps(vocabulary(), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
