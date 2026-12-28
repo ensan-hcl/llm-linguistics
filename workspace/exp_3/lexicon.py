@@ -254,7 +254,7 @@ PLACE_NOUNS = VEHICLE_NOUNS | {
     "あそこ",
     "どこか",
 }
-RECIPIENT_NOUNS = {
+HUMAN_NOUNS = {
     "子ども",
     "子供",
     "妹",
@@ -263,10 +263,6 @@ RECIPIENT_NOUNS = {
     "母",
     "父",
     "医者",
-    "犬",
-    "猫",
-    "鳥",
-    "魚",
     "友達",
     "友人",
     "客",
@@ -295,6 +291,12 @@ RECIPIENT_NOUNS = {
     "会員",
     "誰か",
     "方",
+}
+RECIPIENT_NOUNS = HUMAN_NOUNS | {
+    "犬",
+    "猫",
+    "鳥",
+    "魚",
     "会社",
     "店",
     "学校",
@@ -310,6 +312,7 @@ NOUN_CLASSES = {
     "N_TIME": TIME_NOUNS,
     "N_EVENT": EVENT_NOUNS,
     "N_VEHICLE": VEHICLE_NOUNS,
+    "N_HUMAN": HUMAN_NOUNS,
     "N_RECIPIENT": RECIPIENT_NOUNS,
     "N_OTHER": ORDINARY_NOUNS - PLACE_NOUNS,
     **TEMPORAL_NOUNS,
@@ -466,6 +469,7 @@ COUNTERS = (
     "歳",
     "人前",
 )
+HUMAN_COUNTERS = {"人"}
 PATH_VERBS = {
     "歩く",
     "行く",
@@ -488,7 +492,23 @@ SPECIAL_FRAMES = {
     "R": {"結婚する"},
     "C": {"分かる"},
     "L": {"見える", "聞こえる"},
-    "H": {"教える", "渡す", "伝える", "貸す", "返す", "見せる", "説明する"},
+    "H": {"渡す", "貸す", "返す", "見せる"},
+    "Q": {
+        "言う",
+        "思う",
+        "聞く",
+        "話す",
+        "書く",
+        "考える",
+        "決める",
+        "答える",
+        "確かめる",
+        "確認する",
+        "知る",
+        "見る",
+        "質問する",
+    },
+    "QH": {"教える", "伝える", "説明する"},
     "X": {"送る", "届ける", "運ぶ"},
     "K": {"勉強する", "学ぶ", "研究する"},
 }
@@ -505,6 +525,8 @@ FRAME_DESCRIPTIONS = {
     "C": "cognitive stative",
     "L": "perception and resemblance",
     "H": "recipient transfer",
+    "Q": "transitive quotation-taking",
+    "QH": "recipient transfer with quotation-taking",
     "X": "physical transfer",
     "K": "content-transitive activity",
     "S": "derived stative",
@@ -699,7 +721,8 @@ def build_lexicon() -> dict[str, set[str]]:
         "NA_STAT": STATIVE_NA_ADJECTIVES,
         "WH": WH,
         "NUM": NUMBERS,
-        "COUNTER": COUNTERS,
+        "COUNTER": tuple(counter for counter in COUNTERS if counter not in HUMAN_COUNTERS),
+        "COUNTER_HUMAN": HUMAN_COUNTERS,
         "COP_plain_pos": ("だ", "だった", "である"),
         "COP_nonpast_pos": ("だ", "である"),
         "COP_plain_neg": ("ではない", "ではなかった", "じゃない", "じゃなかった"),
@@ -726,7 +749,7 @@ def build_lexicon() -> dict[str, set[str]]:
         for category, words in forms.items():
             lex[f"{prefix}_{category}"].update(words)
 
-    transitive_frames = {"T", "H", "X", "K"}
+    transitive_frames = {"T", "H", "Q", "QH", "X", "K"}
     object_preserving_frames = transitive_frames | {"P", "W", "D"}
     for entry in verbs():
         forms = inflect(entry.lemma, entry.kind)
@@ -734,16 +757,19 @@ def build_lexicon() -> dict[str, set[str]]:
         if entry.lemma != RESULTATIVE:
             passive = inflect(forms.passive, "ichidan")
             causative = inflect(forms.causative, "ichidan")
+            potential = inflect(forms.potential, "ichidan")
             potential_frame = "S" if entry.frame in transitive_frames else entry.frame
             # Passive may retain an object in an indirect-passive construction.
             derived += [
                 ("I", passive),
-                (potential_frame, inflect(forms.potential, "ichidan")),
+                (potential_frame, potential),
                 ("T", causative),
                 (entry.frame, inflect(causative.passive, "ichidan")),
             ]
             if entry.frame in object_preserving_frames:
                 derived.append((entry.frame, passive))
+            if entry.frame in {"Q", "QH"}:
+                derived.extend(((entry.frame, potential), (entry.frame, causative)))
         for frame, conjugation in dict.fromkeys(derived):
             update(f"V{frame}", verb_forms(conjugation))
             stative_frame = "S" if frame in transitive_frames else frame
@@ -771,10 +797,11 @@ def build_lexicon() -> dict[str, set[str]]:
                 lex["NA"].add(lemma[:-1] + "そう")
     for lemma, kind in AUXILIARIES.items():
         forms = inflect(lemma, kind)
-        update("AUX", verb_forms(forms))
-        update("AUX", adjective_forms(forms.stem + "たい"))
+        prefix = "RECEIVE" if lemma == "もらう" else "AUX"
+        update(prefix, verb_forms(forms))
+        update(prefix, adjective_forms(forms.stem + "たい"))
         if lemma != "いる":
-            update("AUX", verb_forms(inflect(forms.potential, "ichidan")))
+            update(prefix, verb_forms(inflect(forms.potential, "ichidan")))
         causative = inflect(forms.causative, "ichidan")
         update("AUX_CAUS", verb_forms(causative))
         update("AUX_CAUS_PASS", verb_forms(inflect(causative.passive, "ichidan")))
@@ -788,9 +815,10 @@ def build_lexicon() -> dict[str, set[str]]:
                 lex[f"OBLIGATION_{category}"].update(words)
     update("WISH", adjective_forms("ほしい"))
     for lemma, kind in COMPOUNDS.items():
-        update("COMPOUND", verb_forms(inflect(lemma, kind)))
+        prefix = "COMPOUND_I" if lemma == "続く" else "COMPOUND"
+        update(prefix, verb_forms(inflect(lemma, kind)))
     for lemma in STEM_ADJECTIVES:
-        update("COMPOUND", adjective_forms(lemma))
+        update("EASE", adjective_forms(lemma))
     return dict(lex)
 
 

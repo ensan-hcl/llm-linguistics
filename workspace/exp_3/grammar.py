@@ -5,6 +5,11 @@ from workspace.exp_2.grammar import Grammar as ChartGrammar
 
 from .lexicon import PARTICLES, build_lexicon
 
+TRANSITIVE = ("T", "H", "X", "K", "Q", "QH", "S")
+MOTION = ("P", "D", "W", "G", "M")
+INTRANSITIVE = ("I", "C", "L", "R", "E", "M", "G")
+VERBAL_SOURCES = tuple(dict.fromkeys((*TRANSITIVE, *INTRANSITIVE, *MOTION)))
+
 
 class Grammar(ChartGrammar):
     def __init__(self, *, semantic_cases: bool = True):
@@ -25,17 +30,23 @@ class Grammar(ChartGrammar):
         self.first = first_characters(self.rules, self.lexicon)
 
     def accepts(self, sentence: str) -> bool:
-        return recognize(self.normalize(sentence), self.rules, self.lexicon, first=self.first)
+        text = self.normalize(sentence)
+        if recognize(text, self.rules, self.lexicon, first=self.first):
+            return True
+        if "、" in sentence:
+            punctuated = "、".join(self.normalize(part) for part in sentence.split("、"))
+            return recognize(punctuated, self.rules, self.lexicon, first=self.first)
+        return False
 
-    def _arguments(self, frame: str, polarity: str) -> str:
+    def _arguments(self, frame: str, polarity: str, *, controlled: bool = False) -> str:
         """Finite local case inventory; frames also restrict semantic roles."""
-        args = f"ARGS_{frame}_{polarity}"
-        max_nom = 2 if frame in ("S", "A", "J", "C", "L") else 1
+        args = f"ARGS_{frame}_{polarity}" + ("_CONTROL" if controlled else "")
+        max_nom = 0 if controlled else 2 if frame in ("S", "A", "J", "C", "L", "F") else 1
         acc = (
             "ACC_PATH"
             if frame in ("P", "D", "W")
             else "ACC"
-            if frame in ("T", "H", "X", "K", "S")
+            if frame in ("T", "H", "X", "K", "Q", "QH", "S", "B", "RES")
             else None
         )
         neg = polarity == "neg"
@@ -45,24 +56,28 @@ class Grammar(ChartGrammar):
             nom_type = "NOM_MOBILE"
         elif frame == "E_EVENT":
             nom_type = "NOM_EVENT"
-        if frame not in ("E", "E_EVENT"):
+        if frame not in ("E", "E_EVENT", "RES"):
             adjuncts.append("LINK_TE")
-        if frame not in ("G", "E", "E_EVENT"):
+        if frame not in ("G", "E", "E_EVENT", "RES"):
             adjuncts.append("LINK_NONVERBAL")
+        if frame in ("Q", "QH"):
+            adjuncts.append("QUOTE")
         if frame != "E":
             adjuncts.append("INST")
-        if frame not in ("G", "E"):
+        if frame not in ("G", "E", "RES"):
             adjuncts.append("LOC")
-        if frame not in ("E", "E_EVENT", "R", "C", "L", "J", "W", "K"):
+        if frame not in ("E", "E_EVENT", "R", "C", "L", "J", "W", "K", "B", "BI", "F", "RES"):
             adjuncts.append("GOAL")
             if frame != "D":
                 adjuncts.append("GOAL_VEHICLE")
         if frame in ("G", "P", "D", "M"):
             adjuncts.append("PURPOSE")
-        if frame in ("C", "H"):
+        if frame in ("C", "H", "QH", "B", "BI", "F"):
             adjuncts.append("DAT_RECIP")
         elif frame == "X":
             adjuncts.extend(("DAT_RECIP", "DAT_PLACE"))
+        elif frame == "RES":
+            adjuncts.append("DAT_PLACE")
         elif frame not in ("J", "R", "W", "K"):
             adjuncts.extend(("DAT_RECIP", "DAT_OTHER"))
         if not self.semantic_cases:
@@ -78,6 +93,7 @@ class Grammar(ChartGrammar):
                 "DAT_TIME",
                 "LINK_TE",
                 "LINK_NONVERBAL",
+                "QUOTE",
             ]
             nom_type = "NOM"
             if acc is not None:
@@ -95,10 +111,13 @@ class Grammar(ChartGrammar):
                         self.add(args, here)
                     for adjunct in adjuncts:
                         self.add(here, here, adjunct)
-                    if not locked:
-                        self.add(here, here, "TOPIC")
+                    if not locked and not controlled:
+                        if nom == 0:
+                            self.add(here, here, "TOPIC")
                         if nom < max_nom:
                             self.add(state(nom + 1, obj, locked), here, nom_type)
+                            if obj == 0 and frame != "E_EVENT":
+                                self.add(state(nom + 1, obj, locked), here, "COUNT_HUMAN")
                             if frame == "E_EVENT":
                                 self.add(state(nom + 1, obj, locked), here, "TOPIC_EVENT")
                     if acc and obj == 0:
@@ -126,6 +145,7 @@ class Grammar(ChartGrammar):
             "_EVENT",
             "_PATH",
             "_MOBILE",
+            "_HUMAN",
         ):
             np = f"NP_CORE{kind}"
             add(np, f"@N{kind}")
@@ -140,6 +160,8 @@ class Grammar(ChartGrammar):
                 add(np, np, focus)
             for case in ("に", "で", "へ", "から", "まで", "と"):
                 add(np, "NP", case, "の", np)
+        add("NP_CORE_PATH", "NP_CORE_PLACE", "の", "@N_BEFORE")
+        add("NP_CORE_PATH", "NP_CORE_PLACE", "の", "@N_AFTER")
         add("NP", "NP_CORE")
         add("NP", "COUNT")
         add("NP", "CLAUSE_adnom", "の")
@@ -149,7 +171,10 @@ class Grammar(ChartGrammar):
             add("NP", relation)
             add("NP", "NP", "の", relation)
             add("NP", "@DET", relation)
-        add("COUNT", "@NUM", "@COUNTER")
+        add("COUNT", "COUNT_OTHER")
+        add("COUNT", "COUNT_HUMAN")
+        add("COUNT_OTHER", "@NUM", "@COUNTER")
+        add("COUNT_HUMAN", "@NUM", "@COUNTER_HUMAN")
 
     def _define_current(self) -> None:
         add = self.add
@@ -158,6 +183,7 @@ class Grammar(ChartGrammar):
             for particle in ("ね", "よ", "よね", "かな"):
                 add("ROOT", f"CLAUSE_{form}", particle)
         add("ROOT", "QUESTION")
+        add("ROOT", "CLAUSE_stem", "、", "ROOT")
         self._nominals()
 
         for particle in PARTICLES:
@@ -191,16 +217,19 @@ class Grammar(ChartGrammar):
         add("NOM", "@WH", "も", "が")
         add("NOM_MOBILE", "NP_CORE_MOBILE", "が")
         add("NOM_MOBILE", "@WH", "が")
+        add("NOM", "NP_CORE_HUMAN", "が", "COUNT_HUMAN")
+        add("NOM_MOBILE", "NP_CORE_HUMAN", "が", "COUNT_HUMAN")
         add("NOM_EVENT", "NP_CORE_EVENT", "が")
         add("TOPIC_EVENT", "NP_CORE_EVENT", "は")
         add("ACC", "NP", "を")
         add("ACC", "@WH", "を")
+        add("ACC", "NP_CORE_HUMAN", "を", "COUNT_HUMAN")
         add("ACC", "QUESTION", "を")
         add("ACC_PATH", "NP_CORE_PATH", "を")
         add("ACC_PATH", "@WH", "を")
         add("ARG", "@WH", "でも")
         add("ARG", "@ADV")
-        add("ARG", "COUNT")
+        add("ARG", "COUNT_OTHER")
         add("ARG", "@NA", "に")
         add("ARG", "@NA_STAT", "に")
 
@@ -208,15 +237,17 @@ class Grammar(ChartGrammar):
             add("QUESTION", f"CLAUSE_{form}", "か")
             add("QUESTION", f"CLAUSE_{form}", "か", "どうか")
         add("ARG", "QUESTION")
-        add("ARG", "QUESTION", "と")
-        add("ARG", "CLAUSE_plain", "と")
-        add("ARG", "CLAUSE_te", "と")
+        add("QUOTE", "QUESTION", "と")
+        add("QUOTE", "CLAUSE_plain", "と")
+        add("QUOTE", "CLAUSE_te", "と")
+        add("ARG", "CLAUSE_nonpast", "と")
         add("CLAUSE_finite", "CLAUSE_nonpast")
         add("CLAUSE_finite", "CLAUSE_past")
         for conjunction in ("から", "けれど", "けど", "より", "よりも"):
             add("ARG", "CLAUSE_finite", conjunction)
-        add("ARG", "CLAUSE_directive", "と")
-        for conjunction in ("と", "から", "けれど", "ので", "のに"):
+        add("QUOTE", "CLAUSE_directive", "と")
+        add("QUOTE", "CLAUSE_polite", "と")
+        for conjunction in ("から", "けれど", "ので", "のに"):
             add("ARG", "CLAUSE_polite", conjunction)
         for conjunction in ("ように", "ので", "のに"):
             add("ARG", "CLAUSE_adnom", conjunction)
@@ -229,7 +260,7 @@ class Grammar(ChartGrammar):
         add("ARG", "CLAUSE_te", "から")
         add("ARG", "CLAUSE_te", "も")
         add("ARG", "CLAUSE_cond")
-        add("ARG", "CLAUSE_stem", "ながら")
+        add("ARG", "CLAUSE_controlled_stem", "ながら")
         add("PURPOSE", "CLAUSE_stem", "に")
         add("NPI_FREE", "@NPI_FREE")
         add("NPI_INDEX", "@NPI_INDEX")
@@ -261,6 +292,12 @@ class Grammar(ChartGrammar):
             "H",
             "X",
             "K",
+            "Q",
+            "QH",
+            "B",
+            "BI",
+            "F",
+            "RES",
             "E",
             "E_EVENT",
             "R",
@@ -272,6 +309,9 @@ class Grammar(ChartGrammar):
         ):
             for polarity in ("pos", "neg"):
                 args = self._arguments(frame, polarity)
+                controlled_args = (
+                    self._arguments(frame, polarity, controlled=True) if polarity == "pos" else None
+                )
                 for form in forms:
                     if (form == "stem" and polarity == "neg") or (
                         form == "naide" and polarity == "pos"
@@ -286,13 +326,32 @@ class Grammar(ChartGrammar):
                         if form == "te":
                             add("CLAUSE_te_verbal", args, pred)
                         add(verb, f"@V{frame}_{form}_{polarity}")
+                        if form == "stem" and controlled_args is not None:
+                            add("CLAUSE_controlled_stem", controlled_args, pred)
                         for focus in ((), ("は",), ("も",)):
                             add(verb, f"VERB_{frame}_te_pos", *focus, f"@AUX_{form}_{polarity}")
                         add(verb, f"VERB_{frame}_stem_pos", f"@COMPOUND_{form}_{polarity}")
-                        add(verb, f"VERB_{frame}_te_pos", f"@WISH_{form}_{polarity}")
+                        if frame in (*INTRANSITIVE, *MOTION):
+                            add(verb, f"VERB_{frame}_stem_pos", f"@COMPOUND_I_{form}_{polarity}")
+                        inputs = (
+                            TRANSITIVE
+                            if frame == "B"
+                            else INTRANSITIVE
+                            if frame == "BI"
+                            else (frame,)
+                            if frame in MOTION
+                            else ()
+                        )
+                        for source in inputs:
+                            add(verb, f"VERB_{source}_te_pos", f"@WISH_{form}_{polarity}")
+                            add(verb, f"VERB_{source}_te_pos", f"@RECEIVE_{form}_{polarity}")
+                            if polarity == "neg":
+                                add(verb, f"VERB_{source}_naide_neg", f"@WISH_{form}_pos")
+                        if frame == "F":
+                            for source in VERBAL_SOURCES:
+                                add(verb, f"VERB_{source}_stem_pos", f"@EASE_{form}_{polarity}")
                         if polarity == "neg":
                             add(verb, f"VERB_{frame}_naide_neg", f"@AUX_{form}_pos")
-                            add(verb, f"VERB_{frame}_naide_neg", f"@WISH_{form}_pos")
                         if form == "polite":
                             linkage = "te_pos" if polarity == "pos" else "naide_neg"
                             add(verb, f"VERB_{frame}_{linkage}", "@REQUEST")
@@ -300,26 +359,12 @@ class Grammar(ChartGrammar):
                             for linker in ("te_pos", "te_neg"):
                                 add(verb, f"VERB_{frame}_{linker}", "は", f"@OBLIGATION_{form}")
                         if frame == "T":
-                            for source in (
-                                "I",
-                                "T",
-                                "P",
-                                "D",
-                                "W",
-                                "G",
-                                "M",
-                                "H",
-                                "X",
-                                "K",
-                                "R",
-                                "C",
-                                "L",
-                                "S",
-                            ):
+                            for source in (*VERBAL_SOURCES, "B", "BI"):
                                 add(verb, f"VERB_{source}_te_pos", f"@AUX_CAUS_{form}_{polarity}")
                         if frame == "E":
                             add(pred, f"@EXIST_{form}_{polarity}")
-                            for source in ("T", "H", "X", "K"):
+                        if frame == "RES":
+                            for source in ("T", "H", "X", "K", "Q", "QH"):
                                 add(verb, f"VERB_{source}_te_pos", f"@RESULT_{form}_{polarity}")
                     if frame == "E_EVENT":
                         add(pred, f"@EXIST_EVENT_{form}_{polarity}")

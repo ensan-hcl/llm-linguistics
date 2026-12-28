@@ -3,6 +3,11 @@ import pytest
 from workspace.exp_3.grammar import Grammar
 
 
+@pytest.fixture(scope="module")
+def grammar() -> Grammar:
+    return Grammar()
+
+
 @pytest.mark.parametrize(
     ("sentence", "expected"),
     [
@@ -32,10 +37,18 @@ from workspace.exp_3.grammar import Grammar
         ("弟は本を読まなくてはいけない。", True),
         ("本を読むしかない。", True),
         ("明日駅に行こうけど、その店には行かない。", False),
+        ("本を三人借りた。", False),
+        ("父は手紙を書き、母は電話した。", True),
+        ("先生は昼食を食べ続いた。", False),
+        ("資料を机の上に置いてある。", True),
+        ("資料に机の上に置いてある。", False),
+        ("父が寝ながら母は料理した。", False),
+        ("学校の前を歩いた。", True),
+        ("春になったと庭の花が咲く。", False),
     ],
 )
-def test_grammar(sentence: str, expected: bool) -> None:
-    assert Grammar().accepts(sentence) == expected
+def test_grammar(grammar: Grammar, sentence: str, expected: bool) -> None:
+    assert grammar.accepts(sentence) == expected
 
 
 def test_semantic_case_ablation() -> None:
