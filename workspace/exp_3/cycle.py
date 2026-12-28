@@ -128,6 +128,7 @@ def vocabulary_markdown() -> str:
     labels = {
         "nouns": "名詞",
         "i_adjectives": "イ形容詞",
+        "stative_i_adjectives": "主格対象を取るイ形容詞",
         "na_adjectives": "ナ形容詞",
         "stative_na_adjectives": "主格対象を取るナ形容詞",
         "determiners": "連体詞",
@@ -159,9 +160,23 @@ def vocabulary_markdown() -> str:
         groups[(entry["conjugation"], entry["frame"])].append(entry["lemma"])
     for (kind, frame), words in sorted(groups.items()):
         lines.extend(["", f"**{kind} / {frame} ({len(words)})**", "", "、".join(words)])
+    lines.extend(["", "### 格フレームの凡例", ""])
+    for frame, description in data.get("verb_frames", {}).items():
+        lines.append(f"- {frame}: {description}")
     for key, label in labels.items():
         words = data[key]
         lines.extend(["", f"## {label}（{len(words)}）", "", "、".join(words)])
+    lines.extend(["", "## 名詞の意味分類", ""])
+    for category, words in data.get("noun_classes", {}).items():
+        lines.extend([f"**{category}**", "", "、".join(words), ""])
+    lines.extend(
+        [
+            "## 生産的な活用・派生",
+            "",
+            "非過去・過去、否定、丁寧形、テ形、条件形、命令・禁止、受身、可能、使役、使役受身、願望。",
+            "語形の完全な一覧は `cycle vocabulary --format surfaces` で取得できる。",
+        ]
+    )
     terminals = sorted(
         {
             token

@@ -14,6 +14,15 @@ from workspace.exp_3.grammar import Grammar
         ("一度も話した。", False),
         ("一度も話さなかった。", True),
         ("本を水を読んだ。", False),
+        ("本を読むかどうか決めた。", True),
+        ("何も食べるものがない。", True),
+        ("何も食べた学生は眠らなかった。", False),
+        ("東京へも大阪へも行った。", True),
+        ("子どもが母を走っている。", False),
+        ("父に何も食べないでほしい。", True),
+        ("駅に着いた前に電話した。", False),
+        ("先生は答えに教えた。", False),
+        ("どの店が料理がおいしいですか。", True),
     ],
 )
 def test_grammar(sentence: str, expected: bool) -> None:
