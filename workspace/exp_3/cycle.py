@@ -223,7 +223,9 @@ def main() -> None:
     score.add_argument("round")
     regress = commands.add_parser("regression")
     regress.add_argument("output", type=Path)
-    regress.add_argument("--theory", default="current", choices=["baseline", "current"])
+    regress.add_argument(
+        "--theory", default="current", choices=["baseline", "structural", "current"]
+    )
     judge = commands.add_parser("judge")
     judge.add_argument("sentences", nargs="*")
     judge.add_argument("--theory", default="current", choices=["baseline", "structural", "current"])
