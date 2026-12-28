@@ -89,10 +89,27 @@ def prepare(args: argparse.Namespace) -> None:
     print(f"{len(run.items)} items / {len(run.requests)} requests; {directory}")
 
 
+def size_proxies(grammar: Baseline) -> dict[str, int]:
+    # Expanded grammar size is a diagnostic, not a formal minimality measure.
+    return {
+        "productions": sum(map(len, grammar.rules.values())),
+        "nonterminals": len(grammar.rules),
+        "lexical_categories": len(grammar.lexicon),
+        "distinct_surface_forms": len(set().union(*grammar.lexicon.values())),
+    }
+
+
 def regressions(args: argparse.Namespace, *, theory_revision: str | None = None) -> None:
     current = get_grammar(args.theory)
     baseline = Baseline()
-    result = {"theory_revision": theory_revision or revision(), "runs": {}}
+    result = {
+        "theory_revision": theory_revision or revision(),
+        "size_proxies": {
+            name: size_proxies(grammar)
+            for name, grammar in {"baseline": baseline, args.theory: current}.items()
+        },
+        "runs": {},
+    }
     for path in run_paths():
         run = Run.load(path)
         if pending(path, run):
@@ -210,6 +227,7 @@ def main() -> None:
     judge.add_argument("sentences", nargs="+")
     judge.add_argument("--theory", default="current", choices=["baseline", "current"])
     commands.add_parser("snapshot")
+    commands.add_parser("stats")
     vocab = commands.add_parser("vocabulary")
     vocab.add_argument("--format", choices=["json", "markdown", "surfaces"], default="json")
     args = cli.parse_args()
@@ -233,6 +251,16 @@ def main() -> None:
                     ensure_ascii=False,
                 )
             )
+    elif args.command == "stats":
+        print(
+            json.dumps(
+                {
+                    name: size_proxies(get_grammar(name))
+                    for name in ("baseline", "structural", "current")
+                },
+                indent=2,
+            )
+        )
     elif args.command == "snapshot":
         theory_revision = revision()
         directory = ROOT / "evaluations" / theory_revision[:12]
