@@ -1,0 +1,996 @@
+{
+  "coverage": {
+    "requests": 3,
+    "expected_requests": 3,
+    "items": 40,
+    "expected_items": 40,
+    "judgments": 40,
+    "expected_judgments": 40
+  },
+  "items": {
+    "c0001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0002": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0003": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0004": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0005": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0006": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0007": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0008": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0009": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0010": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0011": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0012": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0013": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0014": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0015": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0016": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0017": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0018": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0019": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0020": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0021": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0022": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0023": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0024": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0025": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0026": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0027": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0028": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0029": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0030": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0031": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0032": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0033": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0034": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0035": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0036": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0037": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0038": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0039": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0040": {
+      "n": 1,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "current": {
+      "residual_bits": null,
+      "zero_probability_judgments": 25,
+      "items": 40,
+      "judgments": 40,
+      "accuracy": 0.375,
+      "brier": 0.625,
+      "by_condition": {
+        "adjectival_resultative_linkage": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "auxiliary_causative_derivation": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "clausal_deadline_tense": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "clausal_exclusive_polarity": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "departure_accusative_source": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "existential_event_location": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "existential_vehicle_location": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "manner_motion_accusative_route": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "motion_aperture_path": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "negative_obligation_linkage": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "perception_resemblance_case": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "quoted_te_directive": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "reciprocal_temporal_dative": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "resultative_auxiliary_transitivity": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "skill_stative_domain": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "source_contrastive_particle": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "suru_verb_object_alternation": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "transfer_spatial_destination": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "volitional_adversative_linkage": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "volitional_embedded_question": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "baseline": {
+      "residual_bits": null,
+      "zero_probability_judgments": 18,
+      "items": 40,
+      "judgments": 40,
+      "accuracy": 0.55,
+      "brier": 0.45,
+      "by_condition": {
+        "adjectival_resultative_linkage": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "auxiliary_causative_derivation": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "clausal_deadline_tense": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "clausal_exclusive_polarity": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "departure_accusative_source": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "existential_event_location": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "existential_vehicle_location": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "manner_motion_accusative_route": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "motion_aperture_path": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "negative_obligation_linkage": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "perception_resemblance_case": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "quoted_te_directive": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "reciprocal_temporal_dative": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "resultative_auxiliary_transitivity": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "skill_stative_domain": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "source_contrastive_particle": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "suru_verb_object_alternation": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "transfer_spatial_destination": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "volitional_adversative_linkage": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "volitional_embedded_question": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "structural": {
+      "residual_bits": null,
+      "zero_probability_judgments": 22,
+      "items": 40,
+      "judgments": 40,
+      "accuracy": 0.45,
+      "brier": 0.55,
+      "by_condition": {
+        "adjectival_resultative_linkage": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "auxiliary_causative_derivation": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "clausal_deadline_tense": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "clausal_exclusive_polarity": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "departure_accusative_source": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "existential_event_location": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "existential_vehicle_location": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "manner_motion_accusative_route": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "motion_aperture_path": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "negative_obligation_linkage": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "perception_resemblance_case": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "quoted_te_directive": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "reciprocal_temporal_dative": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "resultative_auxiliary_transitivity": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "skill_stative_domain": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "source_contrastive_particle": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "suru_verb_object_alternation": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "transfer_spatial_destination": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "volitional_adversative_linkage": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "volitional_embedded_question": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "challenge": {
+    "active": "current",
+    "theory_revision": "18ed8c30df81afc3e65da1fb941a7534ecb59394",
+    "pairs": 20,
+    "red_conjecture_disagreements": 1,
+    "counterexamples": 25,
+    "surface_covered_items": 40,
+    "surface_covered_counterexamples": 25,
+    "surface_gap_counterexamples": 0,
+    "errors": [
+      {
+        "id": "c0030",
+        "sentence": "猫は窓を通って部屋に入った。",
+        "condition": "motion_aperture_path",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p008",
+        "source": "case.json",
+        "rationale": "A physical object that provides an aperture, such as a window, can realize the accusative path argument of 通る even if the object is not intrinsically a place. In the passage reading に cannot mark that path.",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0033",
+        "sentence": "母は京都に荷物を送った。",
+        "condition": "transfer_spatial_destination",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p003",
+        "source": "case.json",
+        "rationale": "Physical transfer predicates such as 送る allow an ordinary spatial destination, not only an animate or institutional recipient, marked に. Reversing the roles assigns the parcel as destination and the city as the transferred theme.",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0027",
+        "sentence": "学生は駅を出発した。",
+        "condition": "departure_accusative_source",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p006",
+        "source": "case.json",
+        "rationale": "Departure predicates select an optional source NP with を even when the NP is not a path being traversed. In the ordinary reading the station cannot fill the nominative role of the departing participant.",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0013",
+        "sentence": "窓が閉まってある。",
+        "condition": "resultative_auxiliary_transitivity",
+        "observed": false,
+        "prediction": 1.0,
+        "pair": "p014",
+        "source": "forms.json",
+        "rationale": "In standard Japanese the intentional-result auxiliary てある selects the transitive closing event 閉める, with its affected object promoted to nominative in this construction, rather than the corresponding intransitive event 閉まる.",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0024",
+        "sentence": "妹が帰るまでに掃除する。",
+        "condition": "clausal_deadline_tense",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p019",
+        "source": "forms.json",
+        "rationale": "The deadline construction までに attaches to a prospective nonpast event clause, distinguishing it from the bare past form in the proposed counterpart.",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0017",
+        "sentence": "弟は日本語に上手だ。",
+        "condition": "skill_stative_domain",
+        "observed": false,
+        "prediction": 1.0,
+        "pair": "p010",
+        "source": "case.json",
+        "rationale": "Skill adjectives such as 上手 and 下手 pattern with stative predicates taking a nominative domain of ability, rather than a dative domain; restricting dative themes only for a fixed subset of preference adjectives misses this class.",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0007",
+        "sentence": "弟は本を読まなくてはいけない。",
+        "condition": "negative_obligation_linkage",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p015",
+        "source": "forms.json",
+        "rationale": "The obligation construction なくてはいけない requires the conjunctive negative form before は; the finite negative ない cannot directly replace that form.",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0035",
+        "sentence": "私の弟は来年の春に友人と結婚する。",
+        "condition": "reciprocal_temporal_dative",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p005",
+        "source": "case.json",
+        "rationale": "Reciprocal predicates require と for a partner but still accept independent temporal に adjuncts for the event date. The same temporal relation does not license directional へ.",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0036",
+        "sentence": "学生は駅が出発した。",
+        "condition": "departure_accusative_source",
+        "observed": false,
+        "prediction": 1.0,
+        "pair": "p006",
+        "source": "case.json",
+        "rationale": "Departure predicates select an optional source NP with を even when the NP is not a path being traversed. In the ordinary reading the station cannot fill the nominative role of the departing participant.",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0003",
+        "sentence": "彼女はこの町に散歩した。",
+        "condition": "manner_motion_accusative_route",
+        "observed": false,
+        "prediction": 1.0,
+        "pair": "p009",
+        "source": "case.json",
+        "rationale": "The activity of strolling can license the same accusative route adjunct as simple manner-of-motion verbs. Unlike a directional goal, a route traversed during 散歩する is not marked に.",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0015",
+        "sentence": "彼女はこの町を散歩した。",
+        "condition": "manner_motion_accusative_route",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p009",
+        "source": "case.json",
+        "rationale": "The activity of strolling can license the same accusative route adjunct as simple manner-of-motion verbs. Unlike a directional goal, a route traversed during 散歩する is not marked に.",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0022",
+        "sentence": "雲が山へ見えた。",
+        "condition": "perception_resemblance_case",
+        "observed": false,
+        "prediction": 1.0,
+        "pair": "p004",
+        "source": "case.json",
+        "rationale": "Perception predicates can have a resemblance or appearance reading in which に marks a perceived likeness that need not be animate or a recipient. The directional marker へ cannot introduce that likeness.",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0025",
+        "sentence": "バスで客がいる。",
+        "condition": "existential_vehicle_location",
+        "observed": false,
+        "prediction": 1.0,
+        "pair": "p002",
+        "source": "case.json",
+        "rationale": "Vehicles may be existential locations containing occupants rather than instrumental participants. In the neutral stative location reading with いる, the vehicle therefore takes に, not instrumental or event-site で.",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0010",
+        "sentence": "部屋を静かでしてください。",
+        "condition": "adjectival_resultative_linkage",
+        "observed": false,
+        "prediction": 1.0,
+        "pair": "p018",
+        "source": "forms.json",
+        "rationale": "A na-adjective expressing an intended resultant state of the accusative object takes adverbial に before する. Copular conjunctive で does not express the selected resultative complement.",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0004",
+        "sentence": "父は駅からは歩いた。",
+        "condition": "source_contrastive_particle",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p013",
+        "source": "forms.json",
+        "rationale": "Contrastive は can follow the source marker から, contrasting the walk from the station with an earlier part of the journey; the reverse order is not standard.",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0026",
+        "sentence": "母は弟に「本を読んで」と言った。",
+        "condition": "quoted_te_directive",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p017",
+        "source": "forms.json",
+        "rationale": "The bare te-form can be a colloquial directive and may be directly quoted with と. Dative に marks the addressee, not the quoted directive.",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0039",
+        "sentence": "父は日本語を勉強した。",
+        "condition": "suru_verb_object_alternation",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p007",
+        "source": "case.json",
+        "rationale": "Activity predicates built with する such as 勉強する can appear with an overt accusative object specifying their content. A bare dative does not mark that content.",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0028",
+        "sentence": "母は弟に野菜を食べてみさせた。",
+        "condition": "auxiliary_causative_derivation",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p016",
+        "source": "forms.json",
+        "rationale": "Causative morphology can apply to the try auxiliary みる itself, yielding みさせる for making the brother try eating vegetables. The finite みる cannot retain its terminating る before させる.",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0040",
+        "sentence": "学校へ会議がある。",
+        "condition": "existential_event_location",
+        "observed": false,
+        "prediction": 1.0,
+        "pair": "p001",
+        "source": "case.json",
+        "rationale": "Eventive existence with ある (an occurrence such as a meeting) licenses a venue marked で, unlike ordinary object existence at a location. A directional phrase marked へ does not license that venue.",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0019",
+        "sentence": "本を読むしかない。",
+        "condition": "clausal_exclusive_polarity",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p012",
+        "source": "forms.json",
+        "rationale": "The exclusive necessity construction licenses a full nonpast verbal clause before しかない, whereas a bare verbal stem does not normally head this construction.",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0037",
+        "sentence": "猫は窓に通って部屋に入った。",
+        "condition": "motion_aperture_path",
+        "observed": false,
+        "prediction": 1.0,
+        "pair": "p008",
+        "source": "case.json",
+        "rationale": "A physical object that provides an aperture, such as a window, can realize the accusative path argument of 通る even if the object is not intrinsically a place. In the passage reading に cannot mark that path.",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0029",
+        "sentence": "私の弟は来年の春へ友人と結婚する。",
+        "condition": "reciprocal_temporal_dative",
+        "observed": false,
+        "prediction": 1.0,
+        "pair": "p005",
+        "source": "case.json",
+        "rationale": "Reciprocal predicates require と for a partner but still accept independent temporal に adjuncts for the event date. The same temporal relation does not license directional へ.",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0018",
+        "sentence": "雲が山に見えた。",
+        "condition": "perception_resemblance_case",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p004",
+        "source": "case.json",
+        "rationale": "Perception predicates can have a resemblance or appearance reading in which に marks a perceived likeness that need not be animate or a recipient. The directional marker へ cannot introduce that likeness.",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0009",
+        "sentence": "父は日本語に勉強した。",
+        "condition": "suru_verb_object_alternation",
+        "observed": false,
+        "prediction": 1.0,
+        "pair": "p007",
+        "source": "case.json",
+        "rationale": "Activity predicates built with する such as 勉強する can appear with an overt accusative object specifying their content. A bare dative does not mark that content.",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0034",
+        "sentence": "明日駅に行こうけど、その店には行かない。",
+        "condition": "volitional_adversative_linkage",
+        "observed": false,
+        "prediction": 1.0,
+        "pair": "p020",
+        "source": "forms.json",
+        "rationale": "Adversative けど introduces a finite indicative clause in this context; directly attaching it to the volitional 行こう is not the ordinary way to contrast an intended trip and a decision not to visit the shop.",
+        "conjecture": false,
+        "surface_coverage": true
+      }
+    ]
+  }
+}
