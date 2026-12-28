@@ -1,5 +1,6 @@
 import json
 import random
+from collections.abc import Mapping
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -13,9 +14,25 @@ PROMPT_VARIANTS = {
 }
 
 
-def make_prompt(items: list[Item], variety: str, variant: str = "direct") -> str:
+def make_prompt(
+    items: list[Item], variety: str, variant: str = "direct", language: str = "en"
+) -> str:
     question = PROMPT_VARIANTS[variant].format(variety=variety)
     payload = {item.id: item.sentence for item in items}
+    if language == "ja":
+        question = {
+            "direct": f"以下の各文は、{variety}として文法的に成立しますか？",
+            "acceptability": f"以下の各文は、{variety}として文法面で容認できますか？",
+        }[variant]
+        return (
+            f"{question}\n"
+            "自身の言語的直観のみに基づいて判断してください。ツール、プログラム、コード、"
+            "インターネット、ファイル、他のエージェント、その他の外部情報源を一切使用しないでください。"
+            "意味のもっともらしさ、事実性、頻度、文体の好みではなく文法性を判断してください。"
+            "各文は独立に、与えられたままの文として判断し、修正しないでください。"
+            "各IDに対し文法的ならtrue、非文法的ならfalseを対応させたJSONオブジェクトのみを返してください。"
+            "判断理由は不要です。\n\n" + json.dumps(payload, ensure_ascii=False)
+        )
     return (
         f"{question}\n"
         "Use only your own linguistic intuition. Do not use any tools, programs, code, "
@@ -40,6 +57,7 @@ def prepare(
     seed: int = 0,
     repeats: int = 1,
     batch_size: int = 1,
+    separate_groups: Mapping[str, str] | None = None,
 ) -> Run:
     ids = [item.id for item in items]
     if (
@@ -57,14 +75,33 @@ def prepare(
     for trial in range(repeats):
         shuffled = items.copy()
         rng.shuffle(shuffled)
-        for start in range(0, len(shuffled), batch_size):
-            batch = shuffled[start : start + batch_size]
+        if separate_groups is None:
+            batches = [shuffled[i : i + batch_size] for i in range(0, len(shuffled), batch_size)]
+        else:
+            if set(separate_groups) != set(ids):
+                raise ValueError("Separation groups must cover the item set.")
+            n_batches = (len(items) + batch_size - 1) // batch_size
+            groups: dict[str, list[Item]] = {}
+            for item in shuffled:
+                groups.setdefault(separate_groups[item.id], []).append(item)
+            batches = [[] for _ in range(n_batches)]
+            cursor = 0
+            for group in groups.values():
+                if len(group) > n_batches:
+                    raise ValueError("Not enough batches to separate group members.")
+                for item in group:
+                    batches[cursor % n_batches].append(item)
+                    cursor += 1
+            for batch in batches:
+                rng.shuffle(batch)
+            rng.shuffle(batches)
+        for batch in batches:
             requests.append(
                 Request(
                     id=f"r{len(requests) + 1:06}",
                     trial=trial,
                     item_ids=[item.id for item in batch],
-                    prompt=make_prompt(batch, variety, variant),
+                    prompt=make_prompt(batch, variety, variant, language),
                 )
             )
     return Run(

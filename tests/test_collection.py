@@ -40,3 +40,25 @@ def test_raw_observation_roundtrip_and_no_overwrite(tmp_path):
     assert pending(tmp_path, run) == [run.requests[1]]
     with pytest.raises(FileExistsError):
         record(tmp_path, run, request.id, raw, source_id="agent-2", audit="operator_attested")
+
+
+def test_japanese_prompt_and_minimal_pairs_are_separated():
+    items = [Item(f"i{i}", f"文{i}。") for i in range(12)]
+    groups = {item.id: str(index // 2) for index, item in enumerate(items)}
+    run = prepare(
+        items,
+        language="ja",
+        variety="現代標準日本語",
+        repeats=2,
+        batch_size=4,
+        separate_groups=groups,
+    )
+    assert len(run.requests) == 6
+    for trial in range(2):
+        requests = [request for request in run.requests if request.trial == trial]
+        assert sorted(key for request in requests for key in request.item_ids) == sorted(groups)
+        for request in requests:
+            assert len(request.item_ids) <= 4
+            assert len({groups[key] for key in request.item_ids}) == len(request.item_ids)
+            assert "自身の言語的直観" in request.prompt
+            assert "現代標準日本語" in request.prompt
