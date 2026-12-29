@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70340,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The editor seems to have read the letters.",
+      "condition": "raising"
+    },
+    {
+      "id": "i002",
+      "sentence": "The editor seems to has read the letters.",
+      "condition": "raising"
+    },
+    {
+      "id": "i003",
+      "sentence": "The nurses appear to be ready.",
+      "condition": "raising"
+    },
+    {
+      "id": "i004",
+      "sentence": "The nurses appears to be ready.",
+      "condition": "raising"
+    },
+    {
+      "id": "i005",
+      "sentence": "The intern seemed to check the reports.",
+      "condition": "raising"
+    },
+    {
+      "id": "i006",
+      "sentence": "The intern seemed to checked the reports.",
+      "condition": "raising"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i005",
+        "i001",
+        "i004"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i005\": \"The intern seemed to check the reports.\", \"i001\": \"The editor seems to have read the letters.\", \"i004\": \"The nurses appears to be ready.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i002",
+        "i003",
+        "i006"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i002\": \"The editor seems to has read the letters.\", \"i003\": \"The nurses appear to be ready.\", \"i006\": \"The intern seemed to checked the reports.\"}"
+    }
+  ]
+}
