@@ -17,15 +17,21 @@ AGREEMENT = {
 }
 
 
+FINITE_SCOPES = ("plain", "npi")
 SCOPES = ("plain", "choice", "npi")
+SUBJECT_EXTRACTIONS = ("_subject_sg", "_subject_pl")
+EXTRACTIONS = ("", "_gap", *SUBJECT_EXTRACTIONS)
 
 
 def nominals(add: Add) -> None:
     for marker in ("that", "who"):
         add("REL_MARKER", marker)
     add("WH_SUBJECT_sg", "@WH_PRONOUN")
-    for person in AGREEMENT:
-        add("OBJECT_RELATIVE", f"SUBJECT_{person}", f"PREDICATE_{person}_plain_gap")
+    add("OBJECT_REL_MARKER")
+    add("OBJECT_REL_MARKER", "REL_MARKER")
+    for scope in ("plain", "npi"):
+        for person in AGREEMENT:
+            add(f"OBJECT_RELATIVE_{scope}", f"SUBJECT_{person}", f"PREDICATE_{person}_{scope}_gap")
     for number in ("sg", "pl"):
         nominal = f"NBAR_{number}"
         noun_phrase = f"NP_{number}"
@@ -37,6 +43,8 @@ def nominals(add: Add) -> None:
         add("WH_PHRASE", f"WH_SUBJECT_{number}")
         add(noun_phrase, "@DET_COMMON", nominal)
         add(noun_phrase, f"@DET_{number}", nominal)
+        if number == "sg":
+            add(noun_phrase, "@DET_INDEFINITE", nominal)
         for quantifier, function in (("no", "NEGATIVE"), ("any", "POLAR")):
             quantified = f"{function}_NP_{number}"
             add(quantified, quantifier, nominal)
@@ -45,36 +53,52 @@ def nominals(add: Add) -> None:
         add("OBJECT", f"NEGATIVE_NP_{number}")
         add(f"SUBJECT_{number}", noun_phrase)
         add(f"SUBJECT_{number}", f"@SUBJ_{number}")
-        add(f"REL_{number}", "REL_MARKER", f"PREDICATE_{number}_plain")
-        add(f"REL_{number}", "REL_MARKER", "OBJECT_RELATIVE")
+        scoped_nominal = f"{nominal}_npi"
+        add(scoped_nominal, nominal)
+        add(scoped_nominal, scoped_nominal, f"REL_{number}_npi")
+        for scope, relative in (("plain", f"REL_{number}"), ("npi", f"REL_{number}_npi")):
+            add(relative, "REL_MARKER", f"PREDICATE_{number}_{scope}")
+            add(relative, "OBJECT_REL_MARKER", f"OBJECT_RELATIVE_{scope}")
     add("NP_sg", "@NAME")
     add("NP_pl", "NBAR_pl")
     add("SUBJECT_first", "i")
     add("SUBJECT_pl", "NP_sg", "and", "NP_sg")
     add("OBJECT", "@OBJ")
+    add("OBJECT_npi", "@DET_INDEFINITE", "NBAR_sg_npi")
+    add("OBJECT_npi", "NBAR_pl_npi")
     for scope in SCOPES:
         add(f"OBJECT_{scope}", "OBJECT")
         if scope != "plain":
             for number in ("sg", "pl"):
                 add(f"OBJECT_{scope}", f"POLAR_NP_{number}")
         add(f"PP_{scope}", "@PREP", f"OBJECT_{scope}")
+        add(f"PP_{scope}", "without", "OBJECT_npi")
 
 
 def verbs(add: Add) -> None:
     add("PASSIVE", "@VT_part")
     add("PASSIVE", "PASSIVE", "by", "OBJECT")
     add("PP_gap", "@PREP")
+    add("PP_gap", "without")
+    add("DECLARATIVE_MARKER")
+    add("DECLARATIVE_MARKER", "that")
+    for scope in FINITE_SCOPES:
+        for extraction in EXTRACTIONS:
+            add(
+                f"COMPLEMENT_{scope}{extraction}",
+                "DECLARATIVE_MARKER",
+                f"CLAUSE_{scope}{extraction}",
+            )
+        for number in ("sg", "pl"):
+            # An overt complementizer requires an overt subject in this clause.
+            add(f"COMPLEMENT_{scope}_subject_{number}", f"PREDICATE_{number}_{scope}")
     for scope in SCOPES:
-        # Free choice is local. NPI licensing can reach a verb's clausal complement.
-        embedded = "plain" if scope == "choice" else scope
-        complement = f"COMPLEMENT_{scope}"
-        for extraction in ("", "_gap"):
-            clause = f"CLAUSE_{embedded}{extraction}"
-            add(complement + extraction, clause)
-            add(complement + extraction, "that", clause)
+        # Free choice is local. NPI licensing can reach a selected clause.
+        complement = "COMPLEMENT_plain" if scope == "choice" else f"COMPLEMENT_{scope}"
         for predicate in ("@ADJ", f"OBJECT_{scope}", f"PP_{scope}", f"VP_ing_{scope}", "PASSIVE"):
             add(f"BE_COMPLEMENT_{scope}", predicate)
-        add(f"BE_COMPLEMENT_{scope}_gap", f"VP_ing_{scope}_gap")
+        for extraction in EXTRACTIONS[1:]:
+            add(f"BE_COMPLEMENT_{scope}{extraction}", f"VP_ing_{scope}{extraction}")
         add(f"BE_COMPLEMENT_{scope}_gap", "PP_gap")
         for form in FORMS:
             vp = f"VP_{form}_{scope}"
@@ -83,9 +107,10 @@ def verbs(add: Add) -> None:
             add(vp, f"@VC_{form}", complement)
             add(vp, f"@VQ_{form}", "INTERROGATIVE")
             add(f"{vp}_gap", f"@VT_{form}")
-            add(f"{vp}_gap", f"@VC_{form}", f"{complement}_gap")
             add(f"{vp}_gap", vp, "PP_gap")
-            for suffix in ("", "_gap"):
+            for extraction in EXTRACTIONS[1:]:
+                add(vp + extraction, f"@VC_{form}", complement + extraction)
+            for suffix in EXTRACTIONS:
                 add(vp + suffix, vp + suffix, f"PP_{scope}")
                 if scope == "npi":
                     add(vp + suffix, "ever", vp + suffix)
@@ -99,15 +124,28 @@ def clauses(add: Add) -> None:
         add(name, "not", f"{complement}_npi{suffix}")
         return name
 
+    for scope in FINITE_SCOPES:
+        modal_scope = "choice" if scope == "plain" else scope
+        for extraction in EXTRACTIONS:
+            add(
+                f"MODAL_PREDICATE_{scope}{extraction}",
+                "@MODAL",
+                tail("VP_base", modal_scope, extraction),
+            )
+
     add("ROOT", "WH_SUBJECT_CLAUSE")
     add("ROOT", "WH_PHRASE", "QUESTION_gap")
     add("INTERROGATIVE", "WH_SUBJECT_CLAUSE")
     add("INTERROGATIVE", "WH_PHRASE", "CLAUSE_npi_gap")
+    add("INTERROGATIVE", "@POLAR_COMP", "CLAUSE_npi")
+    for number in ("sg", "pl"):
+        add("ROOT", f"WH_SUBJECT_{number}", f"QUESTION_subject_{number}")
+        add("INTERROGATIVE", f"WH_SUBJECT_{number}", f"CLAUSE_npi_subject_{number}")
     for person, (present, do, have, be, past_be) in AGREEMENT.items():
         subject = f"SUBJECT_{person}"
         if person != "first":
             add("WH_SUBJECT_CLAUSE", f"WH_SUBJECT_{person}", f"PREDICATE_{person}_npi")
-            add("CLAUSE_plain", f"{subject}_POLAR", f"MODAL_PREDICATE_{person}_plain")
+            add("CLAUSE_plain", f"{subject}_POLAR", "MODAL_PREDICATE_plain")
             add("CLAUSE_npi", f"{subject}_POLAR", f"PREDICATE_{person}_npi")
         auxiliaries = (
             (do, "VP_base"),
@@ -117,10 +155,9 @@ def clauses(add: Add) -> None:
             (be, "BE_COMPLEMENT"),
             (past_be, "BE_COMPLEMENT"),
         )
-        for scope in ("plain", "npi"):
+        for scope in FINITE_SCOPES:
             predicate = f"PREDICATE_{person}_{scope}"
-            modal_scope = "choice" if scope == "plain" else scope
-            for suffix in ("", "_gap"):
+            for suffix in EXTRACTIONS:
                 add(f"CLAUSE_{scope}{suffix}", subject, predicate + suffix)
                 if person != "first":
                     add(
@@ -128,9 +165,7 @@ def clauses(add: Add) -> None:
                         f"{subject}_NEGATIVE",
                         f"PREDICATE_{person}_npi{suffix}",
                     )
-                modal_predicate = f"MODAL_PREDICATE_{person}_{scope}{suffix}"
-                add(predicate + suffix, modal_predicate)
-                add(modal_predicate, "@MODAL", tail("VP_base", modal_scope, suffix))
+                add(predicate + suffix, f"MODAL_PREDICATE_{scope}{suffix}")
                 for form in (present, "past"):
                     add(predicate + suffix, f"VP_{form}_{scope}{suffix}")
                 for auxiliary, complement in auxiliaries:
@@ -141,7 +176,7 @@ def clauses(add: Add) -> None:
             add(question_subject, f"{subject}_NEGATIVE")
             add(question_subject, f"{subject}_POLAR")
         for auxiliary, complement in (*auxiliaries, ("@MODAL", "VP_base")):
-            for suffix in ("", "_gap"):
+            for suffix in EXTRACTIONS:
                 add(
                     "QUESTION" + suffix,
                     auxiliary,

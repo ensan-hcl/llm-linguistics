@@ -74,7 +74,6 @@ PREPOSITIONS = [
     "behind",
     "with",
     "in",
-    "without",
     "around",
     "between",
     "by",
@@ -84,7 +83,8 @@ PREPOSITIONS = [
 ]
 DETERMINERS = {
     "DET_COMMON": {"the", "some", "all", "my", "her", "their"},
-    "DET_sg": {"a", "an", "this", "that", "each", "every"},
+    "DET_sg": {"this", "that", "each", "every"},
+    "DET_INDEFINITE": {"a", "an"},
     "DET_pl": {"these", "those", "both"},
 }
 NAMES = ["alice", "ben", "clara", "dan", "emma", "frank", "grace", "henry", "iris", "jack"]
@@ -92,7 +92,8 @@ VERBS = {
     "VI": "work laugh smile arrive sleep leave wait return run speak walk sing disappear rest",
     "VT": (
         "read see find check review send open clean fix like call leave inspect photograph visit "
-        "finish write repair examine greet help follow collect notice invite watch hire borrow contain"
+        "finish write repair examine greet help follow collect notice invite watch hire borrow "
+        "contain"
     ),
     "VC": "say think claim know believe report hear remember promise admit guess",
     "VQ": "know hear remember",
