@@ -131,6 +131,7 @@ def prepare(
     backend: str,
     *,
     dictionary_probe: bool,
+    unrestricted_dictionary_probe: bool,
     frame_probe: bool,
     frame_profiles: Path | None,
     npi_probe: bool,
@@ -191,7 +192,7 @@ def prepare(
 
     dictionary_info = None
     if dictionary_probe:
-        from .lexical_coverage import candidates
+        from .lexical_coverage import DictionaryGrammar, candidates
 
         augmented, dictionary_info = candidates(
             grammar,
@@ -199,6 +200,13 @@ def prepare(
             valency_path,
         )
         grammars.update({name: model for name, model in augmented.items() if name != "closed"})
+        if unrestricted_dictionary_probe:
+            model = augmented["valency" if valency_path is not None else "morphology"]
+            if not isinstance(model, DictionaryGrammar):
+                raise TypeError("The unrestricted probe requires an extended dictionary grammar.")
+            grammars["unrestricted_dictionary"] = DictionaryGrammar(
+                model.entries, semantic_cases=False
+            )
     frame_info = None
     if frame_probe or frame_profiles is not None:
         from .frame_ablation import PROBES, MergedArguments
@@ -306,6 +314,7 @@ def main() -> None:
     freeze.add_argument("--batch-size", type=int, default=16)
     freeze.add_argument("--backend", choices=("agent", "codex"), default="agent")
     freeze.add_argument("--dictionary-probe", action="store_true")
+    freeze.add_argument("--unrestricted-dictionary-probe", action="store_true")
     freeze.add_argument("--valency", type=Path)
     freeze.add_argument("--frame-probe", action="store_true")
     freeze.add_argument("--frame-profiles", type=Path)
@@ -326,7 +335,10 @@ def main() -> None:
             args.seed,
             args.batch_size,
             args.backend,
-            dictionary_probe=args.dictionary_probe or args.valency is not None,
+            dictionary_probe=args.dictionary_probe
+            or args.unrestricted_dictionary_probe
+            or args.valency is not None,
+            unrestricted_dictionary_probe=args.unrestricted_dictionary_probe,
             frame_probe=args.frame_probe,
             frame_profiles=args.frame_profiles,
             npi_probe=args.npi_probe,

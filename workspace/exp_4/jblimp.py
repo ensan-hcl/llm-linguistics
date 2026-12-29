@@ -14,8 +14,8 @@ URL = "https://github.com/osekilab/JBLiMP"
 LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
 
 
-def prepare(source: Path, round_name: str, seed: int, per_phenomenon: int = 1) -> None:
-    if per_phenomenon < 1:
+def prepare(source: Path, round_name: str, seed: int, per_phenomenon: int | None = 1) -> None:
+    if per_phenomenon is not None and per_phenomenon < 1:
         raise ValueError("The per-phenomenon sample size must be positive.")
     output = ROOT / "proposals" / round_name
     revision = subprocess.check_output(
@@ -48,11 +48,21 @@ def prepare(source: Path, round_name: str, seed: int, per_phenomenon: int = 1) -
     stratified = [
         proposal
         for category in sorted(groups)
-        for proposal in random.sample(groups[category], min(per_phenomenon, len(groups[category])))
+        for proposal in (
+            groups[category]
+            if per_phenomenon is None
+            else random.sample(groups[category], min(per_phenomenon, len(groups[category])))
+        )
     ]
     if covered:
         write_json(output / "jblimp_covered.json", covered)
     write_json(output / "jblimp_stratified.json", stratified)
+    selection = (
+        "The other stratum contains every eligible pair outside the covered stratum."
+        if per_phenomenon is None
+        else f"The other stratum samples up to {per_phenomenon} remaining pairs per phenomenon "
+        f"with seed `{seed}`."
+    )
     (output / "SOURCE.md").write_text(
         f"# JBLiMP\n\nTaiga Someya and Yohei Oseki (2023), JBLiMP. "
         f"[Source data]({URL}/blob/{revision}/{DATA}) · [CC BY-SA 4.0]({LICENSE}).\n\n"
@@ -61,9 +71,7 @@ def prepare(source: Path, round_name: str, seed: int, per_phenomenon: int = 1) -
         "apply to the copied sentences in this round's manifest and reports.\n\n"
         "Selection removed pairs with previously observed or repeated normalized "
         "sentences. The covered stratum contains every eligible pair whose two "
-        "sentences are segmentable by exp3. The other stratum samples up to "
-        f"{per_phenomenon} remaining pairs per phenomenon with seed `{seed}`. "
-        "The original labels are proposals.\n",
+        f"sentences are segmentable by exp3. {selection} The original labels are proposals.\n",
         encoding="utf-8",
     )
 
@@ -73,9 +81,11 @@ def main() -> None:
     parser.add_argument("source", type=Path)
     parser.add_argument("round")
     parser.add_argument("--seed", type=int, required=True)
-    parser.add_argument("--per-phenomenon", type=int, default=1)
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--per-phenomenon", type=int, default=1)
+    scope.add_argument("--all-remaining", action="store_true")
     args = parser.parse_args()
-    prepare(args.source, args.round, args.seed, args.per_phenomenon)
+    prepare(args.source, args.round, args.seed, None if args.all_remaining else args.per_phenomenon)
 
 
 if __name__ == "__main__":
