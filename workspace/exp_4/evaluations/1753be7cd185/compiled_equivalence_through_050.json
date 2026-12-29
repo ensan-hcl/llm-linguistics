@@ -1,0 +1,492 @@
+{
+  "revision": "1753be7cd18553f764d0f2f19d6ec192bbe1b328",
+  "source": {
+    "productions": 6877,
+    "nonterminals": 753,
+    "lexical_categories": 463,
+    "distinct_surface_forms": 39262
+  },
+  "quotient": {
+    "productions": 5688,
+    "nonterminals": 631,
+    "lexical_categories": 420,
+    "distinct_surface_forms": 39261
+  },
+  "aliases": {
+    "ARGS_A_pos_COUNT_MODIFIERS": "ARGS_A_neg_COUNT_MODIFIERS",
+    "ARGS_A_pos_FLOAT_COUNT": "ARGS_A_neg_FLOAT_COUNT",
+    "ARGS_BI_pos_COUNT_MODIFIERS": "ARGS_BI_neg_COUNT_MODIFIERS",
+    "ARGS_BI_pos_FLOAT_COUNT": "ARGS_BI_neg_FLOAT_COUNT",
+    "ARGS_B_neg_0_0_0": "ARGS_BI_neg_0_0_0",
+    "ARGS_B_neg_0_0_1": "ARGS_BI_neg_0_0_1",
+    "ARGS_B_neg_1_0_0": "ARGS_BI_neg_1_0_0",
+    "ARGS_B_neg_1_0_1": "ARGS_BI_neg_1_0_1",
+    "ARGS_B_neg_COUNT_MODIFIERS": "ARGS_BI_neg_COUNT_MODIFIERS",
+    "ARGS_B_neg_FLOAT_COUNT": "ARGS_BI_neg_FLOAT_COUNT",
+    "ARGS_B_pos_0_0_0": "ARGS_BI_pos_0_0_0",
+    "ARGS_B_pos_1_0_0": "ARGS_BI_pos_1_0_0",
+    "ARGS_B_pos_COUNT_MODIFIERS": "ARGS_BI_neg_COUNT_MODIFIERS",
+    "ARGS_B_pos_FLOAT_COUNT": "ARGS_BI_neg_FLOAT_COUNT",
+    "ARGS_C_neg_0_0_0": "ARGS_BI_neg_0_0_0",
+    "ARGS_C_neg_0_0_1": "ARGS_BI_neg_0_0_1",
+    "ARGS_C_neg_COUNT_MODIFIERS": "ARGS_BI_neg_COUNT_MODIFIERS",
+    "ARGS_C_neg_FLOAT_COUNT": "ARGS_BI_neg_FLOAT_COUNT",
+    "ARGS_C_pos_0_0_0": "ARGS_BI_pos_0_0_0",
+    "ARGS_C_pos_CONTROL_0_0_0": "ARGS_B_pos_CONTROL_0_0_0",
+    "ARGS_C_pos_COUNT_MODIFIERS": "ARGS_BI_neg_COUNT_MODIFIERS",
+    "ARGS_C_pos_FLOAT_COUNT": "ARGS_BI_neg_FLOAT_COUNT",
+    "ARGS_E_pos_COUNT_MODIFIERS": "ARGS_E_neg_COUNT_MODIFIERS",
+    "ARGS_E_pos_FLOAT_COUNT": "ARGS_E_neg_FLOAT_COUNT",
+    "ARGS_G_pos_COUNT_MODIFIERS": "ARGS_G_neg_COUNT_MODIFIERS",
+    "ARGS_G_pos_FLOAT_COUNT": "ARGS_G_neg_FLOAT_COUNT",
+    "ARGS_I_neg_0_0_0": "ARGS_A_neg_0_0_0",
+    "ARGS_I_neg_0_0_1": "ARGS_A_neg_0_0_1",
+    "ARGS_I_neg_1_0_0": "ARGS_A_neg_1_0_0",
+    "ARGS_I_neg_1_0_1": "ARGS_A_neg_1_0_1",
+    "ARGS_I_neg_COUNT_MODIFIERS": "ARGS_A_neg_COUNT_MODIFIERS",
+    "ARGS_I_neg_FLOAT_COUNT": "ARGS_A_neg_FLOAT_COUNT",
+    "ARGS_I_pos_0_0_0": "ARGS_A_pos_0_0_0",
+    "ARGS_I_pos_1_0_0": "ARGS_A_pos_1_0_0",
+    "ARGS_I_pos_COUNT_MODIFIERS": "ARGS_A_neg_COUNT_MODIFIERS",
+    "ARGS_I_pos_FLOAT_COUNT": "ARGS_A_neg_FLOAT_COUNT",
+    "ARGS_J_pos_COUNT_MODIFIERS": "ARGS_J_neg_COUNT_MODIFIERS",
+    "ARGS_J_pos_FLOAT_COUNT": "ARGS_J_neg_FLOAT_COUNT",
+    "ARGS_K_neg_COUNT_MODIFIERS": "ARGS_J_neg_COUNT_MODIFIERS",
+    "ARGS_K_neg_FLOAT_COUNT": "ARGS_J_neg_FLOAT_COUNT",
+    "ARGS_K_pos_COUNT_MODIFIERS": "ARGS_J_neg_COUNT_MODIFIERS",
+    "ARGS_K_pos_FLOAT_COUNT": "ARGS_J_neg_FLOAT_COUNT",
+    "ARGS_L_pos_COUNT_MODIFIERS": "ARGS_L_neg_COUNT_MODIFIERS",
+    "ARGS_L_pos_FLOAT_COUNT": "ARGS_L_neg_FLOAT_COUNT",
+    "ARGS_M_neg_COUNT_MODIFIERS": "ARGS_A_neg_COUNT_MODIFIERS",
+    "ARGS_M_neg_FLOAT_COUNT": "ARGS_A_neg_FLOAT_COUNT",
+    "ARGS_M_pos_COUNT_MODIFIERS": "ARGS_A_neg_COUNT_MODIFIERS",
+    "ARGS_M_pos_FLOAT_COUNT": "ARGS_A_neg_FLOAT_COUNT",
+    "ARGS_P_neg_0_0_0": "ARGS_M_neg_0_0_0",
+    "ARGS_P_neg_0_0_1": "ARGS_M_neg_0_0_1",
+    "ARGS_P_neg_1_0_0": "ARGS_M_neg_1_0_0",
+    "ARGS_P_neg_1_0_1": "ARGS_M_neg_1_0_1",
+    "ARGS_P_neg_COUNT_MODIFIERS": "ARGS_A_neg_COUNT_MODIFIERS",
+    "ARGS_P_neg_FLOAT_COUNT": "ARGS_A_neg_FLOAT_COUNT",
+    "ARGS_P_pos_0_0_0": "ARGS_M_pos_0_0_0",
+    "ARGS_P_pos_1_0_0": "ARGS_M_pos_1_0_0",
+    "ARGS_P_pos_CONTROL_0_0_0": "ARGS_M_pos_CONTROL_0_0_0",
+    "ARGS_P_pos_COUNT_MODIFIERS": "ARGS_A_neg_COUNT_MODIFIERS",
+    "ARGS_P_pos_FLOAT_COUNT": "ARGS_A_neg_FLOAT_COUNT",
+    "ARGS_RES_pos_COUNT_MODIFIERS": "ARGS_RES_neg_COUNT_MODIFIERS",
+    "ARGS_RES_pos_FLOAT_COUNT": "ARGS_RES_neg_FLOAT_COUNT",
+    "ARGS_R_neg_0_0_0": "ARGS_K_neg_0_0_0",
+    "ARGS_R_neg_0_0_1": "ARGS_K_neg_0_0_1",
+    "ARGS_R_neg_1_0_0": "ARGS_K_neg_1_0_0",
+    "ARGS_R_neg_1_0_1": "ARGS_K_neg_1_0_1",
+    "ARGS_R_neg_COUNT_MODIFIERS": "ARGS_J_neg_COUNT_MODIFIERS",
+    "ARGS_R_neg_FLOAT_COUNT": "ARGS_J_neg_FLOAT_COUNT",
+    "ARGS_R_pos_0_0_0": "ARGS_K_pos_0_0_0",
+    "ARGS_R_pos_1_0_0": "ARGS_K_pos_1_0_0",
+    "ARGS_R_pos_CONTROL_0_0_0": "ARGS_K_pos_CONTROL_0_0_0",
+    "ARGS_R_pos_COUNT_MODIFIERS": "ARGS_J_neg_COUNT_MODIFIERS",
+    "ARGS_R_pos_FLOAT_COUNT": "ARGS_J_neg_FLOAT_COUNT",
+    "ARGS_S_neg_0_0_0": "ARGS_A_neg_0_0_0",
+    "ARGS_S_neg_0_0_1": "ARGS_A_neg_0_0_1",
+    "ARGS_S_neg_1_0_0": "ARGS_A_neg_1_0_0",
+    "ARGS_S_neg_1_0_1": "ARGS_A_neg_1_0_1",
+    "ARGS_S_neg_2_0_0": "ARGS_A_neg_2_0_0",
+    "ARGS_S_neg_2_0_1": "ARGS_A_neg_2_0_1",
+    "ARGS_S_neg_COUNT_MODIFIERS": "ARGS_A_neg_COUNT_MODIFIERS",
+    "ARGS_S_neg_FLOAT_COUNT": "ARGS_A_neg_FLOAT_COUNT",
+    "ARGS_S_pos_0_0_0": "ARGS_A_pos_0_0_0",
+    "ARGS_S_pos_1_0_0": "ARGS_A_pos_1_0_0",
+    "ARGS_S_pos_2_0_0": "ARGS_A_pos_2_0_0",
+    "ARGS_S_pos_COUNT_MODIFIERS": "ARGS_A_neg_COUNT_MODIFIERS",
+    "ARGS_S_pos_FLOAT_COUNT": "ARGS_A_neg_FLOAT_COUNT",
+    "ARGS_T_neg_0_0_0": "ARGS_A_neg_0_0_0",
+    "ARGS_T_neg_0_0_1": "ARGS_A_neg_0_0_1",
+    "ARGS_T_neg_0_1_0": "ARGS_S_neg_0_1_0",
+    "ARGS_T_neg_0_1_1": "ARGS_S_neg_0_1_1",
+    "ARGS_T_neg_1_0_0": "ARGS_A_neg_1_0_0",
+    "ARGS_T_neg_1_0_1": "ARGS_A_neg_1_0_1",
+    "ARGS_T_neg_1_1_0": "ARGS_S_neg_1_1_0",
+    "ARGS_T_neg_1_1_1": "ARGS_S_neg_1_1_1",
+    "ARGS_T_neg_COUNT_MODIFIERS": "ARGS_A_neg_COUNT_MODIFIERS",
+    "ARGS_T_neg_FLOAT_COUNT": "ARGS_A_neg_FLOAT_COUNT",
+    "ARGS_T_pos_0_0_0": "ARGS_A_pos_0_0_0",
+    "ARGS_T_pos_0_1_0": "ARGS_S_pos_0_1_0",
+    "ARGS_T_pos_1_0_0": "ARGS_A_pos_1_0_0",
+    "ARGS_T_pos_1_1_0": "ARGS_S_pos_1_1_0",
+    "ARGS_T_pos_CONTROL_0_0_0": "ARGS_I_pos_CONTROL_0_0_0",
+    "ARGS_T_pos_COUNT_MODIFIERS": "ARGS_A_neg_COUNT_MODIFIERS",
+    "ARGS_T_pos_FLOAT_COUNT": "ARGS_A_neg_FLOAT_COUNT",
+    "ARGS_W_neg_0_0_0": "ARGS_K_neg_0_0_0",
+    "ARGS_W_neg_0_0_1": "ARGS_K_neg_0_0_1",
+    "ARGS_W_neg_COUNT_MODIFIERS": "ARGS_J_neg_COUNT_MODIFIERS",
+    "ARGS_W_neg_FLOAT_COUNT": "ARGS_J_neg_FLOAT_COUNT",
+    "ARGS_W_pos_0_0_0": "ARGS_K_pos_0_0_0",
+    "ARGS_W_pos_CONTROL_0_0_0": "ARGS_K_pos_CONTROL_0_0_0",
+    "ARGS_W_pos_COUNT_MODIFIERS": "ARGS_J_neg_COUNT_MODIFIERS",
+    "ARGS_W_pos_FLOAT_COUNT": "ARGS_J_neg_FLOAT_COUNT",
+    "ARGS_X_neg_COUNT_MODIFIERS": "ARGS_A_neg_COUNT_MODIFIERS",
+    "ARGS_X_neg_FLOAT_COUNT": "ARGS_A_neg_FLOAT_COUNT",
+    "ARGS_X_pos_COUNT_MODIFIERS": "ARGS_A_neg_COUNT_MODIFIERS",
+    "ARGS_X_pos_FLOAT_COUNT": "ARGS_A_neg_FLOAT_COUNT",
+    "PRED_A_plain_neg": "PRED_A_adnom_neg",
+    "PRED_J_plain_neg": "PRED_J_adnom_neg"
+  },
+  "unproductive": [],
+  "unreachable": [
+    "ARGS_E_EVENT_pos_CONTROL_0_0_0",
+    "ARGS_J_pos_CONTROL",
+    "ARGS_J_pos_CONTROL_0_0_0",
+    "CLAUSE_naide",
+    "PRED_E_EVENT_naide_neg",
+    "PRED_E_naide_neg"
+  ],
+  "verification": {
+    "workspace/exp_2/runs/terra_200": {
+      "items": 200,
+      "differences": [],
+      "unmodified_seconds": 23.856,
+      "quotient_seconds": 17.093
+    },
+    "workspace/exp_2/runs/terra_transfer_40": {
+      "items": 40,
+      "differences": [],
+      "unmodified_seconds": 5.826,
+      "quotient_seconds": 4.182
+    },
+    "workspace/exp_3/rounds/round_001": {
+      "items": 48,
+      "differences": [],
+      "unmodified_seconds": 5.974,
+      "quotient_seconds": 4.258
+    },
+    "workspace/exp_3/rounds/round_002": {
+      "items": 48,
+      "differences": [],
+      "unmodified_seconds": 6.417,
+      "quotient_seconds": 4.777
+    },
+    "workspace/exp_3/rounds/round_003": {
+      "items": 40,
+      "differences": [],
+      "unmodified_seconds": 5.638,
+      "quotient_seconds": 4.028
+    },
+    "workspace/exp_3/rounds/round_004": {
+      "items": 48,
+      "differences": [],
+      "unmodified_seconds": 7.616,
+      "quotient_seconds": 5.112
+    },
+    "workspace/exp_3/rounds/round_005": {
+      "items": 32,
+      "differences": [],
+      "unmodified_seconds": 9.81,
+      "quotient_seconds": 6.981
+    },
+    "workspace/exp_4/rounds/round_001": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 5.835,
+      "quotient_seconds": 4.215
+    },
+    "workspace/exp_4/rounds/round_002": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 6.255,
+      "quotient_seconds": 4.903
+    },
+    "workspace/exp_4/rounds/round_003": {
+      "items": 32,
+      "differences": [],
+      "unmodified_seconds": 2.487,
+      "quotient_seconds": 1.762
+    },
+    "workspace/exp_4/rounds/round_004": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 4.06,
+      "quotient_seconds": 2.891
+    },
+    "workspace/exp_4/rounds/round_005": {
+      "items": 116,
+      "differences": [],
+      "unmodified_seconds": 4.259,
+      "quotient_seconds": 3.162
+    },
+    "workspace/exp_4/rounds/round_006": {
+      "items": 76,
+      "differences": [],
+      "unmodified_seconds": 2.598,
+      "quotient_seconds": 1.974
+    },
+    "workspace/exp_4/rounds/round_007": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 5.318,
+      "quotient_seconds": 3.736
+    },
+    "workspace/exp_4/rounds/round_008": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 4.208,
+      "quotient_seconds": 3.103
+    },
+    "workspace/exp_4/rounds/round_009": {
+      "items": 48,
+      "differences": [],
+      "unmodified_seconds": 7.984,
+      "quotient_seconds": 5.468
+    },
+    "workspace/exp_4/rounds/round_010": {
+      "items": 58,
+      "differences": [],
+      "unmodified_seconds": 1.908,
+      "quotient_seconds": 1.367
+    },
+    "workspace/exp_4/rounds/round_011": {
+      "items": 48,
+      "differences": [],
+      "unmodified_seconds": 8.104,
+      "quotient_seconds": 6.199
+    },
+    "workspace/exp_4/rounds/round_012": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 4.291,
+      "quotient_seconds": 3.347
+    },
+    "workspace/exp_4/rounds/round_013": {
+      "items": 16,
+      "differences": [],
+      "unmodified_seconds": 3.37,
+      "quotient_seconds": 2.469
+    },
+    "workspace/exp_4/rounds/round_014": {
+      "items": 40,
+      "differences": [],
+      "unmodified_seconds": 5.295,
+      "quotient_seconds": 3.822
+    },
+    "workspace/exp_4/rounds/round_015": {
+      "items": 48,
+      "differences": [],
+      "unmodified_seconds": 7.178,
+      "quotient_seconds": 5.147
+    },
+    "workspace/exp_4/rounds/round_016": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 3.875,
+      "quotient_seconds": 2.435
+    },
+    "workspace/exp_4/rounds/round_017": {
+      "items": 16,
+      "differences": [],
+      "unmodified_seconds": 3.143,
+      "quotient_seconds": 2.486
+    },
+    "workspace/exp_4/rounds/round_018": {
+      "items": 20,
+      "differences": [],
+      "unmodified_seconds": 3.756,
+      "quotient_seconds": 2.945
+    },
+    "workspace/exp_4/rounds/round_019": {
+      "items": 16,
+      "differences": [],
+      "unmodified_seconds": 3.736,
+      "quotient_seconds": 2.201
+    },
+    "workspace/exp_4/rounds/round_020": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 6.849,
+      "quotient_seconds": 4.863
+    },
+    "workspace/exp_4/rounds/round_021": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 8.025,
+      "quotient_seconds": 4.98
+    },
+    "workspace/exp_4/rounds/round_022": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 6.125,
+      "quotient_seconds": 4.855
+    },
+    "workspace/exp_4/rounds/round_023": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 4.305,
+      "quotient_seconds": 3.358
+    },
+    "workspace/exp_4/rounds/round_024": {
+      "items": 280,
+      "differences": [],
+      "unmodified_seconds": 8.294,
+      "quotient_seconds": 5.766
+    },
+    "workspace/exp_4/rounds/round_025": {
+      "items": 40,
+      "differences": [],
+      "unmodified_seconds": 6.508,
+      "quotient_seconds": 4.557
+    },
+    "workspace/exp_4/rounds/round_026": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 5.573,
+      "quotient_seconds": 3.954
+    },
+    "workspace/exp_4/rounds/round_027": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 3.418,
+      "quotient_seconds": 2.42
+    },
+    "workspace/exp_4/rounds/round_028": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 5.44,
+      "quotient_seconds": 3.862
+    },
+    "workspace/exp_4/rounds/round_029": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 3.545,
+      "quotient_seconds": 2.399
+    },
+    "workspace/exp_4/rounds/round_030": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 2.29,
+      "quotient_seconds": 1.686
+    },
+    "workspace/exp_4/rounds/round_031": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 5.174,
+      "quotient_seconds": 3.703
+    },
+    "workspace/exp_4/rounds/round_032": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 2.987,
+      "quotient_seconds": 2.061
+    },
+    "workspace/exp_4/rounds/round_033": {
+      "items": 32,
+      "differences": [],
+      "unmodified_seconds": 4.718,
+      "quotient_seconds": 3.425
+    },
+    "workspace/exp_4/rounds/round_034": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 4.026,
+      "quotient_seconds": 2.889
+    },
+    "workspace/exp_4/rounds/round_035": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 3.865,
+      "quotient_seconds": 2.75
+    },
+    "workspace/exp_4/rounds/round_036": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 4.034,
+      "quotient_seconds": 2.886
+    },
+    "workspace/exp_4/rounds/round_037": {
+      "items": 20,
+      "differences": [],
+      "unmodified_seconds": 3.825,
+      "quotient_seconds": 2.726
+    },
+    "workspace/exp_4/rounds/round_038": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 1.951,
+      "quotient_seconds": 1.429
+    },
+    "workspace/exp_4/rounds/round_039": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 2.669,
+      "quotient_seconds": 1.92
+    },
+    "workspace/exp_4/rounds/round_040": {
+      "items": 20,
+      "differences": [],
+      "unmodified_seconds": 2.089,
+      "quotient_seconds": 1.556
+    },
+    "workspace/exp_4/rounds/round_041": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 3.958,
+      "quotient_seconds": 2.824
+    },
+    "workspace/exp_4/rounds/round_042": {
+      "items": 20,
+      "differences": [],
+      "unmodified_seconds": 3.554,
+      "quotient_seconds": 2.416
+    },
+    "workspace/exp_4/rounds/round_043": {
+      "items": 20,
+      "differences": [],
+      "unmodified_seconds": 2.913,
+      "quotient_seconds": 2.068
+    },
+    "workspace/exp_4/rounds/round_044": {
+      "items": 20,
+      "differences": [],
+      "unmodified_seconds": 2.949,
+      "quotient_seconds": 2.103
+    },
+    "workspace/exp_4/rounds/round_045": {
+      "items": 20,
+      "differences": [],
+      "unmodified_seconds": 2.661,
+      "quotient_seconds": 1.827
+    },
+    "workspace/exp_4/rounds/round_046": {
+      "items": 20,
+      "differences": [],
+      "unmodified_seconds": 3.192,
+      "quotient_seconds": 2.272
+    },
+    "workspace/exp_4/rounds/round_047": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 3.984,
+      "quotient_seconds": 2.828
+    },
+    "workspace/exp_4/rounds/round_048": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 3.44,
+      "quotient_seconds": 2.449
+    },
+    "workspace/exp_4/rounds/round_049": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 3.85,
+      "quotient_seconds": 2.746
+    },
+    "workspace/exp_4/rounds/round_050": {
+      "items": 24,
+      "differences": [],
+      "unmodified_seconds": 3.704,
+      "quotient_seconds": 2.643
+    },
+    "workspace/exp_4/external/jcola_diagnostic": {
+      "items": 110,
+      "differences": [],
+      "unmodified_seconds": 6.516,
+      "quotient_seconds": 4.593
+    }
+  }
+}
