@@ -276,6 +276,10 @@ def prepare(
                 from .probes.role_policy import DirectionalNominals
 
                 candidate = DirectionalNominals(config["directional_nominals"])
+            elif "npi_topic" in config:
+                from .probes.npi_probe import BroadNPITopic
+
+                candidate = BroadNPITopic(object_frame_only=config["npi_topic"] == "object")
             elif {"remove_restrictions", "dative_overrides", "directional_frames"} & config.keys():
                 from .probes.role_policy import ReducedRolePolicy
 
