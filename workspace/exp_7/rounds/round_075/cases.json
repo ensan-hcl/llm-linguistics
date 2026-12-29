@@ -1,0 +1,26 @@
+[
+  {
+    "name": "root",
+    "condition": "extract_control",
+    "sentences": [
+      "Which book did the nurse try to read?",
+      "Which book did the nurse try to read it?"
+    ]
+  },
+  {
+    "name": "embedded",
+    "condition": "extract_control",
+    "sentences": [
+      "The editor knows which report the nurse wanted to review.",
+      "The editor knows which report the nurse wanted to reviewed."
+    ]
+  },
+  {
+    "name": "modal",
+    "condition": "extract_control",
+    "sentences": [
+      "Which labels will the intern hope to check?",
+      "Which labels will the intern hope to checks?"
+    ]
+  }
+]
