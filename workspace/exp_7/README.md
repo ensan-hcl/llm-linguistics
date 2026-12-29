@@ -64,6 +64,36 @@ matched 8/16 with 2/16 sentences lexically covered. The continuation results
 are in [continuation.json](continuation.json). Each `decision.json` preserves
 the proposal, adoption criterion, and ablation outcome.
 
+## Fifty further cycles
+
+Rounds 026–075 contain 300 new sentences in 100 audited Codex CLI sessions.
+The sessions use GPT-6.1 Terra at low effort with the frozen English
+judgment prompt. Each panel has three pairs split across two sessions.
+The backend is recorded separately from the earlier agent runs.
+
+The frozen predictions matched 148/300 judgments. The final grammar
+matched 292/300. Forty-eight of 50 proposals were accepted. A broader
+free-choice infinitive hypothesis failed to increase matches, and removing
+progressive passive `being` lost matches. Ablation removed five existing
+families across existential negation, polarity adverbs, and control.
+There are 61 active families and 1,850 expanded productions, up from
+18 families and 1,304 productions. Lexical coverage for the new cases
+rose from 160/300 at freeze to 296/300 in the final model.
+
+The [third transfer panel](rounds/transfer_03/score.json) matched 13 of
+16 independently collected judgments with full lexical coverage. The three
+mismatches combine possession with a mass noun, a reflexive with an adjunct,
+and an existential contraction with the perfect. The pre-series model
+matched 8/16 with 8/16 sentences lexically covered. On the eight sentences
+covered by both models, agreement increased from 4/8 to 7/8. The series report
+[fifty_cycles.json](fifty_cycles.json) records the frozen grammar, the
+committed selection for each round, and the per-round outcomes. Exp7 now
+contains 612 distinct sentences and 636 recorded judgments.
+
+The batch runner uses the registered panels in `experiments/panels/`.
+It commits the hypothesis and forecast, obtains audited events, and then
+evaluates and commits a revision before advancing to the next panel. The third transfer panel was reserved before the last 20 cycles.
+
 ## Running a round
 
 From the repository root with the project environment installed. Commit
@@ -71,9 +101,9 @@ the panel's `cases.json` and grammar before preparing. Commit the frozen
 manifest and predictions before obtaining observations.
 
 ```sh
-PYTHONPATH=src uv run --no-sync python -m workspace.exp_7.cycle prepare round_026 --seed 70226
-PYTHONPATH=src uv run --no-sync python -m llm_linguistics pending workspace/exp_7/rounds/round_026
-PYTHONPATH=src uv run --no-sync python -m workspace.exp_7.cycle score round_026
+PYTHONPATH=src uv run --no-sync python -m workspace.exp_7.cycle prepare round_076 --seed 70377
+PYTHONPATH=src uv run --no-sync python -m llm_linguistics pending workspace/exp_7/rounds/round_076
+PYTHONPATH=src uv run --no-sync python -m workspace.exp_7.cycle score round_076
 PYTHONPATH=src uv run --no-sync python -m workspace.exp_7.cycle compare /tmp/exp7-comparison.json
 ```
 
