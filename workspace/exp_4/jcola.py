@@ -2,6 +2,7 @@ import argparse
 import subprocess
 from pathlib import Path
 from random import Random
+from statistics import mean
 
 from llm_linguistics.collection import load_responses, prepare
 from llm_linguistics.data import Item, Run, parse_json, read_json, write_json
@@ -72,7 +73,39 @@ def plan(source: Path, seed: int, covered: int, wide: int) -> None:
     )
 
 
-def freeze(source: Path, fold: str, valency: Path | None = None) -> None:
+def grammar_candidates(
+    items: list[Item],
+    valency: Path | None,
+    inventory: Path | None,
+    budgets: tuple[int, ...],
+) -> tuple[dict[str, Reference], dict]:
+    grammar = Grammar()
+    models: dict[str, Reference] = {"exp3": Reference(), "exp4": grammar}
+    details = {}
+    if valency is not None:
+        from .lexical_coverage import candidates
+
+        augmented, dictionary = candidates(grammar, [item.sentence for item in items], valency)
+        models.update({name: model for name, model in augmented.items() if name != "closed"})
+        details["contextual_dictionary"] = dictionary
+    if inventory is not None:
+        from .fixed_lexicon import models as fixed_models
+
+        fixed, sizes = fixed_models(read_json(inventory), budgets, grammar)
+        models.update(fixed)
+        details["fixed_dictionary"] = {"inventory": str(inventory), "lexical_sizes": sizes}
+    return models, details
+
+
+def freeze(
+    source: Path,
+    fold: str,
+    valency: Path | None = None,
+    inventory: Path | None = None,
+    budgets: tuple[int, ...] = (40, 120, 360),
+    *,
+    calibration: bool = False,
+) -> None:
     selection = read_json(PLAN)
     if source_revision(source) != selection["source_revision"]:
         raise ValueError("JCoLA checkout does not match the frozen sample plan.")
@@ -90,14 +123,7 @@ def freeze(source: Path, fold: str, valency: Path | None = None) -> None:
     directory = EXTERNAL / f"jcola_{fold}"
     if directory.exists():
         raise ValueError(f"Run already exists: {directory}")
-    grammar = Grammar()
-    models: dict[str, Reference] = {"exp3": Reference(), "exp4": grammar}
-    dictionary = None
-    if valency is not None:
-        from .lexical_coverage import candidates
-
-        augmented, dictionary = candidates(grammar, [item.sentence for item in items], valency)
-        models.update({name: model for name, model in augmented.items() if name != "closed"})
+    models, details = grammar_candidates(items, valency, inventory, budgets)
     run = prepare(
         items,
         backend="codex",
@@ -107,6 +133,35 @@ def freeze(source: Path, fold: str, valency: Path | None = None) -> None:
         batch_size=12,
     )
     predictions = predict(items, predictions_for(models))
+    covered = {
+        name: [item.id for item in items if model.segmentable(item.sentence)]
+        for name, model in models.items()
+    }
+    if calibration:
+        from .calibration import category, fit
+
+        if fold == "diagnostic":
+            raise ValueError("Calibration uses the diagnostic fold to predict a different fold.")
+        diagnostic_path = EXTERNAL / "jcola_diagnostic"
+        diagnostic = Run.load(diagnostic_path)
+        responses = load_responses(diagnostic_path, diagnostic)
+        if len(responses) != len(diagnostic.requests):
+            raise ValueError("The diagnostic observations are incomplete.")
+        fitted_models, _ = grammar_candidates(diagnostic.items, valency, inventory, budgets)
+        calibration_predictions = predict(diagnostic.items, predictions_for(fitted_models))
+        training_ids = {item.id for item in diagnostic.items}
+        fits = {}
+        for name, fitted in fitted_models.items():
+            training_covered = {
+                item.id for item in diagnostic.items if fitted.segmentable(item.sentence)
+            }
+            rates = fit(training_ids, calibration_predictions[name], training_covered, responses)
+            fits[name] = rates
+            test_covered = set(covered[name])
+            predictions[f"{name}_calibrated"] = {
+                item.id: rates[category(item.id, predictions[name], test_covered)] for item in items
+            }
+        details["calibration"] = fits
     run.save(directory)
     write_json(directory / "predictions.json", predictions)
     write_json(
@@ -118,11 +173,8 @@ def freeze(source: Path, fold: str, valency: Path | None = None) -> None:
             "license": LICENSE,
             "theory_revision": git("rev-parse", "HEAD"),
             "items": provenance,
-            "dictionary": dictionary,
-            "segmentable": {
-                name: [item.id for item in items if model.segmentable(item.sentence)]
-                for name, model in models.items()
-            },
+            "settings": details,
+            "segmentable": covered,
         },
     )
     print(len(items), "items", len(run.requests), "requests")
@@ -133,7 +185,26 @@ def score(fold: str) -> None:
     run = Run.load(directory)
     responses = load_responses(directory, run)
     provenance = read_json(directory / "provenance.json")
-    report = evaluate(run, responses, read_json(directory / "predictions.json"))
+    predictions = read_json(directory / "predictions.json")
+    report = evaluate(run, responses, predictions)
+    observed = [
+        (item, answer) for response in responses for item, answer in response.answers.items()
+    ]
+    positive = [item for item, answer in observed if answer]
+    negative = [item for item, answer in observed if not answer]
+    report["observed_class_counts"] = {"grammatical": len(positive), "ungrammatical": len(negative)}
+    for name, values in predictions.items():
+        sensitivity = mean(values[item] >= 0.5 for item in positive) if positive else None
+        specificity = mean(values[item] < 0.5 for item in negative) if negative else None
+        report["theories"][name].update(
+            {
+                "sensitivity": sensitivity,
+                "specificity": specificity,
+                "balanced_accuracy": mean((sensitivity, specificity))
+                if sensitivity is not None and specificity is not None
+                else None,
+            }
+        )
     report["dataset_reference_agreement"] = {
         condition: sum(
             report["items"][item.id]["grammaticality"]
@@ -158,13 +229,23 @@ def main() -> None:
     freeze_parser.add_argument("source", type=Path)
     freeze_parser.add_argument("fold", choices=FOLDS)
     freeze_parser.add_argument("--valency", type=Path)
+    freeze_parser.add_argument("--fixed-inventory", type=Path)
+    freeze_parser.add_argument("--fixed-budget", action="append", type=int)
+    freeze_parser.add_argument("--calibrate", action="store_true")
     score_parser = commands.add_parser("score")
     score_parser.add_argument("fold", choices=FOLDS)
     args = cli.parse_args()
     if args.command == "plan":
         plan(args.source, args.seed, args.covered, args.wide)
     elif args.command == "freeze":
-        freeze(args.source, args.fold, args.valency)
+        freeze(
+            args.source,
+            args.fold,
+            args.valency,
+            args.fixed_inventory,
+            tuple(args.fixed_budget or (40, 120, 360)),
+            calibration=args.calibrate,
+        )
     else:
         score(args.fold)
 
