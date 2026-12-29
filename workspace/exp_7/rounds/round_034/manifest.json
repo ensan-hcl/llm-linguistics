@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70334,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The committee are ready.",
+      "condition": "collectives"
+    },
+    {
+      "id": "i002",
+      "sentence": "The committee am ready.",
+      "condition": "collectives"
+    },
+    {
+      "id": "i003",
+      "sentence": "The team is quiet.",
+      "condition": "collectives"
+    },
+    {
+      "id": "i004",
+      "sentence": "The team am quiet.",
+      "condition": "collectives"
+    },
+    {
+      "id": "i005",
+      "sentence": "The families are ready.",
+      "condition": "collectives"
+    },
+    {
+      "id": "i006",
+      "sentence": "The families is ready.",
+      "condition": "collectives"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i001",
+        "i005",
+        "i003"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i001\": \"The committee are ready.\", \"i005\": \"The families are ready.\", \"i003\": \"The team is quiet.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i002",
+        "i004",
+        "i006"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i002\": \"The committee am ready.\", \"i004\": \"The team am quiet.\", \"i006\": \"The families is ready.\"}"
+    }
+  ]
+}
