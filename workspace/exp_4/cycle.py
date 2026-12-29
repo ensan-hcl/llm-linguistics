@@ -268,7 +268,9 @@ def prepare(
         frame_info = {}
         for name, config in profiles.items():
             candidate: Grammar
-            if "ease_sources" in config:
+            if "semantic_cases" in config:
+                candidate = Grammar(semantic_cases=config["semantic_cases"])
+            elif "ease_sources" in config:
                 from .probes.role_policy import DerivedEase
 
                 candidate = DerivedEase(config["ease_sources"])
