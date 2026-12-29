@@ -11,9 +11,12 @@ from .experiments.clausal_proposals import CLAUSAL_PROPOSALS
 from .experiments.complement_proposals import COMPLEMENT_PROPOSALS
 from .experiments.extensions import EXTENSIONS, Rules
 from .experiments.nominal_proposals import NOMINAL_PROPOSALS
+from .experiments.parallel_proposals import PARALLEL_PROPOSALS
 from .lexicon import entries
 
-HYPOTHESES = EXTENSIONS | NOMINAL_PROPOSALS | CLAUSAL_PROPOSALS | COMPLEMENT_PROPOSALS
+HYPOTHESES = (
+    EXTENSIONS | NOMINAL_PROPOSALS | CLAUSAL_PROPOSALS | COMPLEMENT_PROPOSALS | PARALLEL_PROPOSALS
+)
 
 Add = Callable[..., None]
 FORMS = ("base", "sg", "past", "part", "ing")
@@ -238,6 +241,7 @@ class Grammar:
     def tokens(sentence: str) -> list[str]:
         text = sentence.strip().lower().replace("’", "'").replace(",", " , ").rstrip(".?!")
         text = re.sub(r"(?<=[a-z])('s|(?<=s)')(?= |$)", r" \1", text)
+        text = re.sub(r'[.!?](?=")', "", text).replace('"', ' " ')
         return text.split()
 
     def segmentable(self, sentence: str) -> bool:

@@ -19,6 +19,7 @@ THEORY_FILES = (
     HERE / "experiments" / "nominal_proposals.py",
     HERE / "experiments" / "clausal_proposals.py",
     HERE / "experiments" / "complement_proposals.py",
+    HERE / "experiments" / "parallel_proposals.py",
 )
 
 
