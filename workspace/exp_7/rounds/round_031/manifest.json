@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70331,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "Scissors were on the table.",
+      "condition": "plural_only"
+    },
+    {
+      "id": "i002",
+      "sentence": "Scissors was on the table.",
+      "condition": "plural_only"
+    },
+    {
+      "id": "i003",
+      "sentence": "These trousers were dirty.",
+      "condition": "plural_only"
+    },
+    {
+      "id": "i004",
+      "sentence": "This trousers were dirty.",
+      "condition": "plural_only"
+    },
+    {
+      "id": "i005",
+      "sentence": "The intern found some glasses.",
+      "condition": "plural_only"
+    },
+    {
+      "id": "i006",
+      "sentence": "The intern found a glasses.",
+      "condition": "plural_only"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i006",
+        "i002",
+        "i004"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i006\": \"The intern found a glasses.\", \"i002\": \"Scissors was on the table.\", \"i004\": \"This trousers were dirty.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i005",
+        "i001",
+        "i003"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i005\": \"The intern found some glasses.\", \"i001\": \"Scissors were on the table.\", \"i003\": \"These trousers were dirty.\"}"
+    }
+  ]
+}
