@@ -1,0 +1,144 @@
+{
+  "frozen_revision": "9a98e611dc11db87fec39e7425393dac8338f8f8",
+  "evaluation_revision": "de35208c988844dac193f70291c283e71ca481df",
+  "frozen_complexity": {
+    "syntax_source_bytes": 10199,
+    "active_rule_families": 7,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 859,
+    "lexical_categories": 50,
+    "lexical_surfaces": 391
+  },
+  "current_complexity": {
+    "syntax_source_bytes": 10199,
+    "active_rule_families": 8,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 874,
+    "lexical_categories": 55,
+    "lexical_surfaces": 403
+  },
+  "coverage": {
+    "requests": 2,
+    "expected_requests": 2,
+    "items": 8,
+    "expected_items": 8,
+    "judgments": 8,
+    "expected_judgments": 8
+  },
+  "items": {
+    "i001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i006": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i007": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i008": {
+      "n": 1,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "frozen": {
+      "residual_bits": null,
+      "zero_probability_judgments": 4,
+      "items": 8,
+      "judgments": 8,
+      "accuracy": 0.5,
+      "brier": 0.5,
+      "by_condition": {
+        "object_control": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 8,
+          "judgments": 8,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "current": {
+      "residual_bits": -0.0,
+      "zero_probability_judgments": 0,
+      "items": 8,
+      "judgments": 8,
+      "accuracy": 1,
+      "brier": 0.0,
+      "by_condition": {
+        "object_control": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 8,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "request": "r000001",
+      "item": "i005",
+      "pair": "accusative",
+      "sentence": "The editor expected him to review the reports.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    },
+    {
+      "request": "r000001",
+      "item": "i007",
+      "pair": "transfer",
+      "sentence": "Did the teacher persuade the intern to leave?",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    },
+    {
+      "request": "r000002",
+      "item": "i001",
+      "pair": "persuade",
+      "sentence": "The editor persuaded the assistant to read the report.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    },
+    {
+      "request": "r000002",
+      "item": "i003",
+      "pair": "ask",
+      "sentence": "The doctor asked the nurses to check the labels.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    }
+  ]
+}
