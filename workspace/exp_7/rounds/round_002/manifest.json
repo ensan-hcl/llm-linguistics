@@ -1,0 +1,180 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "agent",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70202,
+  "repeats": 1,
+  "batch_size": 8,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The editor checked any labels.",
+      "condition": "polarity"
+    },
+    {
+      "id": "i002",
+      "sentence": "The editor did not check any labels.",
+      "condition": "polarity"
+    },
+    {
+      "id": "i003",
+      "sentence": "Did the reviewer read any letters?",
+      "condition": "polarity"
+    },
+    {
+      "id": "i004",
+      "sentence": "The reviewer read any letters.",
+      "condition": "polarity"
+    },
+    {
+      "id": "i005",
+      "sentence": "The intern has ever read the book.",
+      "condition": "polarity"
+    },
+    {
+      "id": "i006",
+      "sentence": "Has the intern ever read the book?",
+      "condition": "polarity"
+    },
+    {
+      "id": "i007",
+      "sentence": "No editor read any reports.",
+      "condition": "polarity"
+    },
+    {
+      "id": "i008",
+      "sentence": "Every editor read any reports.",
+      "condition": "polarity"
+    },
+    {
+      "id": "i009",
+      "sentence": "The assistant who did not smile checked any labels.",
+      "condition": "scope"
+    },
+    {
+      "id": "i010",
+      "sentence": "The assistant who smiled did not check any labels.",
+      "condition": "scope"
+    },
+    {
+      "id": "i011",
+      "sentence": "The reviewer said that the intern did not read any letters.",
+      "condition": "scope"
+    },
+    {
+      "id": "i012",
+      "sentence": "The reviewer said that the intern read any letters.",
+      "condition": "scope"
+    },
+    {
+      "id": "i013",
+      "sentence": "The reviewer did not believe that the intern read any letters.",
+      "condition": "scope"
+    },
+    {
+      "id": "i014",
+      "sentence": "The reviewer believes that the intern read any letters.",
+      "condition": "scope"
+    },
+    {
+      "id": "i015",
+      "sentence": "The editor has not ever reviewed the letter.",
+      "condition": "polarity"
+    },
+    {
+      "id": "i016",
+      "sentence": "The editor has ever reviewed the letter.",
+      "condition": "polarity"
+    },
+    {
+      "id": "i017",
+      "sentence": "Any editor can read the letter.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i018",
+      "sentence": "Any editor read the letter.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i019",
+      "sentence": "The editor can read any report.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i020",
+      "sentence": "The editor read any report.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i021",
+      "sentence": "The editor who did not read any letters arrived.",
+      "condition": "scope"
+    },
+    {
+      "id": "i022",
+      "sentence": "The editor who read any letters arrived.",
+      "condition": "scope"
+    },
+    {
+      "id": "i023",
+      "sentence": "Did the reviewer ever check the labels?",
+      "condition": "transfer"
+    },
+    {
+      "id": "i024",
+      "sentence": "The reviewer ever checked the labels.",
+      "condition": "transfer"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i013",
+        "i006",
+        "i023",
+        "i010",
+        "i004",
+        "i016",
+        "i007",
+        "i001"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i013\": \"The reviewer did not believe that the intern read any letters.\", \"i006\": \"Has the intern ever read the book?\", \"i023\": \"Did the reviewer ever check the labels?\", \"i010\": \"The assistant who smiled did not check any labels.\", \"i004\": \"The reviewer read any letters.\", \"i016\": \"The editor has ever reviewed the letter.\", \"i007\": \"No editor read any reports.\", \"i001\": \"The editor checked any labels.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i014",
+        "i017",
+        "i021",
+        "i002",
+        "i003",
+        "i020",
+        "i009",
+        "i012"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i014\": \"The reviewer believes that the intern read any letters.\", \"i017\": \"Any editor can read the letter.\", \"i021\": \"The editor who did not read any letters arrived.\", \"i002\": \"The editor did not check any labels.\", \"i003\": \"Did the reviewer read any letters?\", \"i020\": \"The editor read any report.\", \"i009\": \"The assistant who did not smile checked any labels.\", \"i012\": \"The reviewer said that the intern read any letters.\"}"
+    },
+    {
+      "id": "r000003",
+      "trial": 0,
+      "item_ids": [
+        "i015",
+        "i011",
+        "i024",
+        "i019",
+        "i018",
+        "i022",
+        "i008",
+        "i005"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i015\": \"The editor has not ever reviewed the letter.\", \"i011\": \"The reviewer said that the intern did not read any letters.\", \"i024\": \"The reviewer ever checked the labels.\", \"i019\": \"The editor can read any report.\", \"i018\": \"Any editor read the letter.\", \"i022\": \"The editor who read any letters arrived.\", \"i008\": \"Every editor read any reports.\", \"i005\": \"The intern has ever read the book.\"}"
+    }
+  ]
+}
