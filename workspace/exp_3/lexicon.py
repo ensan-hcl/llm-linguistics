@@ -1,6 +1,5 @@
 from collections import defaultdict
 from dataclasses import dataclass
-from typing import Literal
 
 from workspace.exp_2 import morphology as base
 
@@ -711,44 +710,6 @@ def adjective_forms(lemma: str) -> dict[str, set[str]]:
     return result
 
 
-DesireProjection = Literal["forms", "stem", "none"]
-
-
-def verb_projections(
-    frame: str, forms: base.Inflection, *, desire: DesireProjection = "forms"
-) -> list[tuple[str, dict[str, set[str]]]]:
-    transitive = {"T", "H", "Q", "QH", "X", "K"}
-    projections = [(frame, forms)]
-    if forms.plain != RESULTATIVE:
-        passive = inflect(forms.passive, "ichidan")
-        causative = inflect(forms.causative, "ichidan")
-        potential = inflect(forms.potential, "ichidan")
-        potential_frame = "S" if frame in transitive else frame
-        projections.extend(
-            (
-                ("I", passive),
-                (potential_frame, potential),
-                ("T", causative),
-                (frame, inflect(causative.passive, "ichidan")),
-            )
-        )
-        # Indirect passives can retain an object.
-        if frame in transitive or frame in {"P", "W", "D"}:
-            projections.append((frame, passive))
-        if frame in {"Q", "QH"}:
-            projections.extend(((frame, potential), (frame, causative)))
-
-    entries = []
-    for role, conjugation in dict.fromkeys(projections):
-        entries.append((f"V{role}", verb_forms(conjugation)))
-        stative = "S" if role in transitive else role
-        if desire == "forms":
-            entries.append((f"V{stative}", adjective_forms(conjugation.stem + "たい")))
-        elif desire == "stem":
-            entries.append((f"DESIRE_{stative}", {"stem_pos": {conjugation.stem}}))
-    return entries
-
-
 def build_lexicon() -> dict[str, set[str]]:
     lex: dict[str, set[str]] = defaultdict(set)
     for key, values in {
@@ -795,10 +756,31 @@ def build_lexicon() -> dict[str, set[str]]:
         for category, words in forms.items():
             lex[f"{prefix}_{category}"].update(words)
 
+    transitive_frames = {"T", "H", "Q", "QH", "X", "K"}
+    object_preserving_frames = transitive_frames | {"P", "W", "D"}
     for entry in verbs():
         forms = inflect(entry.lemma, entry.kind)
-        for prefix, entries in verb_projections(entry.frame, forms):
-            update(prefix, entries)
+        derived = [(entry.frame, forms)]
+        if entry.lemma != RESULTATIVE:
+            passive = inflect(forms.passive, "ichidan")
+            causative = inflect(forms.causative, "ichidan")
+            potential = inflect(forms.potential, "ichidan")
+            potential_frame = "S" if entry.frame in transitive_frames else entry.frame
+            # Passive may retain an object in an indirect-passive construction.
+            derived += [
+                ("I", passive),
+                (potential_frame, potential),
+                ("T", causative),
+                (entry.frame, inflect(causative.passive, "ichidan")),
+            ]
+            if entry.frame in object_preserving_frames:
+                derived.append((entry.frame, passive))
+            if entry.frame in {"Q", "QH"}:
+                derived.extend(((entry.frame, potential), (entry.frame, causative)))
+        for frame, conjugation in dict.fromkeys(derived):
+            update(f"V{frame}", verb_forms(conjugation))
+            stative_frame = "S" if frame in transitive_frames else frame
+            update(f"V{stative_frame}", adjective_forms(conjugation.stem + "たい"))
         if entry.lemma == RESULTATIVE:
             negative_forms = {
                 category: words

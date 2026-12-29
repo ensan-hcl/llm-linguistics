@@ -11,7 +11,8 @@ from llm_linguistics.evaluation import evaluate
 from llm_linguistics.theory import predict
 
 from ..cycle import REPO, ROOT, git, predictions_for, run_paths
-from ..grammar import Grammar, Reference
+from ..grammar import Grammar
+from ..theory.baseline import Reference
 
 SOURCE = "https://github.com/osekilab/JCoLA"
 LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
@@ -82,9 +83,9 @@ def grammar_candidates(
     *,
     case_ablation: bool = False,
     derive_verbs: bool = False,
-) -> tuple[dict[str, Reference], dict]:
+) -> tuple[dict[str, Reference | Grammar], dict]:
     grammar = Grammar()
-    models: dict[str, Reference] = {"exp3": Reference(), "exp4": grammar}
+    models: dict[str, Reference | Grammar] = {"exp3": Reference(), "exp4": grammar}
     details = {}
     if valency is not None:
         from .lexical_coverage import DictionaryGrammar, candidates
@@ -145,8 +146,6 @@ def freeze(
     revision = git("rev-parse", "HEAD")
     inputs = [
         "src",
-        "workspace/exp_2",
-        "workspace/exp_3",
         ":(glob)workspace/exp_4/**/*.py",
         str(PLAN),
     ]

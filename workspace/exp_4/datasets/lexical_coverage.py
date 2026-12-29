@@ -12,9 +12,9 @@ from llm_linguistics.collection import load_responses
 from llm_linguistics.data import Run, write_json
 from llm_linguistics.evaluation import evaluate
 from llm_linguistics.theory import predict
-from workspace.exp_3 import lexicon
 
 from ..grammar import Grammar
+from ..theory import lexicon
 from .paradigms import InflectionParadigms
 
 DERIVATION_MODES: tuple[tuple[str, lexicon.DesireProjection], ...] = (

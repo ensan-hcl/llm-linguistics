@@ -9,10 +9,10 @@ from llm_linguistics.collection import load_responses
 from llm_linguistics.data import Run, parse_json, read_json, write_json
 from llm_linguistics.evaluation import evaluate
 from llm_linguistics.theory import predict
-from workspace.exp_3 import lexicon
 
 from ..cycle import REPO, git, predictions_for, run_paths
 from ..grammar import Grammar
+from ..theory import lexicon
 from .jcola import PLAN, SOURCE, rows, source_revision
 from .lexical_coverage import (
     DERIVATION_MODES,

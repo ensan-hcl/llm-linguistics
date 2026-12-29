@@ -1,8 +1,7 @@
 from collections import defaultdict
 
-from workspace.exp_3.lexicon import inflect, verb_forms, verbs
-
 from ..grammar import Grammar
+from ..theory.lexicon import inflect, verb_forms, verbs
 
 
 class HonorificProjection(Grammar):

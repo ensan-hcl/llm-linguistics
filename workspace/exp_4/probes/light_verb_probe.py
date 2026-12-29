@@ -1,6 +1,5 @@
-from workspace.exp_3.lexicon import inflect, verb_forms
-
 from ..grammar import Grammar
+from ..theory.lexicon import inflect, verb_forms
 
 
 class ContentNominals(Grammar):

@@ -1,6 +1,8 @@
-from llm_linguistics.chart import index_lexicon, recognize
-from workspace.exp_3.grammar import Grammar as Reference
-from workspace.exp_3.lexicon import PARTICLES, inflect, verb_forms
+from collections import defaultdict
+
+from llm_linguistics.chart import first_characters, index_lexicon, recognize
+
+from .theory.lexicon import PARTICLES, build_lexicon, inflect, verb_forms
 
 TRANSITIVE = ("T", "X", "K", "Q", "S")
 MOTION = ("P", "D", "W", "G", "M")
@@ -40,7 +42,7 @@ DATIVE_ADJUNCTS = {
 }
 
 
-class Grammar(Reference):
+class Grammar:
     extra_nouns = {
         "買い物": (),
         "鉛筆": ("N_INSTRUMENT",),
@@ -56,8 +58,30 @@ class Grammar(Reference):
     ordered_npi = True
 
     def __init__(self, *, semantic_cases: bool = True) -> None:
-        super().__init__(semantic_cases=semantic_cases)
+        self.semantic_cases = semantic_cases
+        self.lexicon = build_lexicon()
+        self.lexicon["N_LOC"] = self.lexicon["N_PLACE"] - self.lexicon["N_VEHICLE"]
+        self.rules = defaultdict(list)
+        self._argument_table: dict[tuple, str] = {}
+        self._define_current()
+        self.rules = dict(self.rules)
+        used = {
+            token[1:]
+            for rules in self.rules.values()
+            for rule in rules
+            for token in rule
+            if token.startswith("@")
+        }
+        self.lexicon = {key: words for key, words in self.lexicon.items() if key in used}
+        self.first = first_characters(self.rules, self.lexicon)
         self.index_surfaces()
+
+    def add(self, lhs: str, *rhs: str) -> None:
+        self.rules[lhs].append(rhs)
+
+    @staticmethod
+    def normalize(sentence: str) -> str:
+        return sentence.strip().translate(str.maketrans("", "", "。、「」！？、 \n\t"))
 
     def index_surfaces(self) -> None:
         self.lexical_index = index_lexicon(self.lexicon)

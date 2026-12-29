@@ -5,9 +5,9 @@ from pathlib import Path
 from random import Random
 
 from llm_linguistics.data import Run, parse_json, write_json
-from workspace.exp_3.grammar import Grammar as Reference
 
 from ..cycle import ROOT, run_paths
+from ..theory.baseline import Reference
 
 DATA = Path("data/validated/validated_minimal_pairs.jsonl")
 URL = "https://github.com/osekilab/JBLiMP"

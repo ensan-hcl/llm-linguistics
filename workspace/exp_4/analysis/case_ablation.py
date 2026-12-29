@@ -4,9 +4,8 @@ from pathlib import Path
 
 from llm_linguistics.collection import pending
 from llm_linguistics.data import Run, read_json, write_json
-from workspace.exp_3.cycle import size_proxies
 
-from ..cycle import REPO, git, run_paths
+from ..cycle import REPO, git, run_paths, size_proxies
 from ..datasets.fixed_lexicon import models
 from ..grammar import Grammar
 from ..search.evaluation import examples

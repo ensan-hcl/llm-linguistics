@@ -1,11 +1,12 @@
 # Japanese grammaticality with theory minimization
 
-Starting from the final exp3 theory, seek a smaller executable account of GPT-6.1
-Terra's judgments. In each revision, address counterexamples and try to merge or
-remove grammatical assumptions in the same change. Prefer simpler candidates
-when predictive performance is comparable.
+Seek a compact executable account of GPT-6.1 Terra's judgments. In each revision,
+address counterexamples and try to merge or remove grammatical assumptions in the
+same change. Prefer simpler candidates when predictive performance is comparable.
 
 The entry point is `cycle.py` and the active theory is `grammar.py`.
+`theory/` contains exp4's vocabulary, inflection code, and a local copy of the exp3 comparison grammar.
+Earlier experiments' recorded judgments are optional comparison data when present.
 `probes/` holds candidate grammars, `search/` holds searches and their shared
 evaluation, `datasets/` holds external datasets and inventories, `templates/`
 generates challenge pairs, and `analysis/` contains audits and summaries.

@@ -6,9 +6,8 @@ from llm_linguistics.cfg import Quotient, quotient
 from llm_linguistics.chart import first_characters
 from llm_linguistics.collection import pending
 from llm_linguistics.data import Run, write_json
-from workspace.exp_3.cycle import size_proxies
 
-from ..cycle import REPO, git, run_paths
+from ..cycle import REPO, git, run_paths, size_proxies
 from ..grammar import Grammar
 
 

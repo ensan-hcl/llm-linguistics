@@ -18,16 +18,14 @@ from llm_linguistics.data import Run, write_json
 from llm_linguistics.evaluation import evaluate
 from llm_linguistics.redteam import freeze_challenge, load_proposals, score_challenge
 from llm_linguistics.theory import predict
-from workspace.exp_3 import lexicon
-from workspace.exp_3.cycle import run_paths as previous_runs
-from workspace.exp_3.cycle import size_proxies
-from workspace.exp_3.grammar import Grammar as Reference
 
 from .grammar import Grammar
+from .theory import lexicon
+from .theory.baseline import Reference
 
 ROOT = Path(__file__).parent
 REPO = ROOT.parents[1]
-THEORIES: dict[str, Callable[[], Reference]] = {"exp3": Reference, "exp4": Grammar}
+THEORIES: dict[str, Callable[[], Reference | Grammar]] = {"exp3": Reference, "exp4": Grammar}
 
 
 def git(*args: str) -> str:
@@ -35,8 +33,18 @@ def git(*args: str) -> str:
 
 
 def run_paths() -> list[Path]:
+    workspace = ROOT.parent
+    historical = (
+        workspace / "exp_2" / "runs" / "terra_200",
+        workspace / "exp_2" / "runs" / "terra_transfer_40",
+        *sorted((workspace / "exp_3" / "rounds").glob("*/manifest.json")),
+    )
     return [
-        *previous_runs(),
+        *(
+            path.parent if path.name == "manifest.json" else path
+            for path in historical
+            if path.exists()
+        ),
         *(
             p.parent
             for folder in ("rounds", "external")
@@ -45,8 +53,10 @@ def run_paths() -> list[Path]:
     ]
 
 
-def predictions_for(grammars: Mapping[str, Reference]) -> dict[str, Callable[[str], float]]:
-    def prediction(grammar: Reference) -> Callable[[str], float]:
+def predictions_for(
+    grammars: Mapping[str, Reference | Grammar],
+) -> dict[str, Callable[[str], float]]:
+    def prediction(grammar: Reference | Grammar) -> Callable[[str], float]:
         return lambda sentence: float(grammar.accepts(sentence))
 
     return {name: prediction(grammar) for name, grammar in grammars.items()}
@@ -57,18 +67,16 @@ def theories() -> dict[str, Callable[[str], float]]:
 
 
 def prior_predictions(revision: str, sentences: list[str]) -> dict[str, float]:
-    archive = subprocess.check_output(
-        [
-            "git",
-            "archive",
-            revision,
-            "src",
-            "workspace/exp_2",
-            "workspace/exp_3",
-            "workspace/exp_4",
-        ],
-        cwd=REPO,
-    )
+    paths = ["src", "workspace/exp_4"]
+    local = git("ls-tree", "--name-only", revision, "--", "workspace/exp_4/theory/lexicon.py")
+    if not local:
+        # Replay archived revisions with the code they used at the time.
+        paths.extend(
+            git(
+                "ls-tree", "--name-only", revision, "--", "workspace/exp_2", "workspace/exp_3"
+            ).splitlines()
+        )
+    archive = subprocess.check_output(["git", "archive", revision, *paths], cwd=REPO)
     with TemporaryDirectory(prefix="exp4-prior-", dir="/tmp") as directory:
         with tarfile.open(fileobj=io.BytesIO(archive)) as files:
             files.extractall(directory, filter="data")
@@ -92,7 +100,17 @@ print(json.dumps({sentence: float(grammar.accepts(sentence)) for sentence in sen
         )
 
 
-def complexity(grammar: Reference) -> dict:
+def size_proxies(grammar: Reference | Grammar) -> dict[str, int]:
+    # Expanded grammar size is a diagnostic, not a formal minimality measure.
+    return {
+        "productions": sum(map(len, grammar.rules.values())),
+        "nonterminals": len(grammar.rules),
+        "lexical_categories": len(grammar.lexicon),
+        "distinct_surface_forms": len(set().union(*grammar.lexicon.values())),
+    }
+
+
+def complexity(grammar: Reference | Grammar) -> dict:
     nodes = [
         node
         for name in ("_arguments", "_nominals", "_define_current")
@@ -151,11 +169,6 @@ def prepare(
         "--porcelain",
         "--",
         "src",
-        "workspace/exp_2/grammar.py",
-        "workspace/exp_2/morphology.py",
-        "workspace/exp_3/grammar.py",
-        "workspace/exp_3/lexicon.py",
-        "workspace/exp_3/cycle.py",
         ":(glob)workspace/exp_4/**/*.py",
         ":(glob)workspace/exp_*/rounds/*/manifest.json",
         f"workspace/exp_4/proposals/{round_name}",
@@ -166,7 +179,7 @@ def prepare(
         raise ValueError(f"Round already exists: {directory}")
     grammar = Grammar()
     proposals = load_proposals(sorted((ROOT / "proposals" / round_name).glob("*.json")))
-    grammars: dict[str, Reference] = {"exp3": Reference(), "exp4": grammar}
+    grammars: dict[str, Reference | Grammar] = {"exp3": Reference(), "exp4": grammar}
     if npi_probe:
         from .probes.npi_probe import FreeNPIOrder
 
