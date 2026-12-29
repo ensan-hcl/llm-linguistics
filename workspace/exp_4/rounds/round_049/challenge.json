@@ -1,0 +1,175 @@
+{
+  "active": "exp4",
+  "theory_revision": "656d8791ad325c5ff51e4bdf033ae4238b9634ee",
+  "metadata": {
+    "c0021": {
+      "pair": "p001",
+      "source": "adversarial.json",
+      "rationale": "移動元の述語が許す経路の対格を容易性でも使えるかを見る。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0017": {
+      "pair": "p001",
+      "source": "adversarial.json",
+      "rationale": "移動元の述語が許す経路の対格を容易性でも使えるかを見る。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0020": {
+      "pair": "p002",
+      "source": "adversarial.json",
+      "rationale": "へを容易性の共通の格にする候補と、移動の元の述語から使う候補を比較する。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0002": {
+      "pair": "p002",
+      "source": "adversarial.json",
+      "rationale": "へを容易性の共通の格にする候補と、移動の元の述語から使う候補を比較する。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0018": {
+      "pair": "p003",
+      "source": "adversarial.json",
+      "rationale": "元の述語の違いが目的語の予測に残るかを見る。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0006": {
+      "pair": "p003",
+      "source": "adversarial.json",
+      "rationale": "元の述語の違いが目的語の予測に残るかを見る。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0009": {
+      "pair": "p004",
+      "source": "adversarial.json",
+      "rationale": "物を置く場所を読む内容の格まで一般化した場合を比較する。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0014": {
+      "pair": "p004",
+      "source": "adversarial.json",
+      "rationale": "物を置く場所を読む内容の格まで一般化した場合を比較する。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0024": {
+      "pair": "p005",
+      "source": "adversarial.json",
+      "rationale": "元の述語がない主格の枠を独立の容易性枠に置く必要があるかを確認する。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0004": {
+      "pair": "p005",
+      "source": "adversarial.json",
+      "rationale": "元の述語がない主格の枠を独立の容易性枠に置く必要があるかを確認する。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0005": {
+      "pair": "p006",
+      "source": "adversarial.json",
+      "rationale": "自動詞の容易性に他動詞の対格枠を導入した場合を調べる。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0010": {
+      "pair": "p006",
+      "source": "adversarial.json",
+      "rationale": "自動詞の容易性に他動詞の対格枠を導入した場合を調べる。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0015": {
+      "pair": "p007",
+      "source": "transfer.json",
+      "rationale": "経路の名詞を使う通常の文での格の区別を確認する。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0023": {
+      "pair": "p007",
+      "source": "transfer.json",
+      "rationale": "経路の名詞を使う通常の文での格の区別を確認する。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0022": {
+      "pair": "p008",
+      "source": "transfer.json",
+      "rationale": "場所と移動手段が共起する容易性を試す。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0001": {
+      "pair": "p008",
+      "source": "transfer.json",
+      "rationale": "場所と移動手段が共起する容易性を試す。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0007": {
+      "pair": "p009",
+      "source": "transfer.json",
+      "rationale": "知覚述語の格が容易性でも使えるかを見る。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0012": {
+      "pair": "p009",
+      "source": "transfer.json",
+      "rationale": "知覚述語の格が容易性でも使えるかを見る。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0013": {
+      "pair": "p010",
+      "source": "transfer.json",
+      "rationale": "容易性と難しさが同じ文型で使えるかを確認する。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0019": {
+      "pair": "p010",
+      "source": "transfer.json",
+      "rationale": "容易性と難しさが同じ文型で使えるかを確認する。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0003": {
+      "pair": "p011",
+      "source": "transfer.json",
+      "rationale": "難易度の表現を他の述語と連結する際の形態を比較する。",
+      "conjecture": true,
+      "surface_coverage": false
+    },
+    "c0008": {
+      "pair": "p011",
+      "source": "transfer.json",
+      "rationale": "難易度の表現を他の述語と連結する際の形態を比較する。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0011": {
+      "pair": "p012",
+      "source": "transfer.json",
+      "rationale": "否定形でも正しい対象の格を保つかを確認する。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0016": {
+      "pair": "p012",
+      "source": "transfer.json",
+      "rationale": "否定形でも正しい対象の格を保つかを確認する。",
+      "conjecture": false,
+      "surface_coverage": true
+    }
+  },
+  "excluded": []
+}
