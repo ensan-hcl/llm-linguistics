@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70356,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The camera is being repaired by the mechanic.",
+      "condition": "trim_being"
+    },
+    {
+      "id": "i002",
+      "sentence": "The camera is being repair by the mechanic.",
+      "condition": "trim_being"
+    },
+    {
+      "id": "i003",
+      "sentence": "The letters have been being reviewed.",
+      "condition": "trim_being"
+    },
+    {
+      "id": "i004",
+      "sentence": "The letters have been being review.",
+      "condition": "trim_being"
+    },
+    {
+      "id": "i005",
+      "sentence": "The book has been reviewed by the editor.",
+      "condition": "trim_being"
+    },
+    {
+      "id": "i006",
+      "sentence": "The book has been reviewed by he.",
+      "condition": "trim_being"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i003",
+        "i006",
+        "i002"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i003\": \"The letters have been being reviewed.\", \"i006\": \"The book has been reviewed by he.\", \"i002\": \"The camera is being repair by the mechanic.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i005",
+        "i004",
+        "i001"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i005\": \"The book has been reviewed by the editor.\", \"i004\": \"The letters have been being review.\", \"i001\": \"The camera is being repaired by the mechanic.\"}"
+    }
+  ]
+}
