@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "agent",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70222,
+  "repeats": 1,
+  "batch_size": 4,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "Where did the nurse leave the report?",
+      "condition": "adjunct_questions"
+    },
+    {
+      "id": "i002",
+      "sentence": "Where did the nurse left the report?",
+      "condition": "adjunct_questions"
+    },
+    {
+      "id": "i003",
+      "sentence": "When have the assistants read the letters?",
+      "condition": "adjunct_questions"
+    },
+    {
+      "id": "i004",
+      "sentence": "When have the assistants reads the letters?",
+      "condition": "adjunct_questions"
+    },
+    {
+      "id": "i005",
+      "sentence": "The teacher knows why the intern left.",
+      "condition": "adjunct_questions"
+    },
+    {
+      "id": "i006",
+      "sentence": "The teacher knows why did the intern leave.",
+      "condition": "adjunct_questions"
+    },
+    {
+      "id": "i007",
+      "sentence": "Where did the assistant repair the camera?",
+      "condition": "adjunct_questions"
+    },
+    {
+      "id": "i008",
+      "sentence": "Where did the assistant repair?",
+      "condition": "adjunct_questions"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i001",
+        "i003",
+        "i006",
+        "i007"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i001\": \"Where did the nurse leave the report?\", \"i003\": \"When have the assistants read the letters?\", \"i006\": \"The teacher knows why did the intern leave.\", \"i007\": \"Where did the assistant repair the camera?\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i002",
+        "i004",
+        "i005",
+        "i008"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i002\": \"Where did the nurse left the report?\", \"i004\": \"When have the assistants reads the letters?\", \"i005\": \"The teacher knows why the intern left.\", \"i008\": \"Where did the assistant repair?\"}"
+    }
+  ]
+}
