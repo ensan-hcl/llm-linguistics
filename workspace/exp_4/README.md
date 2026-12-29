@@ -44,6 +44,6 @@ also freezes a variant with [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html)
 transitivity tags. Its checksum and the applied tags are recorded with the run
 under the [EDRDG dictionary licence](https://www.edrdg.org/edrdg/licence.html).
 
-`stats` counts source rule sites and conditional expressions in the active
-grammar methods, along with selected dictionary declarations. Expanded grammar
-counts are recorded separately. These are proxies and have no combined score.
+`stats` counts predicate frames, rule sites and conditional expressions in the
+source, along with selected dictionary declarations. Expanded grammar counts are
+recorded separately. These are proxies and have no combined score.

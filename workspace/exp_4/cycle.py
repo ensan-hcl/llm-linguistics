@@ -276,7 +276,7 @@ def prepare(
                 from .probes.role_policy import DirectionalNominals
 
                 candidate = DirectionalNominals(config["directional_nominals"])
-            elif "remove_restrictions" in config or "dative_overrides" in config:
+            elif {"remove_restrictions", "dative_overrides", "directional_frames"} & config.keys():
                 from .probes.role_policy import ReducedRolePolicy
 
                 candidate = ReducedRolePolicy(
@@ -285,6 +285,9 @@ def prepare(
                         frame: tuple(roles)
                         for frame, roles in config.get("dative_overrides", {}).items()
                     },
+                    directional_frames=tuple(config["directional_frames"])
+                    if "directional_frames" in config
+                    else None,
                 )
             elif config.get("unified_directional_goal") or config.get("shared_vehicle_goal"):
                 candidate = Grammar()

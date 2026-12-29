@@ -26,6 +26,7 @@ class ReducedRolePolicy(Grammar):
         dropped: tuple[str, ...],
         *,
         dative_overrides: dict[str, tuple[str, ...]] | None = None,
+        directional_frames: tuple[str, ...] | None = None,
     ) -> None:
         self.adjunct_exclusions = {
             role: set(frames) for role, frames in Grammar.adjunct_exclusions.items()
@@ -41,6 +42,8 @@ class ReducedRolePolicy(Grammar):
                     self.dative_adjuncts.pop(frame, None)
         if dative_overrides is not None:
             self.dative_adjuncts.update(dative_overrides)
+        if directional_frames is not None:
+            self.adjunct_exclusions["GOAL"] = set(self.frames).difference(directional_frames)
         super().__init__()
 
 
