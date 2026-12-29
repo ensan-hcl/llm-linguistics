@@ -10,30 +10,48 @@ Its goal is to discover **minimal, executable, and empirically verifiable theori
 
 ## Methodology
 
-- **Introspection:** Obtain linguistic judgments directly from LLMs, without external resources, tools, or programs.
-- **Reproducibility:** Preserve experimental conditions and raw observations. Use fresh sessions and repeated sampling.
-- **Computationalism:** Every theory must be implemented as an executable model capable of predicting linguistic behavior.
-- **Minimalism:** Seek the simplest theory that explains the observations, including its rules and exceptions.
-- **Empirical validation:** Evaluate theories quantitatively on large, independently held-out datasets.
+### Reproducible introspection
+
+Elicit linguistic judgments directly from the LLM, with no use of external resources, tools, or programs. Repeating the procedure under the same conditions in fresh sessions shows which judgments recur reliably and which vary across sessions. Recording the model used, the prompts, the session settings, and the raw responses lets others inspect the original judgments and repeat the procedure.
+
+### Computationalism
+
+Implement each theory as an executable model that predicts the target LLM’s judgments. Comparing predictions with observations sentence by sentence reveals where the theory accepts or rejects too much and provides concrete counterexamples to guide revision.
+
+### Minimalism
+
+Implementing theories as executable models makes it possible to assess minimality quantitatively. Measure description size on a common scale that includes rules, lexicons, and exceptions, and compare it alongside prediction error on the same observations. This lets us measure how much sharing or removing rules reduces the description and how much predictive accuracy it preserves.
+
+### Empirical validation
+
+Control the properties of the examples for the phenomenon being tested and fix the theory’s predictions in advance. Measuring agreement with LLM judgments on a large, independently held-out dataset lets us compare quantitatively how well each theory generalizes to new examples.
 
 ## Research cycle
 
+Begin by collecting judgments on examples and building an initial theory from those observations. Then test the current theory on new examples and revise it in response to what we observe.
+
 ```mermaid
 flowchart LR
-    A[Generate cases] --> B[Collect judgments]
-    B --> C[Construct theories]
-    C --> D[Evaluate and analyze counterexamples]
+    A[Generate examples and freeze predictions] --> B[Collect and preserve judgments]
+    B --> C[Evaluate and analyze counterexamples]
+    C --> D[Revise and simplify the theory]
     D --> A
 ```
 
-Observations accumulate, but theories are disposable. Theories may be incrementally refined or reconstructed from scratch in fresh sessions.
+Generate examples where the current theory may be wrong or where candidate theories make different predictions. Freeze the predictions for each example before collecting the LLM’s judgments.
 
-The ultimate objective is to discover the smallest set of principles from which the widest range of linguistic phenomena can be derived.
+Collect the LLM’s judgments under specified conditions and preserve those conditions and the raw responses. Fixing the model and runtime conditions and using deterministic inference and decoding makes it possible to reproduce judgments for the same input. Use the saved observations to evaluate later revisions and other theories.
 
-## Scope and limitations of the PoC
+Compare the frozen predictions with the observations and examine which rules or exceptions each counterexample bears on. Try merging or dropping rules while addressing counterexamples, and evaluate the revised theory against earlier observations as well. The theory can be refined incrementally or rebuilt in a fresh session. Use the revised theory to design the next examples and test whether fewer principles can explain a wider range of phenomena.
 
-The PoC uses GPT-6.1 Terra for practical convenience. To improve reproducibility, future experiments should preferably use open-weight models whose weights, inference environment, and decoding settings can be fixed. The method of eliciting grammaticality judgments also requires explicit methodological standards, including the formulation of prompts and an assessment of the extent to which judgments depend on them.
+## Limitations and outlook
 
-Minimalism is a guiding principle rather than a fully defined evaluation criterion at this stage. How to measure and compare the complexity of theories, including their lexical knowledge and treatment of exceptions, remains a subject for further research. Individual experiments should specify their criteria for assessing predictive accuracy alongside theoretical complexity.
+The current PoC examined how well executable theories predict grammaticality judgments collected under specified experimental conditions.
 
-The PoC focuses on grammaticality judgments as a minimal starting point; this does not define the full scope of LLM Linguistics. Future work may extend to the construction of semantic theories, comparisons of linguistic behavior across LLMs, and comparative studies across human languages. The specific observational targets and theoretical objectives should be defined according to the research question.
+The experiments use GPT-6.1 Terra for practical convenience. Using an open-weight model with fixed weights, inference environment, and decoding settings would make it easier to replicate an experiment under the same conditions. Varying only the prompt can reveal how prompt differences affect judgments and inform criteria for prompt design.
+
+How to measure theory complexity remains an open question. Using the same measures of description size and prediction accuracy within an experiment makes it possible to compare multiple theories. One way to assess brevity and fit together is minimum description length (MDL), which compares the combined length of a theory’s description and the observations encoded under it.
+
+For multilingual models, running the research cycle independently in multiple languages offers a way to identify shared principles that could form part of the **target LLM’s universal grammar (UG)**. Grammars described using shared principles and language-specific settings, rules, lexicons, and exceptions can be compared with independent grammars for each language in terms of description size and prediction error. Freezing the shared principles makes it possible to test whether they can predict judgments in languages held out from their development with few language-specific additions.
+
+Starting from grammaticality judgments, the research can also extend to building semantic theories, comparing linguistic behavior across LLMs, and comparing human languages.
