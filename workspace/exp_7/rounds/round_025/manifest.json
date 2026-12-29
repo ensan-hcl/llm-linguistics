@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "agent",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70225,
+  "repeats": 1,
+  "batch_size": 4,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "Which report is the assistant ready to review?",
+      "condition": "adjective_extraction"
+    },
+    {
+      "id": "i002",
+      "sentence": "Which report is the assistant ready to review it?",
+      "condition": "adjective_extraction"
+    },
+    {
+      "id": "i003",
+      "sentence": "Which letter did the editor think the intern was ready to read?",
+      "condition": "adjective_extraction"
+    },
+    {
+      "id": "i004",
+      "sentence": "Which letter did the editor think the intern was ready to read it?",
+      "condition": "adjective_extraction"
+    },
+    {
+      "id": "i005",
+      "sentence": "Which books were the teachers not ready to read?",
+      "condition": "adjective_extraction"
+    },
+    {
+      "id": "i006",
+      "sentence": "Which books were the teachers not ready to reads?",
+      "condition": "adjective_extraction"
+    },
+    {
+      "id": "i007",
+      "sentence": "The manager knows which labels the reviewer was ready to check.",
+      "condition": "adjective_extraction"
+    },
+    {
+      "id": "i008",
+      "sentence": "The manager knows which labels was the reviewer ready to check.",
+      "condition": "adjective_extraction"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i005",
+        "i008",
+        "i001",
+        "i003"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i005\": \"Which books were the teachers not ready to read?\", \"i008\": \"The manager knows which labels was the reviewer ready to check.\", \"i001\": \"Which report is the assistant ready to review?\", \"i003\": \"Which letter did the editor think the intern was ready to read?\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i006",
+        "i004",
+        "i007",
+        "i002"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i006\": \"Which books were the teachers not ready to reads?\", \"i004\": \"Which letter did the editor think the intern was ready to read it?\", \"i007\": \"The manager knows which labels the reviewer was ready to check.\", \"i002\": \"Which report is the assistant ready to review it?\"}"
+    }
+  ]
+}
