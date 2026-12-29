@@ -1,0 +1,126 @@
+{
+  "frozen_revision": "71242e4b85fccd0cb606af2ac3a0dfb7871500e8",
+  "evaluation_revision": "f1e5ca7847b1c89fc0c335487ae81a123a4b0654",
+  "frozen_complexity": {
+    "syntax_source_bytes": 10576,
+    "active_rule_families": 49,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1648,
+    "lexical_categories": 77,
+    "lexical_surfaces": 481
+  },
+  "current_complexity": {
+    "syntax_source_bytes": 10576,
+    "active_rule_families": 50,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1665,
+    "lexical_categories": 77,
+    "lexical_surfaces": 481
+  },
+  "coverage": {
+    "requests": 2,
+    "expected_requests": 2,
+    "items": 6,
+    "expected_items": 6,
+    "judgments": 6,
+    "expected_judgments": 6
+  },
+  "items": {
+    "i001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i006": {
+      "n": 1,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "frozen": {
+      "residual_bits": null,
+      "zero_probability_judgments": 3,
+      "items": 6,
+      "judgments": 6,
+      "accuracy": 0.5,
+      "brier": 0.5,
+      "by_condition": {
+        "get_passive": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "current": {
+      "residual_bits": -0.0,
+      "zero_probability_judgments": 0,
+      "items": 6,
+      "judgments": 6,
+      "accuracy": 1,
+      "brier": 0.0,
+      "by_condition": {
+        "get_passive": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "request": "r000001",
+      "item": "i003",
+      "pair": "number",
+      "sentence": "The labels get checked near the printer.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    },
+    {
+      "request": "r000001",
+      "item": "i001",
+      "pair": "past",
+      "sentence": "The letter got reviewed by the assistant.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    },
+    {
+      "request": "r000001",
+      "item": "i005",
+      "pair": "progressive",
+      "sentence": "The report was getting reviewed.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    }
+  ]
+}
