@@ -1,0 +1,870 @@
+{
+  "coverage": {
+    "requests": 3,
+    "expected_requests": 3,
+    "items": 24,
+    "expected_items": 24,
+    "judgments": 24,
+    "expected_judgments": 24
+  },
+  "items": {
+    "c0001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0002": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0004": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0005": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0006": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0007": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0008": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0009": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0010": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0011": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0012": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0013": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0014": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0015": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0016": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0017": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0018": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0019": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0020": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0021": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0022": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0023": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0024": {
+      "n": 1,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "exp3": {
+      "residual_bits": null,
+      "zero_probability_judgments": 10,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.5833333333333334,
+      "brier": 0.4166666666666667,
+      "by_condition": {
+        "主節と連体修飾の否定": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "人と場所への転送": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着の前に非動詞節を置く": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "場所と運び先の区別を含む引用": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "容易性と落ち着く場所の着点": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "容易性の派生と移動の主語": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "引用と方向を伴う転送": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "方向と与格が二つの着点になる場合": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "方向句の並列と容易性の否定": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "異なる方向が一つの節に並ぶ場合": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "移動前の浮遊数量詞": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "非動詞の接続の後の移動の主語": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "exp4": {
+      "residual_bits": null,
+      "zero_probability_judgments": 4,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.8333333333333334,
+      "brier": 0.16666666666666666,
+      "by_condition": {
+        "主節と連体修飾の否定": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "人と場所への転送": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着の前に非動詞節を置く": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "場所と運び先の区別を含む引用": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "容易性と落ち着く場所の着点": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "容易性の派生と移動の主語": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "引用と方向を伴う転送": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "方向と与格が二つの着点になる場合": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "方向句の並列と容易性の否定": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "異なる方向が一つの節に並ぶ場合": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "移動前の浮遊数量詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "非動詞の接続の後の移動の主語": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "flat_semantic_cases": {
+      "residual_bits": null,
+      "zero_probability_judgments": 2,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.9166666666666666,
+      "brier": 0.08333333333333333,
+      "by_condition": {
+        "主節と連体修飾の否定": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "人と場所への転送": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着の前に非動詞節を置く": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "場所と運び先の区別を含む引用": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "容易性と落ち着く場所の着点": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "容易性の派生と移動の主語": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "引用と方向を伴う転送": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "方向と与格が二つの着点になる場合": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "方向句の並列と容易性の否定": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "異なる方向が一つの節に並ぶ場合": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "移動前の浮遊数量詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "非動詞の接続の後の移動の主語": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "single_local_goal": {
+      "residual_bits": null,
+      "zero_probability_judgments": 3,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.875,
+      "brier": 0.125,
+      "by_condition": {
+        "主節と連体修飾の否定": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "人と場所への転送": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着の前に非動詞節を置く": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "場所と運び先の区別を含む引用": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "容易性と落ち着く場所の着点": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "容易性の派生と移動の主語": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "引用と方向を伴う転送": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "方向と与格が二つの着点になる場合": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "方向句の並列と容易性の否定": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "異なる方向が一つの節に並ぶ場合": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "移動前の浮遊数量詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "非動詞の接続の後の移動の主語": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "single_local_goal_or_dative": {
+      "residual_bits": null,
+      "zero_probability_judgments": 4,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.8333333333333334,
+      "brier": 0.16666666666666666,
+      "by_condition": {
+        "主節と連体修飾の否定": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "人と場所への転送": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着の前に非動詞節を置く": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "場所と運び先の区別を含む引用": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "容易性と落ち着く場所の着点": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "容易性の派生と移動の主語": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "引用と方向を伴う転送": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "方向と与格が二つの着点になる場合": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "方向句の並列と容易性の否定": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "異なる方向が一つの節に並ぶ場合": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "移動前の浮遊数量詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "非動詞の接続の後の移動の主語": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "prior_exp4": {
+      "residual_bits": null,
+      "zero_probability_judgments": 9,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.625,
+      "brier": 0.375,
+      "by_condition": {
+        "主節と連体修飾の否定": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "人と場所への転送": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着の前に非動詞節を置く": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "場所と運び先の区別を含む引用": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "容易性と落ち着く場所の着点": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "容易性の派生と移動の主語": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "引用と方向を伴う転送": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "方向と与格が二つの着点になる場合": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "方向句の並列と容易性の否定": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "異なる方向が一つの節に並ぶ場合": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "移動前の浮遊数量詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "非動詞の接続の後の移動の主語": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    }
+  },
+  "challenge": {
+    "active": "exp4",
+    "theory_revision": "6b37958ccd65eb28b6958b848cc522f52c5bd4b5",
+    "pairs": 12,
+    "red_conjecture_disagreements": 4,
+    "counterexamples": 4,
+    "surface_covered_items": 24,
+    "surface_covered_counterexamples": 4,
+    "surface_gap_counterexamples": 0,
+    "by_source": {
+      "adversarial.json": {
+        "items": 12,
+        "pairs": 6,
+        "conjecture_disagreements": 3,
+        "theories": {
+          "exp3": {
+            "accuracy": 0.5,
+            "pair_accuracy": 0.16666666666666666
+          },
+          "exp4": {
+            "accuracy": 0.75,
+            "pair_accuracy": 0.5
+          },
+          "flat_semantic_cases": {
+            "accuracy": 0.8333333333333334,
+            "pair_accuracy": 0.6666666666666666
+          },
+          "single_local_goal": {
+            "accuracy": 0.8333333333333334,
+            "pair_accuracy": 0.6666666666666666
+          },
+          "single_local_goal_or_dative": {
+            "accuracy": 0.75,
+            "pair_accuracy": 0.5
+          },
+          "prior_exp4": {
+            "accuracy": 0.5,
+            "pair_accuracy": 0.16666666666666666
+          }
+        }
+      },
+      "transfer.json": {
+        "items": 12,
+        "pairs": 6,
+        "conjecture_disagreements": 1,
+        "theories": {
+          "exp3": {
+            "accuracy": 0.6666666666666666,
+            "pair_accuracy": 0.3333333333333333
+          },
+          "exp4": {
+            "accuracy": 0.9166666666666666,
+            "pair_accuracy": 0.8333333333333334
+          },
+          "flat_semantic_cases": {
+            "accuracy": 1.0,
+            "pair_accuracy": 1.0
+          },
+          "single_local_goal": {
+            "accuracy": 0.9166666666666666,
+            "pair_accuracy": 0.8333333333333334
+          },
+          "single_local_goal_or_dative": {
+            "accuracy": 0.9166666666666666,
+            "pair_accuracy": 0.8333333333333334
+          },
+          "prior_exp4": {
+            "accuracy": 0.75,
+            "pair_accuracy": 0.5
+          }
+        }
+      }
+    },
+    "errors": [
+      {
+        "id": "c0004",
+        "sentence": "学校が先生へ来やすい。",
+        "condition": "容易性の派生と移動の主語",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p006",
+        "source": "adversarial.json",
+        "rationale": "容易性が移動動詞の持つ主語の型を残すかを、方向句と組み合わせて確認する。",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0002",
+        "sentence": "母は机に紙を運んだと誰にも言った。",
+        "condition": "場所と運び先の区別を含む引用",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p002",
+        "source": "adversarial.json",
+        "rationale": "転送の格の変更が、後続する引用と否定依存と共起できるかを調べる。",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0019",
+        "sentence": "父は学校へ駅へ走った。",
+        "condition": "異なる方向が一つの節に並ぶ場合",
+        "observed": false,
+        "prediction": 1.0,
+        "pair": "p004",
+        "source": "adversarial.json",
+        "rationale": "方向句を一般化した後で一つの節への複数の着点を調べる。",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0017",
+        "sentence": "道は広くて窓口が母へ来た。",
+        "condition": "非動詞の接続の後の移動の主語",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p007",
+        "source": "transfer.json",
+        "rationale": "非動詞節をつないだ後も移動の主体と着点に区別があるかを見る。",
+        "conjecture": false,
+        "surface_coverage": true
+      }
+    ]
+  }
+}
