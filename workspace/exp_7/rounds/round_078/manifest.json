@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70378,
+  "repeats": 1,
+  "batch_size": 4,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The printer sounds loud.",
+      "condition": "stative_perception"
+    },
+    {
+      "id": "i002",
+      "sentence": "The printer sound loud.",
+      "condition": "stative_perception"
+    },
+    {
+      "id": "i003",
+      "sentence": "The librarian knows him.",
+      "condition": "stative_perception"
+    },
+    {
+      "id": "i004",
+      "sentence": "The librarian knows he.",
+      "condition": "stative_perception"
+    },
+    {
+      "id": "i005",
+      "sentence": "The doctor understood the report.",
+      "condition": "stative_perception"
+    },
+    {
+      "id": "i006",
+      "sentence": "The doctor understood to the report.",
+      "condition": "stative_perception"
+    },
+    {
+      "id": "i007",
+      "sentence": "The interns look tired.",
+      "condition": "stative_perception"
+    },
+    {
+      "id": "i008",
+      "sentence": "The interns look to tired.",
+      "condition": "stative_perception"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i007",
+        "i004",
+        "i005",
+        "i002"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i007\": \"The interns look tired.\", \"i004\": \"The librarian knows he.\", \"i005\": \"The doctor understood the report.\", \"i002\": \"The printer sound loud.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i006",
+        "i008",
+        "i003",
+        "i001"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i006\": \"The doctor understood to the report.\", \"i008\": \"The interns look to tired.\", \"i003\": \"The librarian knows him.\", \"i001\": \"The printer sounds loud.\"}"
+    }
+  ]
+}
