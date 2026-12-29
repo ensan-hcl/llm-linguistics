@@ -10,20 +10,20 @@ from .cycle import REPO, git, run_paths
 from .grammar import FRAMES, Grammar
 
 PAIRS = (("T", "Q"), ("P", "D"), ("X", "QH"))
-PROBES = {
-    "general_quote": ("T", "Q"),
-    "transfer_with_quote": ("X", "QH"),
-    "recipient_as_transfer": ("QH", "X"),
+PROBES: dict[str, tuple[dict[str, str], tuple[str, ...]]] = {
+    "transfer_quote": ({}, ("X",)),
+    "merged_transfer_quote": ({"QH": "X"}, ("X",)),
 }
 
 
 class MergedArguments(Grammar):
-    def __init__(self, aliases: dict[str, str]) -> None:
+    def __init__(self, aliases: dict[str, str], extra_quote: tuple[str, ...] = ()) -> None:
         if (aliases.keys() | aliases.values()) - set(FRAMES):
             raise ValueError(f"Unknown frame in {aliases}")
         if aliases.keys() & aliases.values():
             raise ValueError(f"Frame mergers must point directly to retained frames: {aliases}")
         self.aliases = aliases
+        self.quote_frames = Grammar.quote_frames.union(extra_quote)
         super().__init__()
 
     def _arguments(self, frame: str, polarity: str, *, controlled: bool = False) -> str:

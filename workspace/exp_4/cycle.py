@@ -156,11 +156,16 @@ def prepare(
         from .frame_ablation import PROBES, MergedArguments
 
         candidates_by_frame = {
-            name: MergedArguments({source: target}) for name, (source, target) in PROBES.items()
+            name: MergedArguments(aliases, extra_quote)
+            for name, (aliases, extra_quote) in PROBES.items()
         }
         grammars.update(candidates_by_frame)
         frame_info = {
-            name: {"alias": PROBES[name], "argument_signatures": len(candidate._argument_table)}
+            name: {
+                "aliases": candidate.aliases,
+                "quote_frames": sorted(candidate.quote_frames),
+                "argument_signatures": len(candidate._argument_table),
+            }
             for name, candidate in candidates_by_frame.items()
         }
     frozen = predictions_for(grammars)
