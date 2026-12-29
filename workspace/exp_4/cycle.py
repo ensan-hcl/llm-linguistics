@@ -1,0 +1,156 @@
+import argparse
+import ast
+import inspect
+import json
+import subprocess
+from collections.abc import Callable
+from pathlib import Path
+from textwrap import dedent
+
+from llm_linguistics.collection import load_responses, pending
+from llm_linguistics.data import Run, write_json
+from llm_linguistics.evaluation import evaluate
+from llm_linguistics.redteam import freeze_challenge, load_proposals, score_challenge
+from llm_linguistics.theory import predict
+from workspace.exp_3 import lexicon
+from workspace.exp_3.cycle import run_paths as previous_runs
+from workspace.exp_3.cycle import size_proxies
+from workspace.exp_3.grammar import Grammar as Reference
+
+from .grammar import Grammar
+
+ROOT = Path(__file__).parent
+REPO = ROOT.parents[1]
+THEORIES: dict[str, Callable[[], Reference]] = {"exp3": Reference, "exp4": Grammar}
+
+
+def git(*args: str) -> str:
+    return subprocess.check_output(["git", *args], cwd=REPO, text=True).strip()
+
+
+def run_paths() -> list[Path]:
+    return [*previous_runs(), *(p.parent for p in sorted(ROOT.glob("rounds/*/manifest.json")))]
+
+
+def theories() -> dict[str, Callable[[str], float]]:
+    def prediction(grammar: Reference) -> Callable[[str], float]:
+        return lambda sentence: float(grammar.accepts(sentence))
+
+    return {name: prediction(factory()) for name, factory in THEORIES.items()}
+
+
+def complexity(grammar: Reference) -> dict:
+    nodes = [
+        node
+        for name in ("_arguments", "_nominals", "_define_current")
+        for node in ast.walk(ast.parse(dedent(inspect.getsource(getattr(grammar, name)))))
+    ]
+    rule_sites = sum(
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name | ast.Attribute)
+        and (node.func.id if isinstance(node.func, ast.Name) else node.func.attr) == "add"
+        for node in nodes
+    )
+    return {
+        "source": {
+            "rule_sites": rule_sites,
+            "conditionals": sum(isinstance(node, ast.If | ast.IfExp) for node in nodes),
+            "noun_lemmas": len(lexicon.NOUNS),
+            "verb_lemmas": len(lexicon.verbs()),
+            "noun_classes": len(lexicon.NOUN_CLASSES),
+            "special_verb_frame_assignments": sum(map(len, lexicon.SPECIAL_FRAMES.values())),
+        },
+        "expanded": size_proxies(grammar),
+    }
+
+
+def stats() -> dict:
+    return {name: complexity(factory()) for name, factory in THEORIES.items()}
+
+
+def prepare(round_name: str, seed: int, batch_size: int) -> None:
+    if git(
+        "status",
+        "--porcelain",
+        "--",
+        "src",
+        "workspace/exp_2",
+        "workspace/exp_3",
+        str(ROOT.relative_to(REPO)),
+    ):
+        raise ValueError("Commit the theory, workflow and proposals before freezing predictions.")
+    directory = ROOT / "rounds" / round_name
+    if directory.exists():
+        raise ValueError(f"Round already exists: {directory}")
+    grammar = Grammar()
+    run = freeze_challenge(
+        directory,
+        load_proposals(sorted((ROOT / "proposals" / round_name).glob("*.json"))),
+        theories(),
+        active="exp4",
+        revision=git("rev-parse", "HEAD"),
+        coverage=grammar.segmentable,
+        normalize=grammar.normalize,
+        previous=(item.sentence for path in run_paths() for item in Run.load(path).items),
+        seed=seed,
+        batch_size=batch_size,
+    )
+    write_json(directory / "complexity.json", stats())
+    print(f"{len(run.items)} items / {len(run.requests)} requests")
+
+
+def compare(output: Path) -> None:
+    models = theories()
+    result: dict = {"revision": git("rev-parse", "HEAD"), "complexity": stats(), "runs": {}}
+    for directory in run_paths():
+        run = Run.load(directory)
+        if pending(directory, run):
+            continue
+        responses = load_responses(directory, run)
+        predictions = predict(run.items, models)
+        report = evaluate(run, responses, predictions)
+        changed = [
+            {
+                "sentence": item.sentence,
+                "exp3": predictions["exp3"][item.id],
+                "exp4": predictions["exp4"][item.id],
+                "judgments": [r.answers[item.id] for r in responses if item.id in r.answers],
+            }
+            for item in run.items
+            if predictions["exp3"][item.id] != predictions["exp4"][item.id]
+        ]
+        key = directory.relative_to(REPO).as_posix()
+        accuracy = {name: value["accuracy"] for name, value in report["theories"].items()}
+        result["runs"][key] = {"items": len(run.items), "accuracy": accuracy, "changes": changed}
+        print(key, accuracy, flush=True)
+    write_json(output, result)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("stats")
+    freeze = commands.add_parser("prepare")
+    freeze.add_argument(
+        "round", choices=sorted(p.name for p in (ROOT / "proposals").glob("round_*"))
+    )
+    freeze.add_argument("--seed", type=int, required=True)
+    freeze.add_argument("--batch-size", type=int, default=16)
+    score = commands.add_parser("score")
+    score.add_argument("round", choices=sorted(p.name for p in ROOT.glob("rounds/round_*")))
+    comparison = commands.add_parser("compare")
+    comparison.add_argument("output", type=Path)
+    args = parser.parse_args()
+    if args.command == "prepare":
+        prepare(args.round, args.seed, args.batch_size)
+    elif args.command == "score":
+        report = score_challenge(ROOT / "rounds" / args.round)
+        print(json.dumps(report["challenge"]["by_source"], indent=2))
+    elif args.command == "compare":
+        compare(args.output)
+    else:
+        print(json.dumps(stats(), indent=2))
+
+
+if __name__ == "__main__":
+    main()
