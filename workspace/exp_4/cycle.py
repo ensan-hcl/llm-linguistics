@@ -240,6 +240,10 @@ def prepare(
                 from .probes.role_policy import ReducedRolePolicy
 
                 candidate = ReducedRolePolicy(tuple(config["remove_restrictions"]))
+            elif config.get("stative_post_link"):
+                from .probes.stative_link import PostLinkStative
+
+                candidate = PostLinkStative()
             else:
                 candidate = MergedArguments(config["aliases"], tuple(config.get("extra_quote", ())))
             grammars[name] = candidate
