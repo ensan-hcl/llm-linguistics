@@ -1,0 +1,144 @@
+{
+  "frozen_revision": "23a430193c2756c2295dad099c624204dc04dd23",
+  "evaluation_revision": "bfca925e1d2ba9d02fdf83e7cb1bcee439bab336",
+  "frozen_complexity": {
+    "syntax_source_bytes": 10199,
+    "active_rule_families": 16,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1296,
+    "lexical_categories": 63,
+    "lexical_surfaces": 424
+  },
+  "current_complexity": {
+    "syntax_source_bytes": 10199,
+    "active_rule_families": 17,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1298,
+    "lexical_categories": 63,
+    "lexical_surfaces": 424
+  },
+  "coverage": {
+    "requests": 2,
+    "expected_requests": 2,
+    "items": 8,
+    "expected_items": 8,
+    "judgments": 8,
+    "expected_judgments": 8
+  },
+  "items": {
+    "i001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i006": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i007": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i008": {
+      "n": 1,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "frozen": {
+      "residual_bits": null,
+      "zero_probability_judgments": 4,
+      "items": 8,
+      "judgments": 8,
+      "accuracy": 0.5,
+      "brier": 0.5,
+      "by_condition": {
+        "relative_markers": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 8,
+          "judgments": 8,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "current": {
+      "residual_bits": -0.0,
+      "zero_probability_judgments": 0,
+      "items": 8,
+      "judgments": 8,
+      "accuracy": 1,
+      "brier": 0.0,
+      "by_condition": {
+        "relative_markers": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 8,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "request": "r000001",
+      "item": "i001",
+      "pair": "inanimate_subject",
+      "sentence": "The printer which arrived was ready.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000001",
+      "item": "i007",
+      "pair": "transfer",
+      "sentence": "The article which the nurse has found is ready.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000001",
+      "item": "i003",
+      "pair": "inanimate_object",
+      "sentence": "The books which the teacher read were missing.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000002",
+      "item": "i005",
+      "pair": "whom_case",
+      "sentence": "The doctor whom the intern saw was ready.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    }
+  ]
+}
