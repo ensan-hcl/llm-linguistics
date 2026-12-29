@@ -49,6 +49,8 @@ class Grammar(Reference):
     extra_noun_classes = {"N_ANIMAL": {"犬", "猫", "鳥", "魚"}}
     extra_compounds = {"損ねる": "ichidan"}
     quote_frames = {"Q", "X"}
+    adjunct_exclusions = ADJUNCT_EXCLUSIONS
+    dative_adjuncts = DATIVE_ADJUNCTS
     nominative_types = NOMINATIVE_TYPE
     ordered_npi = True
 
@@ -108,11 +110,11 @@ class Grammar(Reference):
         adjuncts = [
             "ARG",
             "DAT_TIME",
-            *(role for role, excluded in ADJUNCT_EXCLUSIONS.items() if frame not in excluded),
+            *(role for role, excluded in self.adjunct_exclusions.items() if frame not in excluded),
             *(("QUOTE",) if frame in self.quote_frames else ()),
             *(("RES_INST",) if frame == "RES" else ()),
             *(("PURPOSE",) if frame in {"G", "P", "D", "M"} else ()),
-            *DATIVE_ADJUNCTS.get(frame, ("DAT_OTHER",)),
+            *self.dative_adjuncts.get(frame, ("DAT_OTHER",)),
         ]
         if not self.semantic_cases:
             adjuncts = [

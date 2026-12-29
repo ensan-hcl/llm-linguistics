@@ -1,6 +1,6 @@
 import argparse
 import json
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime, time
 from itertools import combinations
@@ -78,9 +78,9 @@ def rank(row: dict) -> tuple:
     return -row["accuracy"], row["signatures"], row["aliases"]
 
 
-def score_batchwise(
+def score_batchwise[Plan](
     pool: ProcessPoolExecutor,
-    aliases: Sequence[Alias],
+    plans: Sequence[Plan],
     data: list[Example],
     baseline: list[bool],
     workers: int,
@@ -88,22 +88,23 @@ def score_batchwise(
     journal: TextIO,
     phase: str,
     compiled: bool,
+    scorer: Callable[[Plan, list[Example], list[bool], bool], dict],
 ) -> list[dict]:
     rows = []
-    for offset in range(0, len(aliases), workers):
+    for offset in range(0, len(plans), workers):
         if deadline is not None and datetime.now(ZoneInfo("Asia/Tokyo")).time() >= deadline:
             break
         batch = [
-            pool.submit(score, alias, data, baseline, compiled)
-            for alias in aliases[offset : offset + workers]
+            pool.submit(scorer, plan, data, baseline, compiled)
+            for plan in plans[offset : offset + workers]
         ]
         for future in batch:
             row = future.result()
             rows.append(row)
             journal.write(json.dumps({"phase": phase, **row}, ensure_ascii=False) + "\n")
             journal.flush()
-        if len(rows) % (workers * 4) == 0 or len(rows) == len(aliases):
-            print(phase, len(rows), len(aliases), flush=True)
+        if len(rows) % (workers * 4) == 0 or len(rows) == len(plans):
+            print(phase, len(rows), len(plans), flush=True)
     return rows
 
 
@@ -186,6 +187,7 @@ def main() -> None:
                 journal,
                 "screen",
                 args.compiled,
+                score,
             )
             finalists = [
                 record["aliases"] for record in sorted(screening, key=rank)[: args.full_candidates]
@@ -200,6 +202,7 @@ def main() -> None:
             journal,
             "calibration",
             args.compiled,
+            score,
         )
     write_json(
         args.output, report | {"screen": screening, "calibration": sorted(evaluated, key=rank)}
