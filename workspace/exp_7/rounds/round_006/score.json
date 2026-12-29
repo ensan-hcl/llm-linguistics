@@ -1,0 +1,159 @@
+{
+  "frozen_revision": "45fe18aabbd2c02553d3ea8d0773ec8c6e6dbc74",
+  "evaluation_revision": "d8cdc6d28eb285178ba870fb9dfbd9f4ea9d5b57",
+  "frozen_complexity": {
+    "syntax_source_bytes": 9545,
+    "syntax_branches": 10,
+    "rule_declaration_sites": 79,
+    "productions": 764,
+    "lexical_categories": 35,
+    "lexical_surfaces": 379
+  },
+  "current_complexity": {
+    "syntax_source_bytes": 10199,
+    "active_rule_families": 1,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 778,
+    "lexical_categories": 39,
+    "lexical_surfaces": 379
+  },
+  "coverage": {
+    "requests": 2,
+    "expected_requests": 2,
+    "items": 8,
+    "expected_items": 8,
+    "judgments": 8,
+    "expected_judgments": 8
+  },
+  "items": {
+    "i001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i006": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i007": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i008": {
+      "n": 1,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "frozen": {
+      "residual_bits": null,
+      "zero_probability_judgments": 4,
+      "items": 8,
+      "judgments": 8,
+      "accuracy": 0.5,
+      "brier": 0.5,
+      "by_condition": {
+        "article_onset": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "transfer": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "current": {
+      "residual_bits": -0.0,
+      "zero_probability_judgments": 0,
+      "items": 8,
+      "judgments": 8,
+      "accuracy": 1,
+      "brier": 0.0,
+      "by_condition": {
+        "article_onset": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "transfer": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "request": "r000001",
+      "item": "i004",
+      "pair": "vowel_modifier",
+      "sentence": "A old camera was missing.",
+      "observed": false,
+      "frozen": true,
+      "current": false,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000001",
+      "item": "i002",
+      "pair": "vowel_noun",
+      "sentence": "A intern opened the cabinet.",
+      "observed": false,
+      "frozen": true,
+      "current": false,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000002",
+      "item": "i006",
+      "pair": "consonant_modifier",
+      "sentence": "An quiet nurse checked the label.",
+      "observed": false,
+      "frozen": true,
+      "current": false,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000002",
+      "item": "i008",
+      "pair": "object_article",
+      "sentence": "An artist borrowed a article.",
+      "observed": false,
+      "frozen": true,
+      "current": false,
+      "covered_at_freeze": true
+    }
+  ]
+}
