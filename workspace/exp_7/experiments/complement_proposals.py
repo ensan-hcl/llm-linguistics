@@ -1,6 +1,6 @@
 from collections.abc import Callable
 
-from .extensions import FORMS, SCOPES, Rules, object_control, subject_control
+from .extensions import EXTRACTIONS, FORMS, SCOPES, Rules, object_control, subject_control
 
 FINITE_SCOPES = ("plain", "npi")
 BE = {
