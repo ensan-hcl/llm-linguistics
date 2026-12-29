@@ -13,6 +13,7 @@ INTRANSITIVE = ("I", "C", "L", "R", "E", "M", "G")
 MOTION = ("P", "W", "G", "M")
 VERBS = tuple(dict.fromkeys((*TRANSITIVE, *INTRANSITIVE, *MOTION)))
 BENEFACTIVE = {"B": TRANSITIVE, "BI": INTRANSITIVE, **{frame: (frame,) for frame in MOTION}}
+DERIVED = {"T": (*VERBS, "B", "BI"), "RES": ("T", "X", "K")}
 MONOVALENT_COMPOUNDS = frozenset(INTRANSITIVE + MOTION)
 DEFAULT_ADJUNCTS = frozenset(
     ["ARG", "DAT_TIME", "INST", "LOC", "LINK_TE", "LINK_NONVERBAL", "DAT_OTHER"]
@@ -131,10 +132,13 @@ def argument_lists(add: Add):
         # The state records consumed nominatives, a consumed object, and the NPI lock.
         category = f"ARGS_{next(identifiers)}"
         roles = frame.adjuncts()
-        adjunct = adjunct_set(roles)
         subjects = 0 if controlled else frame.subjects
         needs_subject = frame.subject == "NOM_EVENT"
-        indexed = polarity == "neg" and frame.indexed
+        negative = polarity == "neg"
+        indexed = negative and frame.indexed
+        if negative:
+            roles |= {"NPI_FREE"} if indexed else {"NPI_FREE", "NPI_INDEX"}
+        adjunct = adjunct_set(roles)
 
         def state(subject: int, obj: int, locked: int) -> str:
             return f"{category}_{subject}_{obj}_{locked}"
@@ -153,121 +157,119 @@ def argument_lists(add: Add):
                 add(here, here, "TOPIC_LEXICAL" if locked else "TOPIC")
             if subject < subjects and not locked:
                 add(state(subject + 1, obj, 0), here, frame.subject)
-                if needs_subject:
-                    add(state(subject + 1, obj, 0), here, "TOPIC_EVENT")
             if frame.object and not obj:
                 add(state(subject, 1, locked), here, frame.object)
-            if polarity == "neg":
-                add(here, here, "NPI_FREE")
-                add(state(subject, obj, int(indexed)), here, "NPI_INDEX")
+            if indexed:
+                add(state(subject, obj, 1), here, "NPI_INDEX")
         return category
 
     return arguments
 
 
 FINITE_FORMS = ("plain", "polite", "cond", "nonpast", "past")
-VERB_FORMS = (*FINITE_FORMS, "te", "directive")
+VERBAL_FORMS = (*FINITE_FORMS, "te", "directive")
 DESCRIPTOR_FORMS = (*FINITE_FORMS, "te", "adnom")
+POLARITIES = ("pos", "neg")
+VERBAL_CLAUSE = {"te": "te_verbal", "past": "verbal_past", "nonpast": "verbal_nonpast"}
+COPULAR_CLAUSE = {"te": "te_nonverbal"}
 
 
-def verb_rules(add: Add, frame: str, form: str, polarity: str) -> str:
-    verb = f"VERB_{frame}_{form}_{polarity}"
-    ending = f"{form}_{polarity}"
-    add(verb, f"@V{frame}_{ending}")
-
-    def attach(sources: tuple[str, ...], link: str, *tails: str) -> None:
-        for source, tail in product(sources, tails):
-            add(verb, f"VERB_{source}_{link}", *tail.split())
-
-    attach(
-        (frame,),
-        "te_pos",
-        f"@AUX_{ending}",
-        f"は @AUX_{ending}",
-        f"も @AUX_{ending}",
-        f"@AUX_PASS_{ending}",
-    )
-    attach((frame,), "stem_pos", f"@COMPOUND_{ending}")
+def verbal_suffixes(add: Add, frame: str) -> list[tuple[str, str]]:
+    te, stem = f"VERB_{frame}_te_pos", f"VERB_{frame}_stem_pos"
+    focused = f"TE_AUX_INPUT_{frame}"
+    add(focused, te, "AUX_FOCUS")
+    suffixes = [(focused, "AUX"), (te, "AUX_PASS"), (stem, "COMPOUND")]
     if frame in MONOVALENT_COMPOUNDS:
-        attach((frame,), "stem_pos", f"@COMPOUND_I_{ending}")
+        suffixes.append((stem, "COMPOUND_I"))
     if frame in VERBS:
-        attach((frame,), "stem_pos", f"@EASE_{ending}")
-    beneficiaries = BENEFACTIVE.get(frame, ())
-    attach(beneficiaries, "te_pos", f"@WISH_{ending}", f"@RECEIVE_{ending}")
-    if frame == "T":
-        attach((*VERBS, "B", "BI"), "te_pos", f"@AUX_CAUS_{ending}")
-    if frame == "RES":
-        attach(("T", "X", "K"), "te_pos", f"@RESULT_{ending}")
-    if polarity == "neg":
-        attach(beneficiaries, "naide_neg", f"@WISH_{form}_pos")
-        attach((frame,), "naide_neg", f"@AUX_{form}_pos")
-        if form in ("plain", "polite"):
-            for link in ("te_pos", "te_neg"):
-                attach((frame,), link, f"は @OBLIGATION_{form}")
-    if form == "polite":
-        attach((frame,), "te_pos" if polarity == "pos" else "naide_neg", "@REQUEST")
-    return verb
+        suffixes.append((stem, "EASE"))
+    for group, bases, endings in (
+        ("BENEFACTIVE_TE", BENEFACTIVE.get(frame, ()), ("WISH", "RECEIVE")),
+        ("DERIVED_TE", DERIVED.get(frame, ()), ("AUX_CAUS",) if frame == "T" else ("ARU",)),
+    ):
+        if bases:
+            source = f"{group}_{frame}"
+            for verb in bases:
+                add(source, f"VERB_{verb}_te_pos")
+            suffixes.extend((source, ending) for ending in endings)
+    return suffixes
+
+
+def verbal_predicates(
+    add: Add, name: str, args: str, polarity: str, suffixes: list[tuple[str, str]]
+) -> None:
+    positive = polarity == "pos"
+    event = name == "E_EVENT"
+    if not event:
+        appearance = f"APPEARANCE_{name}"
+        if positive:
+            add("ROOT", args, appearance)
+            for link in ("stem_pos", "te_pos"):
+                add(appearance, f"VERB_{name}_{link}", "そう")
+        for form in DESCRIPTOR_FORMS:
+            clause = COPULAR_CLAUSE.get(form, form)
+            copula = "NA" if form == "adnom" else "COP"
+            add(f"CLAUSE_{clause}", args, appearance, f"@{copula}_{form}_{polarity}")
+    for form in (*VERBAL_FORMS, "stem" if positive else "naide"):
+        ending = f"{form}_{polarity}"
+        clause = form if form == "te" and event else VERBAL_CLAUSE.get(form, form)
+        if event:
+            if form != "naide":
+                add(f"CLAUSE_{clause}", args, f"@ARU_{ending}")
+            continue
+        verb = f"VERB_{name}_{ending}"
+        add(verb, f"@V{name}_{ending}")
+        for source, suffix in suffixes:
+            add(verb, source, f"@{suffix}_{ending}")
+        if not positive:
+            naide = f"VERB_{name}_naide_neg"
+            add(verb, naide, f"@AUX_{form}_pos")
+            for source in BENEFACTIVE.get(name, ()):
+                add(verb, f"VERB_{source}_naide_neg", f"@WISH_{form}_pos")
+            if form in ("plain", "polite"):
+                for link_polarity in POLARITIES:
+                    add(verb, f"VERB_{name}_te_{link_polarity}", "は", f"@OBLIGATION_{form}")
+        if form == "polite":
+            link = "te_pos" if positive else "naide_neg"
+            add(verb, f"VERB_{name}_{link}", "@REQUEST")
+        if form != "naide":
+            add(f"CLAUSE_{clause}", args, verb)
+
+
+def descriptors(add: Add, name: str, args: str, polarity: str) -> None:
+    adjective, na = ("A", "@NA") if name == "A" else ("A_STAT", "@NA_STAT")
+    if polarity == "pos":
+        add("CLAUSE_bare", args, na)
+        if name == "A":
+            add("CLAUSE_bare", args, "NP")
+    for form in DESCRIPTOR_FORMS:
+        ending = f"{form}_{polarity}"
+        copula = "NA" if form == "adnom" else "COP"
+        descriptor = f"DESCRIPTOR_{name}_{ending}"
+        adjective_form = "plain" if form == "adnom" else form
+        add(descriptor, f"@{adjective}_{adjective_form}_{polarity}")
+        add(descriptor, na, f"@{copula}_{ending}")
+        clause = f"CLAUSE_{COPULAR_CLAUSE.get(form, form)}"
+        add(clause, args, descriptor)
+        if name == "A":
+            add(clause, args, "NP", f"@COP_{ending}")
+        if polarity == "pos":
+            add(f"CLAUSE_{form}", args, "@SCALE_ADV", descriptor)
 
 
 def predicates(add: Add) -> None:
     arguments = argument_lists(add)
-    for (name, frame), polarity in product(FRAMES.items(), ("pos", "neg")):
-        args = arguments(frame, polarity)
-        nominal = name in {"A", "J"}
-        event = name == "E_EVENT"
-        verbal = not (nominal or event)
-        if verbal:
-            appearance = f"APPEARANCE_{name}"
-            if polarity == "pos":
-                for link in ("stem_pos", "te_pos"):
-                    add(appearance, f"VERB_{name}_{link}", "そう")
-                add("ROOT", args, appearance)
-            projections = (
-                *((form, f"COP_{form}") for form in FINITE_FORMS),
-                ("te_nonverbal", "COP_te"),
-                ("adnom", "NA_adnom"),
-            )
-            for output, copula in projections:
-                add(f"CLAUSE_{output}", args, appearance, f"@{copula}_{polarity}")
-        if nominal:
-            adjective, na = ("A", "@NA") if name == "A" else ("A_STAT", "@NA_STAT")
-            if polarity == "pos":
-                add("CLAUSE_bare", args, na)
-                if name == "A":
-                    add("CLAUSE_bare", args, "NP")
-            for form in DESCRIPTOR_FORMS:
-                pred = f"PRED_{name}_{form}_{polarity}"
-                output = "te_nonverbal" if form == "te" else form
-                add(f"CLAUSE_{output}", args, pred)
-                ending = f"{form}_{polarity}"
-                if name == "A":
-                    add(pred, "NP", f"@COP_{ending}")
-                copula = "NA" if form == "adnom" else "COP"
-                for rhs in ((f"@{adjective}_{ending}",), (na, f"@{copula}_{ending}")):
-                    add(pred, *rhs)
-                    if polarity == "pos":
-                        add(f"CLAUSE_{form}", args, "@SCALE_ADV", *rhs)
-            continue
-
-        for form in (*VERB_FORMS, "stem" if polarity == "pos" else "naide"):
-            form_key = f"{form}_{polarity}"
-            output = {
-                "te": "te" if event else "te_verbal",
-                "past": "verbal_past",
-                "nonpast": "verbal_nonpast",
-            }.get(form, form)
-            if event:
-                pred = f"@EXIST_EVENT_{form_key}"
-            else:
-                pred = verb_rules(add, name, form, polarity)
-                if name == "E":
-                    alternative = f"PRED_E_{form_key}"
-                    add(alternative, pred)
-                    add(alternative, f"@EXIST_{form_key}")
-                    pred = alternative
-                if form == "stem":
-                    add("CLAUSE_controlled_stem", arguments(frame, polarity, controlled=True), pred)
-            add(f"CLAUSE_{output}", args, pred)
+    for name, frame in FRAMES.items():
+        if name in {"A", "J"}:
+            for polarity in POLARITIES:
+                descriptors(add, name, arguments(frame, polarity), polarity)
+        else:
+            suffixes = [] if name == "E_EVENT" else verbal_suffixes(add, name)
+            for polarity in POLARITIES:
+                verbal_predicates(add, name, arguments(frame, polarity), polarity, suffixes)
+            if name != "E_EVENT":
+                controlled = arguments(frame, "pos", controlled=True)
+                add("CLAUSE_controlled_stem", controlled, f"VERB_{name}_stem_pos")
 
 
 def compile_syntax() -> dict[str, list[Rule]]:

@@ -27,13 +27,20 @@ distinct sentences, whose SHA-256 digest is included.
 Source size includes the rule compiler. The whole-model count also includes
 the local lexicon and morphology.
 
-| Source size | exp4 | exp5 |
-| --- | ---: | ---: |
-| Syntax and recognition, UTF-8 bytes | 24,815 | 16,905 |
-| Whole model, UTF-8 bytes | 60,730 | 49,431 |
+| Size | exp4 | Initial exp5 | Factored exp5 |
+| --- | ---: | ---: | ---: |
+| Syntax and recognition source, UTF-8 bytes | 24,815 | 16,905 | 17,169 |
+| Whole model source, UTF-8 bytes | 60,730 | 49,431 | 35,022 |
+| Compiled productions | 6,632 | 5,106 | 4,001 |
+| Distinct lexical surfaces | 39,262 | 39,262 | 39,262 |
 
-The compiled grammar has 5,106 productions,
-down from 6,632. The active lexical inventories agree in all 446 categories.
-Inlining the grouped alternatives and comparing the resulting CFGs by
-partition refinement leaves the same root class after removing eight
-undefined exp4 predicate symbols that its recognizer treated as literal text.
+Verb lemmas have one inventory entry each. Ordinary noun membership is
+derived from the noun groups and the remaining untyped nouns. Auxiliary
+constructions share input categories across inflections. Resultative and
+event-existential predicates share the morphology of `ある`.
+
+The initial exp5 and exp4 root languages agree after removing eight
+undefined exp4 predicate symbols that its recognizer treated as literal
+text. Inlining the new groups, aligning the shared lexical categories,
+and refining the nonterminal partitions gives the same root class for
+both exp5 versions.

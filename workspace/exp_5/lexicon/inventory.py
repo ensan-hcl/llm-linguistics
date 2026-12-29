@@ -1,562 +1,118 @@
 from collections import defaultdict
-from dataclasses import dataclass, replace
 
-from . import morphology as base
+from .morphology import Inflection, adjective_forms, inflect, verb_forms
 
-
-@dataclass(frozen=True)
-class Verb:
-    lemma: str
-    kind: str
-    frame: str
-
-
-NOUNS = tuple(
-    dict.fromkeys(
-        [
-            *base.NOUNS,
-            *[
-                "新幹線",
-                "前",
-                "切符",
-                "会議",
-                "あと",
-                "後",
-                "同僚",
-                "昼食",
-                "説明",
-                "台所",
-                "野菜",
-                "新聞",
-                "夕食",
-                "朝食",
-                "朝ご飯",
-                "夜ご飯",
-                "服",
-                "車",
-                "バス",
-                "自転車",
-                "鳥",
-                "木",
-                "木の葉",
-                "森",
-                "川",
-                "橋",
-                "海岸",
-                "道路",
-                "交差点",
-                "建物",
-                "駅員",
-                "店員",
-                "資料",
-                "机",
-                "電話番号",
-                "携帯",
-                "財布",
-                "鞄",
-                "かばん",
-                "パソコン",
-                "地図",
-                "カメラ",
-                "手袋",
-                "眼鏡",
-                "鞄",
-                "名前",
-                "子供",
-                "男",
-                "女",
-                "男性",
-                "女性",
-                "家族",
-                "両親",
-                "祖父",
-                "祖母",
-                "赤ちゃん",
-                "生徒",
-                "大学",
-                "病院",
-                "図書館",
-                "机",
-                "椅子",
-                "学生",
-                "会社",
-                "会話",
-                "質問",
-                "答え",
-                "意味",
-                "文",
-                "言葉",
-                "言語",
-                "空気",
-                "光",
-                "音",
-                "天気",
-                "気温",
-                "風",
-                "雲",
-                "夕方",
-                "午前",
-                "今夜",
-                "今朝",
-                "今年",
-                "来月",
-                "来週",
-                "週末",
-                "一日",
-                "一時間",
-                "分",
-                "秒",
-                "日本",
-                "東京",
-                "京都",
-                "大阪",
-                "国",
-                "世界",
-                "旅行",
-                "予定",
-                "約束",
-                "目的",
-                "理由",
-                "結果",
-                "方法",
-                "紙",
-                "文字",
-                "音楽",
-                "歌",
-                "絵",
-                "映像",
-                "食べ物",
-                "果物",
-                "林檎",
-                "りんご",
-                "米",
-                "ご飯",
-                "パン",
-                "肉",
-                "鳥",
-                "砂糖",
-                "塩",
-                "コーヒー",
-                "紅茶",
-                "お金",
-                "友人",
-                "記憶",
-                "昔",
-                "途中",
-                "場所",
-                "方",
-                "人々",
-                "方言",
-                "机",
-                "近所",
-                "部屋",
-                "窓口",
-                "荷物",
-                "会員",
-                "誰か",
-                "何か",
-                "どこか",
-                "そこ",
-                "あそこ",
-            ],
-        ]
-    )
-)
-TEMPORAL_NOUNS = {"N_BEFORE": {"前"}, "N_AFTER": {"後", "あと"}}
-TIME_NOUNS = {
-    "今日",
-    "昨日",
-    "明日",
-    "今",
-    "今朝",
-    "今夜",
-    "朝",
-    "昼",
-    "夜",
-    "午前",
-    "午後",
-    "夕方",
-    "来年",
-    "今年",
-    "来月",
-    "来週",
-    "週末",
-    "春",
-    "何時",
-    "時間",
-    "一日",
-    "一時間",
-    "分",
-    "秒",
-    "昔",
-}
-EVENT_NOUNS = {
-    "会議",
-    "仕事",
-    "旅行",
-    "説明",
-    "会話",
-    "質問",
-    "話",
-    "約束",
-    "休み",
-    "昼食",
-    "夕食",
-    "朝食",
-    "朝ご飯",
-    "夜ご飯",
-}
-VEHICLE_NOUNS = {"電車", "新幹線", "車", "バス", "自転車"}
-PLACE_NOUNS = VEHICLE_NOUNS | {
-    "駅",
-    "庭",
-    "道",
-    "山",
-    "坂",
-    "海",
-    "空",
-    "外",
-    "上",
-    "下",
-    "近く",
-    "店",
-    "家",
-    "学校",
-    "公園",
-    "海外",
-    "教室",
-    "町",
-    "台所",
-    "森",
-    "川",
-    "橋",
-    "海岸",
-    "道路",
-    "交差点",
-    "建物",
-    "大学",
-    "病院",
-    "図書館",
-    "会社",
-    "日本",
-    "東京",
-    "京都",
-    "大阪",
-    "国",
-    "世界",
-    "場所",
-    "途中",
-    "近所",
-    "部屋",
-    "窓口",
-    "ここ",
-    "そこ",
-    "あそこ",
-    "どこか",
-}
-HUMAN_NOUNS = {
-    "子ども",
-    "子供",
-    "妹",
-    "兄",
-    "弟",
-    "母",
-    "父",
-    "医者",
-    "友達",
-    "友人",
-    "客",
-    "先生",
-    "彼女",
-    "彼",
-    "作家",
-    "私",
-    "田中さん",
-    "人",
-    "人々",
-    "同僚",
-    "駅員",
-    "店員",
-    "男",
-    "女",
-    "男性",
-    "女性",
-    "家族",
-    "両親",
-    "祖父",
-    "祖母",
-    "赤ちゃん",
-    "生徒",
-    "学生",
-    "会員",
-    "誰か",
-    "方",
-}
-RECIPIENT_NOUNS = HUMAN_NOUNS | {
-    "犬",
-    "猫",
-    "鳥",
-    "魚",
-    "会社",
-    "店",
-    "学校",
-    "大学",
-    "病院",
-    "図書館",
-}
-ORDINARY_NOUNS = set(NOUNS) - set().union(*TEMPORAL_NOUNS.values())
-NOUN_CLASSES = {
-    "N_PLACE": PLACE_NOUNS,
-    "N_PATH": PLACE_NOUNS | {"窓"},
-    "N_SURFACE": ORDINARY_NOUNS & {"窓", "紙", "机", "壁", "黒板", "地図", "ノート"},
-    "N_INSTRUMENT": ORDINARY_NOUNS & {"ペン", "鉛筆", "筆", "カメラ", "道具", "テープ", "はさみ"},
-    "N_BOOK": ORDINARY_NOUNS & {"本", "雑誌", "ノート", "辞書", "教科書"},
-    "N_MOBILE": (ORDINARY_NOUNS - PLACE_NOUNS) | VEHICLE_NOUNS,
-    "N_TIME": TIME_NOUNS,
-    "N_EVENT": EVENT_NOUNS,
-    "N_VEHICLE": VEHICLE_NOUNS,
-    "N_HUMAN": HUMAN_NOUNS,
-    "N_RECIPIENT": RECIPIENT_NOUNS,
-    "N_OTHER": ORDINARY_NOUNS - PLACE_NOUNS,
-    **TEMPORAL_NOUNS,
-}
-I_ADJECTIVES = tuple(
-    dict.fromkeys(
-        [
-            *base.I_ADJECTIVES,
-            *[
-                "高い",
-                "低い",
-                "長い",
-                "短い",
-                "広い",
-                "深い",
-                "浅い",
-                "白い",
-                "黒い",
-                "黄色い",
-                "強い",
-                "弱い",
-                "重い",
-                "軽い",
-                "明るい",
-                "涼しい",
-                "楽しい",
-                "悲しい",
-                "嬉しい",
-                "面白い",
-                "速い",
-                "遅い",
-                "多い",
-                "少ない",
-                "良い",
-                "悪い",
-                "いい",
-                "怖い",
-                "甘い",
-                "辛い",
-                "痛い",
-                "ほしい",
-                "若い",
-                "丸い",
-                "温かい",
-                "冷たい",
-                "正しい",
-                "珍しい",
-                "細い",
-                "太い",
-            ],
-        ]
-    )
-)
-STATIVE_I_ADJECTIVES = ("ほしい",)
-NA_ADJECTIVES = tuple(
-    dict.fromkeys(
-        [
-            *base.NA_ADJECTIVES,
-            *[
-                "便利",
-                "不便",
-                "簡単",
-                "複雑",
-                "親切",
-                "丁寧",
-                "大変",
-                "大切",
-                "安全",
-                "危険",
-                "不思議",
-                "自由",
-                "必要",
-                "特別",
-                "十分",
-                "上手",
-                "下手",
-                "嫌い",
-                "素敵",
-                "幸せ",
-                "健康",
-                "暇",
-            ],
-        ]
-    )
-)
-STATIVE_NA_ADJECTIVES = tuple(
-    lemma for lemma in NA_ADJECTIVES if lemma in {"好き", "嫌い", "得意", "苦手", "上手", "下手"}
-)
-DETERMINERS = tuple(dict.fromkeys([*base.DET, "どの", "こんな", "そんな", "あんな", "各"]))
-ADVERBS = tuple(
-    dict.fromkeys(
-        [
-            *(word for word in base.ADVERBS if word != "なかなか"),
-            *[
-                "とても",
-                "すぐ",
-                "ゆっくり",
-                "しばらく",
-                "たぶん",
-                "もっと",
-                "ずっと",
-                "いつも",
-                "よく",
-                "たまに",
-                "時々",
-                "すでに",
-                "ぜひ",
-                "きっと",
-                "少し",
-                "たくさん",
-                "かなり",
-                "あまり",
-                "ほぼ",
-                "まず",
-                "次に",
-                "それから",
-                "ここ",
-                "そこ",
-                "あそこ",
-                "まっすぐ",
-                "本当に",
-                "どう",
-                "いつ",
-                "なぜ",
-                "もちろん",
-                "ちょうど",
-                "もうすぐ",
-                "昨夜",
-                "今朝",
-                "一度",
-                "一言",
-            ],
-        ]
-    )
-)
-NEGATIVE_ADVERBS = tuple(
-    dict.fromkeys([*base.NEGATIVE_ADVERBS, "めったに", "ろくに", "少しも", "なかなか"])
-)
-INDEXED_NPIS = ("何も", "誰も", "誰にも", "どこにも")
-FREE_NPIS = tuple(word for word in NEGATIVE_ADVERBS if word not in INDEXED_NPIS)
-SCALAR_ADVERBS = ("なかなか",)
-WH = ("誰", "どこ", "何", "いつ")
-NUMBERS = (*base.NUMBERS, "百", "千", "万", "何")
-COUNTERS = (
-    *base.COUNTERS,
-    "匹",
-    "羽",
-    "回",
-    "日",
-    "分",
-    "秒",
-    "年",
-    "月",
-    "歳",
-    "人前",
-)
-HUMAN_COUNTERS = {"人"}
-BOOK_COUNTERS = {"冊"}
-PATH_VERBS = {
-    "歩く",
-    "行く",
-    "走る",
-    "出る",
-    "泳ぐ",
-    "帰る",
-    "出発する",
-    "渡る",
-    "登る",
-    "飛ぶ",
-    "降りる",
-}
-RECIPIENT_TRANSFER_VERBS = {"渡す", "貸す", "返す", "見せる"}
-SPECIAL_FRAMES = {
-    "P": PATH_VERBS,
-    "G": {"着く", "到着する"},
-    "M": {"来る", "入る", "乗る", "来日する", "戻る", "返る"},
-    "W": {"通る", "散歩する"},
-    "E": {"ある", "いる"},
-    "R": {"結婚する"},
-    "C": {"分かる"},
-    "L": {"見える", "聞こえる"},
-    "Q": {
-        "言う",
-        "思う",
-        "聞く",
-        "話す",
-        "書く",
-        "考える",
-        "決める",
-        "答える",
-        "確かめる",
-        "確認する",
-        "知る",
-        "見る",
-        "質問する",
-    },
-    "QH": {"教える", "伝える", "説明する"},
-    "X": RECIPIENT_TRANSFER_VERBS | {"送る", "届ける", "運ぶ"},
-    "K": {"勉強する", "学ぶ", "研究する"},
-}
-FRAME_DESCRIPTIONS = {
-    "I": "intransitive",
-    "T": "transitive",
-    "P": "path motion",
-    "G": "arrival",
-    "M": "directional motion",
-    "W": "traversal and nondirectional motion",
-    "E": "existential",
-    "R": "reciprocal",
-    "C": "cognitive stative",
-    "L": "perception and resemblance",
-    "Q": "transitive quotation-taking",
-    "QH": "recipient transfer with quotation-taking",
-    "X": "physical transfer",
-    "K": "content-transitive activity",
-    "S": "derived stative",
+NOUN_GROUPS = {
+    "PLACE": (
+        "あそこ ここ そこ どこか バス 上 下 世界 交差点 京都 会社 公園 台所 図書館 国 坂 場所 "
+        "外 大学 大阪 学校 家 山 川 店 庭 建物 教室 新幹線 日本 東京 森 橋 海 海外 海岸 町 病院 "
+        "空 窓口 自転車 車 近く 近所 途中 道 道路 部屋 電車 駅"
+    ),
+    "VEHICLE": "バス 新幹線 自転車 車 電車",
+    "SURFACE": "地図 壁 机 窓 紙",
+    "INSTRUMENT": "カメラ 鉛筆",
+    "BOOK": "本",
+    "TIME": (
+        "一日 一時間 今 今夜 今年 今日 今朝 何時 分 午前 午後 夕方 夜 明日 昔 春 昨日 昼 時間 "
+        "朝 来年 来月 来週 秒 週末"
+    ),
+    "EVENT": "仕事 休み 会話 会議 夕食 夜ご飯 旅行 昼食 朝ご飯 朝食 約束 話 説明 質問",
+    "HUMAN": (
+        "両親 人 人々 会員 作家 兄 先生 医者 友人 友達 同僚 女 女性 妹 子 子ども 子供 学生 客 "
+        "家族 店員 弟 彼 彼女 方 母 父 生徒 田中さん 男 男性 祖母 祖父 私 誰か 赤ちゃん 駅員"
+    ),
+    "ANIMAL": "犬 猫 魚 鳥",
+    "OTHER": (
+        "お茶 お金 かばん こと ご飯 ため もの りんご コーヒー パソコン パン メモ 予定 何か 傘 "
+        "光 写真 切符 別 名前 問題 塩 天気 宿題 布団 意味 手紙 手袋 携帯 文 文字 料理 新聞 方法 "
+        "方言 日本語 映像 映画 時計 服 木 木の葉 林檎 果物 桜 椅子 歌 気温 水 漢字 牛乳 理由 "
+        "目的 眼鏡 砂糖 空気 答え 箱 米 紅茶 結果 絵 肉 花 荷物 言葉 言語 記憶 財布 買い物 資料 "
+        "野菜 鍵 雨 雪 雲 電話 電話番号 靴 鞄 音 音楽 風 食べ物"
+    ),
 }
 
-EXTRA_VERBS = {
+
+RECIPIENT_EXTRAS = "会社 図書館 大学 学校 店 病院"
+
+
+# Q marks quotation-taking roots that retain their frame under potential and causative.
+VERB_GROUPS = {
+    ("godan", "C"): "分かる",
+    ("godan", "E"): "ある",
+    ("godan", "G"): "着く",
     ("godan", "I"): (
-        "分かる 飛ぶ 通る 渡る 登る 笑う 泣く 鳴く 動く 死ぬ 立つ 座る 曲がる 集まる "
-        "続く 進む 勝つ 困る 残る 戻る 返る 変わる 治る 減る 太る 光る 暮らす "
-        "遊ぶ 違う 開く 起こる"
+        "なる 休む 会う 住む 光る 動く 勝つ 咲く 困る 変わる 太る 始まる 座る 急ぐ 暮らす "
+        "曲がる 止まる 死ぬ 残る 決まる 治る 泣く 減る 眠る 積もる 立つ 笑う 終わる 続く "
+        "見つかる 起こる 進む 遊ぶ 違う 閉まる 開く 降る 集まる 驚く 鳴く"
     ),
+    ("godan", "K"): "学ぶ",
+    ("godan", "M"): "乗る 入る 戻る 返る",
+    ("godan", "P"): "帰る 歩く 泳ぐ 渡る 登る 行く 走る 飛ぶ",
+    ("godan", "Q"): "思う 書く 知る 聞く 言う 話す",
     ("godan", "T"): (
-        "切る 置く 売る 打つ 引く 押す 払う 直す 返す 貸す 消す 結ぶ 運ぶ "
-        "拾う 叩く 洗う 磨く 歌う 習う 誘う 選ぶ 持つ 測る 触る 呼ぶ 望む 残す 出す 冷ます"
+        "作る 使う 冷ます 出す 切る 取る 叩く 呼ぶ 売る 引く 待つ 打つ 払う 押す 拾う 持つ 探す "
+        "撮る 望む 歌う 残す 洗う 消す 測る 焼く 直す 磨く 結ぶ 置く 習う 触る 誘う 読む 買う "
+        "選ぶ 飲む"
     ),
+    ("godan", "W"): "通る",
+    ("godan", "X"): "渡す 貸す 返す 送る 運ぶ",
+    ("ichidan", "E"): "いる",
     ("ichidan", "I"): (
-        "吠える 消える 落ちる 増える 痩せる 冷える 降りる 見える 聞こえる "
-        "疲れる 生まれる 過ぎる 覚める 泣ける 負ける"
+        "冷える 吠える 増える 壊れる 寝る 泣ける 消える 生まれる 疲れる 痩せる 落ちる 覚める "
+        "負ける 起きる 遅れる 過ぎる"
     ),
+    ("ichidan", "L"): "聞こえる 見える",
+    ("ichidan", "P"): "出る 降りる",
+    ("ichidan", "Q"): "伝える 教える 決める 確かめる 答える 考える 見る",
     ("ichidan", "T"): (
-        "閉める 閉じる 捨てる 助ける 覚える 見せる 受ける 伝える 比べる 調べる 始める "
-        "止める 考える 入れる 変える 届ける 集める 温める 忘れる"
+        "借りる 入れる 助ける 受ける 変える 始める 忘れる 捨てる 止める 比べる 温める 片付ける "
+        "終える 続ける 覚える 調べる 諦める 閉じる 閉める 開ける 集める 食べる"
     ),
-    ("suru", "I"): "散歩する 旅行する 到着する 出発する 結婚する 勉強する",
-    ("suru", "T"): (
-        "説明する 確認する 掃除する 質問する 調査する 料理する 研究する 準備する 修理する"
-    ),
+    ("ichidan", "X"): "届ける 見せる",
+    ("kuru", "M"): "来る",
+    ("suru", "G"): "到着する",
+    ("suru", "I"): "旅行する 留学する 電話する",
+    ("suru", "K"): "勉強する 研究する",
+    ("suru", "M"): "来日する",
+    ("suru", "P"): "出発する",
+    ("suru", "Q"): "確認する 説明する 質問する",
+    ("suru", "R"): "結婚する",
+    ("suru", "T"): "する 修理する 掃除する 料理する 準備する 調査する",
+    ("suru", "W"): "散歩する",
 }
+
+
+WORD_GROUPS = {
+    "ADJ": (
+        "いい おいしい 丸い 低い 冷たい 古い 多い 大きい 太い 嬉しい 安い 寒い 小さい 少ない "
+        "広い 弱い 強い 忙しい 怖い 悪い 悲しい 新しい 早い 明るい 暑い 暗い 楽しい 正しい 浅い "
+        "涼しい 深い 温かい 狭い 珍しい 甘い 痛い 白い 眠い 短い 細い 良い 若い 赤い 軽い 辛い "
+        "近い 速い 遅い 遠い 重い 長い 難しい 青い 面白い 高い 黄色い 黒い"
+    ),
+    "ADJ_STAT": "ほしい",
+    "NA_BASE": (
+        "きれい 丁寧 丈夫 不便 不思議 便利 健康 元気 十分 危険 大切 大変 安全 幸せ 必要 急 暇 "
+        "有名 特別 簡単 素敵 自由 複雑 親切 静か"
+    ),
+    "NA_STAT": "上手 下手 好き 嫌い",
+    "DET": "あの あんな この こんな その そんな どの 各 大きな 小さな",
+    "ADV": (
+        "あそこ あまり いつ いつも かなり きっと ここ しばらく すぐ すでに ずっと ぜひ そこ "
+        "それから たくさん たぶん たまに ちょうど とても どう なぜ ほぼ まず まだ まっすぐ もう "
+        "もうすぐ もちろん もっと ゆっくり 一度 一緒に 一言 今 今日 今朝 何時 午後 少し 明日 "
+        "昨夜 昨日 昼 時々 朝 本当に 来年 次に"
+    ),
+    "NPI_FREE": "ちっとも なかなか めったに ろくに 一度も 一言も 少しも 決して",
+    "NPI_INDEX": "どこにも 何も 誰にも 誰も",
+    "SCALE_ADV": "なかなか",
+    "WH": "いつ どこ 何 誰",
+    "COUNTER": "つ 人前 個 円 分 台 回 年 日 時間 月 本 杯 枚 歳 秒",
+    "COUNTER_MEASURE": "分 回 年 日 時間 月 秒",
+    "COUNTER_HUMAN": "人",
+    "COUNTER_BOOK": "冊",
+    "COUNTER_ANIMAL": "匹 羽",
+}
+
 AUXILIARIES = {
     "いる": "ichidan",
     "しまう": "godan",
@@ -576,110 +132,15 @@ COMPOUNDS = {
     "終わる": "godan",
     "直す": "godan",
     "過ぎる": "ichidan",
+    "損ねる": "ichidan",
 }
 STEM_ADJECTIVES = ("やすい", "にくい")
 RESULTATIVE = "ある"
 OBLIGATION_PREDICATES = {"いける": "ichidan", "なる": "godan"}
 
 
-def verbs() -> list[Verb]:
-    source = {lemma: key for key, lemmas in base.VERBS.items() for lemma in lemmas}
-    source.update({lemma: key for key, lemmas in EXTRA_VERBS.items() for lemma in lemmas.split()})
-    frames = {lemma: frame for frame, lemmas in SPECIAL_FRAMES.items() for lemma in lemmas}
-    return [
-        Verb(lemma, kind, frames.get(lemma, frame))
-        for lemma, (kind, frame) in sorted(source.items())
-    ]
-
-
-def inflect(lemma: str, kind: str) -> base.Inflection:
-    if lemma == "いく":
-        forms = base.inflect("行く", kind)
-        return replace(
-            forms,
-            plain="いく",
-            stem="いき",
-            negative="いかない",
-            conditional="いけば",
-            volitional="いこう",
-            te="いって",
-            past="いった",
-            passive="いかれる",
-            potential="いける",
-            causative="いかせる",
-        )
-    if lemma == "くる":
-        return base.Inflection(
-            "くる",
-            "き",
-            "こない",
-            "くれば",
-            "こよう",
-            "きて",
-            "きた",
-            "こられる",
-            "こられる",
-            "こさせる",
-        )
-    return base.inflect(lemma, kind)
-
-
-def verb_forms(forms: base.Inflection) -> dict[str, set[str]]:
-    result = base.verb_forms(forms)
-    result["adnom_pos"] = {forms.plain, forms.past}
-    result["adnom_neg"] = result["plain_neg"].copy()
-    result["indicative_pos"] = result["adnom_pos"].copy()
-    result["indicative_neg"] = result["adnom_neg"].copy()
-    result["volitional_pos"] = {forms.volitional}
-    result["nonpast_pos"] = {forms.plain}
-    result["nonpast_neg"] = {forms.negative}
-    result["past_pos"] = {forms.past}
-    result["past_neg"] = {forms.negative[:-1] + "かった"}
-    result["directive_neg"] = {forms.plain + "な"}
-    result["naide_neg"] = {forms.negative + "で"}
-    if forms.plain == "来る":
-        imperative = {"来い"}
-    elif forms.plain == "くる":
-        imperative = {"こい"}
-    elif forms.plain == "くれる":
-        imperative = {"くれ"}
-    elif forms.plain.endswith("する") and forms.stem == forms.plain[:-2] + "し":
-        imperative = {forms.stem + "ろ", forms.plain[:-2] + "せよ"}
-    elif forms.plain == forms.stem + "る":
-        imperative = {forms.stem + "ろ", forms.stem + "よ"}
-    else:
-        imperative = {forms.conditional[:-1]}
-    result["directive_pos"] = imperative
-    return result
-
-
-def adjective_forms(lemma: str) -> dict[str, set[str]]:
-    inflection_base = "よい" if lemma == "いい" else lemma
-    result = base.adjective_forms(inflection_base)
-    focused = inflection_base[:-1] + "くは"
-    result["plain_neg"].update((focused + "ない", focused + "なかった"))
-    result["polite_neg"].update(
-        focused + suffix
-        for suffix in ("ないです", "なかったです", "ありません", "ありませんでした")
-    )
-    result["te_neg"].add(focused + "なくて")
-    result["cond_neg"].update((focused + "なければ", focused + "なかったら"))
-    result["nonpast_pos"] = {inflection_base}
-    result["nonpast_neg"] = {inflection_base[:-1] + "くない", focused + "ない"}
-    result["past_pos"] = {inflection_base[:-1] + "かった"}
-    result["past_neg"] = {inflection_base[:-1] + "くなかった", focused + "なかった"}
-    if lemma == "いい":
-        result["plain_pos"].add("いい")
-        result["nonpast_pos"].add("いい")
-    result["adnom_pos"] = result["plain_pos"].copy()
-    result["adnom_neg"] = result["plain_neg"].copy()
-    result["indicative_pos"] = result["plain_pos"].copy()
-    result["indicative_neg"] = result["plain_neg"].copy()
-    return result
-
-
-def verb_projections(frame: str, forms: base.Inflection) -> list[tuple[str, dict[str, set[str]]]]:
-    transitive = {"T", "H", "Q", "QH", "X", "K"}
+def verb_projections(frame: str, forms: Inflection) -> list[tuple[str, dict[str, set[str]]]]:
+    transitive = {"T", "Q", "X", "K"}
     projections = [(frame, forms)]
     if forms.plain != RESULTATIVE:
         passive = inflect(forms.passive, "ichidan")
@@ -695,14 +156,14 @@ def verb_projections(frame: str, forms: base.Inflection) -> list[tuple[str, dict
             )
         )
         # Indirect passives can retain an object.
-        if frame in transitive or frame in {"P", "W", "D"}:
+        if frame in transitive or frame in {"P", "W"}:
             projections.append((frame, passive))
-        if frame in {"Q", "QH"}:
+        if frame == "Q":
             projections.extend(((frame, potential), (frame, causative)))
 
     entries = []
     for role, conjugation in dict.fromkeys(projections):
-        entries.append((f"V{role}", verb_forms(conjugation)))
+        entries.append(("VX" if role == "Q" else f"V{role}", verb_forms(conjugation)))
         stative = "S" if role in transitive else role
         entries.append((f"V{stative}", adjective_forms(conjugation.stem + "たい")))
     return entries
@@ -710,28 +171,30 @@ def verb_projections(frame: str, forms: base.Inflection) -> list[tuple[str, dict
 
 def lexical_entries() -> dict[str, set[str]]:
     lex: dict[str, set[str]] = defaultdict(set)
+    groups = {name: set(words.split()) for name, words in NOUN_GROUPS.items()}
+    nouns = set().union(*groups.values())
+    places, vehicles = groups["PLACE"], groups["VEHICLE"]
+    lex.update({f"N_{name}": words for name, words in groups.items() if name != "OTHER"})
+    lex.update(
+        {
+            "N": nouns,
+            "N_MOBILE": (nouns - places) | vehicles,
+            "N_LOC": places - vehicles,
+            "N_PATH": places | {"窓"},
+            "N_RECIPIENT": groups["HUMAN"] | groups["ANIMAL"] | set(RECIPIENT_EXTRAS.split()),
+            "N_BEFORE": {"前"},
+            "N_AFTER": {"あと", "後"},
+        }
+    )
+    lex.update({tag: set(words.split()) for tag, words in WORD_GROUPS.items()})
+    lex["NA"].update(lex.pop("NA_BASE"))
     for key, values in {
-        "N": ORDINARY_NOUNS,
-        **NOUN_CLASSES,
-        "DET": DETERMINERS,
-        "ADV": ADVERBS,
-        "NPI_FREE": FREE_NPIS,
-        "NPI_INDEX": INDEXED_NPIS,
-        "SCALE_ADV": SCALAR_ADVERBS,
-        "NA": tuple(lemma for lemma in NA_ADJECTIVES if lemma not in STATIVE_NA_ADJECTIVES),
-        "NA_STAT": STATIVE_NA_ADJECTIVES,
-        "WH": WH,
-        "NUM": NUMBERS,
-        "COUNTER": tuple(
-            counter for counter in COUNTERS if counter not in HUMAN_COUNTERS | BOOK_COUNTERS
-        ),
-        "COUNTER_HUMAN": HUMAN_COUNTERS,
-        "COUNTER_BOOK": BOOK_COUNTERS,
+        "NUM": ("何",),
+        "DIGIT": set("0123456789０１２３４５６７８９"),
+        "KANJI_DIGIT": set("一二三四五六七八九"),
         "COP_plain_pos": ("だ", "だった", "である"),
         "COP_nonpast_pos": ("だ", "である"),
         "COP_plain_neg": ("ではない", "ではなかった", "じゃない", "じゃなかった"),
-        "COP_indicative_pos": ("だ", "だった", "である"),
-        "COP_indicative_neg": ("ではない", "ではなかった", "じゃない", "じゃなかった"),
         "COP_nonpast_neg": ("ではない", "じゃない"),
         "COP_past_pos": ("だった",),
         "COP_past_neg": ("ではなかった", "じゃなかった"),
@@ -753,31 +216,26 @@ def lexical_entries() -> dict[str, set[str]]:
         for category, words in forms.items():
             lex[f"{prefix}_{category}"].update(words)
 
-    for entry in verbs():
-        forms = inflect(entry.lemma, entry.kind)
-        for prefix, entries in verb_projections(entry.frame, forms):
-            update(prefix, entries)
-        if entry.lemma == RESULTATIVE:
-            negative_forms = {
-                category: words
-                for category, words in verb_forms(forms).items()
-                if category.endswith("_neg")
-            }
-            negative_forms["polite_neg"].update(("ないです", "なかったです"))
-            update("EXIST", negative_forms)
-            existential = verb_forms(forms)
-            existential.update(negative_forms)
-            update("EXIST_EVENT", existential)
-            update("RESULT", existential)
+    for (kind, frame), words in VERB_GROUPS.items():
+        for lemma in words.split():
+            forms = inflect(lemma, kind)
+            for prefix, entries in verb_projections(frame, forms):
+                update(prefix, entries)
+            if lemma == RESULTATIVE:
+                existential = verb_forms(forms)
+                polite_negative = existential["polite_neg"]
+                polite_negative.update(("ないです", "なかったです"))
+                lex["VE_polite_neg"].update(polite_negative)
+                update("ARU", existential)
 
-    for lemma in I_ADJECTIVES:
-        update("A_STAT" if lemma in STATIVE_I_ADJECTIVES else "A", adjective_forms(lemma))
-        if lemma == "いい":
-            lex["ADV"].add("よく")
-        else:
-            lex["ADV"].add(lemma[:-1] + "く")
-            if lemma not in STATIVE_I_ADJECTIVES:
-                lex["NA"].add(lemma[:-1] + "そう")
+    for lemma in lex.pop("ADJ"):
+        update("A", adjective_forms(lemma))
+        if lemma != "いい":
+            lex["NA"].add(lemma[:-1] + "そう")
+        lex["ADV"].add("よく" if lemma == "いい" else lemma[:-1] + "く")
+    for lemma in lex.pop("ADJ_STAT"):
+        update("A_STAT", adjective_forms(lemma))
+        lex["ADV"].add(lemma[:-1] + "く")
     for lemma, kind in AUXILIARIES.items():
         forms = inflect(lemma, kind)
         prefix = "RECEIVE" if lemma == "もらう" else "AUX"
@@ -801,28 +259,6 @@ def lexical_entries() -> dict[str, set[str]]:
         update(prefix, verb_forms(inflect(lemma, kind)))
     for lemma in STEM_ADJECTIVES:
         update("EASE", adjective_forms(lemma))
-    lex["N_LOC"] = lex["N_PLACE"] - lex["N_VEHICLE"]
-    lex["DIGIT"] = set("0123456789０１２３４５６７８９")
-    lex["KANJI_DIGIT"] = set("一二三四五六七八九")
-    lex["NUM"].difference_update("一二三四五六七八九十百千万")
-    lex["COUNTER_MEASURE"] = {"時間", "分", "秒", "日", "月", "年", "回"}
-    lex["COUNTER_ANIMAL"] = {"匹", "羽"}
-    lex["COUNTER"].difference_update(lex["COUNTER_ANIMAL"])
-    lex["N_ANIMAL"] = {"犬", "猫", "鳥", "魚"} & lex["N"]
-    for category in tuple(lex):
-        prefix, _, form = category.partition("_")
-        if prefix in {"VQ", "VQH"}:
-            lex[f"VX_{form}"].update(lex.pop(category))
-    for noun, extra_classes in {
-        "買い物": (),
-        "鉛筆": ("N_INSTRUMENT",),
-        "壁": ("N_SURFACE",),
-        "子": ("N_HUMAN", "N_RECIPIENT"),
-    }.items():
-        for category in ("N", "N_MOBILE", *extra_classes):
-            lex[category].add(noun)
-    for form, words in verb_forms(inflect("損ねる", "ichidan")).items():
-        lex.setdefault(f"COMPOUND_{form}", set()).update(words)
     for form, words in verb_forms(inflect("いる", "ichidan")).items():
         lex.setdefault(f"AUX_{form}", set()).update(
             word[1:] for word in words if len(word) > 1 and word.startswith("い")
