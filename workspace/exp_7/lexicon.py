@@ -95,6 +95,7 @@ VERBS = {
         "finish write repair examine greet help follow collect notice invite watch hire borrow"
     ),
     "VC": "say think claim know believe report hear remember promise admit guess",
+    "VQ": "know hear remember",
 }
 IRREGULAR_FORMS = {
     # Past, past participle, and progressive.
@@ -149,6 +150,6 @@ def entries() -> dict[str, set[str]]:
         SUBJ_pl={"you", "we", "they"},
         OBJ={"me", "you", "him", "her", "it", "us", "them"},
         MODAL={"can", "could", "will", "would", "may", "might", "should", "must"},
-        WH={"who", "what", "which"},
+        WH_PRONOUN={"who", "what"},
     )
     return dict(lexicon)
