@@ -6,8 +6,8 @@ class FreeNPIOrder(Grammar):
 
 
 class BroadNPITopic(Grammar):
-    def __init__(self, *, object_frame_only: bool) -> None:
-        self.object_frame_only = object_frame_only
+    def __init__(self, scope: str) -> None:
+        self.scope = scope
         super().__init__()
 
     def _define_current(self) -> None:
@@ -16,11 +16,13 @@ class BroadNPITopic(Grammar):
             f"{name}_" for signature, name in self._argument_table.items() if signature[1]
         )
         for lhs, alternatives in self.rules.items():
-            if not self.object_frame_only or lhs.startswith(object_states):
+            if self.scope == "any" or lhs.startswith(object_states):
                 self.rules[lhs] = [
                     (*rhs[:-1], "TOPIC") if rhs[-1:] == ("TOPIC_LEXICAL",) else rhs
                     for rhs in alternatives
                 ]
-        if not self.object_frame_only:
+            elif self.scope == "object_only":
+                self.rules[lhs] = [rhs for rhs in alternatives if rhs[-1:] != ("TOPIC_LEXICAL",)]
+        if self.scope != "object":
             del self.rules["TOPIC_LEXICAL"]
             del self.rules["NP_LEXICAL"]
