@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70349,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "Not only the nurse but also the editor was ready.",
+      "condition": "not_only"
+    },
+    {
+      "id": "i002",
+      "sentence": "Not only the nurse but also the editor am ready.",
+      "condition": "not_only"
+    },
+    {
+      "id": "i003",
+      "sentence": "Not only the editor but also the doctors were ready.",
+      "condition": "not_only"
+    },
+    {
+      "id": "i004",
+      "sentence": "Not only the editor but also the doctors was ready.",
+      "condition": "not_only"
+    },
+    {
+      "id": "i005",
+      "sentence": "Not only Ben but also Clara has read the report.",
+      "condition": "not_only"
+    },
+    {
+      "id": "i006",
+      "sentence": "Not only Ben but also Clara have read the report.",
+      "condition": "not_only"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i002",
+        "i003",
+        "i006"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i002\": \"Not only the nurse but also the editor am ready.\", \"i003\": \"Not only the editor but also the doctors were ready.\", \"i006\": \"Not only Ben but also Clara have read the report.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i005",
+        "i001",
+        "i004"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i005\": \"Not only Ben but also Clara has read the report.\", \"i001\": \"Not only the nurse but also the editor was ready.\", \"i004\": \"Not only the editor but also the doctors was ready.\"}"
+    }
+  ]
+}
