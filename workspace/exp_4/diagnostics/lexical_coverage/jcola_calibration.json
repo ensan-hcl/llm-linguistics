@@ -1,0 +1,987 @@
+{
+  "run": "jcola_diagnostic",
+  "held_out_strata": {
+    "in_domain/covered": {
+      "exp3": {
+        "accepted": 0.9,
+        "rejected": 0.75,
+        "unknown": 0.8589743589743589
+      },
+      "exp4": {
+        "accepted": 0.9090909090909091,
+        "rejected": 0.6666666666666666,
+        "unknown": 0.8589743589743589
+      },
+      "nominal": {
+        "accepted": 0.9487179487179487,
+        "rejected": 0.7333333333333333,
+        "unknown": 0.8157894736842105
+      },
+      "morphology": {
+        "accepted": 0.9310344827586207,
+        "rejected": 0.625,
+        "unknown": 0.8333333333333334
+      },
+      "valency": {
+        "accepted": 0.9310344827586207,
+        "rejected": 0.625,
+        "unknown": 0.8333333333333334
+      }
+    },
+    "in_domain/wide": {
+      "exp3": {
+        "accepted": 0.9615384615384616,
+        "rejected": 0.8333333333333334,
+        "unknown": 0.85
+      },
+      "exp4": {
+        "accepted": 0.9629629629629629,
+        "rejected": 0.8181818181818182,
+        "unknown": 0.85
+      },
+      "nominal": {
+        "accepted": 0.9555555555555556,
+        "rejected": 0.7333333333333333,
+        "unknown": 0.8333333333333334
+      },
+      "morphology": {
+        "accepted": 0.9615384615384616,
+        "rejected": 0.6428571428571429,
+        "unknown": 0.8333333333333334
+      },
+      "valency": {
+        "accepted": 0.9615384615384616,
+        "rejected": 0.6428571428571429,
+        "unknown": 0.8333333333333334
+      }
+    },
+    "out_of_domain/covered": {
+      "exp3": {
+        "accepted": 0.9444444444444444,
+        "rejected": 0.8,
+        "unknown": 0.8589743589743589
+      },
+      "exp4": {
+        "accepted": 0.9444444444444444,
+        "rejected": 0.8,
+        "unknown": 0.8589743589743589
+      },
+      "nominal": {
+        "accepted": 0.9591836734693877,
+        "rejected": 0.7368421052631579,
+        "unknown": 0.8157894736842105
+      },
+      "morphology": {
+        "accepted": 0.9411764705882353,
+        "rejected": 0.65,
+        "unknown": 0.8333333333333334
+      },
+      "valency": {
+        "accepted": 0.9411764705882353,
+        "rejected": 0.65,
+        "unknown": 0.8333333333333334
+      }
+    },
+    "out_of_domain/wide": {
+      "exp3": {
+        "accepted": 0.9615384615384616,
+        "rejected": 0.8333333333333334,
+        "unknown": 0.85
+      },
+      "exp4": {
+        "accepted": 0.9629629629629629,
+        "rejected": 0.8181818181818182,
+        "unknown": 0.85
+      },
+      "nominal": {
+        "accepted": 0.9767441860465116,
+        "rejected": 0.7692307692307693,
+        "unknown": 0.7727272727272727
+      },
+      "morphology": {
+        "accepted": 0.9482758620689655,
+        "rejected": 0.6666666666666666,
+        "unknown": 0.75
+      },
+      "valency": {
+        "accepted": 0.9482758620689655,
+        "rejected": 0.6666666666666666,
+        "unknown": 0.75
+      }
+    }
+  },
+  "evaluation": {
+    "coverage": {
+      "requests": 10,
+      "expected_requests": 10,
+      "items": 110,
+      "expected_items": 110,
+      "judgments": 110,
+      "expected_judgments": 110
+    },
+    "items": {
+      "j0001": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0002": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0003": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0004": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0005": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0006": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0007": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0008": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0009": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0010": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0011": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0012": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0013": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0014": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0015": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0016": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0017": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0018": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0019": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0020": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0021": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0022": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0023": {
+        "n": 1,
+        "grammaticality": 0
+      },
+      "j0024": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0025": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0026": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0027": {
+        "n": 1,
+        "grammaticality": 0
+      },
+      "j0028": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0029": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0030": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0031": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0032": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0033": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0034": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0035": {
+        "n": 1,
+        "grammaticality": 0
+      },
+      "j0036": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0037": {
+        "n": 1,
+        "grammaticality": 0
+      },
+      "j0038": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0039": {
+        "n": 1,
+        "grammaticality": 0
+      },
+      "j0040": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0041": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0042": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0043": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0044": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0045": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0046": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0047": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0048": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0049": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0050": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0051": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0052": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0053": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0054": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0055": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0056": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0057": {
+        "n": 1,
+        "grammaticality": 0
+      },
+      "j0058": {
+        "n": 1,
+        "grammaticality": 0
+      },
+      "j0059": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0060": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0061": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0062": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0063": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0064": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0065": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0066": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0067": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0068": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0069": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0070": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0071": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0072": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0073": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0074": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0075": {
+        "n": 1,
+        "grammaticality": 0
+      },
+      "j0076": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0077": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0078": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0079": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0080": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0081": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0082": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0083": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0084": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0085": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0086": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0087": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0088": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0089": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0090": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0091": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0092": {
+        "n": 1,
+        "grammaticality": 0
+      },
+      "j0093": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0094": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0095": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0096": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0097": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0098": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0099": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0100": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0101": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0102": {
+        "n": 1,
+        "grammaticality": 0
+      },
+      "j0103": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0104": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0105": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0106": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0107": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0108": {
+        "n": 1,
+        "grammaticality": 0
+      },
+      "j0109": {
+        "n": 1,
+        "grammaticality": 1
+      },
+      "j0110": {
+        "n": 1,
+        "grammaticality": 1
+      }
+    },
+    "theories": {
+      "exp3": {
+        "residual_bits": null,
+        "zero_probability_judgments": 75,
+        "items": 110,
+        "judgments": 110,
+        "accuracy": 0.3181818181818182,
+        "brier": 0.6818181818181818,
+        "by_condition": {
+          "in_domain/covered": {
+            "residual_bits": null,
+            "zero_probability_judgments": 7,
+            "items": 24,
+            "judgments": 24,
+            "accuracy": 0.7083333333333334,
+            "brier": 0.2916666666666667
+          },
+          "in_domain/wide": {
+            "residual_bits": null,
+            "zero_probability_judgments": 33,
+            "items": 38,
+            "judgments": 38,
+            "accuracy": 0.13157894736842105,
+            "brier": 0.868421052631579
+          },
+          "out_of_domain/covered": {
+            "residual_bits": null,
+            "zero_probability_judgments": 2,
+            "items": 10,
+            "judgments": 10,
+            "accuracy": 0.8,
+            "brier": 0.2
+          },
+          "out_of_domain/wide": {
+            "residual_bits": null,
+            "zero_probability_judgments": 33,
+            "items": 38,
+            "judgments": 38,
+            "accuracy": 0.13157894736842105,
+            "brier": 0.868421052631579
+          }
+        }
+      },
+      "exp4": {
+        "residual_bits": null,
+        "zero_probability_judgments": 74,
+        "items": 110,
+        "judgments": 110,
+        "accuracy": 0.32727272727272727,
+        "brier": 0.6727272727272727,
+        "by_condition": {
+          "in_domain/covered": {
+            "residual_bits": null,
+            "zero_probability_judgments": 7,
+            "items": 24,
+            "judgments": 24,
+            "accuracy": 0.7083333333333334,
+            "brier": 0.2916666666666667
+          },
+          "in_domain/wide": {
+            "residual_bits": null,
+            "zero_probability_judgments": 33,
+            "items": 38,
+            "judgments": 38,
+            "accuracy": 0.13157894736842105,
+            "brier": 0.868421052631579
+          },
+          "out_of_domain/covered": {
+            "residual_bits": null,
+            "zero_probability_judgments": 1,
+            "items": 10,
+            "judgments": 10,
+            "accuracy": 0.9,
+            "brier": 0.1
+          },
+          "out_of_domain/wide": {
+            "residual_bits": null,
+            "zero_probability_judgments": 33,
+            "items": 38,
+            "judgments": 38,
+            "accuracy": 0.13157894736842105,
+            "brier": 0.868421052631579
+          }
+        }
+      },
+      "nominal": {
+        "residual_bits": null,
+        "zero_probability_judgments": 45,
+        "items": 110,
+        "judgments": 110,
+        "accuracy": 0.5909090909090909,
+        "brier": 0.4090909090909091,
+        "by_condition": {
+          "in_domain/covered": {
+            "residual_bits": null,
+            "zero_probability_judgments": 4,
+            "items": 24,
+            "judgments": 24,
+            "accuracy": 0.8333333333333334,
+            "brier": 0.16666666666666666
+          },
+          "in_domain/wide": {
+            "residual_bits": null,
+            "zero_probability_judgments": 20,
+            "items": 38,
+            "judgments": 38,
+            "accuracy": 0.47368421052631576,
+            "brier": 0.5263157894736842
+          },
+          "out_of_domain/covered": {
+            "residual_bits": null,
+            "zero_probability_judgments": 1,
+            "items": 10,
+            "judgments": 10,
+            "accuracy": 0.9,
+            "brier": 0.1
+          },
+          "out_of_domain/wide": {
+            "residual_bits": null,
+            "zero_probability_judgments": 20,
+            "items": 38,
+            "judgments": 38,
+            "accuracy": 0.47368421052631576,
+            "brier": 0.5263157894736842
+          }
+        }
+      },
+      "morphology": {
+        "residual_bits": null,
+        "zero_probability_judgments": 29,
+        "items": 110,
+        "judgments": 110,
+        "accuracy": 0.7363636363636363,
+        "brier": 0.2636363636363636,
+        "by_condition": {
+          "in_domain/covered": {
+            "residual_bits": null,
+            "zero_probability_judgments": 3,
+            "items": 24,
+            "judgments": 24,
+            "accuracy": 0.875,
+            "brier": 0.125
+          },
+          "in_domain/wide": {
+            "residual_bits": null,
+            "zero_probability_judgments": 11,
+            "items": 38,
+            "judgments": 38,
+            "accuracy": 0.7105263157894737,
+            "brier": 0.2894736842105263
+          },
+          "out_of_domain/covered": {
+            "residual_bits": -0.0,
+            "zero_probability_judgments": 0,
+            "items": 10,
+            "judgments": 10,
+            "accuracy": 1,
+            "brier": 0.0
+          },
+          "out_of_domain/wide": {
+            "residual_bits": null,
+            "zero_probability_judgments": 15,
+            "items": 38,
+            "judgments": 38,
+            "accuracy": 0.6052631578947368,
+            "brier": 0.39473684210526316
+          }
+        }
+      },
+      "valency": {
+        "residual_bits": null,
+        "zero_probability_judgments": 29,
+        "items": 110,
+        "judgments": 110,
+        "accuracy": 0.7363636363636363,
+        "brier": 0.2636363636363636,
+        "by_condition": {
+          "in_domain/covered": {
+            "residual_bits": null,
+            "zero_probability_judgments": 3,
+            "items": 24,
+            "judgments": 24,
+            "accuracy": 0.875,
+            "brier": 0.125
+          },
+          "in_domain/wide": {
+            "residual_bits": null,
+            "zero_probability_judgments": 11,
+            "items": 38,
+            "judgments": 38,
+            "accuracy": 0.7105263157894737,
+            "brier": 0.2894736842105263
+          },
+          "out_of_domain/covered": {
+            "residual_bits": -0.0,
+            "zero_probability_judgments": 0,
+            "items": 10,
+            "judgments": 10,
+            "accuracy": 1,
+            "brier": 0.0
+          },
+          "out_of_domain/wide": {
+            "residual_bits": null,
+            "zero_probability_judgments": 15,
+            "items": 38,
+            "judgments": 38,
+            "accuracy": 0.6052631578947368,
+            "brier": 0.39473684210526316
+          }
+        }
+      },
+      "exp3_calibrated": {
+        "residual_bits": 51.48522814308879,
+        "zero_probability_judgments": 0,
+        "items": 110,
+        "judgments": 110,
+        "accuracy": 0.9,
+        "brier": 0.090679012345679,
+        "by_condition": {
+          "in_domain/covered": {
+            "residual_bits": 7.337311990072706,
+            "zero_probability_judgments": 0,
+            "items": 24,
+            "judgments": 24,
+            "accuracy": 0.9583333333333334,
+            "brier": 0.04833333333333333
+          },
+          "in_domain/wide": {
+            "residual_bits": 21.422181340852788,
+            "zero_probability_judgments": 0,
+            "items": 38,
+            "judgments": 38,
+            "accuracy": 0.868421052631579,
+            "brier": 0.11460526315789474
+          },
+          "out_of_domain/covered": {
+            "residual_bits": 1.3035534713105084,
+            "zero_probability_judgments": 0,
+            "items": 10,
+            "judgments": 10,
+            "accuracy": 1,
+            "brier": 0.010469135802469134
+          },
+          "out_of_domain/wide": {
+            "residual_bits": 21.422181340852788,
+            "zero_probability_judgments": 0,
+            "items": 38,
+            "judgments": 38,
+            "accuracy": 0.868421052631579,
+            "brier": 0.11460526315789474
+          }
+        }
+      },
+      "exp4_calibrated": {
+        "residual_bits": 51.788206604088906,
+        "zero_probability_judgments": 0,
+        "items": 110,
+        "judgments": 110,
+        "accuracy": 0.9,
+        "brier": 0.09211119459053344,
+        "by_condition": {
+          "in_domain/covered": {
+            "residual_bits": 7.87975638576821,
+            "zero_probability_judgments": 0,
+            "items": 24,
+            "judgments": 24,
+            "accuracy": 0.9583333333333334,
+            "brier": 0.056435567799204174
+          },
+          "in_domain/wide": {
+            "residual_bits": 21.422181340852788,
+            "zero_probability_judgments": 0,
+            "items": 38,
+            "judgments": 38,
+            "accuracy": 0.868421052631579,
+            "brier": 0.11460526315789474
+          },
+          "out_of_domain/covered": {
+            "residual_bits": 1.0640875366151192,
+            "zero_probability_judgments": 0,
+            "items": 10,
+            "judgments": 10,
+            "accuracy": 1,
+            "brier": 0.006777777777777778
+          },
+          "out_of_domain/wide": {
+            "residual_bits": 21.422181340852788,
+            "zero_probability_judgments": 0,
+            "items": 38,
+            "judgments": 38,
+            "accuracy": 0.868421052631579,
+            "brier": 0.11460526315789474
+          }
+        }
+      },
+      "nominal_calibrated": {
+        "residual_bits": 46.72680156278205,
+        "zero_probability_judgments": 0,
+        "items": 110,
+        "judgments": 110,
+        "accuracy": 0.9,
+        "brier": 0.08504744559375665,
+        "by_condition": {
+          "in_domain/covered": {
+            "residual_bits": 5.139754714926077,
+            "zero_probability_judgments": 0,
+            "items": 24,
+            "judgments": 24,
+            "accuracy": 0.9583333333333334,
+            "brier": 0.03634122287968442
+          },
+          "in_domain/wide": {
+            "residual_bits": 19.09777544087723,
+            "zero_probability_judgments": 0,
+            "items": 38,
+            "judgments": 38,
+            "accuracy": 0.868421052631579,
+            "brier": 0.10710851202079273
+          },
+          "out_of_domain/covered": {
+            "residual_bits": 0.9816615233241197,
+            "zero_probability_judgments": 0,
+            "items": 10,
+            "judgments": 10,
+            "accuracy": 1,
+            "brier": 0.008424583016540897
+          },
+          "out_of_domain/wide": {
+            "residual_bits": 21.507609883654624,
+            "zero_probability_judgments": 0,
+            "items": 38,
+            "judgments": 38,
+            "accuracy": 0.868421052631579,
+            "brier": 0.11391211524329665
+          }
+        }
+      },
+      "morphology_calibrated": {
+        "residual_bits": 45.7092038143096,
+        "zero_probability_judgments": 0,
+        "items": 110,
+        "judgments": 110,
+        "accuracy": 0.9,
+        "brier": 0.08146235164762955,
+        "by_condition": {
+          "in_domain/covered": {
+            "residual_bits": 5.51112307389883,
+            "zero_probability_judgments": 0,
+            "items": 24,
+            "judgments": 24,
+            "accuracy": 0.9583333333333334,
+            "brier": 0.03781770214030916
+          },
+          "in_domain/wide": {
+            "residual_bits": 20.17959198376678,
+            "zero_probability_judgments": 0,
+            "items": 38,
+            "judgments": 38,
+            "accuracy": 0.868421052631579,
+            "brier": 0.10670219504805971
+          },
+          "out_of_domain/covered": {
+            "residual_bits": 0.8746284125033943,
+            "zero_probability_judgments": 0,
+            "items": 10,
+            "judgments": 10,
+            "accuracy": 1,
+            "brier": 0.003460207612456749
+          },
+          "out_of_domain/wide": {
+            "residual_bits": 19.1438603441406,
+            "zero_probability_judgments": 0,
+            "items": 38,
+            "judgments": 38,
+            "accuracy": 0.868421052631579,
+            "brier": 0.10431443005055246
+          }
+        }
+      },
+      "valency_calibrated": {
+        "residual_bits": 45.7092038143096,
+        "zero_probability_judgments": 0,
+        "items": 110,
+        "judgments": 110,
+        "accuracy": 0.9,
+        "brier": 0.08146235164762955,
+        "by_condition": {
+          "in_domain/covered": {
+            "residual_bits": 5.51112307389883,
+            "zero_probability_judgments": 0,
+            "items": 24,
+            "judgments": 24,
+            "accuracy": 0.9583333333333334,
+            "brier": 0.03781770214030916
+          },
+          "in_domain/wide": {
+            "residual_bits": 20.17959198376678,
+            "zero_probability_judgments": 0,
+            "items": 38,
+            "judgments": 38,
+            "accuracy": 0.868421052631579,
+            "brier": 0.10670219504805971
+          },
+          "out_of_domain/covered": {
+            "residual_bits": 0.8746284125033943,
+            "zero_probability_judgments": 0,
+            "items": 10,
+            "judgments": 10,
+            "accuracy": 1,
+            "brier": 0.003460207612456749
+          },
+          "out_of_domain/wide": {
+            "residual_bits": 19.1438603441406,
+            "zero_probability_judgments": 0,
+            "items": 38,
+            "judgments": 38,
+            "accuracy": 0.868421052631579,
+            "brier": 0.10431443005055246
+          }
+        }
+      }
+    }
+  }
+}
