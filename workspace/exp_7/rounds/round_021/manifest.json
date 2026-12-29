@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "agent",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70221,
+  "repeats": 1,
+  "batch_size": 4,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The librarian did not greet anyone.",
+      "condition": "polar_pronouns"
+    },
+    {
+      "id": "i002",
+      "sentence": "The librarian greeted anyone.",
+      "condition": "polar_pronouns"
+    },
+    {
+      "id": "i003",
+      "sentence": "Did the artist read anything?",
+      "condition": "polar_pronouns"
+    },
+    {
+      "id": "i004",
+      "sentence": "The artist read anything.",
+      "condition": "polar_pronouns"
+    },
+    {
+      "id": "i005",
+      "sentence": "Anyone can review the report.",
+      "condition": "polar_pronouns"
+    },
+    {
+      "id": "i006",
+      "sentence": "Anyone reviewed the report.",
+      "condition": "polar_pronouns"
+    },
+    {
+      "id": "i007",
+      "sentence": "Anybody who read the book can review the letter.",
+      "condition": "polar_pronouns"
+    },
+    {
+      "id": "i008",
+      "sentence": "Anybody who read the book can reviews the letter.",
+      "condition": "polar_pronouns"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i001",
+        "i008",
+        "i005",
+        "i004"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i001\": \"The librarian did not greet anyone.\", \"i008\": \"Anybody who read the book can reviews the letter.\", \"i005\": \"Anyone can review the report.\", \"i004\": \"The artist read anything.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i003",
+        "i006",
+        "i007",
+        "i002"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i003\": \"Did the artist read anything?\", \"i006\": \"Anyone reviewed the report.\", \"i007\": \"Anybody who read the book can review the letter.\", \"i002\": \"The librarian greeted anyone.\"}"
+    }
+  ]
+}
