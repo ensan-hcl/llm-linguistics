@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "agent",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70207,
+  "repeats": 1,
+  "batch_size": 4,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The nurse was ready to check the bottles.",
+      "condition": "adjective_infinitives"
+    },
+    {
+      "id": "i002",
+      "sentence": "The nurse was ready to checked the bottles.",
+      "condition": "adjective_infinitives"
+    },
+    {
+      "id": "i003",
+      "sentence": "The interns were happy to greet the editor.",
+      "condition": "adjective_infinitives"
+    },
+    {
+      "id": "i004",
+      "sentence": "The interns were happy to greets the editor.",
+      "condition": "adjective_infinitives"
+    },
+    {
+      "id": "i005",
+      "sentence": "The reviewer was not ready to read any manuscripts.",
+      "condition": "adjective_infinitives"
+    },
+    {
+      "id": "i006",
+      "sentence": "The reviewer was ready to read any manuscripts.",
+      "condition": "adjective_infinitives"
+    },
+    {
+      "id": "i007",
+      "sentence": "The teachers are ready to review the books.",
+      "condition": "adjective_infinitives"
+    },
+    {
+      "id": "i008",
+      "sentence": "The teachers is ready to review the books.",
+      "condition": "adjective_infinitives"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i001",
+        "i006",
+        "i004",
+        "i008"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i001\": \"The nurse was ready to check the bottles.\", \"i006\": \"The reviewer was ready to read any manuscripts.\", \"i004\": \"The interns were happy to greets the editor.\", \"i008\": \"The teachers is ready to review the books.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i002",
+        "i007",
+        "i003",
+        "i005"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i002\": \"The nurse was ready to checked the bottles.\", \"i007\": \"The teachers are ready to review the books.\", \"i003\": \"The interns were happy to greet the editor.\", \"i005\": \"The reviewer was not ready to read any manuscripts.\"}"
+    }
+  ]
+}
