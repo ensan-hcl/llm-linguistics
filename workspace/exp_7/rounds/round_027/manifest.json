@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70327,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The librarian wanted to read any manuscript.",
+      "condition": "volitional_choice"
+    },
+    {
+      "id": "i002",
+      "sentence": "The librarian managed to read any manuscript.",
+      "condition": "volitional_choice"
+    },
+    {
+      "id": "i003",
+      "sentence": "The nurses wanted to review any reports.",
+      "condition": "volitional_choice"
+    },
+    {
+      "id": "i004",
+      "sentence": "The nurses wanted to reviewed any reports.",
+      "condition": "volitional_choice"
+    },
+    {
+      "id": "i005",
+      "sentence": "The editor did not want to inspect any cabinets.",
+      "condition": "volitional_choice"
+    },
+    {
+      "id": "i006",
+      "sentence": "The editor did not wanted to inspect any cabinets.",
+      "condition": "volitional_choice"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i003",
+        "i002",
+        "i005"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i003\": \"The nurses wanted to review any reports.\", \"i002\": \"The librarian managed to read any manuscript.\", \"i005\": \"The editor did not want to inspect any cabinets.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i006",
+        "i004",
+        "i001"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i006\": \"The editor did not wanted to inspect any cabinets.\", \"i004\": \"The nurses wanted to reviewed any reports.\", \"i001\": \"The librarian wanted to read any manuscript.\"}"
+    }
+  ]
+}
