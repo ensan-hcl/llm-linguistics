@@ -39,7 +39,12 @@ DATIVE_ADJUNCTS = {
 
 
 class Grammar(Reference):
-    extra_nouns = {"買い物": (), "鉛筆": ("N_INSTRUMENT",), "壁": ("N_SURFACE",)}
+    extra_nouns = {
+        "買い物": (),
+        "鉛筆": ("N_INSTRUMENT",),
+        "壁": ("N_SURFACE",),
+        "子": ("N_HUMAN", "N_RECIPIENT"),
+    }
     extra_noun_classes = {"N_ANIMAL": {"犬", "猫", "鳥", "魚"}}
     extra_compounds = {"損ねる": "ichidan"}
     quote_frames = {"Q", "X"}
@@ -316,16 +321,28 @@ class Grammar(Reference):
             add("QUESTION", f"CLAUSE_{form}", "か")
             add("QUESTION", f"CLAUSE_{form}", "か", "どうか")
         add("ARG", "QUESTION")
-        add("QUOTE", "QUESTION", "と")
-        add("QUOTE", "CLAUSE_plain", "と")
-        add("QUOTE", "CLAUSE_te", "と")
+        for input_clause in (
+            "QUESTION",
+            "CLAUSE_plain",
+            "CLAUSE_te",
+            "CLAUSE_directive",
+            "CLAUSE_polite",
+        ):
+            add("QUOTE", input_clause, "と")
         add("ARG", "CLAUSE_nonpast", "と")
         add("CLAUSE_finite", "CLAUSE_nonpast")
         add("CLAUSE_finite", "CLAUSE_past")
+        add("HEARSAY", "CLAUSE_finite", "そう")
+        add("ROOT", "HEARSAY")
+        for output_clause, copula in (
+            ("plain", "だ"),
+            ("polite", "です"),
+            ("te", "で"),
+            ("te_nonverbal", "で"),
+        ):
+            add(f"CLAUSE_{output_clause}", "HEARSAY", copula)
         for conjunction in ("から", "けれど", "けど", "より", "よりも"):
             add("ARG", "CLAUSE_finite", conjunction)
-        add("QUOTE", "CLAUSE_directive", "と")
-        add("QUOTE", "CLAUSE_polite", "と")
         for conjunction in ("から", "けれど", "ので", "のに"):
             add("ARG", "CLAUSE_polite", conjunction)
         for conjunction in ("ように", "ので", "のに"):

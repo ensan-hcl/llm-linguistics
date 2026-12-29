@@ -122,3 +122,17 @@ def test_negative_polarity_can_precede_a_nonclausal_topic(sentence: str, accepte
 )
 def test_stem_appearance_and_compounds(sentence: str, accepted: bool) -> None:
     assert Grammar().accepts(sentence) == accepted
+
+
+@pytest.mark.parametrize(
+    ("sentence", "accepted"),
+    [
+        ("父は明日京都に行くそうだ。", True),
+        ("弟は学校に行かなかったそうです。", True),
+        ("彼は先生だそうです。", True),
+        ("この子は話しそうです。", True),
+        ("彼は先生そうです。", False),
+    ],
+)
+def test_hearsay_selects_a_finite_clause(sentence: str, accepted: bool) -> None:
+    assert Grammar().accepts(sentence) == accepted
