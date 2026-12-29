@@ -1,0 +1,126 @@
+{
+  "frozen_revision": "7254d10f988d1048967906fbd9f2fa2f30cfd75f",
+  "evaluation_revision": "e4d6eef8b4d0a1ac5aa25ec78d25959bebe25348",
+  "frozen_complexity": {
+    "syntax_source_bytes": 10405,
+    "active_rule_families": 27,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1344,
+    "lexical_categories": 69,
+    "lexical_surfaces": 463
+  },
+  "current_complexity": {
+    "syntax_source_bytes": 10405,
+    "active_rule_families": 28,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1347,
+    "lexical_categories": 69,
+    "lexical_surfaces": 463
+  },
+  "coverage": {
+    "requests": 2,
+    "expected_requests": 2,
+    "items": 6,
+    "expected_items": 6,
+    "judgments": 6,
+    "expected_judgments": 6
+  },
+  "items": {
+    "i001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i006": {
+      "n": 1,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "frozen": {
+      "residual_bits": null,
+      "zero_probability_judgments": 3,
+      "items": 6,
+      "judgments": 6,
+      "accuracy": 0.5,
+      "brier": 0.5,
+      "by_condition": {
+        "result_degrees": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "current": {
+      "residual_bits": -0.0,
+      "zero_probability_judgments": 0,
+      "items": 6,
+      "judgments": 6,
+      "accuracy": 1,
+      "brier": 0.0,
+      "by_condition": {
+        "result_degrees": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "request": "r000001",
+      "item": "i003",
+      "pair": "agreement",
+      "sentence": "The doctors were so tired that they left.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    },
+    {
+      "request": "r000001",
+      "item": "i005",
+      "pair": "selection",
+      "sentence": "The cabinet was so dirty that the assistant cleaned it.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    },
+    {
+      "request": "r000002",
+      "item": "i001",
+      "pair": "result",
+      "sentence": "The nurse was so tired that she left.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    }
+  ]
+}
