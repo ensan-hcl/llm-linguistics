@@ -39,6 +39,31 @@ Sharing modal projections and complementizer structure in round four cut
 another candidate from 796 to 764 productions at the same observed
 accuracy. Source size and rule-site counts are recorded separately.
 
+## Twenty additional cycles
+
+Rounds 006–025 add 160 distinct examples in 40 fresh sessions. Each round
+compares the frozen grammar with a candidate after observation. A candidate
+needs more matches on the new panel and zero losses among previously matched
+development observations. Each retained extension is then tested for removal
+with all development predictions fixed. The original round 005 observations
+are excluded from selection. They had already informed the choice of topics.
+
+The new panels scored 76/160 at freeze, 156/160 immediately after their
+respective selections, and 158/160 with the final grammar. The original 96
+development judgments all match the final grammar. Two retained families
+subsume earlier ones. The recipient verb class serves both active and
+passive clauses. One adjectival infinitive family serves both ordinary
+complementation and extraction. The expanded grammar grew from 764 to 1,304
+productions, with 18 active extension families.
+
+The [second transfer panel](rounds/transfer_02/score.json) scored 15/16
+with all 16 sentences lexically covered. It tests new combinations of the
+constructions and was scored after round 025. The mismatch is the negative
+contraction in an existential clause. The starting grammar at `8087dcd`
+matched 8/16 with 2/16 sentences lexically covered. The continuation results
+are in [continuation.json](continuation.json). Each `decision.json` preserves
+the proposal, adoption criterion, and ablation outcome.
+
 ## Running a round
 
 From the repository root with the project environment installed. Commit
@@ -46,9 +71,9 @@ the panel's `cases.json` and grammar before preparing. Commit the frozen
 manifest and predictions before obtaining observations.
 
 ```sh
-PYTHONPATH=src uv run --no-sync python -m workspace.exp_7.cycle prepare round_006 --seed 70206
-PYTHONPATH=src uv run --no-sync python -m llm_linguistics pending workspace/exp_7/rounds/round_006
-PYTHONPATH=src uv run --no-sync python -m workspace.exp_7.cycle score round_006
+PYTHONPATH=src uv run --no-sync python -m workspace.exp_7.cycle prepare round_026 --seed 70226
+PYTHONPATH=src uv run --no-sync python -m llm_linguistics pending workspace/exp_7/rounds/round_026
+PYTHONPATH=src uv run --no-sync python -m workspace.exp_7.cycle score round_026
 PYTHONPATH=src uv run --no-sync python -m workspace.exp_7.cycle compare /tmp/exp7-comparison.json
 ```
 

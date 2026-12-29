@@ -31,3 +31,25 @@ def grammar() -> Grammar:
 def test_composed_clause_constraints(grammar: Grammar, sentence: str, accepted: bool) -> None:
     assert grammar.segmentable(sentence)
     assert grammar.accepts(sentence) == accepted
+
+
+@pytest.mark.parametrize(
+    ("sentence", "accepted"),
+    [
+        ("A tired intern found an old report.", True),
+        ("An tired intern found a old report.", False),
+        ("The librarian was read a letter.", True),
+        ("The editor read her a letter.", True),
+        ("The editor will not have been ready to read any manuscripts.", True),
+        ("Didn’t the editor have reviewed the letters?", False),
+        ("Which report had the teacher been ready to read?", True),
+        ("Which report had the teacher been ready to read it?", False),
+    ],
+)
+def test_continuation_composition(grammar: Grammar, sentence: str, accepted: bool) -> None:
+    assert grammar.accepts(sentence) == accepted
+
+
+def test_candidate_lexicons_are_isolated() -> None:
+    assert Grammar(["few"]).segmentable("Many editors left.")
+    assert not Grammar([]).segmentable("Many editors left.")
