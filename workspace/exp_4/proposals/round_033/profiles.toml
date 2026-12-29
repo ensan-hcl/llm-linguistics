@@ -1,0 +1,14 @@
+[arrival_link]
+remove_restrictions = ["arrival_nonverbal_link"]
+
+[arrival_location]
+remove_restrictions = ["arrival_location"]
+
+[recipient_direction]
+remove_restrictions = ["motion_recipient_goal"]
+
+[general_datives]
+remove_restrictions = ["reciprocal_dative", "traversal_dative", "learning_dative"]
+
+[broader_motion]
+remove_restrictions = ["arrival_nonverbal_link", "arrival_location", "disembarking_vehicle_goal", "motion_recipient_goal"]
