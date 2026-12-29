@@ -2,7 +2,8 @@ import argparse
 import gzip
 import xml.etree.ElementTree as ET
 from collections import defaultdict
-from collections.abc import Mapping
+from collections.abc import Iterable, Iterator, Mapping
+from dataclasses import dataclass
 from hashlib import file_digest
 from importlib import import_module, metadata
 from pathlib import Path
@@ -14,6 +15,29 @@ from llm_linguistics.theory import predict
 from workspace.exp_3 import lexicon
 
 from .grammar import Grammar
+
+
+@dataclass(frozen=True)
+class LexicalToken:
+    surface: str
+    lemma: str
+    group: str
+    subtype: str
+    kind: str
+    conjugation: str
+
+
+def tokenize(sentences: Iterable[str]) -> Iterator[LexicalToken]:
+    dictionary = import_module("sudachipy.dictionary")
+    tokenizer = dictionary.Dictionary(dict="small").tokenizer()
+    for sentence in sentences:
+        for token in tokenizer.tokenize(sentence):
+            if token.is_oov():
+                continue
+            group, subtype, kind, _, conjugation, _ = token.part_of_speech()
+            yield LexicalToken(
+                token.surface(), token.dictionary_form(), group, subtype, kind, conjugation
+            )
 
 
 def jmdict_valency(path: Path) -> dict[str, set[str]]:
@@ -35,13 +59,11 @@ def jmdict_valency(path: Path) -> dict[str, set[str]]:
 
 
 def lexical_entries(
-    sentences: list[str],
+    tokens: Iterable[LexicalToken],
     grammar: Grammar,
     valency: Mapping[str, set[str]] | None = None,
     applied: dict[str, list[str]] | None = None,
 ) -> tuple[dict[str, set[str]], dict[str, set[str]]]:
-    dictionary = import_module("sudachipy.dictionary")
-    tokenizer = dictionary.Dictionary(dict="small").tokenizer()
     existing_verbs = {entry.lemma for entry in lexicon.verbs()}
     valency = valency if valency is not None else {}
     nominal: dict[str, set[str]] = defaultdict(set)
@@ -63,45 +85,41 @@ def lexical_entries(
                 for word in words:
                     add(other, f"V{frame}_{form}", word)
 
-    for sentence in sentences:
-        for token in tokenizer.tokenize(sentence):
-            if token.is_oov():
+    for token in tokens:
+        lemma, group, kind = token.lemma, token.group, token.kind
+        if group == "名詞" and token.subtype == "数詞":
+            add(nominal, "NUM", token.surface)
+        elif group in ("名詞", "代名詞"):
+            if kind.startswith("サ変"):
+                add_verb(lemma + "する", "suru")
+            if lemma in lexicon.NOUNS or lemma in grammar.extra_nouns:
                 continue
-            group, subtype, kind, _, conjugation, _ = token.part_of_speech()
-            lemma = token.dictionary_form()
-            if group == "名詞" and subtype == "数詞":
-                add(nominal, "NUM", token.surface())
-            elif group in ("名詞", "代名詞"):
-                if kind.startswith("サ変"):
-                    add_verb(lemma + "する", "suru")
-                if lemma in lexicon.NOUNS or lemma in grammar.extra_nouns:
-                    continue
-                if kind == "地名":
-                    categories = ("N", "N_PLACE", "N_LOC", "N_PATH")
-                elif kind == "人名":
-                    categories = ("N", "N_OTHER", "N_MOBILE", "N_HUMAN", "N_RECIPIENT")
-                else:
-                    categories = ("N", "N_OTHER", "N_MOBILE")
-                for category in categories:
-                    add(nominal, category, lemma)
-            elif group == "形状詞":
-                add(other, "NA", lemma)
-            elif group in ("副詞", "連体詞"):
-                add(other, "ADV" if group == "副詞" else "DET", lemma)
-            elif group == "形容詞" and lemma.endswith("い"):
-                for form, words in lexicon.adjective_forms(lemma).items():
-                    for word in words:
-                        add(other, f"A_{form}", word)
-            elif group == "動詞" and lemma not in existing_verbs:
-                if conjugation.startswith("五段"):
-                    inflection = "godan"
-                elif "一段" in conjugation:
-                    inflection = "ichidan"
-                elif conjugation.startswith("サ行変格") and lemma.endswith("する"):
-                    inflection = "suru"
-                else:
-                    continue
-                add_verb(lemma, inflection)
+            if kind == "地名":
+                categories = ("N", "N_PLACE", "N_LOC", "N_PATH")
+            elif kind == "人名":
+                categories = ("N", "N_OTHER", "N_MOBILE", "N_HUMAN", "N_RECIPIENT")
+            else:
+                categories = ("N", "N_OTHER", "N_MOBILE")
+            for category in categories:
+                add(nominal, category, lemma)
+        elif group == "形状詞":
+            add(other, "NA", lemma)
+        elif group in ("副詞", "連体詞"):
+            add(other, "ADV" if group == "副詞" else "DET", lemma)
+        elif group == "形容詞" and lemma.endswith("い"):
+            for form, words in lexicon.adjective_forms(lemma).items():
+                for word in words:
+                    add(other, f"A_{form}", word)
+        elif group == "動詞" and lemma not in existing_verbs:
+            if token.conjugation.startswith("五段") and lemma[-1:] in lexicon.base.GODAN:
+                inflection = "godan"
+            elif "一段" in token.conjugation:
+                inflection = "ichidan"
+            elif token.conjugation.startswith("サ行変格") and lemma.endswith("する"):
+                inflection = "suru"
+            else:
+                continue
+            add_verb(lemma, inflection)
     return dict(nominal), dict(other)
 
 
@@ -119,7 +137,8 @@ class DictionaryGrammar(Grammar):
 def candidates(
     base: Grammar, sentences: list[str], valency_path: Path | None = None
 ) -> tuple[dict[str, Grammar], dict]:
-    nominal, other = lexical_entries(sentences, base)
+    tokens = list(dict.fromkeys(tokenize(sentences)))
+    nominal, other = lexical_entries(tokens, base)
     extended: dict[str, set[str]] = defaultdict(set)
     for entries in (nominal, other):
         for key, words in entries.items():
@@ -139,7 +158,7 @@ def candidates(
     if valency_path is not None:
         applied: dict[str, list[str]] = {}
         restricted_nominal, restricted_other = lexical_entries(
-            sentences, base, jmdict_valency(valency_path), applied
+            tokens, base, jmdict_valency(valency_path), applied
         )
         models["valency"] = DictionaryGrammar(restricted_nominal | restricted_other)
         with valency_path.open("rb") as handle:
