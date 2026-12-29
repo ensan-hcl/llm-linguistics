@@ -13,15 +13,25 @@ class GeneralizedIntransitiveSubject(BodyPartVocabulary):
 
 
 class BodyPartSubject(BodyPartVocabulary):
-    def __init__(self, *, replace_adjective_double: bool = False) -> None:
+    def __init__(
+        self, *, replace_adjective_double: bool = False, intervening_adjuncts: bool = False
+    ) -> None:
         self.relational_frames = ("I", "A") if replace_adjective_double else ("I",)
+        self.intervening_adjuncts = intervening_adjuncts
         if replace_adjective_double:
             self.double_nominative = self.double_nominative - {"A"}
         super().__init__()
 
     def _define_current(self) -> None:
         super()._define_current()
-        self.add("NOM_BODY_RELATION", "NP_CORE_RECIPIENT", "が", "@N_BODY_PART", "が")
+        modifiers = ()
+        if self.intervening_adjuncts:
+            projection = "BROAD_SUBJECT_MODIFIERS"
+            modifiers = (projection,)
+            self.add(projection)
+            for modifier in ("DAT_TIME", "LOC", "@ADV"):
+                self.add(projection, projection, modifier)
+        self.add("NOM_BODY_RELATION", "NP_CORE_RECIPIENT", "が", *modifiers, "@N_BODY_PART", "が")
         for frame in self.relational_frames:
             for polarity in ("pos", "neg"):
                 arguments = self._arguments(frame, polarity)

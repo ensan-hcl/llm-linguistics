@@ -1,0 +1,1 @@
+[Doron and Heycock, 2003](https://www.jstage.jst.go.jp/article/gengo1939/2003/123/2003_123_95/_pdf/-char/ja) motivates distinguishing a broad subject from an ordinary subject. These new contrasts test whether the earlier operational rule can license intervening adjuncts without admitting unrelated intransitive nominatives.
