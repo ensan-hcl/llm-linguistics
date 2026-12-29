@@ -50,6 +50,7 @@ class Grammar(Reference):
         max_nom = 0 if controlled else 1 + int(frame in DOUBLE_NOMINATIVE)
         acc = OBJECT_TYPE.get(frame)
         neg = polarity == "neg"
+        locks_index = neg and self.ordered_npi and frame not in ("E", "E_EVENT")
         nom_type = NOMINATIVE_TYPE.get(frame, "NOM")
         adjuncts = [
             "ARG",
@@ -87,10 +88,9 @@ class Grammar(Reference):
             acc,
             neg,
             tuple(sorted(adjuncts)),
-            nom_type,
-            controlled,
+            nom_type if max_nom else None,
             frame == "E_EVENT",
-            frame in ("E", "E_EVENT"),
+            locks_index,
         )
         if signature in self._argument_table:
             return self._argument_table[signature]
@@ -117,27 +117,24 @@ class Grammar(Reference):
         self.add(state(0, 0, 0))
         for nom in range(max_nom + 1):
             for obj in range(2 if acc else 1):
-                for locked in range(2 if neg and self.ordered_npi else 1):
+                for locked in range(2 if locks_index else 1):
                     here = state(nom, obj, locked)
                     if frame != "E_EVENT" or nom > 0:
                         self.add(args, here)
                     for adjunct in adjuncts:
                         self.add(here, here, adjunct)
-                    if not locked and not controlled:
-                        if nom == 0:
-                            self.add(here, here, "TOPIC")
-                        if nom < max_nom:
-                            self.add(state(nom + 1, obj, locked), here, nom_type)
-                            if frame == "E_EVENT":
-                                self.add(state(nom + 1, obj, locked), here, "TOPIC_EVENT")
+                    if nom == 0 and not controlled:
+                        self.add(here, here, "TOPIC_LEXICAL" if locked else "TOPIC")
+                    if nom < max_nom and not locked:
+                        self.add(state(nom + 1, obj, locked), here, nom_type)
+                        if frame == "E_EVENT":
+                            self.add(state(nom + 1, obj, locked), here, "TOPIC_EVENT")
                     if acc and obj == 0:
                         self.add(state(nom, 1, locked), here, acc)
                     if neg:
                         self.add(here, here, "NPI_FREE")
                         self.add(
-                            state(
-                                nom, obj, int(self.ordered_npi and frame not in ("E", "E_EVENT"))
-                            ),
+                            state(nom, obj, int(locks_index)),
                             here,
                             "NPI_INDEX",
                         )
@@ -185,6 +182,11 @@ class Grammar(Reference):
                 add(f"NP_CORE{kind}", f"NP_CORE_{count_type}")
         add("NP_GENITIVE", "NP_CORE")
         add("NP_GENITIVE", "CLAUSE_adnom", "の")
+        add("NP_LEXICAL", "@N")
+        add("NP_LEXICAL", "@DET", "NP_LEXICAL")
+        add("NP_LEXICAL", "NP_LEXICAL", "の", "NP_LEXICAL")
+        for particle in ("は", "には"):
+            add("TOPIC_LEXICAL", "NP_LEXICAL", particle)
         add("NP", "NP_CORE")
         add("NP", "COUNT")
         add("NP", "CLAUSE_adnom", "の")

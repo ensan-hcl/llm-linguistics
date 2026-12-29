@@ -93,3 +93,17 @@ def test_bare_measure_and_object_count(sentence: str, accepted: bool) -> None:
 )
 def test_compositional_kanji_numbers_and_animal_counters(sentence: str, accepted: bool) -> None:
     assert Grammar().accepts(sentence) == accepted
+
+
+@pytest.mark.parametrize(
+    ("sentence", "accepted"),
+    [
+        ("何も父は書かなかった。", True),
+        ("誰にも父の友人は電話しなかった。", True),
+        ("何も読まなかった人は帰った。", True),
+        ("何も読んだ人は帰らなかった。", False),
+        ("何も父は書いた。", False),
+    ],
+)
+def test_negative_polarity_can_precede_a_nonclausal_topic(sentence: str, accepted: bool) -> None:
+    assert Grammar().accepts(sentence) == accepted
