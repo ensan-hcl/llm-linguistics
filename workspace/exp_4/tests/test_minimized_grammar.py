@@ -84,6 +84,10 @@ def test_bare_measure_and_object_count(sentence: str, accepted: bool) -> None:
         ("弟は本を三羽読んだ。", False),
         ("父は鳥を三羽見た。", True),
         ("犬が庭で二匹歩いた。", True),
+        ("学生は公園で十五人歩いた。", True),
+        ("公園で十五人歩いた。", True),
+        ("学生は公園で十五匹歩いた。", False),
+        ("荷物が公園で3人落ちた。", False),
     ],
 )
 def test_compositional_kanji_numbers_and_animal_counters(sentence: str, accepted: bool) -> None:

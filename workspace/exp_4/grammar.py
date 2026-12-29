@@ -95,6 +95,9 @@ class Grammar(Reference):
             return self._argument_table[signature]
         self._argument_table[signature] = args
 
+        def state(nom: int, obj: int, locked: int) -> str:
+            return f"{args}_{nom}_{obj}_{locked}"
+
         floating_count = f"{args}_FLOAT_COUNT"
         if not controlled and frame != "E_EVENT":
             between = f"{args}_COUNT_MODIFIERS"
@@ -102,12 +105,13 @@ class Grammar(Reference):
             for modifier in ("@ADV", *sorted(COUNT_INTERRUPTERS.intersection(adjuncts))):
                 self.add(between, between, modifier)
             for count_type in SUBJECT_COUNT_TYPES:
-                self.add(
-                    floating_count, f"NP_CORE_{count_type}", "が", between, f"COUNT_{count_type}"
-                )
-
-        def state(nom: int, obj: int, locked: int) -> str:
-            return f"{args}_{nom}_{obj}_{locked}"
+                count = f"COUNT_{count_type}"
+                self.add(floating_count, between, count)
+                for marker in ("が", "は"):
+                    self.add(
+                        floating_count, between, f"NP_CORE_{count_type}", marker, between, count
+                    )
+            self.add(state(1, 0, 0), floating_count)
 
         self.add(state(0, 0, 0))
         for nom in range(max_nom + 1):
@@ -123,12 +127,6 @@ class Grammar(Reference):
                             self.add(here, here, "TOPIC")
                         if nom < max_nom:
                             self.add(state(nom + 1, obj, locked), here, nom_type)
-                            if obj == 0 and frame != "E_EVENT":
-                                for count in (
-                                    *(f"COUNT_{kind}" for kind in SUBJECT_COUNT_TYPES),
-                                    floating_count,
-                                ):
-                                    self.add(state(nom + 1, obj, locked), here, count)
                             if frame == "E_EVENT":
                                 self.add(state(nom + 1, obj, locked), here, "TOPIC_EVENT")
                     if acc and obj == 0:
