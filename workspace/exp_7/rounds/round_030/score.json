@@ -1,0 +1,126 @@
+{
+  "frozen_revision": "e653ac87c1248f92b071461629fbc1ba5e38bd2d",
+  "evaluation_revision": "37e1aaad4585903162a29babfc93fd65dac90b94",
+  "frozen_complexity": {
+    "syntax_source_bytes": 10405,
+    "active_rule_families": 20,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1320,
+    "lexical_categories": 63,
+    "lexical_surfaces": 434
+  },
+  "current_complexity": {
+    "syntax_source_bytes": 10405,
+    "active_rule_families": 21,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1327,
+    "lexical_categories": 64,
+    "lexical_surfaces": 439
+  },
+  "coverage": {
+    "requests": 2,
+    "expected_requests": 2,
+    "items": 6,
+    "expected_items": 6,
+    "judgments": 6,
+    "expected_judgments": 6
+  },
+  "items": {
+    "i001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i006": {
+      "n": 1,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "frozen": {
+      "residual_bits": null,
+      "zero_probability_judgments": 3,
+      "items": 6,
+      "judgments": 6,
+      "accuracy": 0.5,
+      "brier": 0.5,
+      "by_condition": {
+        "mass_nouns": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "current": {
+      "residual_bits": -0.0,
+      "zero_probability_judgments": 0,
+      "items": 6,
+      "judgments": 6,
+      "accuracy": 1,
+      "brier": 0.0,
+      "by_condition": {
+        "mass_nouns": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "request": "r000001",
+      "item": "i003",
+      "pair": "article",
+      "sentence": "The assistant found some information.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    },
+    {
+      "request": "r000001",
+      "item": "i005",
+      "pair": "adjective",
+      "sentence": "Clean furniture was near the printer.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    },
+    {
+      "request": "r000002",
+      "item": "i001",
+      "pair": "bare_mass",
+      "sentence": "Equipment was near the window.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    }
+  ]
+}
