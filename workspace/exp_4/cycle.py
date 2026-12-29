@@ -3,7 +3,7 @@ import ast
 import inspect
 import json
 import subprocess
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from pathlib import Path
 from textwrap import dedent
 
@@ -32,11 +32,15 @@ def run_paths() -> list[Path]:
     return [*previous_runs(), *(p.parent for p in sorted(ROOT.glob("rounds/*/manifest.json")))]
 
 
-def theories() -> dict[str, Callable[[str], float]]:
+def predictions_for(grammars: Mapping[str, Reference]) -> dict[str, Callable[[str], float]]:
     def prediction(grammar: Reference) -> Callable[[str], float]:
         return lambda sentence: float(grammar.accepts(sentence))
 
-    return {name: prediction(factory()) for name, factory in THEORIES.items()}
+    return {name: prediction(grammar) for name, grammar in grammars.items()}
+
+
+def theories() -> dict[str, Callable[[str], float]]:
+    return predictions_for({name: factory() for name, factory in THEORIES.items()})
 
 
 def complexity(grammar: Reference) -> dict:
@@ -68,7 +72,9 @@ def stats() -> dict:
     return {name: complexity(factory()) for name, factory in THEORIES.items()}
 
 
-def prepare(round_name: str, seed: int, batch_size: int, backend: str) -> None:
+def prepare(
+    round_name: str, seed: int, batch_size: int, backend: str, *, dictionary_probe: bool
+) -> None:
     if git(
         "status",
         "--porcelain",
@@ -83,10 +89,21 @@ def prepare(round_name: str, seed: int, batch_size: int, backend: str) -> None:
     if directory.exists():
         raise ValueError(f"Round already exists: {directory}")
     grammar = Grammar()
+    proposals = load_proposals(sorted((ROOT / "proposals" / round_name).glob("*.json")))
+    grammars: dict[str, Reference] = {"exp3": Reference(), "exp4": grammar}
+    dictionary_info = None
+    if dictionary_probe:
+        from .lexical_coverage import candidates
+
+        augmented, dictionary_info = candidates(
+            grammar,
+            [sentence for proposal in proposals for sentence in (proposal.good, proposal.bad)],
+        )
+        grammars.update({name: augmented[name] for name in ("nominal", "morphology")})
     run = freeze_challenge(
         directory,
-        load_proposals(sorted((ROOT / "proposals" / round_name).glob("*.json"))),
-        theories(),
+        proposals,
+        predictions_for(grammars),
         active="exp4",
         revision=git("rev-parse", "HEAD"),
         coverage=grammar.segmentable,
@@ -97,6 +114,12 @@ def prepare(round_name: str, seed: int, batch_size: int, backend: str) -> None:
         backend=backend,
     )
     write_json(directory / "complexity.json", stats())
+    if dictionary_info is not None:
+        dictionary_info["segmentable"] = {
+            name: [item.id for item in run.items if model.segmentable(item.sentence)]
+            for name, model in grammars.items()
+        }
+        write_json(directory / "dictionary_probe.json", dictionary_info)
     print(f"{len(run.items)} items / {len(run.requests)} requests")
 
 
@@ -138,13 +161,20 @@ def main() -> None:
     freeze.add_argument("--seed", type=int, required=True)
     freeze.add_argument("--batch-size", type=int, default=16)
     freeze.add_argument("--backend", choices=("agent", "codex"), default="agent")
+    freeze.add_argument("--dictionary-probe", action="store_true")
     score = commands.add_parser("score")
     score.add_argument("round", choices=sorted(p.name for p in ROOT.glob("rounds/round_*")))
     comparison = commands.add_parser("compare")
     comparison.add_argument("output", type=Path)
     args = parser.parse_args()
     if args.command == "prepare":
-        prepare(args.round, args.seed, args.batch_size, args.backend)
+        prepare(
+            args.round,
+            args.seed,
+            args.batch_size,
+            args.backend,
+            dictionary_probe=args.dictionary_probe,
+        )
     elif args.command == "score":
         report = score_challenge(ROOT / "rounds" / args.round)
         print(json.dumps(report["challenge"]["by_source"], indent=2))

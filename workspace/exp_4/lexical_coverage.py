@@ -9,7 +9,6 @@ from llm_linguistics.evaluation import evaluate
 from llm_linguistics.theory import predict
 from workspace.exp_3 import lexicon
 
-from .cycle import git
 from .grammar import Grammar
 
 
@@ -17,7 +16,7 @@ def lexical_entries(
     sentences: list[str], grammar: Grammar
 ) -> tuple[dict[str, set[str]], dict[str, set[str]]]:
     dictionary = import_module("sudachipy.dictionary")
-    tokenizer = dictionary.Dictionary(dict="small").create()
+    tokenizer = dictionary.Dictionary(dict="small").tokenizer()
     existing_verbs = {entry.lemma for entry in lexicon.verbs()}
     nominal: dict[str, set[str]] = defaultdict(set)
     other: dict[str, set[str]] = defaultdict(set)
@@ -80,19 +79,32 @@ class DictionaryGrammar(Grammar):
         super()._define_current()
 
 
-def evaluate_coverage(directory: Path, output: Path) -> None:
-    run = Run.load(directory)
-    base = Grammar()
-    nominal, other = lexical_entries([item.sentence for item in run.items], base)
+def candidates(base: Grammar, sentences: list[str]) -> tuple[dict[str, Grammar], dict]:
+    nominal, other = lexical_entries(sentences, base)
     extended: dict[str, set[str]] = defaultdict(set)
     for entries in (nominal, other):
         for key, words in entries.items():
             extended[key].update(words)
-    models = {
+    models: dict[str, Grammar] = {
         "closed": base,
         "nominal": DictionaryGrammar(nominal),
         "morphology": DictionaryGrammar(dict(extended)),
     }
+    details = {
+        "dictionary": {name: metadata.version(name) for name in ("sudachipy", "sudachidict-small")},
+        "added_entries": {
+            name: sum(map(len, entries.values()))
+            for name, entries in (("nominal", nominal), ("other", other))
+        },
+    }
+    return models, details
+
+
+def evaluate_coverage(directory: Path, output: Path) -> None:
+    from .cycle import git
+
+    run = Run.load(directory)
+    models, details = candidates(Grammar(), [item.sentence for item in run.items])
     probabilities = predict(
         run.items,
         {
@@ -110,13 +122,7 @@ def evaluate_coverage(directory: Path, output: Path) -> None:
         )
     report["revision"] = git("rev-parse", "HEAD")
     report["run"] = directory.name
-    report["dictionary"] = {
-        name: metadata.version(name) for name in ("sudachipy", "sudachidict-small")
-    }
-    report["added_entries"] = {
-        name: sum(map(len, entries.values()))
-        for name, entries in (("nominal", nominal), ("other", other))
-    }
+    report.update(details)
     write_json(output, report)
 
 
