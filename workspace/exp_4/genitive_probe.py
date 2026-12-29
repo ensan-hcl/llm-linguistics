@@ -35,6 +35,4 @@ class GenitiveRelative(Grammar):
             if self.allow_object and accusative is not None:
                 add(genitive, modifiers, "NOM_GENITIVE", modifiers, accusative, modifiers)
                 add(genitive, modifiers, accusative, modifiers, "NOM_GENITIVE", modifiers)
-        for head in tuple(self.rules):
-            if ("CLAUSE_adnom", head) in self.rules[head]:
-                add(head, "CLAUSE_GENITIVE_ADNOM", head)
+        add("NOMINAL_PREFIX", "CLAUSE_GENITIVE_ADNOM")

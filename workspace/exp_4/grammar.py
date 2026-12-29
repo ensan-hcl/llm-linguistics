@@ -194,6 +194,18 @@ class Grammar(Reference):
 
     def _nominals(self) -> None:
         add = self.add
+        for prefix in (
+            ("@DET",),
+            ("NP_GENITIVE", "の"),
+            ("COUNT_OTHER", "の"),
+            ("@WH", "の"),
+            ("CLAUSE_adnom",),
+        ):
+            add("NOMINAL_PREFIX", *prefix)
+        for case in ("に", "で", "へ", "から", "まで", "と"):
+            add("NOMINAL_PREFIX", "NP", case, "の")
+        for focus in ("だけ", "など"):
+            add("NOMINAL_FOCUS", focus)
         # The semantic type is inherited from the nominal head.
         for kind in (
             "",
@@ -214,20 +226,13 @@ class Grammar(Reference):
         ):
             np = f"NP_CORE{kind}"
             add(np, f"@N{kind}")
-            add(np, "@DET", np)
-            add(np, "NP_GENITIVE", "の", np)
-            add(np, "COUNT_OTHER", "の", np)
+            add(np, "NOMINAL_PREFIX", np)
             if kind.removeprefix("_") in COUNTED_TYPES:
                 add(np, f"COUNT{kind}", "の", np)
-            add(np, "@WH", "の", np)
-            add(np, "CLAUSE_adnom", np)
             for coordinator in ("と", "や"):
                 add(np, np, coordinator, np)
                 add(np, np, coordinator, np, coordinator)
-            for focus in ("だけ", "など"):
-                add(np, np, focus)
-            for case in ("に", "で", "へ", "から", "まで", "と"):
-                add(np, "NP", case, "の", np)
+            add(np, np, "NOMINAL_FOCUS")
         for kind in ("", "_MOBILE", "_OTHER", "_RECIPIENT"):
             types = SUBJECT_COUNT_TYPES if kind == "_RECIPIENT" else COUNTED_TYPES
             for count_type in types:
