@@ -1,0 +1,126 @@
+{
+  "frozen_revision": "3e4033c02af2aa06b6da4491ad8ce0131ee525dd",
+  "evaluation_revision": "915976d14bbf51e653f5fc620b69ffb9f967ef60",
+  "frozen_complexity": {
+    "syntax_source_bytes": 10576,
+    "active_rule_families": 54,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1744,
+    "lexical_categories": 87,
+    "lexical_surfaces": 495
+  },
+  "current_complexity": {
+    "syntax_source_bytes": 10576,
+    "active_rule_families": 55,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1761,
+    "lexical_categories": 92,
+    "lexical_surfaces": 499
+  },
+  "coverage": {
+    "requests": 2,
+    "expected_requests": 2,
+    "items": 6,
+    "expected_items": 6,
+    "judgments": 6,
+    "expected_judgments": 6
+  },
+  "items": {
+    "i001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i006": {
+      "n": 1,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "frozen": {
+      "residual_bits": null,
+      "zero_probability_judgments": 3,
+      "items": 6,
+      "judgments": 6,
+      "accuracy": 0.5,
+      "brier": 0.5,
+      "by_condition": {
+        "small_clauses": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "current": {
+      "residual_bits": -0.0,
+      "zero_probability_judgments": 0,
+      "items": 6,
+      "judgments": 6,
+      "accuracy": 1,
+      "brier": 0.0,
+      "by_condition": {
+        "small_clauses": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "request": "r000001",
+      "item": "i001",
+      "pair": "find",
+      "sentence": "The doctor found the editor tired.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000002",
+      "item": "i005",
+      "pair": "modal",
+      "sentence": "The nurse may find the patients quiet.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000002",
+      "item": "i003",
+      "pair": "consider",
+      "sentence": "The assistant considers the letters safe.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    }
+  ]
+}
