@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70333,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "A pair of scissors was on the shelf.",
+      "condition": "partitives"
+    },
+    {
+      "id": "i002",
+      "sentence": "A pair of scissors were on the shelf.",
+      "condition": "partitives"
+    },
+    {
+      "id": "i003",
+      "sentence": "These pairs of scissors were on the shelf.",
+      "condition": "partitives"
+    },
+    {
+      "id": "i004",
+      "sentence": "These pairs of scissors was on the shelf.",
+      "condition": "partitives"
+    },
+    {
+      "id": "i005",
+      "sentence": "A group of editors was near the garden.",
+      "condition": "partitives"
+    },
+    {
+      "id": "i006",
+      "sentence": "A group of editors were near the garden.",
+      "condition": "partitives"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i001",
+        "i004",
+        "i006"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i001\": \"A pair of scissors was on the shelf.\", \"i004\": \"These pairs of scissors was on the shelf.\", \"i006\": \"A group of editors were near the garden.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i005",
+        "i002",
+        "i003"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i005\": \"A group of editors was near the garden.\", \"i002\": \"A pair of scissors were on the shelf.\", \"i003\": \"These pairs of scissors were on the shelf.\"}"
+    }
+  ]
+}
