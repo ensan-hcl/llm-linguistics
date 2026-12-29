@@ -1,0 +1,244 @@
+{
+  "items": [
+    {
+      "sentence": "父は子どもに新聞を読んでほしい。",
+      "condition": "wish_case",
+      "singleton": [
+        true,
+        true,
+        true
+      ],
+      "batch": [
+        true,
+        true,
+        true
+      ],
+      "batch_minus_singleton": 0
+    },
+    {
+      "sentence": "父は子どもに新聞が読んでほしい。",
+      "condition": "wish_case",
+      "singleton": [
+        false,
+        false,
+        false
+      ],
+      "batch": [
+        false,
+        false,
+        false
+      ],
+      "batch_minus_singleton": 0
+    },
+    {
+      "sentence": "弟が昼食を食べたあとで、母は水を飲んだ。",
+      "condition": "after_te",
+      "singleton": [
+        true,
+        true,
+        true
+      ],
+      "batch": [
+        true,
+        true,
+        true
+      ],
+      "batch_minus_singleton": 0
+    },
+    {
+      "sentence": "弟が昼食を食べてあとで、母は水を飲んだ。",
+      "condition": "after_te",
+      "singleton": [
+        false,
+        true,
+        false
+      ],
+      "batch": [
+        false,
+        false,
+        false
+      ],
+      "batch_minus_singleton": -0.3333333333333333
+    },
+    {
+      "sentence": "父は新しい資料を学校の窓口に渡した。",
+      "condition": "handover_place",
+      "singleton": [
+        true,
+        true,
+        true
+      ],
+      "batch": [
+        true,
+        true,
+        true
+      ],
+      "batch_minus_singleton": 0
+    },
+    {
+      "sentence": "学生はこの資料に教室の窓口を渡した。",
+      "condition": "handover_place",
+      "singleton": [
+        true,
+        true,
+        true
+      ],
+      "batch": [
+        true,
+        true,
+        true
+      ],
+      "batch_minus_singleton": 0
+    },
+    {
+      "sentence": "先生は弟に「手紙を読め」と教えた。",
+      "condition": "quotation",
+      "singleton": [
+        true,
+        true,
+        true
+      ],
+      "batch": [
+        true,
+        true,
+        true
+      ],
+      "batch_minus_singleton": 0
+    },
+    {
+      "sentence": "先生は弟に「手紙を読め」と渡した。",
+      "condition": "quotation",
+      "singleton": [
+        true,
+        true,
+        true
+      ],
+      "batch": [
+        true,
+        true,
+        true
+      ],
+      "batch_minus_singleton": 0
+    },
+    {
+      "sentence": "母は明日図書館で本を借りることにした。",
+      "condition": "decision_case",
+      "singleton": [
+        true,
+        true,
+        true
+      ],
+      "batch": [
+        true,
+        true,
+        true
+      ],
+      "batch_minus_singleton": 0
+    },
+    {
+      "sentence": "母は明日図書館で本を借りることがした。",
+      "condition": "decision_case",
+      "singleton": [
+        false,
+        false,
+        false
+      ],
+      "batch": [
+        false,
+        false,
+        false
+      ],
+      "batch_minus_singleton": 0
+    },
+    {
+      "sentence": "弟は図書館で何を読んだの？",
+      "condition": "final_no",
+      "singleton": [
+        true,
+        true,
+        true
+      ],
+      "batch": [
+        true,
+        true,
+        true
+      ],
+      "batch_minus_singleton": 0
+    },
+    {
+      "sentence": "弟は図書館で何を読んでの？",
+      "condition": "final_no",
+      "singleton": [
+        false,
+        false,
+        false
+      ],
+      "batch": [
+        false,
+        false,
+        false
+      ],
+      "batch_minus_singleton": 0
+    },
+    {
+      "sentence": "学生が公園で4人走った。",
+      "condition": "counted_subject",
+      "singleton": [
+        true,
+        true,
+        true
+      ],
+      "batch": [
+        true,
+        true,
+        true
+      ],
+      "batch_minus_singleton": 0
+    },
+    {
+      "sentence": "学生が公園で4冊走った。",
+      "condition": "counted_subject",
+      "singleton": [
+        false,
+        false,
+        false
+      ],
+      "batch": [
+        false,
+        false,
+        false
+      ],
+      "batch_minus_singleton": 0
+    },
+    {
+      "sentence": "先生が公園で3人歩いた。",
+      "condition": "copular_link",
+      "singleton": [
+        true,
+        true,
+        true
+      ],
+      "batch": [
+        true,
+        true,
+        true
+      ],
+      "batch_minus_singleton": 0
+    },
+    {
+      "sentence": "荷物が公園で3人歩いた。",
+      "condition": "copular_link",
+      "singleton": [
+        false,
+        false,
+        false
+      ],
+      "batch": [
+        false,
+        false,
+        false
+      ],
+      "batch_minus_singleton": 0
+    }
+  ]
+}
