@@ -227,6 +227,7 @@ def only(r: Rules) -> None:
 def polar_pronouns(r: Rules) -> None:
     r.lexicon["POLAR_PRONOUN"] = {"anyone", "anybody", "anything"}
     r.add("POLAR_NP_sg", "@POLAR_PRONOUN")
+    r.add("POLAR_NP_sg", "@POLAR_PRONOUN", "REL_sg")
 
 
 def adjunct_questions(r: Rules) -> None:
