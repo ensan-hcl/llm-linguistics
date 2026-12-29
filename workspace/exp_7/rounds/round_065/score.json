@@ -1,0 +1,126 @@
+{
+  "frozen_revision": "c67e73548de4876550fbfd7a1e6458e74623c1a2",
+  "evaluation_revision": "e710122d62adc33a1ec6b086094ccfb25a108065",
+  "frozen_complexity": {
+    "syntax_source_bytes": 10576,
+    "active_rule_families": 53,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1738,
+    "lexical_categories": 87,
+    "lexical_surfaces": 495
+  },
+  "current_complexity": {
+    "syntax_source_bytes": 10576,
+    "active_rule_families": 54,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1744,
+    "lexical_categories": 87,
+    "lexical_surfaces": 495
+  },
+  "coverage": {
+    "requests": 2,
+    "expected_requests": 2,
+    "items": 6,
+    "expected_items": 6,
+    "judgments": 6,
+    "expected_judgments": 6
+  },
+  "items": {
+    "i001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i006": {
+      "n": 1,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "frozen": {
+      "residual_bits": null,
+      "zero_probability_judgments": 3,
+      "items": 6,
+      "judgments": 6,
+      "accuracy": 0.5,
+      "brier": 0.5,
+      "by_condition": {
+        "reciprocals": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "current": {
+      "residual_bits": -0.0,
+      "zero_probability_judgments": 0,
+      "items": 6,
+      "judgments": 6,
+      "accuracy": 1,
+      "brier": 0.0,
+      "by_condition": {
+        "reciprocals": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "request": "r000001",
+      "item": "i005",
+      "pair": "modal",
+      "sentence": "The doctors can call each other.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    },
+    {
+      "request": "r000001",
+      "item": "i003",
+      "pair": "present",
+      "sentence": "The assistants help each other.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    },
+    {
+      "request": "r000002",
+      "item": "i001",
+      "pair": "number",
+      "sentence": "They greeted each other.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    }
+  ]
+}
