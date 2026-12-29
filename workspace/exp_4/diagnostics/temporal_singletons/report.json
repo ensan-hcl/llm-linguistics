@@ -1,0 +1,356 @@
+{
+  "coverage": {
+    "requests": 48,
+    "expected_requests": 48,
+    "items": 12,
+    "expected_items": 12,
+    "judgments": 48,
+    "expected_judgments": 48
+  },
+  "items": {
+    "c0004": {
+      "n": 4,
+      "grammaticality": 1,
+      "sentence": "母が店に入って、後で父が来た。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "c0005": {
+      "n": 4,
+      "grammaticality": 1,
+      "sentence": "父が電話を切ったあとで、弟が部屋に来た。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "c0009": {
+      "n": 4,
+      "grammaticality": 1,
+      "sentence": "母が店に着いた後で、弟が家を出た。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "c0010": {
+      "n": 4,
+      "grammaticality": 1,
+      "sentence": "母は買い物をしてあとで水を飲んだ。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "c0011": {
+      "n": 4,
+      "grammaticality": 1,
+      "sentence": "妹が部屋を出て、あとで弟が手紙を読んだ。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "c0012": {
+      "n": 4,
+      "grammaticality": 0,
+      "sentence": "あとを父が母に手紙を書いた。",
+      "original": 0,
+      "repetitions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "c0014": {
+      "n": 4,
+      "grammaticality": 0,
+      "sentence": "父が電話を切ってあとで、弟が部屋に来た。",
+      "original": 1,
+      "repetitions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "c0015": {
+      "n": 4,
+      "grammaticality": 0.75,
+      "sentence": "母が店に着いて後で、弟が家を出た。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    "c0016": {
+      "n": 4,
+      "grammaticality": 0.75,
+      "sentence": "母が店に入って後で、父が来た。",
+      "original": 0,
+      "repetitions": [
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    "c0017": {
+      "n": 4,
+      "grammaticality": 1,
+      "sentence": "父が手紙を読んだ後で、母が窓を開けた。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "c0022": {
+      "n": 4,
+      "grammaticality": 1,
+      "sentence": "父が手紙を読んで後で、母が窓を開けた。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "c0024": {
+      "n": 4,
+      "grammaticality": 1,
+      "sentence": "妹が部屋を出てあとで弟が手紙を読んだ。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "theories": {
+    "exp3": {
+      "residual_bits": null,
+      "zero_probability_judgments": 10,
+      "items": 12,
+      "judgments": 48,
+      "accuracy": 0.7916666666666666,
+      "brier": 0.20833333333333334,
+      "by_condition": {
+        "あとでの直前に読点": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "だ形とで形の後で": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "同主語のた形とて形": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 1,
+          "judgments": 4,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "後での前または後の読点": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.875,
+          "brier": 0.125
+        },
+        "文頭のあとで": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 4,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "道に着く節のた形とて形": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.875,
+          "brier": 0.125
+        },
+        "電話を切る節のた形とて形": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "exp4": {
+      "residual_bits": null,
+      "zero_probability_judgments": 6,
+      "items": 12,
+      "judgments": 48,
+      "accuracy": 0.875,
+      "brier": 0.125,
+      "by_condition": {
+        "あとでの直前に読点": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "だ形とで形の後で": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "同主語のた形とて形": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 4,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "後での前または後の読点": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.875,
+          "brier": 0.125
+        },
+        "文頭のあとで": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 4,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "道に着く節のた形とて形": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.875,
+          "brier": 0.125
+        },
+        "電話を切る節のた形とて形": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "temporal_boundary": {
+      "residual_bits": null,
+      "zero_probability_judgments": 18,
+      "items": 12,
+      "judgments": 48,
+      "accuracy": 0.625,
+      "brier": 0.375,
+      "by_condition": {
+        "あとでの直前に読点": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "だ形とで形の後で": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "同主語のた形とて形": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 1,
+          "judgments": 4,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "後での前または後の読点": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.625,
+          "brier": 0.375
+        },
+        "文頭のあとで": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 4,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "道に着く節のた形とて形": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.625,
+          "brier": 0.375
+        },
+        "電話を切る節のた形とて形": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  }
+}
