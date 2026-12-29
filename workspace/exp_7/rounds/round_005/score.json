@@ -1,0 +1,328 @@
+{
+  "frozen_revision": "c010b3c5f31cadff7e1a4e1ac510bd5bdf9beb24",
+  "evaluation_revision": "f9f14ef998a98abaf2e8eea25ae743784b96222c",
+  "frozen_complexity": {
+    "syntax_source_bytes": 9545,
+    "syntax_branches": 10,
+    "rule_declaration_sites": 79,
+    "productions": 764,
+    "lexical_categories": 35,
+    "lexical_surfaces": 379
+  },
+  "current_complexity": {
+    "syntax_source_bytes": 9545,
+    "syntax_branches": 10,
+    "rule_declaration_sites": 79,
+    "productions": 764,
+    "lexical_categories": 35,
+    "lexical_surfaces": 379
+  },
+  "coverage": {
+    "requests": 6,
+    "expected_requests": 6,
+    "items": 24,
+    "expected_items": 24,
+    "judgments": 48,
+    "expected_judgments": 48
+  },
+  "items": {
+    "i001": {
+      "n": 2,
+      "grammaticality": 1
+    },
+    "i002": {
+      "n": 2,
+      "grammaticality": 0
+    },
+    "i003": {
+      "n": 2,
+      "grammaticality": 1
+    },
+    "i004": {
+      "n": 2,
+      "grammaticality": 0
+    },
+    "i005": {
+      "n": 2,
+      "grammaticality": 1
+    },
+    "i006": {
+      "n": 2,
+      "grammaticality": 0
+    },
+    "i007": {
+      "n": 2,
+      "grammaticality": 1
+    },
+    "i008": {
+      "n": 2,
+      "grammaticality": 0
+    },
+    "i009": {
+      "n": 2,
+      "grammaticality": 1
+    },
+    "i010": {
+      "n": 2,
+      "grammaticality": 0
+    },
+    "i011": {
+      "n": 2,
+      "grammaticality": 1
+    },
+    "i012": {
+      "n": 2,
+      "grammaticality": 0
+    },
+    "i013": {
+      "n": 2,
+      "grammaticality": 1
+    },
+    "i014": {
+      "n": 2,
+      "grammaticality": 0
+    },
+    "i015": {
+      "n": 2,
+      "grammaticality": 1
+    },
+    "i016": {
+      "n": 2,
+      "grammaticality": 0
+    },
+    "i017": {
+      "n": 2,
+      "grammaticality": 1
+    },
+    "i018": {
+      "n": 2,
+      "grammaticality": 0
+    },
+    "i019": {
+      "n": 2,
+      "grammaticality": 0.5
+    },
+    "i020": {
+      "n": 2,
+      "grammaticality": 0
+    },
+    "i021": {
+      "n": 2,
+      "grammaticality": 1
+    },
+    "i022": {
+      "n": 2,
+      "grammaticality": 0
+    },
+    "i023": {
+      "n": 2,
+      "grammaticality": 1
+    },
+    "i024": {
+      "n": 2,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "frozen": {
+      "residual_bits": null,
+      "zero_probability_judgments": 5,
+      "items": 24,
+      "judgments": 48,
+      "accuracy": 0.8958333333333334,
+      "brier": 0.10416666666666667,
+      "by_condition": {
+        "agreement_transfer": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 4,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "auxiliary_transfer": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 4,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "complement_transfer": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 4,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "determiner_transfer": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 4,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "extraction_transfer": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 4,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "interrogative_transfer": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 4,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "polarity_transfer": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 6,
+          "judgments": 12,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "scope_boundary": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 4,
+          "judgments": 8,
+          "accuracy": 0.875,
+          "brier": 0.125
+        }
+      }
+    },
+    "current": {
+      "residual_bits": null,
+      "zero_probability_judgments": 5,
+      "items": 24,
+      "judgments": 48,
+      "accuracy": 0.8958333333333334,
+      "brier": 0.10416666666666667,
+      "by_condition": {
+        "agreement_transfer": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 4,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "auxiliary_transfer": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 4,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "complement_transfer": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 4,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "determiner_transfer": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 4,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "extraction_transfer": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 4,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "interrogative_transfer": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 4,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "polarity_transfer": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 6,
+          "judgments": 12,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "scope_boundary": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 4,
+          "judgments": 8,
+          "accuracy": 0.875,
+          "brier": 0.125
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "request": "r000003",
+      "item": "i002",
+      "pair": "article_allomorph",
+      "sentence": "A editor reviewed the letter.",
+      "observed": false,
+      "frozen": true,
+      "current": true,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000003",
+      "item": "i023",
+      "pair": "adjective_infinitive",
+      "sentence": "The manager is ready to review the report.",
+      "observed": true,
+      "frozen": false,
+      "current": false,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000003",
+      "item": "i019",
+      "pair": "definite_relative_polarity",
+      "sentence": "The editor did not read the report that contained any letters.",
+      "observed": true,
+      "frozen": false,
+      "current": false,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000005",
+      "item": "i023",
+      "pair": "adjective_infinitive",
+      "sentence": "The manager is ready to review the report.",
+      "observed": true,
+      "frozen": false,
+      "current": false,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000005",
+      "item": "i002",
+      "pair": "article_allomorph",
+      "sentence": "A editor reviewed the letter.",
+      "observed": false,
+      "frozen": true,
+      "current": true,
+      "covered_at_freeze": true
+    }
+  ]
+}
