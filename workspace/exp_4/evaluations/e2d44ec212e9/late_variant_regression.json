@@ -1,0 +1,3634 @@
+{
+  "revision": "e2d44ec212e9aa5f747f2a4d99c7444f63768ab0",
+  "through": "round_062",
+  "direct_clause_checked_on_active_rejections": true,
+  "totals": {
+    "active": {
+      "judgments": 2552,
+      "correct": 1846,
+      "wins": 0,
+      "losses": 0
+    },
+    "direct_clause": {
+      "judgments": 2552,
+      "correct": 1824,
+      "wins": 16,
+      "losses": 38
+    },
+    "ordinary_motion": {
+      "judgments": 2552,
+      "correct": 1846,
+      "wins": 9,
+      "losses": 9
+    },
+    "flat_cases": {
+      "judgments": 2552,
+      "correct": 1806,
+      "wins": 21,
+      "losses": 61
+    }
+  },
+  "runs": {
+    "workspace/exp_2/runs/terra_200": {
+      "counts": {
+        "active": {
+          "judgments": 200,
+          "correct": 200,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 200,
+          "correct": 197,
+          "wins": 0,
+          "losses": 3
+        },
+        "ordinary_motion": {
+          "judgments": 200,
+          "correct": 200,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 200,
+          "correct": 200,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [
+          {
+            "sentence": "日本語を学びために来日した。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "泳ぎことが好きだ。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "先生に会いなかった。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_2/runs/terra_transfer_40": {
+      "counts": {
+        "active": {
+          "judgments": 40,
+          "correct": 39,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 40,
+          "correct": 39,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 40,
+          "correct": 39,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 40,
+          "correct": 39,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_3/rounds/round_001": {
+      "counts": {
+        "active": {
+          "judgments": 48,
+          "correct": 46,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 48,
+          "correct": 45,
+          "wins": 0,
+          "losses": 1
+        },
+        "ordinary_motion": {
+          "judgments": 48,
+          "correct": 46,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 48,
+          "correct": 45,
+          "wins": 0,
+          "losses": 1
+        }
+      },
+      "changes": {
+        "direct_clause": [
+          {
+            "sentence": "弟は父に牛乳を飲ませされた。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ],
+        "ordinary_motion": [],
+        "flat_cases": [
+          {
+            "sentence": "私はこの料理に好きだ。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_3/rounds/round_002": {
+      "counts": {
+        "active": {
+          "judgments": 48,
+          "correct": 45,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 48,
+          "correct": 43,
+          "wins": 0,
+          "losses": 2
+        },
+        "ordinary_motion": {
+          "judgments": 48,
+          "correct": 44,
+          "wins": 0,
+          "losses": 1
+        },
+        "flat_cases": {
+          "judgments": 48,
+          "correct": 38,
+          "wins": 0,
+          "losses": 7
+        }
+      },
+      "changes": {
+        "direct_clause": [
+          {
+            "sentence": "机の上で地図がある。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "父に何も言わなくてほしい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ],
+        "ordinary_motion": [
+          {
+            "sentence": "子どもが母を走っている。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ],
+        "flat_cases": [
+          {
+            "sentence": "弟はこの漢字に分かる。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "机の上で地図がある。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "弟は魚を食べに眠った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "彼女は赤い鞄にほしい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "友人は医者に結婚した。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "父に何も言わなくてほしい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "子どもが母を走っている。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_3/rounds/round_003": {
+      "counts": {
+        "active": {
+          "judgments": 40,
+          "correct": 37,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 40,
+          "correct": 35,
+          "wins": 0,
+          "losses": 2
+        },
+        "ordinary_motion": {
+          "judgments": 40,
+          "correct": 36,
+          "wins": 0,
+          "losses": 1
+        },
+        "flat_cases": {
+          "judgments": 40,
+          "correct": 28,
+          "wins": 0,
+          "losses": 9
+        }
+      },
+      "changes": {
+        "direct_clause": [
+          {
+            "sentence": "窓が閉まってある。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "バスで客がいる。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ],
+        "ordinary_motion": [
+          {
+            "sentence": "学生は駅が出発した。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ],
+        "flat_cases": [
+          {
+            "sentence": "窓が閉まってある。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "弟は日本語に上手だ。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "学生は駅が出発した。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "彼女はこの町に散歩した。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "雲が山へ見えた。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "バスで客がいる。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "学校へ会議がある。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "私の弟は来年の春へ友人と結婚する。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "父は日本語に勉強した。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_3/rounds/round_004": {
+      "counts": {
+        "active": {
+          "judgments": 48,
+          "correct": 47,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 48,
+          "correct": 43,
+          "wins": 0,
+          "losses": 4
+        },
+        "ordinary_motion": {
+          "judgments": 48,
+          "correct": 46,
+          "wins": 0,
+          "losses": 1
+        },
+        "flat_cases": {
+          "judgments": 48,
+          "correct": 42,
+          "wins": 0,
+          "losses": 5
+        }
+      },
+      "changes": {
+        "direct_clause": [
+          {
+            "sentence": "先生は昼食を食べ続いた。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "資料に机の上に置いてある。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "母は妹に魚を焼きさせた。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "母は弟へ魚を食べてほしい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ],
+        "ordinary_motion": [
+          {
+            "sentence": "学校の前が歩いた。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ],
+        "flat_cases": [
+          {
+            "sentence": "妹へ本を買ってもらった。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "資料に机の上に置いてある。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "学校の前が歩いた。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "母は弟へ魚を食べてほしい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "春になったと庭の花が咲く。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_3/rounds/round_005": {
+      "counts": {
+        "active": {
+          "judgments": 32,
+          "correct": 27,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 32,
+          "correct": 25,
+          "wins": 0,
+          "losses": 2
+        },
+        "ordinary_motion": {
+          "judgments": 32,
+          "correct": 27,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 32,
+          "correct": 25,
+          "wins": 0,
+          "losses": 2
+        }
+      },
+      "changes": {
+        "direct_clause": [
+          {
+            "sentence": "母は子どもに野菜が食べてほしい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "部屋の窓で名前が書いてある。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ],
+        "ordinary_motion": [],
+        "flat_cases": [
+          {
+            "sentence": "母は子どもに野菜が食べてほしい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "部屋の窓で名前が書いてある。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_4/rounds/round_001": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 19,
+          "wins": 0,
+          "losses": 2
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 20,
+          "wins": 0,
+          "losses": 1
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 18,
+          "wins": 0,
+          "losses": 3
+        }
+      },
+      "changes": {
+        "direct_clause": [
+          {
+            "sentence": "父は弟に手紙が読んでほしい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "壁で名前が鉛筆で書いてある。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ],
+        "ordinary_motion": [
+          {
+            "sentence": "父が手紙を書いたあとを、母は買い物に行った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ],
+        "flat_cases": [
+          {
+            "sentence": "父が手紙を書いたあとを、母は買い物に行った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "父は弟に手紙が読んでほしい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "壁で名前が鉛筆で書いてある。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_4/rounds/round_002": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 19,
+          "wins": 1,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 19,
+          "wins": 1,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [
+          {
+            "sentence": "父は子どもに新聞が読んでほしい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          }
+        ],
+        "ordinary_motion": [],
+        "flat_cases": [
+          {
+            "sentence": "父は子どもに新聞が読んでほしい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_4/rounds/round_003": {
+      "counts": {
+        "active": {
+          "judgments": 32,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 32,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 32,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 32,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_004": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 20,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 20,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 20,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 20,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_005": {
+      "counts": {
+        "active": {
+          "judgments": 116,
+          "correct": 47,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 116,
+          "correct": 47,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 116,
+          "correct": 47,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 116,
+          "correct": 47,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_006": {
+      "counts": {
+        "active": {
+          "judgments": 76,
+          "correct": 22,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 76,
+          "correct": 22,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 76,
+          "correct": 22,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 76,
+          "correct": 22,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_007": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 23,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 23,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 23,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 2
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": [
+          {
+            "sentence": "母は弟に「水を飲め」と飲んだ。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "先生は紙に「窓を閉めろ」と閉めた。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_4/rounds/round_008": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 22,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 1
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 22,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 22,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [
+          {
+            "sentence": "荷物が公園で3人歩いた。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_009": {
+      "counts": {
+        "active": {
+          "judgments": 48,
+          "correct": 48,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 48,
+          "correct": 48,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 48,
+          "correct": 48,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 48,
+          "correct": 48,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_010": {
+      "counts": {
+        "active": {
+          "judgments": 58,
+          "correct": 20,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 58,
+          "correct": 20,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 58,
+          "correct": 20,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 58,
+          "correct": 20,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_011": {
+      "counts": {
+        "active": {
+          "judgments": 48,
+          "correct": 48,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 48,
+          "correct": 36,
+          "wins": 0,
+          "losses": 12
+        },
+        "ordinary_motion": {
+          "judgments": 48,
+          "correct": 48,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 48,
+          "correct": 48,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [
+          {
+            "sentence": "先生は学校で百二十五羽眠った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "子どもは部屋で十一羽眠った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "学生が学校で百二十五匹走った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "生徒が庭で百二十五匹走った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "友達が庭で十三匹眠った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "友達は教室で十一羽走った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "学生が公園で十一匹眠った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "先生は学校で十三羽遊んだ。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "生徒が学校で百二十五匹眠った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "生徒は教室で二十三羽眠った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "子どもは学校で十一羽走った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "生徒が教室で十一匹走った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_012": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 20,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 17,
+          "wins": 0,
+          "losses": 3
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 20,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 1,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [
+          {
+            "sentence": "生徒は部屋で十一匹待った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "子どもが公園で二十三匹走った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "荷物が庭で4人歩いた。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ],
+        "ordinary_motion": [],
+        "flat_cases": [
+          {
+            "sentence": "弟は部屋で「窓を閉めろ」と眠った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_4/rounds/round_013": {
+      "counts": {
+        "active": {
+          "judgments": 16,
+          "correct": 14,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 16,
+          "correct": 14,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 16,
+          "correct": 14,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 16,
+          "correct": 13,
+          "wins": 0,
+          "losses": 1
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": [
+          {
+            "sentence": "父は子どもに「窓を閉めろ」と閉めた。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_4/rounds/round_014": {
+      "counts": {
+        "active": {
+          "judgments": 40,
+          "correct": 38,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 40,
+          "correct": 38,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 40,
+          "correct": 38,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 40,
+          "correct": 38,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_015": {
+      "counts": {
+        "active": {
+          "judgments": 48,
+          "correct": 48,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 48,
+          "correct": 48,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 48,
+          "correct": 48,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 48,
+          "correct": 48,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_016": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 24,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 24,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 24,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 24,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_017": {
+      "counts": {
+        "active": {
+          "judgments": 16,
+          "correct": 15,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 16,
+          "correct": 15,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 16,
+          "correct": 15,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 16,
+          "correct": 15,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_018": {
+      "counts": {
+        "active": {
+          "judgments": 20,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 20,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 20,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 20,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_019": {
+      "counts": {
+        "active": {
+          "judgments": 16,
+          "correct": 16,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 16,
+          "correct": 16,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 16,
+          "correct": 16,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 16,
+          "correct": 16,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_020": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 14,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 14,
+          "wins": 1,
+          "losses": 1
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 14,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 14,
+          "wins": 1,
+          "losses": 1
+        }
+      },
+      "changes": {
+        "direct_clause": [
+          {
+            "sentence": "先生は子どもが名前を書くことがしてほしい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "先生は子どもが名前を書くことにしてほしい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          }
+        ],
+        "ordinary_motion": [],
+        "flat_cases": [
+          {
+            "sentence": "先生は子どもが名前を書くことがしてほしい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "先生は子どもが名前を書くことにしてほしい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_4/rounds/round_021": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 22,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 22,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 1
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 20,
+          "wins": 0,
+          "losses": 2
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [
+          {
+            "sentence": "弟は部屋に入って前が出た。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ],
+        "flat_cases": [
+          {
+            "sentence": "弟は部屋に入って前が出た。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "弟が窓を開けてと、その後で母が部屋に入った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_4/rounds/round_022": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_023": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 13,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 13,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 13,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 13,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_024": {
+      "counts": {
+        "active": {
+          "judgments": 280,
+          "correct": 83,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 280,
+          "correct": 83,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 280,
+          "correct": 83,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 280,
+          "correct": 83,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_025": {
+      "counts": {
+        "active": {
+          "judgments": 40,
+          "correct": 31,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 40,
+          "correct": 31,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 40,
+          "correct": 32,
+          "wins": 2,
+          "losses": 1
+        },
+        "flat_cases": {
+          "judgments": 40,
+          "correct": 31,
+          "wins": 2,
+          "losses": 2
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [
+          {
+            "sentence": "弟は川の上の橋が町に戻った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "弟は公園の細い道が走った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "父は駅から長い道がここまで来た。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          }
+        ],
+        "flat_cases": [
+          {
+            "sentence": "弟は川の上の橋が町に戻った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "弟は公園の細い道が走った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "父が起きに、妹が立った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "父は駅から長い道がここまで来た。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_4/rounds/round_026": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 17,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 16,
+          "wins": 0,
+          "losses": 1
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 17,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 15,
+          "wins": 0,
+          "losses": 2
+        }
+      },
+      "changes": {
+        "direct_clause": [
+          {
+            "sentence": "私は妹と古い絵を見いて、今はこの絵が好きだ。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ],
+        "ordinary_motion": [],
+        "flat_cases": [
+          {
+            "sentence": "私は公園に大きな犬が好きだ。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "私は母に犬が好きです。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_4/rounds/round_027": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 14,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 14,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 14,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 14,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_028": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 22,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 20,
+          "wins": 0,
+          "losses": 2
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 22,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 19,
+          "wins": 0,
+          "losses": 3
+        }
+      },
+      "changes": {
+        "direct_clause": [
+          {
+            "sentence": "母は学生に窓が閉めないでほしい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "私は父に図書館で手紙が書いてほしい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ],
+        "ordinary_motion": [],
+        "flat_cases": [
+          {
+            "sentence": "私は母とその店に行ってあの店に好きだった。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "母は学生に窓が閉めないでほしい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "私は父に図書館で手紙が書いてほしい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_4/rounds/round_029": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 13,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 13,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 13,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 13,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_030": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 13,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 14,
+          "wins": 1,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 13,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 13,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [
+          {
+            "sentence": "弟はこの紙を切り取れなかった。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          }
+        ],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_031": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 20,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 18,
+          "wins": 0,
+          "losses": 2
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 20,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 18,
+          "wins": 0,
+          "losses": 2
+        }
+      },
+      "changes": {
+        "direct_clause": [
+          {
+            "sentence": "母は父に部屋の大きな窓が磨いてほしい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "弟は母に新しい手紙が送ってほしい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ],
+        "ordinary_motion": [],
+        "flat_cases": [
+          {
+            "sentence": "母は父に部屋の大きな窓が磨いてほしい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "弟は母に新しい手紙が送ってほしい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_4/rounds/round_032": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 14,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 15,
+          "wins": 1,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 14,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 14,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [
+          {
+            "sentence": "父は小さい木を切り取れる。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          }
+        ],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_033": {
+      "counts": {
+        "active": {
+          "judgments": 32,
+          "correct": 28,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 32,
+          "correct": 28,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 32,
+          "correct": 27,
+          "wins": 0,
+          "losses": 1
+        },
+        "flat_cases": {
+          "judgments": 32,
+          "correct": 24,
+          "wins": 0,
+          "losses": 4
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [
+          {
+            "sentence": "学生は公園の近くの先生を走った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ],
+        "flat_cases": [
+          {
+            "sentence": "弟は新しい店に散歩した。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "弟は学校の先生に結婚した。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "学生は公園の近くの先生を走った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "母は大学に言葉を研究した。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_4/rounds/round_034": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 20,
+          "wins": 0,
+          "losses": 1
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 20,
+          "wins": 0,
+          "losses": 1
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [
+          {
+            "sentence": "先生は公園で泣いていた子どもを歩いた。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ],
+        "flat_cases": [
+          {
+            "sentence": "先生は公園で泣いていた子どもを歩いた。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_4/rounds/round_035": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_036": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 19,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 19,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 19,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 19,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_037": {
+      "counts": {
+        "active": {
+          "judgments": 20,
+          "correct": 16,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 20,
+          "correct": 16,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 20,
+          "correct": 16,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 20,
+          "correct": 16,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_038": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 14,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 14,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 14,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 14,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_039": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 14,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 14,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 14,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 13,
+          "wins": 0,
+          "losses": 1
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": [
+          {
+            "sentence": "犬が夜に道が光っていた。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_4/rounds/round_040": {
+      "counts": {
+        "active": {
+          "judgments": 20,
+          "correct": 11,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 20,
+          "correct": 11,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 20,
+          "correct": 11,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 20,
+          "correct": 11,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_041": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 24,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 24,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 24,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 24,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_042": {
+      "counts": {
+        "active": {
+          "judgments": 20,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 20,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 20,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 20,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_043": {
+      "counts": {
+        "active": {
+          "judgments": 20,
+          "correct": 16,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 20,
+          "correct": 16,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 20,
+          "correct": 16,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 20,
+          "correct": 18,
+          "wins": 2,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": [
+          {
+            "sentence": "私は駅に弟の名前が分かった。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "机に弟の答えが分かった。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_4/rounds/round_044": {
+      "counts": {
+        "active": {
+          "judgments": 20,
+          "correct": 15,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 20,
+          "correct": 15,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 20,
+          "correct": 15,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 20,
+          "correct": 17,
+          "wins": 2,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": [
+          {
+            "sentence": "弟の書いた名前が窓に分かった。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "弟は公園に先生の話が分かった。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_4/rounds/round_045": {
+      "counts": {
+        "active": {
+          "judgments": 20,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 20,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 20,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 20,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_046": {
+      "counts": {
+        "active": {
+          "judgments": 20,
+          "correct": 19,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 20,
+          "correct": 19,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 20,
+          "correct": 19,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 20,
+          "correct": 16,
+          "wins": 0,
+          "losses": 3
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": [
+          {
+            "sentence": "新しい言葉が長い手紙に分かった。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "弟は新しい漢字の意味に分かった。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "兄は窓に父の名前が分かった。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_4/rounds/round_047": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 19,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 19,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 19,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 18,
+          "wins": 0,
+          "losses": 1
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": [
+          {
+            "sentence": "弟は笑いに荷物を運んだ。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_4/rounds/round_048": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_049": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_050": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 23,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 23,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 23,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 22,
+          "wins": 0,
+          "losses": 1
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": [
+          {
+            "sentence": "旅行の後なら図書館へ見えやすい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_4/rounds/round_051": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 23,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 23,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 23,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 23,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_052": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 19,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 19,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 19,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 4,
+          "losses": 2
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": [
+          {
+            "sentence": "古い写真に子供の意味が分かった。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "この地図に大きな川が分かる。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "空に弟の名前が分かった。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "小さな窓に弟の話が分かった。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "古い写真に小さな猫が分かった。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "父は難しい質問の意味に分かった。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_4/rounds/round_053": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 23,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 23,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 23,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 23,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_054": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 1,
+          "losses": 1
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": [
+          {
+            "sentence": "弟は図書館へ勉強した。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "兄は広い公園へ散歩した。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_4/rounds/round_055": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 17,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 17,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 17,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 17,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_056": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 17,
+          "wins": 0,
+          "losses": 4
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": [
+          {
+            "sentence": "子供は教室へ漢字を勉強した。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "母は大きな森へ散歩した。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "教室へ大きな音が聞こえた。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "母は大きな森へ研究した。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_4/rounds/round_057": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 21,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_058": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_059": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 20,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 20,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 22,
+          "wins": 2,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 22,
+          "wins": 2,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [
+          {
+            "sentence": "学校が先生へ来やすい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "道は広くて窓口が母へ来た。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          }
+        ],
+        "flat_cases": [
+          {
+            "sentence": "学校が先生へ来やすい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "道は広くて窓口が母へ来た。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_4/rounds/round_060": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 19,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 23,
+          "wins": 4,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 19,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 19,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [
+          {
+            "sentence": "私は早く起き、母は買い物へ行き父は本を読んだ。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "野菜を切り母は新聞を読んだ。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "兄は荷物を運び妹は窓を開けた。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "父は朝に駅に着き弟は会社へ行った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          }
+        ],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/rounds/round_061": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 18,
+          "wins": 0,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 22,
+          "wins": 5,
+          "losses": 1
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 22,
+          "wins": 5,
+          "losses": 1
+        }
+      },
+      "changes": {
+        "direct_clause": [],
+        "ordinary_motion": [
+          {
+            "sentence": "学校が駅へ急に着いた。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "小さな子供はこの長い手紙を登りやすい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "弟はこの長い新聞を駅へ走った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "学生が長い手紙を歩いた。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "台所が図書館へ出発した。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "森が友達の家へ戻った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          }
+        ],
+        "flat_cases": [
+          {
+            "sentence": "学校が駅へ急に着いた。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "小さな子供はこの長い手紙を登りやすい。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "弟はこの長い新聞を駅へ走った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              false
+            ]
+          },
+          {
+            "sentence": "学生が長い手紙を歩いた。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "台所が図書館へ出発した。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "森が友達の家へ戻った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          }
+        ]
+      }
+    },
+    "workspace/exp_4/rounds/round_062": {
+      "counts": {
+        "active": {
+          "judgments": 24,
+          "correct": 17,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 24,
+          "correct": 24,
+          "wins": 7,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 24,
+          "correct": 17,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 24,
+          "correct": 17,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [
+          {
+            "sentence": "先生は新聞を書き母は本を読み私は駅へ行った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "朝から道を走り学生は昼に本を読んだ。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "妹はパンを食べ母は手紙を書いた。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "父は朝に歩き子供を見た。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "私は先生に質問し友達はその説明を聞いた。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "弟はその文を読み窓を閉めた。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          },
+          {
+            "sentence": "電話で話し兄は荷物を送った。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          }
+        ],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    },
+    "workspace/exp_4/external/jcola_diagnostic": {
+      "counts": {
+        "active": {
+          "judgments": 110,
+          "correct": 36,
+          "wins": 0,
+          "losses": 0
+        },
+        "direct_clause": {
+          "judgments": 110,
+          "correct": 37,
+          "wins": 1,
+          "losses": 0
+        },
+        "ordinary_motion": {
+          "judgments": 110,
+          "correct": 36,
+          "wins": 0,
+          "losses": 0
+        },
+        "flat_cases": {
+          "judgments": 110,
+          "correct": 36,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "changes": {
+        "direct_clause": [
+          {
+            "sentence": "私は昨日は散歩しないで昼寝しました。",
+            "active": false,
+            "candidate": true,
+            "observed": [
+              true
+            ]
+          }
+        ],
+        "ordinary_motion": [],
+        "flat_cases": []
+      }
+    }
+  }
+}
