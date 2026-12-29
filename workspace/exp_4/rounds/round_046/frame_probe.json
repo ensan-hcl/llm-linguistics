@@ -1,0 +1,49 @@
+{
+  "shared_general_ni": {
+    "remove_restrictions": [
+      "cognitive_dative",
+      "ease_dative"
+    ],
+    "quote_frames": [
+      "Q",
+      "X"
+    ],
+    "argument_signatures": 55
+  },
+  "shared_locative_ni": {
+    "dative_overrides": {
+      "C": [
+        "DAT_RECIP",
+        "DAT_PLACE",
+        "DAT_SURFACE"
+      ],
+      "F": [
+        "DAT_RECIP",
+        "DAT_PLACE",
+        "DAT_SURFACE"
+      ]
+    },
+    "quote_frames": [
+      "Q",
+      "X"
+    ],
+    "argument_signatures": 58
+  },
+  "shared_place_ni": {
+    "dative_overrides": {
+      "C": [
+        "DAT_RECIP",
+        "DAT_PLACE"
+      ],
+      "F": [
+        "DAT_RECIP",
+        "DAT_PLACE"
+      ]
+    },
+    "quote_frames": [
+      "Q",
+      "X"
+    ],
+    "argument_signatures": 58
+  }
+}
