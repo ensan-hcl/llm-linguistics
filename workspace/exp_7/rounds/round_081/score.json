@@ -1,0 +1,213 @@
+{
+  "frozen_revision": "b6c9023f33cbbed1ad722519c54b26125652cbb7",
+  "evaluation_revision": "2e50b7f3ed94b1be382afd50f8f273f38432af7d",
+  "current_extensions": [
+    "articles",
+    "definite_scope",
+    "coordination",
+    "retained_objects",
+    "bare_complements",
+    "auxiliary_chains",
+    "contractions",
+    "conditionals",
+    "few",
+    "only",
+    "polar_pronouns",
+    "adjunct_questions",
+    "relative_markers",
+    "wonder",
+    "adjective_extraction",
+    "contracted_existentials",
+    "optional_objects",
+    "article_sounds",
+    "mass_nouns",
+    "plural_only",
+    "invariant_plural",
+    "partitives",
+    "collectives",
+    "genitives",
+    "comparative",
+    "result_degrees",
+    "degree_infinitives",
+    "comparative_clauses",
+    "raising",
+    "existential_layers",
+    "extraposition",
+    "negative_inversion",
+    "restrictive_adverbs",
+    "neither",
+    "disjunction",
+    "both",
+    "not_only",
+    "vp_coordination",
+    "shared_object",
+    "gapping",
+    "ellipsis",
+    "tags",
+    "do_so",
+    "lexical_have",
+    "have_to",
+    "used_to",
+    "ought_to",
+    "get_passive",
+    "lexical_resultative",
+    "reflexive_resultative",
+    "local_reflexives",
+    "reciprocals",
+    "small_clauses",
+    "perception_gerunds",
+    "verbal_gerunds",
+    "prepositional_gerunds",
+    "gerund_subjects",
+    "infinitival_subjects",
+    "infinitival_questions",
+    "tough",
+    "extract_control",
+    "path_dependents",
+    "transfer_dependents",
+    "stative_perception",
+    "locative_result",
+    "floating_quantities",
+    "direct_report"
+  ],
+  "frozen_complexity": {
+    "syntax_source_bytes": 10735,
+    "active_rule_families": 66,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1992,
+    "lexical_categories": 122,
+    "lexical_surfaces": 579
+  },
+  "current_complexity": {
+    "syntax_source_bytes": 10735,
+    "active_rule_families": 67,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 2048,
+    "lexical_categories": 132,
+    "lexical_surfaces": 583
+  },
+  "coverage": {
+    "requests": 2,
+    "expected_requests": 2,
+    "items": 8,
+    "expected_items": 8,
+    "judgments": 8,
+    "expected_judgments": 8
+  },
+  "items": {
+    "i001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i006": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i007": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i008": {
+      "n": 1,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "frozen": {
+      "residual_bits": null,
+      "zero_probability_judgments": 4,
+      "items": 8,
+      "judgments": 8,
+      "accuracy": 0.5,
+      "brier": 0.5,
+      "by_condition": {
+        "direct_report": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 8,
+          "judgments": 8,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "current": {
+      "residual_bits": -0.0,
+      "zero_probability_judgments": 0,
+      "items": 8,
+      "judgments": 8,
+      "accuracy": 1,
+      "brier": 0.0,
+      "by_condition": {
+        "direct_report": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 8,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "request": "r000002",
+      "item": "i005",
+      "pair": "direct_recipient",
+      "sentence": "The editor told the assistant, \"Do not open the box.\"",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    },
+    {
+      "request": "r000002",
+      "item": "i001",
+      "pair": "direct_directive",
+      "sentence": "The teacher said, \"Read the letter.\"",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    },
+    {
+      "request": "r000002",
+      "item": "i007",
+      "pair": "reporting_frame",
+      "sentence": "The assistant said, \"The doctor is ready.\"",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    },
+    {
+      "request": "r000002",
+      "item": "i003",
+      "pair": "recipient_required",
+      "sentence": "The nurse told the intern that the door was open.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    }
+  ]
+}
