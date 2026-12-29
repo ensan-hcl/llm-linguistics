@@ -1,0 +1,133 @@
+{
+  "revision": "cb4b822343bb7814ddd8f18db44ac431f4549159",
+  "items": 288,
+  "reference": {
+    "argument_signatures": 67,
+    "accuracy": 0.8958333333333334
+  },
+  "candidates": [
+    {
+      "source": "T",
+      "target": "Q",
+      "argument_signatures": 65,
+      "accuracy": 0.8958333333333334,
+      "changes": []
+    },
+    {
+      "source": "Q",
+      "target": "T",
+      "argument_signatures": 64,
+      "accuracy": 0.8819444444444444,
+      "changes": [
+        {
+          "run": "workspace/exp_3/rounds/round_001",
+          "sentence": "母は何も食べるなと言った。",
+          "observed": [
+            true
+          ],
+          "from": true,
+          "to": false
+        },
+        {
+          "run": "workspace/exp_3/rounds/round_002",
+          "sentence": "母は「誰が来たか」と聞いた。",
+          "observed": [
+            true
+          ],
+          "from": true,
+          "to": false
+        },
+        {
+          "run": "workspace/exp_3/rounds/round_003",
+          "sentence": "母は弟に「本を読んで」と言った。",
+          "observed": [
+            true
+          ],
+          "from": true,
+          "to": false
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_001",
+          "sentence": "父は部屋に誰がいるかと聞いた。",
+          "observed": [
+            true
+          ],
+          "from": true,
+          "to": false
+        }
+      ]
+    },
+    {
+      "source": "P",
+      "target": "D",
+      "argument_signatures": 64,
+      "accuracy": 0.8923611111111112,
+      "changes": [
+        {
+          "run": "workspace/exp_4/rounds/round_002",
+          "sentence": "学生は電車へ学校へ行った。",
+          "observed": [
+            true
+          ],
+          "from": true,
+          "to": false
+        }
+      ]
+    },
+    {
+      "source": "D",
+      "target": "P",
+      "argument_signatures": 64,
+      "accuracy": 0.8923611111111112,
+      "changes": [
+        {
+          "run": "workspace/exp_3/rounds/round_002",
+          "sentence": "妹はバスへ降りた。",
+          "observed": [
+            false
+          ],
+          "from": false,
+          "to": true
+        }
+      ]
+    },
+    {
+      "source": "H",
+      "target": "X",
+      "argument_signatures": 64,
+      "accuracy": 0.8958333333333334,
+      "changes": []
+    },
+    {
+      "source": "X",
+      "target": "H",
+      "argument_signatures": 64,
+      "accuracy": 0.8923611111111112,
+      "changes": [
+        {
+          "run": "workspace/exp_3/rounds/round_003",
+          "sentence": "母は京都に荷物を送った。",
+          "observed": [
+            true
+          ],
+          "from": true,
+          "to": false
+        }
+      ]
+    },
+    {
+      "source": "H",
+      "target": "QH",
+      "argument_signatures": 64,
+      "accuracy": 0.8958333333333334,
+      "changes": []
+    },
+    {
+      "source": "QH",
+      "target": "H",
+      "argument_signatures": 64,
+      "accuracy": 0.8958333333333334,
+      "changes": []
+    }
+  ]
+}
