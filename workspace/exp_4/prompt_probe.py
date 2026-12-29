@@ -3,7 +3,7 @@ from pathlib import Path
 from statistics import mean
 
 from llm_linguistics.collection import load_responses, pending, prepare
-from llm_linguistics.data import Item, Run, write_json
+from llm_linguistics.data import Item, Run, read_json, write_json
 
 from .cycle import ROOT, git
 
@@ -29,13 +29,18 @@ PAIRS = {
 VARIANTS = ("direct", "acceptability")
 
 
-def freeze(output: Path, repeats: int, seed: int) -> None:
+def freeze(output: Path, repeats: int, seed: int, *, batching: bool = False) -> None:
     items = [
         Item(f"p{index:02}{side}", sentence, condition)
         for index, (condition, pair) in enumerate(PAIRS.items(), 1)
         for side, sentence in enumerate(pair, 1)
     ]
-    for variant in VARIANTS:
+    conditions = (
+        {"singleton": ("direct", 1), "batch": ("direct", len(PAIRS))}
+        if batching
+        else {variant: (variant, len(PAIRS)) for variant in VARIANTS}
+    )
+    for name, (variant, batch_size) in conditions.items():
         run = prepare(
             items,
             backend="codex",
@@ -44,19 +49,27 @@ def freeze(output: Path, repeats: int, seed: int) -> None:
             variant=variant,
             seed=seed,
             repeats=repeats,
-            batch_size=len(PAIRS),
+            batch_size=batch_size,
             separate_groups={item.id: item.condition for item in items},
         )
-        run.save(output / variant)
+        run.save(output / name)
     write_json(
         output / "design.json",
-        {"revision": git("rev-parse", "HEAD"), "seed": seed, "repeats": repeats},
+        {
+            "revision": git("rev-parse", "HEAD"),
+            "seed": seed,
+            "repeats": repeats,
+            "conditions": conditions,
+        },
     )
 
 
 def score(directory: Path) -> None:
+    design = read_json(directory / "design.json")
+    conditions = tuple(design.get("conditions", VARIANTS))
+    first, second = conditions
     summary = {}
-    for variant in VARIANTS:
+    for variant in conditions:
         path = directory / variant
         run = Run.load(path)
         if pending(path, run):
@@ -66,14 +79,14 @@ def score(directory: Path) -> None:
             item.id: [r.answers[item.id] for r in responses if item.id in r.answers]
             for item in run.items
         }
-    items = Run.load(directory / VARIANTS[0]).items
+    items = Run.load(directory / first).items
     rows = [
         {
             "sentence": item.sentence,
             "condition": item.condition,
-            **{variant: summary[variant][item.id] for variant in VARIANTS},
-            "acceptability_delta": mean(summary["acceptability"][item.id])
-            - mean(summary["direct"][item.id]),
+            **{variant: summary[variant][item.id] for variant in conditions},
+            f"{second}_minus_{first}": mean(summary[second][item.id])
+            - mean(summary[first][item.id]),
         }
         for item in items
     ]
@@ -86,10 +99,11 @@ def main() -> None:
     cli.add_argument("name")
     cli.add_argument("--repeats", type=int, default=4)
     cli.add_argument("--seed", type=int, default=2026122913)
+    cli.add_argument("--batching", action="store_true")
     args = cli.parse_args()
     directory = ROOT / "diagnostics" / args.name
     if args.command == "freeze":
-        freeze(directory, args.repeats, args.seed)
+        freeze(directory, args.repeats, args.seed, batching=args.batching)
     else:
         score(directory)
 
