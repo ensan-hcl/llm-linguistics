@@ -60,17 +60,19 @@ def main() -> None:
     cli = argparse.ArgumentParser()
     commands = cli.add_subparsers(dest="command", required=True)
     start = commands.add_parser("freeze")
-    start.add_argument("round")
+    start.add_argument("run")
     start.add_argument("name")
     start.add_argument("ids", nargs="+")
     start.add_argument("--seed", type=int, required=True)
     start.add_argument("--repeats", type=int, default=4)
+    start.add_argument("--external", action="store_true")
     finish = commands.add_parser("score")
     finish.add_argument("name")
     args = cli.parse_args()
     destination = ROOT / "diagnostics" / args.name
     if args.command == "freeze":
-        freeze(ROOT / "rounds" / args.round, destination, args.ids, args.seed, args.repeats)
+        source = ROOT / ("external" if args.external else "rounds") / args.run
+        freeze(source, destination, args.ids, args.seed, args.repeats)
     else:
         score(destination)
 
