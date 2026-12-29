@@ -1,0 +1,477 @@
+{
+  "coverage": {
+    "requests": 4,
+    "expected_requests": 4,
+    "items": 40,
+    "expected_items": 40,
+    "judgments": 40,
+    "expected_judgments": 40
+  },
+  "items": {
+    "c0001": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0003": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0006": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0007": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0008": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0009": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0010": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0011": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0012": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0013": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0014": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0015": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0016": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0017": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0018": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0019": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0020": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0021": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0022": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0023": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0024": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0025": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0026": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0027": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0028": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0029": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0030": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0031": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0032": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0033": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0034": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0035": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0036": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0037": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0038": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0039": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0040": {
+      "n": 1,
+      "grammaticality": 1
+    }
+  },
+  "theories": {
+    "exp3": {
+      "residual_bits": null,
+      "zero_probability_judgments": 12,
+      "items": 40,
+      "judgments": 40,
+      "accuracy": 0.7,
+      "brier": 0.3,
+      "by_condition": {
+        "embedded_object_with_local_negation": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "negative_object_before_explicit_topic": {
+          "residual_bits": null,
+          "zero_probability_judgments": 5,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "negative_recipient_before_explicit_topic": {
+          "residual_bits": null,
+          "zero_probability_judgments": 7,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 0.3,
+          "brier": 0.7
+        },
+        "negative_subject_after_topic": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "exp4": {
+      "residual_bits": null,
+      "zero_probability_judgments": 12,
+      "items": 40,
+      "judgments": 40,
+      "accuracy": 0.7,
+      "brier": 0.3,
+      "by_condition": {
+        "embedded_object_with_local_negation": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "negative_object_before_explicit_topic": {
+          "residual_bits": null,
+          "zero_probability_judgments": 5,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "negative_recipient_before_explicit_topic": {
+          "residual_bits": null,
+          "zero_probability_judgments": 7,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 0.3,
+          "brier": 0.7
+        },
+        "negative_subject_after_topic": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "free_npi_order": {
+      "residual_bits": null,
+      "zero_probability_judgments": 7,
+      "items": 40,
+      "judgments": 40,
+      "accuracy": 0.825,
+      "brier": 0.175,
+      "by_condition": {
+        "embedded_object_with_local_negation": {
+          "residual_bits": null,
+          "zero_probability_judgments": 5,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "negative_object_before_explicit_topic": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "negative_recipient_before_explicit_topic": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 0.8,
+          "brier": 0.2
+        },
+        "negative_subject_after_topic": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "challenge": {
+    "active": "exp4",
+    "theory_revision": "b656d48168901d4ff05bceeb9d399516015f873d",
+    "pairs": 20,
+    "red_conjecture_disagreements": 2,
+    "counterexamples": 12,
+    "surface_covered_items": 40,
+    "surface_covered_counterexamples": 12,
+    "surface_gap_counterexamples": 0,
+    "by_source": {
+      "npi_templates.json": {
+        "items": 40,
+        "pairs": 20,
+        "conjecture_disagreements": 2,
+        "theories": {
+          "exp3": {
+            "accuracy": 0.7,
+            "pair_accuracy": 0.5
+          },
+          "exp4": {
+            "accuracy": 0.7,
+            "pair_accuracy": 0.5
+          },
+          "free_npi_order": {
+            "accuracy": 0.825,
+            "pair_accuracy": 0.65
+          }
+        }
+      }
+    },
+    "errors": [
+      {
+        "id": "c0016",
+        "sentence": "誰にも母は電話しなかった。",
+        "condition": "negative_recipient_before_explicit_topic",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p008",
+        "source": "npi_templates.json",
+        "rationale": "Seeded contrast of polarity-item order and local negation.",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0021",
+        "sentence": "誰にも弟は話さなかった。",
+        "condition": "negative_recipient_before_explicit_topic",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p010",
+        "source": "npi_templates.json",
+        "rationale": "Seeded contrast of polarity-item order and local negation.",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0010",
+        "sentence": "何も父は書かなかった。",
+        "condition": "negative_object_before_explicit_topic",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p002",
+        "source": "npi_templates.json",
+        "rationale": "Seeded contrast of polarity-item order and local negation.",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0036",
+        "sentence": "誰にも父は話さなかった。",
+        "condition": "negative_recipient_before_explicit_topic",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p007",
+        "source": "npi_templates.json",
+        "rationale": "Seeded contrast of polarity-item order and local negation.",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0009",
+        "sentence": "何も弟は読まなかった。",
+        "condition": "negative_object_before_explicit_topic",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p003",
+        "source": "npi_templates.json",
+        "rationale": "Seeded contrast of polarity-item order and local negation.",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0023",
+        "sentence": "誰にも学生は話さなかった。",
+        "condition": "negative_recipient_before_explicit_topic",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p006",
+        "source": "npi_templates.json",
+        "rationale": "Seeded contrast of polarity-item order and local negation.",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0037",
+        "sentence": "何も母は書かなかった。",
+        "condition": "negative_object_before_explicit_topic",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p004",
+        "source": "npi_templates.json",
+        "rationale": "Seeded contrast of polarity-item order and local negation.",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0034",
+        "sentence": "誰にも弟は話した。",
+        "condition": "negative_recipient_before_explicit_topic",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p010",
+        "source": "npi_templates.json",
+        "rationale": "Seeded contrast of polarity-item order and local negation.",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0028",
+        "sentence": "誰にも父は電話した。",
+        "condition": "negative_recipient_before_explicit_topic",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p009",
+        "source": "npi_templates.json",
+        "rationale": "Seeded contrast of polarity-item order and local negation.",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0015",
+        "sentence": "誰にも父は電話しなかった。",
+        "condition": "negative_recipient_before_explicit_topic",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p009",
+        "source": "npi_templates.json",
+        "rationale": "Seeded contrast of polarity-item order and local negation.",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0011",
+        "sentence": "何も友達は書かなかった。",
+        "condition": "negative_object_before_explicit_topic",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p005",
+        "source": "npi_templates.json",
+        "rationale": "Seeded contrast of polarity-item order and local negation.",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0033",
+        "sentence": "何も先生は読まなかった。",
+        "condition": "negative_object_before_explicit_topic",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p001",
+        "source": "npi_templates.json",
+        "rationale": "Seeded contrast of polarity-item order and local negation.",
+        "conjecture": true,
+        "surface_coverage": true
+      }
+    ]
+  }
+}
