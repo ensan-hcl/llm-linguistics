@@ -1,0 +1,1056 @@
+{
+  "coverage": {
+    "requests": 2,
+    "expected_requests": 2,
+    "items": 24,
+    "expected_items": 24,
+    "judgments": 24,
+    "expected_judgments": 24
+  },
+  "items": {
+    "c0001": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0004": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0006": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0007": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0008": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0009": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0010": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0011": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0012": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0013": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0014": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0015": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0016": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0017": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0018": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0019": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0020": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0021": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0022": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0023": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0024": {
+      "n": 1,
+      "grammaticality": 1
+    }
+  },
+  "theories": {
+    "exp3": {
+      "residual_bits": null,
+      "zero_probability_judgments": 10,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.5833333333333334,
+      "brier": 0.4166666666666667,
+      "by_condition": {
+        "一般形容詞と身体部分": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "二重主格を取りにくい自動詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "別の節にある二つの主格": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "副詞が介在する身体部分": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "場所が介在する身体部分": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "場所の特徴を述べる形容詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "建物の部分を述べる形容詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "時の名詞が介在する身体部分": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "条件節に入った部分の主語": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "知覚述語と身体の主語": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "通常の属格の身体部分": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "隣接する身体部分と自動詞": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "exp4": {
+      "residual_bits": null,
+      "zero_probability_judgments": 10,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.5833333333333334,
+      "brier": 0.4166666666666667,
+      "by_condition": {
+        "一般形容詞と身体部分": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "二重主格を取りにくい自動詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "別の節にある二つの主格": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "副詞が介在する身体部分": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "場所が介在する身体部分": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "場所の特徴を述べる形容詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "建物の部分を述べる形容詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "時の名詞が介在する身体部分": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "条件節に入った部分の主語": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "知覚述語と身体の主語": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "通常の属格の身体部分": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "隣接する身体部分と自動詞": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "body_part_vocabulary": {
+      "residual_bits": null,
+      "zero_probability_judgments": 5,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.7916666666666666,
+      "brier": 0.20833333333333334,
+      "by_condition": {
+        "一般形容詞と身体部分": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "二重主格を取りにくい自動詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "別の節にある二つの主格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "副詞が介在する身体部分": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "場所が介在する身体部分": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "場所の特徴を述べる形容詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "建物の部分を述べる形容詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "時の名詞が介在する身体部分": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "条件節に入った部分の主語": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "知覚述語と身体の主語": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "通常の属格の身体部分": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "隣接する身体部分と自動詞": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "body_part_subject": {
+      "residual_bits": null,
+      "zero_probability_judgments": 3,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.875,
+      "brier": 0.125,
+      "by_condition": {
+        "一般形容詞と身体部分": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "二重主格を取りにくい自動詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "別の節にある二つの主格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "副詞が介在する身体部分": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "場所が介在する身体部分": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "場所の特徴を述べる形容詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "建物の部分を述べる形容詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "時の名詞が介在する身体部分": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "条件節に入った部分の主語": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "知覚述語と身体の主語": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "通常の属格の身体部分": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "隣接する身体部分と自動詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "body_subject_with_adjuncts": {
+      "residual_bits": null,
+      "zero_probability_judgments": 1,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.9583333333333334,
+      "brier": 0.041666666666666664,
+      "by_condition": {
+        "一般形容詞と身体部分": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "二重主格を取りにくい自動詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "別の節にある二つの主格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "副詞が介在する身体部分": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "場所が介在する身体部分": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "場所の特徴を述べる形容詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "建物の部分を述べる形容詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "時の名詞が介在する身体部分": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "条件節に入った部分の主語": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "知覚述語と身体の主語": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "通常の属格の身体部分": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "隣接する身体部分と自動詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "generalized_intransitive_subject": {
+      "residual_bits": null,
+      "zero_probability_judgments": 6,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.75,
+      "brier": 0.25,
+      "by_condition": {
+        "一般形容詞と身体部分": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "二重主格を取りにくい自動詞": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "別の節にある二つの主格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "副詞が介在する身体部分": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "場所が介在する身体部分": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "場所の特徴を述べる形容詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "建物の部分を述べる形容詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "時の名詞が介在する身体部分": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "条件節に入った部分の主語": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "知覚述語と身体の主語": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "通常の属格の身体部分": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "隣接する身体部分と自動詞": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "body_based_adjectives": {
+      "residual_bits": null,
+      "zero_probability_judgments": 5,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.7916666666666666,
+      "brier": 0.20833333333333334,
+      "by_condition": {
+        "一般形容詞と身体部分": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "二重主格を取りにくい自動詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "別の節にある二つの主格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "副詞が介在する身体部分": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "場所が介在する身体部分": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "場所の特徴を述べる形容詞": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "建物の部分を述べる形容詞": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "時の名詞が介在する身体部分": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "条件節に入った部分の主語": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "知覚述語と身体の主語": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "通常の属格の身体部分": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "隣接する身体部分と自動詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "challenge": {
+    "active": "exp4",
+    "theory_revision": "03f5f9bddc79f2d94b7035b2ce490b60e75c6ee3",
+    "pairs": 12,
+    "red_conjecture_disagreements": 0,
+    "counterexamples": 10,
+    "surface_covered_items": 11,
+    "surface_covered_counterexamples": 1,
+    "surface_gap_counterexamples": 9,
+    "by_source": {
+      "adversarial.json": {
+        "items": 12,
+        "pairs": 6,
+        "conjecture_disagreements": 0,
+        "theories": {
+          "exp3": {
+            "accuracy": 0.5,
+            "pair_accuracy": 0.16666666666666666
+          },
+          "exp4": {
+            "accuracy": 0.5,
+            "pair_accuracy": 0.16666666666666666
+          },
+          "body_part_vocabulary": {
+            "accuracy": 0.5833333333333334,
+            "pair_accuracy": 0.16666666666666666
+          },
+          "body_part_subject": {
+            "accuracy": 0.75,
+            "pair_accuracy": 0.5
+          },
+          "body_subject_with_adjuncts": {
+            "accuracy": 0.9166666666666666,
+            "pair_accuracy": 0.8333333333333334
+          },
+          "generalized_intransitive_subject": {
+            "accuracy": 0.5,
+            "pair_accuracy": 0.0
+          },
+          "body_based_adjectives": {
+            "accuracy": 0.75,
+            "pair_accuracy": 0.5
+          }
+        }
+      },
+      "transfer.json": {
+        "items": 12,
+        "pairs": 6,
+        "conjecture_disagreements": 0,
+        "theories": {
+          "exp3": {
+            "accuracy": 0.6666666666666666,
+            "pair_accuracy": 0.3333333333333333
+          },
+          "exp4": {
+            "accuracy": 0.6666666666666666,
+            "pair_accuracy": 0.3333333333333333
+          },
+          "body_part_vocabulary": {
+            "accuracy": 1.0,
+            "pair_accuracy": 1.0
+          },
+          "body_part_subject": {
+            "accuracy": 1.0,
+            "pair_accuracy": 1.0
+          },
+          "body_subject_with_adjuncts": {
+            "accuracy": 1.0,
+            "pair_accuracy": 1.0
+          },
+          "generalized_intransitive_subject": {
+            "accuracy": 1.0,
+            "pair_accuracy": 1.0
+          },
+          "body_based_adjectives": {
+            "accuracy": 0.8333333333333334,
+            "pair_accuracy": 0.6666666666666666
+          }
+        }
+      }
+    },
+    "errors": [
+      {
+        "id": "c0014",
+        "sentence": "父の手が部屋で少し動いた。",
+        "condition": "通常の属格の身体部分",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p007",
+        "source": "transfer.json",
+        "rationale": "二重主格を追加しても単純な属格の構造を保てるかを調べる。",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0003",
+        "sentence": "父が部屋で足が止まった。",
+        "condition": "場所が介在する身体部分",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p003",
+        "source": "adversarial.json",
+        "rationale": "場所句が介在しても部分関係が要るかを調べる。",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0018",
+        "sentence": "母が今朝手が動いた。",
+        "condition": "副詞が介在する身体部分",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p002",
+        "source": "adversarial.json",
+        "rationale": "時間副詞を保ち、第二の主格の名詞だけを身体部分から人に替える。",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0006",
+        "sentence": "弟は父の声が聞こえた。",
+        "condition": "知覚述語と身体の主語",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p010",
+        "source": "transfer.json",
+        "rationale": "新しい身体語彙が知覚述語の格も保持するかを確認する。",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0017",
+        "sentence": "父が部屋で母が止まった。",
+        "condition": "場所が介在する身体部分",
+        "observed": false,
+        "prediction": 1.0,
+        "pair": "p003",
+        "source": "adversarial.json",
+        "rationale": "場所句が介在しても部分関係が要るかを調べる。",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0007",
+        "sentence": "母が手が動けば父はすぐ分かる。",
+        "condition": "条件節に入った部分の主語",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p006",
+        "source": "adversarial.json",
+        "rationale": "条件節内でも関係のある主語と独立した主語の違いがあるかを調べる。",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0005",
+        "sentence": "兄が顔が小さい。",
+        "condition": "一般形容詞と身体部分",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p012",
+        "source": "transfer.json",
+        "rationale": "形容詞に対する既存の二重主格を身体部分の語彙とあわせて保持する。",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0024",
+        "sentence": "母の目が開いて弟の口が動いた。",
+        "condition": "別の節にある二つの主格",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p011",
+        "source": "transfer.json",
+        "rationale": "別々の節に各主語がある場合のテ形の対照。",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0021",
+        "sentence": "犬が夜に目が光っていた。",
+        "condition": "時の名詞が介在する身体部分",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p001",
+        "source": "adversarial.json",
+        "rationale": "副詞的な成分を挟んだ部分主語と、独立した名詞を二つ取る形を比べる。",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0020",
+        "sentence": "弟が目が開いた。",
+        "condition": "隣接する身体部分と自動詞",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p004",
+        "source": "adversarial.json",
+        "rationale": "隣接する二つの主格で、部分を取る形と無関係の人を取る形を比較する。",
+        "conjecture": true,
+        "surface_coverage": false
+      }
+    ]
+  }
+}
