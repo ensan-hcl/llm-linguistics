@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70342,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "It is clear that the reviewer checked the letter.",
+      "condition": "extraposition"
+    },
+    {
+      "id": "i002",
+      "sentence": "It is clear that the reviewer check the letter.",
+      "condition": "extraposition"
+    },
+    {
+      "id": "i003",
+      "sentence": "It was not clear that the intern had read any reports.",
+      "condition": "extraposition"
+    },
+    {
+      "id": "i004",
+      "sentence": "It was not clear that the intern had reads any reports.",
+      "condition": "extraposition"
+    },
+    {
+      "id": "i005",
+      "sentence": "It was surprising that the interns were ready.",
+      "condition": "extraposition"
+    },
+    {
+      "id": "i006",
+      "sentence": "It were surprising that the interns were ready.",
+      "condition": "extraposition"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i006",
+        "i003",
+        "i002"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i006\": \"It were surprising that the interns were ready.\", \"i003\": \"It was not clear that the intern had read any reports.\", \"i002\": \"It is clear that the reviewer check the letter.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i004",
+        "i005",
+        "i001"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i004\": \"It was not clear that the intern had reads any reports.\", \"i005\": \"It was surprising that the interns were ready.\", \"i001\": \"It is clear that the reviewer checked the letter.\"}"
+    }
+  ]
+}
