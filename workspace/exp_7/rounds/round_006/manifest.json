@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "agent",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70206,
+  "repeats": 1,
+  "batch_size": 4,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "An intern opened the cabinet.",
+      "condition": "article_onset"
+    },
+    {
+      "id": "i002",
+      "sentence": "A intern opened the cabinet.",
+      "condition": "article_onset"
+    },
+    {
+      "id": "i003",
+      "sentence": "An old camera was missing.",
+      "condition": "article_onset"
+    },
+    {
+      "id": "i004",
+      "sentence": "A old camera was missing.",
+      "condition": "article_onset"
+    },
+    {
+      "id": "i005",
+      "sentence": "A quiet nurse checked the label.",
+      "condition": "article_onset"
+    },
+    {
+      "id": "i006",
+      "sentence": "An quiet nurse checked the label.",
+      "condition": "article_onset"
+    },
+    {
+      "id": "i007",
+      "sentence": "An artist borrowed an article.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i008",
+      "sentence": "An artist borrowed a article.",
+      "condition": "transfer"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i005",
+        "i004",
+        "i002",
+        "i007"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i005\": \"A quiet nurse checked the label.\", \"i004\": \"A old camera was missing.\", \"i002\": \"A intern opened the cabinet.\", \"i007\": \"An artist borrowed an article.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i006",
+        "i008",
+        "i003",
+        "i001"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i006\": \"An quiet nurse checked the label.\", \"i008\": \"An artist borrowed a article.\", \"i003\": \"An old camera was missing.\", \"i001\": \"An intern opened the cabinet.\"}"
+    }
+  ]
+}
