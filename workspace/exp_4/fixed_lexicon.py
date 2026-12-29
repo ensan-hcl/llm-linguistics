@@ -132,7 +132,7 @@ def models(
         ]
         nominal, other = lexical_entries(tokens, base, valency)
         entries = nominal | other
-        found[name] = DictionaryGrammar(entries)
+        found[name] = DictionaryGrammar(entries, semantic_cases=base.semantic_cases)
         sizes[name] = {
             "lemma_entries": len(tokens),
             "surface_assignments": sum(map(len, entries.values())),

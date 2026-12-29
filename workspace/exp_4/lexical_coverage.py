@@ -124,9 +124,9 @@ def lexical_entries(
 
 
 class DictionaryGrammar(Grammar):
-    def __init__(self, entries: dict[str, set[str]]) -> None:
+    def __init__(self, entries: dict[str, set[str]], *, semantic_cases: bool = True) -> None:
         self.entries = entries
-        super().__init__()
+        super().__init__(semantic_cases=semantic_cases)
 
     def _define_current(self) -> None:
         for category, words in self.entries.items():
