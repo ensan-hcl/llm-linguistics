@@ -211,28 +211,37 @@ def prepare(
     if frame_probe or frame_profiles is not None:
         from .frame_ablation import PROBES, MergedArguments
 
-        profiles = dict(PROBES) if frame_probe else {}
+        profiles: dict[str, dict] = (
+            {
+                name: {"aliases": aliases, "extra_quote": quote}
+                for name, (aliases, quote) in PROBES.items()
+            }
+            if frame_probe
+            else {}
+        )
         if frame_profiles is not None:
             source = frame_profiles.resolve().relative_to(REPO).as_posix()
             for name, config in tomllib.loads(git("show", f"HEAD:{source}")).items():
                 if name in profiles:
                     raise ValueError(f"Duplicate frame profile: {name}")
-                profiles[name] = config["aliases"], tuple(config.get("extra_quote", ()))
+                profiles[name] = config
         if grammars.keys() & profiles.keys():
             raise ValueError("Frame profiles require unique theory names.")
-        candidates_by_frame = {
-            name: MergedArguments(aliases, extra_quote)
-            for name, (aliases, extra_quote) in profiles.items()
-        }
-        grammars.update(candidates_by_frame)
-        frame_info = {
-            name: {
-                "aliases": candidate.aliases,
+        frame_info = {}
+        for name, config in profiles.items():
+            candidate: Grammar
+            if "remove_restrictions" in config:
+                from .role_search import ReducedRolePolicy
+
+                candidate = ReducedRolePolicy(tuple(config["remove_restrictions"]))
+            else:
+                candidate = MergedArguments(config["aliases"], tuple(config.get("extra_quote", ())))
+            grammars[name] = candidate
+            frame_info[name] = {
+                **config,
                 "quote_frames": sorted(candidate.quote_frames),
                 "argument_signatures": len(candidate._argument_table),
             }
-            for name, candidate in candidates_by_frame.items()
-        }
     frozen = predictions_for(grammars)
     if prior_revision is not None:
         previous = prior_predictions(

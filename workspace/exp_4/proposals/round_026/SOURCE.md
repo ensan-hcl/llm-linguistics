@@ -1,0 +1,1 @@
+[Yamamoto, 2024](https://doi.org/10.19022/jlem.30.2_114) discusses predicate constraints on Japanese clausal て linkage in language-teaching and prior research materials. The pairs here are newly authored probes of a restriction in the executable grammar and distinguish two changes suggested by round 025.
