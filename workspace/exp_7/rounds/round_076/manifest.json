@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70376,
+  "repeats": 1,
+  "batch_size": 4,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The students walked the path to the garden.",
+      "condition": "path_dependents"
+    },
+    {
+      "id": "i002",
+      "sentence": "The students arrived the path to the garden.",
+      "condition": "path_dependents"
+    },
+    {
+      "id": "i003",
+      "sentence": "The doctor arrived at the garden.",
+      "condition": "path_dependents"
+    },
+    {
+      "id": "i004",
+      "sentence": "The doctor arrived the garden.",
+      "condition": "path_dependents"
+    },
+    {
+      "id": "i005",
+      "sentence": "The cyclists crossed the bridge.",
+      "condition": "path_dependents"
+    },
+    {
+      "id": "i006",
+      "sentence": "The cyclists crosses the bridge.",
+      "condition": "path_dependents"
+    },
+    {
+      "id": "i007",
+      "sentence": "The nurses ran the road near the garden.",
+      "condition": "path_dependents"
+    },
+    {
+      "id": "i008",
+      "sentence": "The nurses ran to the road near the garden.",
+      "condition": "path_dependents"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i003",
+        "i002",
+        "i006",
+        "i008"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i003\": \"The doctor arrived at the garden.\", \"i002\": \"The students arrived the path to the garden.\", \"i006\": \"The cyclists crosses the bridge.\", \"i008\": \"The nurses ran to the road near the garden.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i001",
+        "i004",
+        "i005",
+        "i007"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i001\": \"The students walked the path to the garden.\", \"i004\": \"The doctor arrived the garden.\", \"i005\": \"The cyclists crossed the bridge.\", \"i007\": \"The nurses ran the road near the garden.\"}"
+    }
+  ]
+}
