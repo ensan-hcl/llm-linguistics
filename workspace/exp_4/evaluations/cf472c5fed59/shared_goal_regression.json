@@ -1,0 +1,679 @@
+{
+  "revision": "cf472c5fed590be9357264aa14b6af271063654d",
+  "runs": {
+    "workspace/exp_2/runs/terra_200": {
+      "items": 200,
+      "shared_coverage": 184,
+      "typed_coverage": 184,
+      "unrestricted_coverage": 184,
+      "judgments": 200,
+      "typed_correct": 200,
+      "unrestricted_correct": 200,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_2/runs/terra_transfer_40": {
+      "items": 40,
+      "shared_coverage": 38,
+      "typed_coverage": 38,
+      "unrestricted_coverage": 38,
+      "judgments": 40,
+      "typed_correct": 39,
+      "unrestricted_correct": 39,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_3/rounds/round_001": {
+      "items": 48,
+      "shared_coverage": 48,
+      "typed_coverage": 48,
+      "unrestricted_coverage": 48,
+      "judgments": 48,
+      "typed_correct": 47,
+      "unrestricted_correct": 47,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_3/rounds/round_002": {
+      "items": 48,
+      "shared_coverage": 48,
+      "typed_coverage": 48,
+      "unrestricted_coverage": 48,
+      "judgments": 48,
+      "typed_correct": 47,
+      "unrestricted_correct": 47,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_3/rounds/round_003": {
+      "items": 40,
+      "shared_coverage": 40,
+      "typed_coverage": 40,
+      "unrestricted_coverage": 40,
+      "judgments": 40,
+      "typed_correct": 38,
+      "unrestricted_correct": 38,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_3/rounds/round_004": {
+      "items": 48,
+      "shared_coverage": 47,
+      "typed_coverage": 47,
+      "unrestricted_coverage": 47,
+      "judgments": 48,
+      "typed_correct": 48,
+      "unrestricted_correct": 48,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_3/rounds/round_005": {
+      "items": 32,
+      "shared_coverage": 32,
+      "typed_coverage": 32,
+      "unrestricted_coverage": 32,
+      "judgments": 32,
+      "typed_correct": 29,
+      "unrestricted_correct": 28,
+      "typed_wins": 1,
+      "unrestricted_wins": 0,
+      "changes": [
+        {
+          "sentence": "先生は学生へ早く教室に入ってもらった。",
+          "judgments": [
+            false
+          ],
+          "typed": false,
+          "unrestricted": true
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_001": {
+      "items": 24,
+      "shared_coverage": 24,
+      "typed_coverage": 24,
+      "unrestricted_coverage": 24,
+      "judgments": 24,
+      "typed_correct": 22,
+      "unrestricted_correct": 21,
+      "typed_wins": 1,
+      "unrestricted_wins": 0,
+      "changes": [
+        {
+          "sentence": "母は弟へ学校へ行ってほしい。",
+          "judgments": [
+            false
+          ],
+          "typed": false,
+          "unrestricted": true
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_002": {
+      "items": 24,
+      "shared_coverage": 22,
+      "typed_coverage": 22,
+      "unrestricted_coverage": 22,
+      "judgments": 24,
+      "typed_correct": 19,
+      "unrestricted_correct": 18,
+      "typed_wins": 1,
+      "unrestricted_wins": 0,
+      "changes": [
+        {
+          "sentence": "先生は子どもへ図書館へ来てほしい。",
+          "judgments": [
+            false
+          ],
+          "typed": false,
+          "unrestricted": true
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_003": {
+      "items": 32,
+      "shared_coverage": 12,
+      "typed_coverage": 12,
+      "unrestricted_coverage": 12,
+      "judgments": 32,
+      "typed_correct": 18,
+      "unrestricted_correct": 18,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_004": {
+      "items": 24,
+      "shared_coverage": 22,
+      "typed_coverage": 22,
+      "unrestricted_coverage": 22,
+      "judgments": 24,
+      "typed_correct": 20,
+      "unrestricted_correct": 20,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_005": {
+      "items": 116,
+      "shared_coverage": 3,
+      "typed_coverage": 3,
+      "unrestricted_coverage": 3,
+      "judgments": 116,
+      "typed_correct": 47,
+      "unrestricted_correct": 47,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_006": {
+      "items": 76,
+      "shared_coverage": 1,
+      "typed_coverage": 1,
+      "unrestricted_coverage": 1,
+      "judgments": 76,
+      "typed_correct": 22,
+      "unrestricted_correct": 22,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_007": {
+      "items": 24,
+      "shared_coverage": 24,
+      "typed_coverage": 24,
+      "unrestricted_coverage": 24,
+      "judgments": 24,
+      "typed_correct": 21,
+      "unrestricted_correct": 21,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_008": {
+      "items": 24,
+      "shared_coverage": 24,
+      "typed_coverage": 24,
+      "unrestricted_coverage": 24,
+      "judgments": 24,
+      "typed_correct": 21,
+      "unrestricted_correct": 21,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_009": {
+      "items": 48,
+      "shared_coverage": 48,
+      "typed_coverage": 48,
+      "unrestricted_coverage": 48,
+      "judgments": 48,
+      "typed_correct": 48,
+      "unrestricted_correct": 48,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_010": {
+      "items": 58,
+      "shared_coverage": 0,
+      "typed_coverage": 0,
+      "unrestricted_coverage": 0,
+      "judgments": 58,
+      "typed_correct": 20,
+      "unrestricted_correct": 20,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_011": {
+      "items": 48,
+      "shared_coverage": 48,
+      "typed_coverage": 48,
+      "unrestricted_coverage": 48,
+      "judgments": 48,
+      "typed_correct": 48,
+      "unrestricted_correct": 48,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_012": {
+      "items": 24,
+      "shared_coverage": 21,
+      "typed_coverage": 21,
+      "unrestricted_coverage": 21,
+      "judgments": 24,
+      "typed_correct": 20,
+      "unrestricted_correct": 20,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_013": {
+      "items": 16,
+      "shared_coverage": 16,
+      "typed_coverage": 16,
+      "unrestricted_coverage": 16,
+      "judgments": 16,
+      "typed_correct": 14,
+      "unrestricted_correct": 14,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_014": {
+      "items": 40,
+      "shared_coverage": 40,
+      "typed_coverage": 40,
+      "unrestricted_coverage": 40,
+      "judgments": 40,
+      "typed_correct": 38,
+      "unrestricted_correct": 38,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_015": {
+      "items": 48,
+      "shared_coverage": 48,
+      "typed_coverage": 48,
+      "unrestricted_coverage": 48,
+      "judgments": 48,
+      "typed_correct": 48,
+      "unrestricted_correct": 48,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_016": {
+      "items": 24,
+      "shared_coverage": 23,
+      "typed_coverage": 23,
+      "unrestricted_coverage": 23,
+      "judgments": 24,
+      "typed_correct": 24,
+      "unrestricted_correct": 24,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_017": {
+      "items": 16,
+      "shared_coverage": 16,
+      "typed_coverage": 16,
+      "unrestricted_coverage": 16,
+      "judgments": 16,
+      "typed_correct": 15,
+      "unrestricted_correct": 15,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_018": {
+      "items": 20,
+      "shared_coverage": 17,
+      "typed_coverage": 17,
+      "unrestricted_coverage": 17,
+      "judgments": 20,
+      "typed_correct": 18,
+      "unrestricted_correct": 18,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_019": {
+      "items": 16,
+      "shared_coverage": 14,
+      "typed_coverage": 14,
+      "unrestricted_coverage": 14,
+      "judgments": 16,
+      "typed_correct": 16,
+      "unrestricted_correct": 16,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_020": {
+      "items": 24,
+      "shared_coverage": 24,
+      "typed_coverage": 24,
+      "unrestricted_coverage": 24,
+      "judgments": 24,
+      "typed_correct": 14,
+      "unrestricted_correct": 14,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_021": {
+      "items": 24,
+      "shared_coverage": 22,
+      "typed_coverage": 22,
+      "unrestricted_coverage": 22,
+      "judgments": 24,
+      "typed_correct": 22,
+      "unrestricted_correct": 22,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_022": {
+      "items": 24,
+      "shared_coverage": 24,
+      "typed_coverage": 24,
+      "unrestricted_coverage": 24,
+      "judgments": 24,
+      "typed_correct": 18,
+      "unrestricted_correct": 18,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_023": {
+      "items": 24,
+      "shared_coverage": 16,
+      "typed_coverage": 16,
+      "unrestricted_coverage": 16,
+      "judgments": 24,
+      "typed_correct": 14,
+      "unrestricted_correct": 14,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_024": {
+      "items": 280,
+      "shared_coverage": 4,
+      "typed_coverage": 4,
+      "unrestricted_coverage": 4,
+      "judgments": 280,
+      "typed_correct": 83,
+      "unrestricted_correct": 83,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_025": {
+      "items": 40,
+      "shared_coverage": 38,
+      "typed_coverage": 38,
+      "unrestricted_coverage": 38,
+      "judgments": 40,
+      "typed_correct": 31,
+      "unrestricted_correct": 31,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_026": {
+      "items": 24,
+      "shared_coverage": 16,
+      "typed_coverage": 16,
+      "unrestricted_coverage": 16,
+      "judgments": 24,
+      "typed_correct": 17,
+      "unrestricted_correct": 17,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_027": {
+      "items": 24,
+      "shared_coverage": 5,
+      "typed_coverage": 5,
+      "unrestricted_coverage": 5,
+      "judgments": 24,
+      "typed_correct": 14,
+      "unrestricted_correct": 14,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_028": {
+      "items": 24,
+      "shared_coverage": 20,
+      "typed_coverage": 20,
+      "unrestricted_coverage": 20,
+      "judgments": 24,
+      "typed_correct": 22,
+      "unrestricted_correct": 22,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_029": {
+      "items": 24,
+      "shared_coverage": 4,
+      "typed_coverage": 4,
+      "unrestricted_coverage": 4,
+      "judgments": 24,
+      "typed_correct": 13,
+      "unrestricted_correct": 13,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_030": {
+      "items": 24,
+      "shared_coverage": 3,
+      "typed_coverage": 3,
+      "unrestricted_coverage": 3,
+      "judgments": 24,
+      "typed_correct": 13,
+      "unrestricted_correct": 13,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_031": {
+      "items": 24,
+      "shared_coverage": 20,
+      "typed_coverage": 20,
+      "unrestricted_coverage": 20,
+      "judgments": 24,
+      "typed_correct": 20,
+      "unrestricted_correct": 20,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_032": {
+      "items": 24,
+      "shared_coverage": 4,
+      "typed_coverage": 4,
+      "unrestricted_coverage": 4,
+      "judgments": 24,
+      "typed_correct": 14,
+      "unrestricted_correct": 14,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_033": {
+      "items": 32,
+      "shared_coverage": 32,
+      "typed_coverage": 32,
+      "unrestricted_coverage": 32,
+      "judgments": 32,
+      "typed_correct": 24,
+      "unrestricted_correct": 27,
+      "typed_wins": 0,
+      "unrestricted_wins": 3,
+      "changes": [
+        {
+          "sentence": "学生は公園の近くの先生へ走った。",
+          "judgments": [
+            true
+          ],
+          "typed": false,
+          "unrestricted": true
+        },
+        {
+          "sentence": "父は子どもへ走って行った。",
+          "judgments": [
+            true
+          ],
+          "typed": false,
+          "unrestricted": true
+        },
+        {
+          "sentence": "弟が友達へ歩いた。",
+          "judgments": [
+            true
+          ],
+          "typed": false,
+          "unrestricted": true
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_034": {
+      "items": 24,
+      "shared_coverage": 21,
+      "typed_coverage": 21,
+      "unrestricted_coverage": 21,
+      "judgments": 24,
+      "typed_correct": 15,
+      "unrestricted_correct": 20,
+      "typed_wins": 0,
+      "unrestricted_wins": 5,
+      "changes": [
+        {
+          "sentence": "先生は公園で泣いていた子どもへ歩いた。",
+          "judgments": [
+            true
+          ],
+          "typed": false,
+          "unrestricted": true
+        },
+        {
+          "sentence": "弟は図書館の前にいた母へ走って行った。",
+          "judgments": [
+            true
+          ],
+          "typed": false,
+          "unrestricted": true
+        },
+        {
+          "sentence": "学生が二人学校の先生へ歩いた。",
+          "judgments": [
+            true
+          ],
+          "typed": false,
+          "unrestricted": true
+        },
+        {
+          "sentence": "子どもが三人先生へ走って行った。",
+          "judgments": [
+            true
+          ],
+          "typed": false,
+          "unrestricted": true
+        },
+        {
+          "sentence": "父は店から母へ走って行った。",
+          "judgments": [
+            true
+          ],
+          "typed": false,
+          "unrestricted": true
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_035": {
+      "items": 24,
+      "shared_coverage": 24,
+      "typed_coverage": 24,
+      "unrestricted_coverage": 24,
+      "judgments": 24,
+      "typed_correct": 14,
+      "unrestricted_correct": 20,
+      "typed_wins": 1,
+      "unrestricted_wins": 7,
+      "changes": [
+        {
+          "sentence": "犬が子どもへ二匹走った。",
+          "judgments": [
+            true
+          ],
+          "typed": false,
+          "unrestricted": true
+        },
+        {
+          "sentence": "生徒が公園にいた先生へ五人歩いた。",
+          "judgments": [
+            true
+          ],
+          "typed": false,
+          "unrestricted": true
+        },
+        {
+          "sentence": "子どもが父へ朝に二人走った。",
+          "judgments": [
+            true
+          ],
+          "typed": false,
+          "unrestricted": true
+        },
+        {
+          "sentence": "学生が新しい先生へ三人走った。",
+          "judgments": [
+            true
+          ],
+          "typed": false,
+          "unrestricted": true
+        },
+        {
+          "sentence": "弟は先生へ公園の道を走った。",
+          "judgments": [
+            true
+          ],
+          "typed": false,
+          "unrestricted": true
+        },
+        {
+          "sentence": "生徒が公園にいた先生へ五羽歩いた。",
+          "judgments": [
+            false
+          ],
+          "typed": false,
+          "unrestricted": true
+        },
+        {
+          "sentence": "先生へ学生が四人急いで走った。",
+          "judgments": [
+            true
+          ],
+          "typed": false,
+          "unrestricted": true
+        },
+        {
+          "sentence": "弟は公園の前にいた友人へ走って行った。",
+          "judgments": [
+            true
+          ],
+          "typed": false,
+          "unrestricted": true
+        }
+      ]
+    },
+    "workspace/exp_4/external/jcola_diagnostic": {
+      "items": 110,
+      "shared_coverage": 34,
+      "typed_coverage": 34,
+      "unrestricted_coverage": 34,
+      "judgments": 110,
+      "typed_correct": 36,
+      "unrestricted_correct": 36,
+      "typed_wins": 0,
+      "unrestricted_wins": 0,
+      "changes": []
+    }
+  }
+}
