@@ -1,0 +1,175 @@
+{
+  "active": "exp4",
+  "theory_revision": "c2e3229d3f95c5fd061390be88080a792d34c457",
+  "metadata": {
+    "c0024": {
+      "pair": "p001",
+      "source": "adversarial.json",
+      "rationale": "移動動詞に方向を許すとき、散歩するにも適用できるかを見る。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0015": {
+      "pair": "p001",
+      "source": "adversarial.json",
+      "rationale": "移動動詞に方向を許すとき、散歩するにも適用できるかを見る。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0009": {
+      "pair": "p002",
+      "source": "adversarial.json",
+      "rationale": "他動詞をまとめた候補が学習を方向付きに扱うかを調べる。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0022": {
+      "pair": "p002",
+      "source": "adversarial.json",
+      "rationale": "他動詞をまとめた候補が学習を方向付きに扱うかを調べる。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0004": {
+      "pair": "p003",
+      "source": "adversarial.json",
+      "rationale": "同じ広い自動詞の枠にある、方向の違いを持つ語を比較する。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0008": {
+      "pair": "p003",
+      "source": "adversarial.json",
+      "rationale": "同じ広い自動詞の枠にある、方向の違いを持つ語を比較する。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0006": {
+      "pair": "p004",
+      "source": "adversarial.json",
+      "rationale": "物の配置に用いる方向のへが、移動と転送に限った候補でも保たれるかを見る。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0001": {
+      "pair": "p004",
+      "source": "adversarial.json",
+      "rationale": "物の配置に用いる方向のへが、移動と転送に限った候補でも保たれるかを見る。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0016": {
+      "pair": "p005",
+      "source": "adversarial.json",
+      "rationale": "物理的な移動以外の方向使いを狭い候補で検証する。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0021": {
+      "pair": "p005",
+      "source": "adversarial.json",
+      "rationale": "物理的な移動以外の方向使いを狭い候補で検証する。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0013": {
+      "pair": "p006",
+      "source": "adversarial.json",
+      "rationale": "状態述語に方向を許すことの影響を見る。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0017": {
+      "pair": "p006",
+      "source": "adversarial.json",
+      "rationale": "状態述語に方向を許すことの影響を見る。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0011": {
+      "pair": "p007",
+      "source": "transfer.json",
+      "rationale": "到着の方向を他の枠と共に整理しても保てるかを確認する。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0003": {
+      "pair": "p007",
+      "source": "transfer.json",
+      "rationale": "到着の方向を他の枠と共に整理しても保てるかを確認する。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0018": {
+      "pair": "p008",
+      "source": "transfer.json",
+      "rationale": "人を目標とする転送の文で格を区別する。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0014": {
+      "pair": "p008",
+      "source": "transfer.json",
+      "rationale": "人を目標とする転送の文で格を区別する。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0023": {
+      "pair": "p009",
+      "source": "transfer.json",
+      "rationale": "出発元と着点の同時使用が維持されるかを見る。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0005": {
+      "pair": "p009",
+      "source": "transfer.json",
+      "rationale": "出発元と着点の同時使用が維持されるかを見る。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0020": {
+      "pair": "p010",
+      "source": "transfer.json",
+      "rationale": "一般の他動詞が移動先を持つ場合の方向性を確かめる。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0019": {
+      "pair": "p010",
+      "source": "transfer.json",
+      "rationale": "一般の他動詞が移動先を持つ場合の方向性を確かめる。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0007": {
+      "pair": "p011",
+      "source": "transfer.json",
+      "rationale": "いわゆる物理的な転送以外でのへを確認する。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0012": {
+      "pair": "p011",
+      "source": "transfer.json",
+      "rationale": "いわゆる物理的な転送以外でのへを確認する。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0002": {
+      "pair": "p012",
+      "source": "transfer.json",
+      "rationale": "派生述語を通した後の方向句を試す。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0010": {
+      "pair": "p012",
+      "source": "transfer.json",
+      "rationale": "派生述語を通した後の方向句を試す。",
+      "conjecture": false,
+      "surface_coverage": true
+    }
+  },
+  "excluded": []
+}
