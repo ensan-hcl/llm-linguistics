@@ -10,10 +10,10 @@ MOTION = ("P", "W", "G", "M")
 INTRANSITIVE = ("I", "C", "L", "R", "E", "M", "G")
 VERBAL_SOURCES = tuple(dict.fromkeys((*TRANSITIVE, *INTRANSITIVE, *MOTION)))
 COUNT_INTERRUPTERS = {"DAT_TIME", "DAT_RECIP", "DAT_PLACE", "DAT_OTHER", "LOC", "INST", "GOAL"}
-FRAMES = tuple(dict.fromkeys((*VERBAL_SOURCES, "B", "BI", "F", "RES", "E_EVENT", "A", "J")))
+FRAMES = (*VERBAL_SOURCES, "B", "BI", "RES", "E_EVENT", "A", "J")
 COUNTED_TYPES = ("HUMAN", "BOOK", "ANIMAL")
 SUBJECT_COUNT_TYPES = ("HUMAN", "ANIMAL")
-DOUBLE_NOMINATIVE = {"S", "A", "J", "C", "L", "F"}
+DOUBLE_NOMINATIVE = {"S", "A", "J", "C", "L"}
 NOMINATIVE_TYPE = {
     **dict.fromkeys(MOTION, "NOM_MOBILE"),
     "E_EVENT": "NOM_EVENT",
@@ -25,7 +25,7 @@ OBJECT_TYPE = {
     **dict.fromkeys((*TRANSITIVE, "B", "RES"), "ACC"),
 }
 NO_CLAUSE_LINK = {"E", "E_EVENT", "RES"}
-NO_DIRECTIONAL_GOAL = {"E", "E_EVENT", "R", "C", "L", "J", "W", "K", "B", "BI", "F", "RES"}
+NO_DIRECTIONAL_GOAL = {"E", "E_EVENT", "R", "C", "L", "J", "W", "K", "B", "BI", "RES"}
 ADJUNCT_EXCLUSIONS = {
     "LINK_TE": NO_CLAUSE_LINK | {"J"},
     "LINK_NONVERBAL": NO_CLAUSE_LINK,
@@ -34,7 +34,7 @@ ADJUNCT_EXCLUSIONS = {
     "GOAL": NO_DIRECTIONAL_GOAL,
 }
 DATIVE_ADJUNCTS: dict[str, tuple[str, ...]] = {
-    **dict.fromkeys(("C", "B", "BI", "F"), ("DAT_RECIP",)),
+    **dict.fromkeys(("C", "B", "BI"), ("DAT_RECIP",)),
     **dict.fromkeys(("J", "R", "W", "K"), ()),
     "RES": ("DAT_PLACE", "DAT_SURFACE"),
 }
@@ -42,7 +42,7 @@ DATIVE_ADJUNCTS: dict[str, tuple[str, ...]] = {
 
 class Grammar:
     frames = FRAMES
-    ease_sources: Mapping[str, tuple[str, ...]] = {"F": VERBAL_SOURCES}
+    ease_sources: Mapping[str, tuple[str, ...]] = {frame: (frame,) for frame in VERBAL_SOURCES}
     extra_nouns = {
         "買い物": (),
         "鉛筆": ("N_INSTRUMENT",),

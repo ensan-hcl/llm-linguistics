@@ -12,7 +12,7 @@ from ..probes.frame_merge import MergedArguments
 from .evaluation import Example, agreement, evaluate_candidates, load_calibration, measure
 
 Alias = tuple[tuple[str, str], ...]
-ZONES = (TRANSITIVE, MOTION, ("I", "C", "E", "L", "R", "F", "A", "J"), ("B", "BI"))
+ZONES = (TRANSITIVE, MOTION, ("I", "C", "E", "L", "R", "A", "J"), ("B", "BI"))
 
 
 def candidates(grammar: Grammar, max_merges: int, limit: int, random: Random) -> list[Alias]:

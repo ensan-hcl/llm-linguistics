@@ -45,11 +45,9 @@ class ReducedRolePolicy(Grammar):
 
 
 class DerivedEase(Grammar):
-    frames = tuple(frame for frame in Grammar.frames if frame != "F")
-
     def __init__(self, policy: str) -> None:
         self.ease_sources = {
-            "source": {frame: (frame,) for frame in VERBAL_SOURCES},
+            "source": Grammar.ease_sources,
             "potential": {"S": VERBAL_SOURCES},
         }[policy]
         super().__init__()
