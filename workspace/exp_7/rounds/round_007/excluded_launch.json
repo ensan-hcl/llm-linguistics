@@ -1,0 +1,7 @@
+{
+  "request": "r000002",
+  "source_id": "01a2c24a-ea2e-7f63-a800-1c84608cf234",
+  "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i002\": \"The nurse was ready to checked the bottles.\", \"i007\": \"The teachers are ready to review the books.\", \"i003\": \"The interns were happy to greet the editor.\", \"i005\": \"The reviewer was not ready to read any manuscripts.\"}",
+  "reason": "Prompt wording differed from the frozen request.",
+  "raw": "{\"i002\":false,\"i007\":true,\"i003\":true,\"i005\":true}"
+}
