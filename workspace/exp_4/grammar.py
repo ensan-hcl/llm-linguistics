@@ -42,6 +42,7 @@ class Grammar(Reference):
     extra_nouns = {"買い物": (), "鉛筆": ("N_INSTRUMENT",), "壁": ("N_SURFACE",)}
     extra_noun_classes = {"N_ANIMAL": {"犬", "猫", "鳥", "魚"}}
     quote_frames = {"Q", "X"}
+    ordered_npi = True
 
     def _arguments(self, frame: str, polarity: str, *, controlled: bool = False) -> str:
         """Finite local case inventory; frames also restrict semantic roles."""
@@ -116,7 +117,7 @@ class Grammar(Reference):
         self.add(state(0, 0, 0))
         for nom in range(max_nom + 1):
             for obj in range(2 if acc else 1):
-                for locked in range(2 if neg else 1):
+                for locked in range(2 if neg and self.ordered_npi else 1):
                     here = state(nom, obj, locked)
                     if frame != "E_EVENT" or nom > 0:
                         self.add(args, here)
@@ -134,7 +135,9 @@ class Grammar(Reference):
                     if neg:
                         self.add(here, here, "NPI_FREE")
                         self.add(
-                            state(nom, obj, 0 if frame in ("E", "E_EVENT") else 1),
+                            state(
+                                nom, obj, int(self.ordered_npi and frame not in ("E", "E_EVENT"))
+                            ),
                             here,
                             "NPI_INDEX",
                         )

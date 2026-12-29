@@ -129,6 +129,7 @@ def prepare(
     *,
     dictionary_probe: bool,
     frame_probe: bool,
+    npi_probe: bool,
     prior_revision: str | None,
     valency_path: Path | None,
 ) -> None:
@@ -153,6 +154,10 @@ def prepare(
     grammar = Grammar()
     proposals = load_proposals(sorted((ROOT / "proposals" / round_name).glob("*.json")))
     grammars: dict[str, Reference] = {"exp3": Reference(), "exp4": grammar}
+    if npi_probe:
+        from .npi_probe import FreeNPIOrder
+
+        grammars["free_npi_order"] = FreeNPIOrder()
     dictionary_info = None
     if dictionary_probe:
         from .lexical_coverage import candidates
@@ -200,7 +205,15 @@ def prepare(
         batch_size=batch_size,
         backend=backend,
     )
-    write_json(directory / "complexity.json", stats())
+    metrics = {
+        name: complexity(model)
+        if name in THEORIES
+        else {
+            "expanded": {**size_proxies(model), "argument_signatures": len(model._argument_table)}
+        }
+        for name, model in grammars.items()
+    }
+    write_json(directory / "complexity.json", metrics)
     if prior_revision is not None:
         write_json(directory / "prior_theory.json", {"revision": prior_revision})
     if dictionary_info is not None:
@@ -255,6 +268,7 @@ def main() -> None:
     freeze.add_argument("--dictionary-probe", action="store_true")
     freeze.add_argument("--valency", type=Path)
     freeze.add_argument("--frame-probe", action="store_true")
+    freeze.add_argument("--npi-probe", action="store_true")
     freeze.add_argument("--prior-revision")
     score = commands.add_parser("score")
     score.add_argument("round", choices=sorted(p.name for p in ROOT.glob("rounds/round_*")))
@@ -269,6 +283,7 @@ def main() -> None:
             args.backend,
             dictionary_probe=args.dictionary_probe or args.valency is not None,
             frame_probe=args.frame_probe,
+            npi_probe=args.npi_probe,
             prior_revision=git("rev-parse", "--verify", f"{args.prior_revision}^{{commit}}")
             if args.prior_revision
             else None,
