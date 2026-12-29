@@ -25,13 +25,13 @@ OBJECT_TYPE = {
     **dict.fromkeys((*TRANSITIVE, "B", "RES"), "ACC"),
 }
 NO_CLAUSE_LINK = {"E", "E_EVENT", "RES"}
-NO_DIRECTIONAL_GOAL = {"E", "E_EVENT", "R", "C", "L", "J", "W", "K", "B", "BI", "RES"}
+DIRECTIONAL_GOAL_FRAMES = {*MOTION, *TRANSITIVE, "I", "A"} - {"W", "K"}
 ADJUNCT_EXCLUSIONS = {
     "LINK_TE": NO_CLAUSE_LINK | {"J"},
     "LINK_NONVERBAL": NO_CLAUSE_LINK,
     "INST": {"E", "RES"},
     "LOC": {"G", "E", "RES"},
-    "GOAL": NO_DIRECTIONAL_GOAL,
+    "GOAL": set(FRAMES) - DIRECTIONAL_GOAL_FRAMES,
 }
 DATIVE_ADJUNCTS: dict[str, tuple[str, ...]] = {
     **dict.fromkeys(("C", "B", "BI"), ("DAT_RECIP",)),
@@ -314,8 +314,8 @@ class Grammar:
         for category, words in self.extra_noun_classes.items():
             self.lexicon[category] = words & self.lexicon["N"]
         for category in tuple(self.lexicon):
-            prefix, _, form = category.partition("_")
-            if prefix in ("VH", "VQH"):
+            if category.startswith("VQH_"):
+                form = category.removeprefix("VQH_")
                 self.lexicon[f"VX_{form}"].update(self.lexicon.pop(category))
         for noun, extra_classes in self.extra_nouns.items():
             for category in ("N", "N_MOBILE", *extra_classes):

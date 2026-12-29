@@ -489,6 +489,7 @@ PATH_VERBS = {
     "飛ぶ",
     "降りる",
 }
+RECIPIENT_TRANSFER_VERBS = {"渡す", "貸す", "返す", "見せる"}
 SPECIAL_FRAMES = {
     "P": PATH_VERBS,
     "G": {"着く", "到着する"},
@@ -498,7 +499,6 @@ SPECIAL_FRAMES = {
     "R": {"結婚する"},
     "C": {"分かる"},
     "L": {"見える", "聞こえる"},
-    "H": {"渡す", "貸す", "返す", "見せる"},
     "Q": {
         "言う",
         "思う",
@@ -515,7 +515,7 @@ SPECIAL_FRAMES = {
         "質問する",
     },
     "QH": {"教える", "伝える", "説明する"},
-    "X": {"送る", "届ける", "運ぶ"},
+    "X": RECIPIENT_TRANSFER_VERBS | {"送る", "届ける", "運ぶ"},
     "K": {"勉強する", "学ぶ", "研究する"},
 }
 FRAME_DESCRIPTIONS = {
@@ -529,7 +529,6 @@ FRAME_DESCRIPTIONS = {
     "R": "reciprocal",
     "C": "cognitive stative",
     "L": "perception and resemblance",
-    "H": "recipient transfer",
     "Q": "transitive quotation-taking",
     "QH": "recipient transfer with quotation-taking",
     "X": "physical transfer",

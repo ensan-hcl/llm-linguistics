@@ -16,7 +16,7 @@ class HonorificProjection(Grammar):
             form = inflect(entry.lemma, entry.kind).stem
             if self.restrict_stem and (entry.kind in {"suru", "kuru"} or len(form) == 1):
                 continue
-            frame = "X" if entry.frame in {"H", "QH"} else entry.frame
+            frame = "X" if entry.frame == "QH" else entry.frame
             stems[frame].add("お" + form)
         endings = verb_forms(inflect("なる", "godan"))
         for frame, forms in stems.items():

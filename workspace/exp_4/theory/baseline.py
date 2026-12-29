@@ -3,7 +3,7 @@ from dataclasses import replace
 
 from llm_linguistics.chart import first_characters, recognize
 
-from .lexicon import PARTICLES, build_lexicon, verbs
+from .lexicon import PARTICLES, RECIPIENT_TRANSFER_VERBS, build_lexicon, verbs
 
 TRANSITIVE = ("T", "H", "X", "K", "Q", "QH", "S")
 MOTION = ("P", "D", "W", "G", "M")
@@ -41,8 +41,9 @@ class Reference:
 
     def __init__(self, *, semantic_cases: bool = True):
         self.semantic_cases = semantic_cases
+        legacy_frames = dict.fromkeys(RECIPIENT_TRANSFER_VERBS, "H") | {"降りる": "D"}
         self.lexicon = build_lexicon(
-            replace(entry, frame="D") if entry.lemma == "降りる" else entry for entry in verbs()
+            replace(entry, frame=legacy_frames.get(entry.lemma, entry.frame)) for entry in verbs()
         )
         self.lexicon["N_LOC"] = self.lexicon["N_PLACE"] - self.lexicon["N_VEHICLE"]
         self.rules = defaultdict(list)
