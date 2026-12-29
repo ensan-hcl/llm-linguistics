@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "agent",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70217,
+  "repeats": 1,
+  "batch_size": 4,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The assistant didn't check any labels.",
+      "condition": "contractions"
+    },
+    {
+      "id": "i002",
+      "sentence": "The assistant didn't checked any labels.",
+      "condition": "contractions"
+    },
+    {
+      "id": "i003",
+      "sentence": "Didn't the editor read any reports?",
+      "condition": "contractions"
+    },
+    {
+      "id": "i004",
+      "sentence": "Didn't the editor reads any reports?",
+      "condition": "contractions"
+    },
+    {
+      "id": "i005",
+      "sentence": "The intern can't read the manuscript.",
+      "condition": "contractions"
+    },
+    {
+      "id": "i006",
+      "sentence": "The intern can't reads the manuscript.",
+      "condition": "contractions"
+    },
+    {
+      "id": "i007",
+      "sentence": "The letters aren't dirty.",
+      "condition": "contractions"
+    },
+    {
+      "id": "i008",
+      "sentence": "The letters isn't dirty.",
+      "condition": "contractions"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i008",
+        "i002",
+        "i003",
+        "i005"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i008\": \"The letters isn't dirty.\", \"i002\": \"The assistant didn't checked any labels.\", \"i003\": \"Didn't the editor read any reports?\", \"i005\": \"The intern can't read the manuscript.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i001",
+        "i007",
+        "i006",
+        "i004"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i001\": \"The assistant didn't check any labels.\", \"i007\": \"The letters aren't dirty.\", \"i006\": \"The intern can't reads the manuscript.\", \"i004\": \"Didn't the editor reads any reports?\"}"
+    }
+  ]
+}
