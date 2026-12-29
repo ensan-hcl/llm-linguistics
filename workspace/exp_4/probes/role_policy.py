@@ -72,6 +72,21 @@ class DirectionalNominals(Grammar):
         ]
 
 
+class OrdinaryMovementCases(Grammar):
+    def __init__(self, scope: str) -> None:
+        self.projections = {
+            "path": (("ACC_PATH", "ACC"),),
+            "mobile": (("NOM_MOBILE", "NOM"),),
+            "movement": (("ACC_PATH", "ACC"), ("NOM_MOBILE", "NOM")),
+        }[scope]
+        super().__init__()
+
+    def _define_current(self) -> None:
+        super()._define_current()
+        for specialized, ordinary in self.projections:
+            self.rules[specialized] = self.rules[ordinary].copy()
+
+
 class SingleDirectionalGoal(Grammar):
     def __init__(self, *, count_dative: bool = False, semantic_cases: bool = True) -> None:
         self.goal_roles = {"GOAL"}

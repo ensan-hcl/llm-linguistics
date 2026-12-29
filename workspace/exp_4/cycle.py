@@ -270,6 +270,10 @@ def prepare(
             candidate: Grammar
             if "semantic_cases" in config:
                 candidate = Grammar(semantic_cases=config["semantic_cases"])
+            elif "case_projection" in config:
+                from .probes.role_policy import OrdinaryMovementCases
+
+                candidate = OrdinaryMovementCases(config["case_projection"])
             elif "ease_sources" in config:
                 from .probes.role_policy import DerivedEase
 
