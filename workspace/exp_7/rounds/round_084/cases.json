@@ -1,0 +1,34 @@
+[
+  {
+    "name": "before",
+    "condition": "temporal_linkage",
+    "sentences": [
+      "Before the editor read the report, the assistant checked the labels.",
+      "Before did the editor read the report, the assistant checked the labels."
+    ]
+  },
+  {
+    "name": "after",
+    "condition": "temporal_linkage",
+    "sentences": [
+      "The nurse opened the window after the doctor arrived.",
+      "The nurse opened the window after did the doctor arrive."
+    ]
+  },
+  {
+    "name": "control",
+    "condition": "temporal_linkage",
+    "sentences": [
+      "The intern reviewed the letters while waiting near the door.",
+      "The intern reviewed the letters while waited near the door."
+    ]
+  },
+  {
+    "name": "polarity",
+    "condition": "temporal_linkage",
+    "sentences": [
+      "Before the teacher had ever reviewed the book, the editor left.",
+      "After the teacher had ever reviewed the book, the editor left."
+    ]
+  }
+]
