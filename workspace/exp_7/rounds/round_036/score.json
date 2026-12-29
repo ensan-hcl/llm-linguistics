@@ -1,0 +1,136 @@
+{
+  "frozen_revision": "22bb1ee133ca0ac0893f9f2ca359f0661f81b2c6",
+  "evaluation_revision": "72429da7343845066076af2927c0e24a3a82a8c6",
+  "frozen_complexity": {
+    "syntax_source_bytes": 10405,
+    "active_rule_families": 26,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1336,
+    "lexical_categories": 67,
+    "lexical_surfaces": 457
+  },
+  "current_complexity": {
+    "syntax_source_bytes": 10405,
+    "active_rule_families": 27,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1344,
+    "lexical_categories": 69,
+    "lexical_surfaces": 463
+  },
+  "coverage": {
+    "requests": 2,
+    "expected_requests": 2,
+    "items": 6,
+    "expected_items": 6,
+    "judgments": 6,
+    "expected_judgments": 6
+  },
+  "items": {
+    "i001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i006": {
+      "n": 1,
+      "grammaticality": 1
+    }
+  },
+  "theories": {
+    "frozen": {
+      "residual_bits": null,
+      "zero_probability_judgments": 4,
+      "items": 6,
+      "judgments": 6,
+      "accuracy": 0.3333333333333333,
+      "brier": 0.6666666666666666,
+      "by_condition": {
+        "comparative": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 0.3333333333333333,
+          "brier": 0.6666666666666666
+        }
+      }
+    },
+    "current": {
+      "residual_bits": null,
+      "zero_probability_judgments": 1,
+      "items": 6,
+      "judgments": 6,
+      "accuracy": 0.8333333333333334,
+      "brier": 0.16666666666666666,
+      "by_condition": {
+        "comparative": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 0.8333333333333334,
+          "brier": 0.16666666666666666
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "request": "r000001",
+      "item": "i006",
+      "pair": "complement",
+      "sentence": "The intern was quieter than she.",
+      "observed": true,
+      "frozen": false,
+      "current": false,
+      "covered_at_freeze": false
+    },
+    {
+      "request": "r000002",
+      "item": "i005",
+      "pair": "complement",
+      "sentence": "The intern was quieter than her.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    },
+    {
+      "request": "r000002",
+      "item": "i003",
+      "pair": "synthetic",
+      "sentence": "The teacher was taller than the editor.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    },
+    {
+      "request": "r000002",
+      "item": "i001",
+      "pair": "analytic",
+      "sentence": "The nurses were more careful than the doctors.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    }
+  ]
+}
