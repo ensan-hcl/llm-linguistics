@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70360,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The editors ought to review the letters.",
+      "condition": "ought_to"
+    },
+    {
+      "id": "i002",
+      "sentence": "The editors ought review the letters.",
+      "condition": "ought_to"
+    },
+    {
+      "id": "i003",
+      "sentence": "The nurse ought not to open the window.",
+      "condition": "ought_to"
+    },
+    {
+      "id": "i004",
+      "sentence": "The nurse ought not to opened the window.",
+      "condition": "ought_to"
+    },
+    {
+      "id": "i005",
+      "sentence": "Ought the students to check the labels?",
+      "condition": "ought_to"
+    },
+    {
+      "id": "i006",
+      "sentence": "Ought the students check the labels?",
+      "condition": "ought_to"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i004",
+        "i005",
+        "i002"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i004\": \"The nurse ought not to opened the window.\", \"i005\": \"Ought the students to check the labels?\", \"i002\": \"The editors ought review the letters.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i001",
+        "i003",
+        "i006"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i001\": \"The editors ought to review the letters.\", \"i003\": \"The nurse ought not to open the window.\", \"i006\": \"Ought the students check the labels?\"}"
+    }
+  ]
+}
