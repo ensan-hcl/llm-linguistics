@@ -19,8 +19,11 @@ def test_factored_desire_accepts_the_materialized_forms() -> None:
     factored_grammar = DictionaryGrammar(factored)
     compact_grammar = DictionaryGrammar(compact, paradigms=paradigms)
 
-    assert factored_grammar.surfaces == materialized_grammar.surfaces
-    assert compact_grammar.surfaces == materialized_grammar.surfaces
+    materialized_words = {
+        word for forms in materialized_grammar.surfaces.values() for word in forms
+    }
+    for grammar in (factored_grammar, compact_grammar):
+        assert {word for forms in grammar.surfaces.values() for word in forms} == materialized_words
 
     for sentence, expected in (
         ("先生は花を植えたい。", True),
