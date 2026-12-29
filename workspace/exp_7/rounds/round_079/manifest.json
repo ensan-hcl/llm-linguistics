@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70379,
+  "repeats": 1,
+  "batch_size": 4,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The assistant put the label on the box.",
+      "condition": "locative_result"
+    },
+    {
+      "id": "i002",
+      "sentence": "The assistant put the label the box.",
+      "condition": "locative_result"
+    },
+    {
+      "id": "i003",
+      "sentence": "The letter was put in the cabinet.",
+      "condition": "locative_result"
+    },
+    {
+      "id": "i004",
+      "sentence": "The letter was put the cabinet.",
+      "condition": "locative_result"
+    },
+    {
+      "id": "i005",
+      "sentence": "The doctor found the letters placed on the shelf.",
+      "condition": "locative_result"
+    },
+    {
+      "id": "i006",
+      "sentence": "The doctor found the letters place on the shelf.",
+      "condition": "locative_result"
+    },
+    {
+      "id": "i007",
+      "sentence": "Which box did the editor put the labels in?",
+      "condition": "locative_result"
+    },
+    {
+      "id": "i008",
+      "sentence": "Which box did the editor put the labels in it?",
+      "condition": "locative_result"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i004",
+        "i001",
+        "i007",
+        "i005"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i004\": \"The letter was put the cabinet.\", \"i001\": \"The assistant put the label on the box.\", \"i007\": \"Which box did the editor put the labels in?\", \"i005\": \"The doctor found the letters placed on the shelf.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i008",
+        "i006",
+        "i002",
+        "i003"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i008\": \"Which box did the editor put the labels in it?\", \"i006\": \"The doctor found the letters place on the shelf.\", \"i002\": \"The assistant put the label the box.\", \"i003\": \"The letter was put in the cabinet.\"}"
+    }
+  ]
+}
