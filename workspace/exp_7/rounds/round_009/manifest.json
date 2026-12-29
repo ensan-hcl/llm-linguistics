@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "agent",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70209,
+  "repeats": 1,
+  "batch_size": 4,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "There is a letter beside the printer.",
+      "condition": "existentials"
+    },
+    {
+      "id": "i002",
+      "sentence": "There are a letter beside the printer.",
+      "condition": "existentials"
+    },
+    {
+      "id": "i003",
+      "sentence": "There were some books on the shelf.",
+      "condition": "existentials"
+    },
+    {
+      "id": "i004",
+      "sentence": "There was some books on the shelf.",
+      "condition": "existentials"
+    },
+    {
+      "id": "i005",
+      "sentence": "Are there any letters in the cabinet?",
+      "condition": "existentials"
+    },
+    {
+      "id": "i006",
+      "sentence": "Is there any letters in the cabinet?",
+      "condition": "existentials"
+    },
+    {
+      "id": "i007",
+      "sentence": "There are not any books near the printer.",
+      "condition": "existentials"
+    },
+    {
+      "id": "i008",
+      "sentence": "There are any books near the printer.",
+      "condition": "existentials"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i005",
+        "i004",
+        "i008",
+        "i002"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i005\": \"Are there any letters in the cabinet?\", \"i004\": \"There was some books on the shelf.\", \"i008\": \"There are any books near the printer.\", \"i002\": \"There are a letter beside the printer.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i001",
+        "i003",
+        "i006",
+        "i007"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i001\": \"There is a letter beside the printer.\", \"i003\": \"There were some books on the shelf.\", \"i006\": \"Is there any letters in the cabinet?\", \"i007\": \"There are not any books near the printer.\"}"
+    }
+  ]
+}
