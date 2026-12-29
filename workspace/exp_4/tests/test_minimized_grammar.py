@@ -158,4 +158,6 @@ def test_directional_goal_can_intervene_before_a_subject_count() -> None:
     grammar = Grammar()
     assert grammar.accepts("学生が先生へ三人走った。")
     assert grammar.accepts("犬が子どもへ二匹走った。")
+    assert grammar.accepts("学生が新しい電車へ六人走った。")
     assert not grammar.accepts("学生が先生へ三冊走った。")
+    assert not grammar.accepts("学生が新しい電車へ六冊走った。")
