@@ -1,0 +1,768 @@
+{
+  "coverage": {
+    "requests": 3,
+    "expected_requests": 3,
+    "items": 24,
+    "expected_items": 24,
+    "judgments": 24,
+    "expected_judgments": 24
+  },
+  "items": {
+    "c0001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0002": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0004": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0006": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0007": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0008": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0009": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0010": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0011": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0012": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0013": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0014": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0015": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0016": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0017": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0018": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0019": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0020": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0021": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0022": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0023": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0024": {
+      "n": 1,
+      "grammaticality": 1
+    }
+  },
+  "theories": {
+    "exp3": {
+      "residual_bits": null,
+      "zero_probability_judgments": 9,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.625,
+      "brier": 0.375,
+      "by_condition": {
+        "到着を表す連用形での節接続": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "動詞のテ形と主語の交替": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "同一の話者の動作の連結": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "名詞述語のテ形と文の境界": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "形容詞のテ形と到着": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "形容詞の連用形と読点": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "終止形と連用形の対照": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "複数の連続する節と読点": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "読点が文末に先行する場合": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "連用形の直後に目的語が続く場合": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "連用語尾の重複": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "運ぶの連用形での節接続": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "exp4": {
+      "residual_bits": null,
+      "zero_probability_judgments": 5,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.7916666666666666,
+      "brier": 0.20833333333333334,
+      "by_condition": {
+        "到着を表す連用形での節接続": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "動詞のテ形と主語の交替": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "同一の話者の動作の連結": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "名詞述語のテ形と文の境界": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "形容詞のテ形と到着": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "形容詞の連用形と読点": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "終止形と連用形の対照": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "複数の連続する節と読点": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "読点が文末に先行する場合": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "連用形の直後に目的語が続く場合": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "連用語尾の重複": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "運ぶの連用形での節接続": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "temporal_boundary": {
+      "residual_bits": null,
+      "zero_probability_judgments": 5,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.7916666666666666,
+      "brier": 0.20833333333333334,
+      "by_condition": {
+        "到着を表す連用形での節接続": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "動詞のテ形と主語の交替": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "同一の話者の動作の連結": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "名詞述語のテ形と文の境界": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "形容詞のテ形と到着": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "形容詞の連用形と読点": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "終止形と連用形の対照": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "複数の連続する節と読点": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "読点が文末に先行する場合": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "連用形の直後に目的語が続く場合": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "連用語尾の重複": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "運ぶの連用形での節接続": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "normalize_comma": {
+      "residual_bits": null,
+      "zero_probability_judgments": 10,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.5833333333333334,
+      "brier": 0.4166666666666667,
+      "by_condition": {
+        "到着を表す連用形での節接続": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "動詞のテ形と主語の交替": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "同一の話者の動作の連結": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "名詞述語のテ形と文の境界": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "形容詞のテ形と到着": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "形容詞の連用形と読点": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "終止形と連用形の対照": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "複数の連続する節と読点": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "読点が文末に先行する場合": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "連用形の直後に目的語が続く場合": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "連用語尾の重複": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "運ぶの連用形での節接続": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        }
+      }
+    },
+    "direct_clause_join": {
+      "residual_bits": null,
+      "zero_probability_judgments": 1,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.9583333333333334,
+      "brier": 0.041666666666666664,
+      "by_condition": {
+        "到着を表す連用形での節接続": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "動詞のテ形と主語の交替": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "同一の話者の動作の連結": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "名詞述語のテ形と文の境界": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "形容詞のテ形と到着": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "形容詞の連用形と読点": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "終止形と連用形の対照": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "複数の連続する節と読点": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "読点が文末に先行する場合": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "連用形の直後に目的語が続く場合": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "連用語尾の重複": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "運ぶの連用形での節接続": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "challenge": {
+    "active": "exp4",
+    "theory_revision": "d470a2355fbd528ec435625374e77e0de3af5ea2",
+    "pairs": 12,
+    "red_conjecture_disagreements": 10,
+    "counterexamples": 5,
+    "surface_covered_items": 24,
+    "surface_covered_counterexamples": 5,
+    "surface_gap_counterexamples": 0,
+    "by_source": {
+      "adversarial.json": {
+        "items": 12,
+        "pairs": 6,
+        "conjecture_disagreements": 5,
+        "theories": {
+          "exp3": {
+            "accuracy": 0.5,
+            "pair_accuracy": 0.16666666666666666
+          },
+          "exp4": {
+            "accuracy": 0.5833333333333334,
+            "pair_accuracy": 0.16666666666666666
+          },
+          "temporal_boundary": {
+            "accuracy": 0.5833333333333334,
+            "pair_accuracy": 0.16666666666666666
+          },
+          "normalize_comma": {
+            "accuracy": 0.16666666666666666,
+            "pair_accuracy": 0.16666666666666666
+          },
+          "direct_clause_join": {
+            "accuracy": 0.9166666666666666,
+            "pair_accuracy": 0.8333333333333334
+          }
+        }
+      },
+      "transfer.json": {
+        "items": 12,
+        "pairs": 6,
+        "conjecture_disagreements": 5,
+        "theories": {
+          "exp3": {
+            "accuracy": 0.75,
+            "pair_accuracy": 0.6666666666666666
+          },
+          "exp4": {
+            "accuracy": 1.0,
+            "pair_accuracy": 1.0
+          },
+          "temporal_boundary": {
+            "accuracy": 1.0,
+            "pair_accuracy": 1.0
+          },
+          "normalize_comma": {
+            "accuracy": 1.0,
+            "pair_accuracy": 1.0
+          },
+          "direct_clause_join": {
+            "accuracy": 1.0,
+            "pair_accuracy": 1.0
+          }
+        }
+      }
+    },
+    "errors": [
+      {
+        "id": "c0016",
+        "sentence": "友達は本を読んだ、私は駅へ走った。",
+        "condition": "終止形と連用形の対照",
+        "observed": false,
+        "prediction": 1.0,
+        "pair": "p006",
+        "source": "adversarial.json",
+        "rationale": "読点があっても語形による節接続の違いが残るかを調べる。",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0005",
+        "sentence": "私は早く起き、母は買い物へ行き父は本を読んだ。",
+        "condition": "複数の連続する節と読点",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p003",
+        "source": "adversarial.json",
+        "rationale": "複数の節で読点を一つだけ省いたときの判断を調べる。",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0006",
+        "sentence": "野菜を切り母は新聞を読んだ。",
+        "condition": "連用形の直後に目的語が続く場合",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p004",
+        "source": "adversarial.json",
+        "rationale": "主節主題の前の境界を語形で判断できるかを比較する。",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0021",
+        "sentence": "兄は荷物を運び妹は窓を開けた。",
+        "condition": "運ぶの連用形での節接続",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p002",
+        "source": "adversarial.json",
+        "rationale": "連用形の後で主語が交替するとき、読点の有無を比較する。",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0017",
+        "sentence": "父は朝に駅に着き弟は会社へ行った。",
+        "condition": "到着を表す連用形での節接続",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p001",
+        "source": "adversarial.json",
+        "rationale": "着きに後続する節の境界で読点が必要かを比較する。",
+        "conjecture": false,
+        "surface_coverage": true
+      }
+    ]
+  }
+}
