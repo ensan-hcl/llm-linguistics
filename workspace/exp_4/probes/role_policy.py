@@ -37,6 +37,20 @@ class ReducedRolePolicy(Grammar):
         super().__init__()
 
 
+class SharedVehicleGoal(Grammar):
+    adjunct_exclusions = {
+        role: frames
+        for role, frames in Grammar.adjunct_exclusions.items()
+        if role != "GOAL_VEHICLE"
+    }
+
+    def _define_current(self) -> None:
+        super()._define_current()
+        self.rules["GOAL"].extend(self.rules["GOAL_VEHICLE"])
+        if self.semantic_cases:
+            del self.rules["GOAL_VEHICLE"]
+
+
 class SingleDirectionalGoal(Grammar):
     def __init__(self, *, count_dative: bool = False, semantic_cases: bool = True) -> None:
         self.goal_roles = {"GOAL", "GOAL_VEHICLE"}
