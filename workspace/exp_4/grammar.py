@@ -391,7 +391,6 @@ class Grammar(Reference):
         for output_clause, copula in (
             ("plain", "だ"),
             ("polite", "です"),
-            ("te", "で"),
             ("te_nonverbal", "で"),
         ):
             add(f"CLAUSE_{output_clause}", "HEARSAY", copula)
@@ -407,6 +406,11 @@ class Grammar(Reference):
         add("ARG", "CLAUSE_nonpast", "までに")
         add("LINK_TE", "CLAUSE_te_verbal")
         add("LINK_NONVERBAL", "CLAUSE_te_nonverbal")
+        for source in ("verbal", "nonverbal"):
+            add("CLAUSE_te", f"CLAUSE_te_{source}")
+        for form in ("nonpast", "past"):
+            for output in (form, "adnom"):
+                add(f"CLAUSE_{output}", f"CLAUSE_verbal_{form}")
         add("ARG", "CLAUSE_te", "から")
         add("ARG", "CLAUSE_te", "も")
         add("ARG", "CLAUSE_cond")
@@ -449,7 +453,7 @@ class Grammar(Reference):
                         add(appearance, f"VERB_{frame}_te_pos", "そう")
                         add("ROOT", args, appearance)
                     add("CLAUSE_adnom", args, appearance, f"@NA_adnom_{polarity}")
-                    for form in ("plain", "polite", "te", "cond", "nonpast", "past"):
+                    for form in ("plain", "polite", "cond", "nonpast", "past"):
                         add(f"CLAUSE_{form}", args, appearance, f"@COP_{form}_{polarity}")
                     add("CLAUSE_te_nonverbal", args, appearance, f"@COP_te_{polarity}")
                 for form in (*forms, "adnom") if nominal_predicate else forms:
@@ -464,14 +468,18 @@ class Grammar(Reference):
                         if not verbal_predicate or frame == "E"
                         else verb
                     )
-                    add(clause, args, pred)
-                    if form in ("nonpast", "past") and not nominal_predicate:
-                        add("CLAUSE_adnom", args, pred)
+                    if form == "te" and frame != "E_EVENT":
+                        form_clause = (
+                            "CLAUSE_te_verbal" if verbal_predicate else "CLAUSE_te_nonverbal"
+                        )
+                    elif form in ("nonpast", "past") and not nominal_predicate:
+                        form_clause = f"CLAUSE_verbal_{form}"
+                    else:
+                        form_clause = clause
+                    add(form_clause, args, pred)
                     if verbal_predicate:
                         if frame == "E":
                             add(pred, verb)
-                        if form == "te":
-                            add("CLAUSE_te_verbal", args, pred)
                         add(verb, f"@V{frame}_{form}_{polarity}")
                         if form == "stem" and controlled_args is not None:
                             add("CLAUSE_controlled_stem", controlled_args, pred)
@@ -516,8 +524,6 @@ class Grammar(Reference):
                     if frame == "E_EVENT":
                         add(pred, f"@EXIST_EVENT_{form}_{polarity}")
                     if nominal_predicate and form not in ("stem", "directive", "naide"):
-                        if form == "te":
-                            add("CLAUSE_te_nonverbal", args, pred)
                         adjective = "A" if frame == "A" else "A_STAT"
                         add(pred, f"@{adjective}_{form}_{polarity}")
                         if frame == "A":
