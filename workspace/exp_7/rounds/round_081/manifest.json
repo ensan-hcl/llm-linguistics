@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70381,
+  "repeats": 1,
+  "batch_size": 4,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The teacher said, \"Read the letter.\"",
+      "condition": "direct_report"
+    },
+    {
+      "id": "i002",
+      "sentence": "The teacher said, \"Reads the letter.\"",
+      "condition": "direct_report"
+    },
+    {
+      "id": "i003",
+      "sentence": "The nurse told the intern that the door was open.",
+      "condition": "direct_report"
+    },
+    {
+      "id": "i004",
+      "sentence": "The nurse told the intern that was the door open.",
+      "condition": "direct_report"
+    },
+    {
+      "id": "i005",
+      "sentence": "The editor told the assistant, \"Do not open the box.\"",
+      "condition": "direct_report"
+    },
+    {
+      "id": "i006",
+      "sentence": "The editor told the assistant, \"Do not opened the box.\"",
+      "condition": "direct_report"
+    },
+    {
+      "id": "i007",
+      "sentence": "The assistant said, \"The doctor is ready.\"",
+      "condition": "direct_report"
+    },
+    {
+      "id": "i008",
+      "sentence": "The assistant said, \"The doctor are ready.\"",
+      "condition": "direct_report"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i002",
+        "i004",
+        "i008",
+        "i006"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i002\": \"The teacher said, \\\"Reads the letter.\\\"\", \"i004\": \"The nurse told the intern that was the door open.\", \"i008\": \"The assistant said, \\\"The doctor are ready.\\\"\", \"i006\": \"The editor told the assistant, \\\"Do not opened the box.\\\"\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i005",
+        "i001",
+        "i007",
+        "i003"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i005\": \"The editor told the assistant, \\\"Do not open the box.\\\"\", \"i001\": \"The teacher said, \\\"Read the letter.\\\"\", \"i007\": \"The assistant said, \\\"The doctor is ready.\\\"\", \"i003\": \"The nurse told the intern that the door was open.\"}"
+    }
+  ]
+}
