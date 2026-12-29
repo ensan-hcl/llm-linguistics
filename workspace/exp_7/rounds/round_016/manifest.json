@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "agent",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70216,
+  "repeats": 1,
+  "batch_size": 4,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The assistants may have reviewed the letters.",
+      "condition": "auxiliary_chains"
+    },
+    {
+      "id": "i002",
+      "sentence": "The assistants may have review the letters.",
+      "condition": "auxiliary_chains"
+    },
+    {
+      "id": "i003",
+      "sentence": "The intern has been reading the book.",
+      "condition": "auxiliary_chains"
+    },
+    {
+      "id": "i004",
+      "sentence": "The intern has been reads the book.",
+      "condition": "auxiliary_chains"
+    },
+    {
+      "id": "i005",
+      "sentence": "The report will be reviewed by the editor.",
+      "condition": "auxiliary_chains"
+    },
+    {
+      "id": "i006",
+      "sentence": "The report will be review by the editor.",
+      "condition": "auxiliary_chains"
+    },
+    {
+      "id": "i007",
+      "sentence": "Did the teacher read the letter?",
+      "condition": "auxiliary_chains"
+    },
+    {
+      "id": "i008",
+      "sentence": "Did the teacher have read the letter?",
+      "condition": "auxiliary_chains"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i005",
+        "i002",
+        "i004",
+        "i007"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i005\": \"The report will be reviewed by the editor.\", \"i002\": \"The assistants may have review the letters.\", \"i004\": \"The intern has been reads the book.\", \"i007\": \"Did the teacher read the letter?\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i008",
+        "i001",
+        "i006",
+        "i003"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i008\": \"Did the teacher have read the letter?\", \"i001\": \"The assistants may have reviewed the letters.\", \"i006\": \"The report will be review by the editor.\", \"i003\": \"The intern has been reading the book.\"}"
+    }
+  ]
+}
