@@ -136,3 +136,19 @@ def test_stem_appearance_and_compounds(sentence: str, accepted: bool) -> None:
 )
 def test_hearsay_selects_a_finite_clause(sentence: str, accepted: bool) -> None:
     assert Grammar().accepts(sentence) == accepted
+
+
+@pytest.mark.parametrize(
+    ("sentence", "accepted"),
+    [
+        ("子どもが庭で遊んでる。", True),
+        ("弟は昨日公園を歩いてそうだ。", True),
+        ("父が読んでた本を借りた。", True),
+        ("犬はまだ走ってない。", True),
+        ("この本は読んでやすい。", False),
+    ],
+)
+def test_iru_contraction_does_not_create_a_general_empty_stem(
+    sentence: str, accepted: bool
+) -> None:
+    assert Grammar().accepts(sentence) == accepted

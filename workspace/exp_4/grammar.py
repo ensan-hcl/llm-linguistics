@@ -249,6 +249,9 @@ class Grammar(Reference):
         for lemma, kind in self.extra_compounds.items():
             for form, words in verb_forms(inflect(lemma, kind)).items():
                 self.lexicon.setdefault(f"COMPOUND_{form}", set()).update(words)
+        for form, words in verb_forms(inflect("いる", "ichidan")).items():
+            shortened = {word[1:] for word in words if len(word) > 1 and word.startswith("い")}
+            self.lexicon.setdefault(f"AUX_{form}", set()).update(shortened)
 
         add = self.add
         for form in ("plain", "polite", "directive"):
@@ -392,6 +395,7 @@ class Grammar(Reference):
                     appearance = f"APPEARANCE_{frame}"
                     if polarity == "pos":
                         add(appearance, stem, "そう")
+                        add(appearance, f"VERB_{frame}_te_pos", "そう")
                         add("ROOT", args, appearance)
                     add("CLAUSE_adnom", args, appearance, f"@NA_adnom_{polarity}")
                     for form in ("plain", "polite", "te", "cond", "nonpast", "past"):
@@ -403,13 +407,18 @@ class Grammar(Reference):
                     ):
                         continue
                     clause = f"CLAUSE_{form}"
-                    pred = f"PRED_{frame}_{form}_{polarity}"
                     verb = f"VERB_{frame}_{form}_{polarity}"
+                    pred = (
+                        f"PRED_{frame}_{form}_{polarity}"
+                        if not verbal_predicate or frame == "E"
+                        else verb
+                    )
                     add(clause, args, pred)
                     if form in ("nonpast", "past") and not nominal_predicate:
                         add("CLAUSE_adnom", args, pred)
                     if verbal_predicate:
-                        add(pred, verb)
+                        if frame == "E":
+                            add(pred, verb)
                         if form == "te":
                             add("CLAUSE_te_verbal", args, pred)
                         add(verb, f"@V{frame}_{form}_{polarity}")
