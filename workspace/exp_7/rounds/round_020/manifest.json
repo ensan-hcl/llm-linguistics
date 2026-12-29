@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "agent",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70220,
+  "repeats": 1,
+  "batch_size": 4,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "Only the teacher has ever read the manuscript.",
+      "condition": "only"
+    },
+    {
+      "id": "i002",
+      "sentence": "The teacher has ever read the manuscript.",
+      "condition": "only"
+    },
+    {
+      "id": "i003",
+      "sentence": "Only the assistant reviewed any letters.",
+      "condition": "only"
+    },
+    {
+      "id": "i004",
+      "sentence": "The assistant reviewed any letters.",
+      "condition": "only"
+    },
+    {
+      "id": "i005",
+      "sentence": "Only the doctors have ever seen the report.",
+      "condition": "only"
+    },
+    {
+      "id": "i006",
+      "sentence": "Only the doctors has ever seen the report.",
+      "condition": "only"
+    },
+    {
+      "id": "i007",
+      "sentence": "Only Clara has ever checked the printer.",
+      "condition": "only"
+    },
+    {
+      "id": "i008",
+      "sentence": "Clara has ever checked the printer.",
+      "condition": "only"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i003",
+        "i005",
+        "i008",
+        "i002"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i003\": \"Only the assistant reviewed any letters.\", \"i005\": \"Only the doctors have ever seen the report.\", \"i008\": \"Clara has ever checked the printer.\", \"i002\": \"The teacher has ever read the manuscript.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i004",
+        "i007",
+        "i006",
+        "i001"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i004\": \"The assistant reviewed any letters.\", \"i007\": \"Only Clara has ever checked the printer.\", \"i006\": \"Only the doctors has ever seen the report.\", \"i001\": \"Only the teacher has ever read the manuscript.\"}"
+    }
+  ]
+}
