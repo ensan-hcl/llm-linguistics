@@ -1,0 +1,34 @@
+[
+  {
+    "name": "direct",
+    "condition": "adjective_extraction",
+    "sentences": [
+      "Which report is the assistant ready to review?",
+      "Which report is the assistant ready to review it?"
+    ]
+  },
+  {
+    "name": "embedded",
+    "condition": "adjective_extraction",
+    "sentences": [
+      "Which letter did the editor think the intern was ready to read?",
+      "Which letter did the editor think the intern was ready to read it?"
+    ]
+  },
+  {
+    "name": "negative",
+    "condition": "adjective_extraction",
+    "sentences": [
+      "Which books were the teachers not ready to read?",
+      "Which books were the teachers not ready to reads?"
+    ]
+  },
+  {
+    "name": "question_selection",
+    "condition": "adjective_extraction",
+    "sentences": [
+      "The manager knows which labels the reviewer was ready to check.",
+      "The manager knows which labels was the reviewer ready to check."
+    ]
+  }
+]
