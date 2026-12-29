@@ -3,25 +3,35 @@ from workspace.exp_3.lexicon import inflect, verb_forms
 from .grammar import Grammar
 
 
-class LightVerbSelection(Grammar):
+class ContentNominals(Grammar):
     def _define_current(self) -> None:
         super()._define_current()
-        original = {lhs: tuple(alternatives) for lhs, alternatives in self.rules.items()}
         add = self.add
 
         for category, words in self.lexicon.items():
             if category == "N" or category.startswith("N_"):
                 words.discard("こと")
-        for rhs in original["NP"]:
+        for rhs in tuple(self.rules["NP"]):
             if rhs != ("CLAUSE_adnom", "の"):
                 add("NP_NONCONTENT", *rhs)
         add("CONTENT_NP", "こと")
         add("CONTENT_NP", "NOMINAL_PREFIX", "CONTENT_NP")
         add("NP", "CONTENT_NP")
-        for rhs in original["NOM"]:
+        for rhs in self.rules["NOM"]:
             add(
                 "NOM_NONCONTENT", *("NP_NONCONTENT" if symbol == "NP" else symbol for symbol in rhs)
             )
+
+
+class ContentSubjectSelection(ContentNominals):
+    nominative_types = {**Grammar.nominative_types, **dict.fromkeys(("T", "Q"), "NOM_NONCONTENT")}
+
+
+class LightVerbSelection(ContentNominals):
+    def _define_current(self) -> None:
+        super()._define_current()
+        original = {lhs: tuple(alternatives) for lhs, alternatives in self.rules.items()}
+        add = self.add
 
         verb_categories = {}
         for form, words in verb_forms(inflect("する", "suru")).items():

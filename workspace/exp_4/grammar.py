@@ -49,6 +49,7 @@ class Grammar(Reference):
     extra_noun_classes = {"N_ANIMAL": {"犬", "猫", "鳥", "魚"}}
     extra_compounds = {"損ねる": "ichidan"}
     quote_frames = {"Q", "X"}
+    nominative_types = NOMINATIVE_TYPE
     ordered_npi = True
 
     def __init__(self, *, semantic_cases: bool = True) -> None:
@@ -103,7 +104,7 @@ class Grammar(Reference):
         acc = OBJECT_TYPE.get(frame)
         neg = polarity == "neg"
         locks_index = neg and self.ordered_npi and frame not in ("E", "E_EVENT")
-        nom_type = NOMINATIVE_TYPE.get(frame, "NOM")
+        nom_type = self.nominative_types.get(frame, "NOM")
         adjuncts = [
             "ARG",
             "DAT_TIME",

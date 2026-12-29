@@ -1,0 +1,1 @@
+[Kishimoto, 軽動詞構文における意味役割付与のメカニズム](https://www.9640.jp/BOOK_PDF/9784874248188.pdf#page=8) motivates contrasting agentive and nonagentive uses of する. The generalized subject exclusion is a separate experimental hypothesis, tested on newly written examples.
