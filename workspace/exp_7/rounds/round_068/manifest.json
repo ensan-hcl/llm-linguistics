@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70368,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The editor enjoyed reading the report.",
+      "condition": "verbal_gerunds"
+    },
+    {
+      "id": "i002",
+      "sentence": "The editor enjoyed to read the report.",
+      "condition": "verbal_gerunds"
+    },
+    {
+      "id": "i003",
+      "sentence": "The nurse avoided opening the window.",
+      "condition": "verbal_gerunds"
+    },
+    {
+      "id": "i004",
+      "sentence": "The nurse avoided to open the window.",
+      "condition": "verbal_gerunds"
+    },
+    {
+      "id": "i005",
+      "sentence": "The assistant has finished reviewing the letters.",
+      "condition": "verbal_gerunds"
+    },
+    {
+      "id": "i006",
+      "sentence": "The assistant has finished reviewed the letters.",
+      "condition": "verbal_gerunds"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i002",
+        "i004",
+        "i005"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i002\": \"The editor enjoyed to read the report.\", \"i004\": \"The nurse avoided to open the window.\", \"i005\": \"The assistant has finished reviewing the letters.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i001",
+        "i003",
+        "i006"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i001\": \"The editor enjoyed reading the report.\", \"i003\": \"The nurse avoided opening the window.\", \"i006\": \"The assistant has finished reviewed the letters.\"}"
+    }
+  ]
+}
