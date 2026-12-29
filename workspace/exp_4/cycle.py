@@ -298,6 +298,10 @@ def prepare(
                 from .probes.temporal_probe import SinglePassPunctuation
 
                 candidate = SinglePassPunctuation(allow_direct_clauses=config["direct_clause_join"])
+            elif "clause_boundary_roles" in config:
+                from .probes.temporal_probe import MarkedClauseJoin
+
+                candidate = MarkedClauseJoin(tuple(config["clause_boundary_roles"]))
             elif {"remove_restrictions", "dative_overrides", "directional_frames"} & config.keys():
                 from .probes.role_policy import ReducedRolePolicy
 

@@ -54,3 +54,15 @@ class SinglePassPunctuation(Grammar):
             first=self.first,
             lexical_index=self.lexical_index,
         )
+
+
+class MarkedClauseJoin(SinglePassPunctuation):
+    def __init__(self, boundary_roles: tuple[str, ...]) -> None:
+        self.boundary_roles = boundary_roles
+        super().__init__(allow_direct_clauses=False)
+
+    def _define_current(self) -> None:
+        super()._define_current()
+        for clause in ("CLAUSE_stem", "CLAUSE_te"):
+            for case in self.boundary_roles:
+                self.add("ROOT", clause, case, "ROOT")
