@@ -1,0 +1,225 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "agent",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70205,
+  "repeats": 2,
+  "batch_size": 8,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "An editor reviewed the letter.",
+      "condition": "determiner_transfer"
+    },
+    {
+      "id": "i002",
+      "sentence": "A editor reviewed the letter.",
+      "condition": "determiner_transfer"
+    },
+    {
+      "id": "i003",
+      "sentence": "Have the detectives found the report?",
+      "condition": "auxiliary_transfer"
+    },
+    {
+      "id": "i004",
+      "sentence": "Have the detectives find the report?",
+      "condition": "auxiliary_transfer"
+    },
+    {
+      "id": "i005",
+      "sentence": "No witness near the windows has ever seen the report.",
+      "condition": "polarity_transfer"
+    },
+    {
+      "id": "i006",
+      "sentence": "The witness near the windows has ever seen the report.",
+      "condition": "polarity_transfer"
+    },
+    {
+      "id": "i007",
+      "sentence": "The librarian believes that the teachers have not read any books.",
+      "condition": "polarity_transfer"
+    },
+    {
+      "id": "i008",
+      "sentence": "The librarian believes that the teachers have read any books.",
+      "condition": "polarity_transfer"
+    },
+    {
+      "id": "i009",
+      "sentence": "Which shelf did the assistant leave the letters on?",
+      "condition": "extraction_transfer"
+    },
+    {
+      "id": "i010",
+      "sentence": "Which shelf did the assistant leave the letters on it?",
+      "condition": "extraction_transfer"
+    },
+    {
+      "id": "i011",
+      "sentence": "The doctor knows if the assistants have ever checked the reports.",
+      "condition": "interrogative_transfer"
+    },
+    {
+      "id": "i012",
+      "sentence": "The doctor knows if have the assistants ever checked the reports.",
+      "condition": "interrogative_transfer"
+    },
+    {
+      "id": "i013",
+      "sentence": "Who did the manager say that the teacher thought was late?",
+      "condition": "extraction_transfer"
+    },
+    {
+      "id": "i014",
+      "sentence": "Who did the manager say that the teacher thought that was late?",
+      "condition": "extraction_transfer"
+    },
+    {
+      "id": "i015",
+      "sentence": "The manuscripts the editor found near the window were missing.",
+      "condition": "agreement_transfer"
+    },
+    {
+      "id": "i016",
+      "sentence": "The manuscripts the editor found near the window was missing.",
+      "condition": "agreement_transfer"
+    },
+    {
+      "id": "i017",
+      "sentence": "Any student may read any report.",
+      "condition": "polarity_transfer"
+    },
+    {
+      "id": "i018",
+      "sentence": "Any student read any report.",
+      "condition": "polarity_transfer"
+    },
+    {
+      "id": "i019",
+      "sentence": "The editor did not read the report that contained any letters.",
+      "condition": "scope_boundary"
+    },
+    {
+      "id": "i020",
+      "sentence": "The editor read the report that contained any letters.",
+      "condition": "scope_boundary"
+    },
+    {
+      "id": "i021",
+      "sentence": "The patient without any letters left.",
+      "condition": "scope_boundary"
+    },
+    {
+      "id": "i022",
+      "sentence": "The patient without any letters has ever left.",
+      "condition": "scope_boundary"
+    },
+    {
+      "id": "i023",
+      "sentence": "The manager is ready to review the report.",
+      "condition": "complement_transfer"
+    },
+    {
+      "id": "i024",
+      "sentence": "The manager is ready to reviews the report.",
+      "condition": "complement_transfer"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i018",
+        "i022",
+        "i014",
+        "i015",
+        "i011",
+        "i007",
+        "i003",
+        "i010"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i018\": \"Any student read any report.\", \"i022\": \"The patient without any letters has ever left.\", \"i014\": \"Who did the manager say that the teacher thought that was late?\", \"i015\": \"The manuscripts the editor found near the window were missing.\", \"i011\": \"The doctor knows if the assistants have ever checked the reports.\", \"i007\": \"The librarian believes that the teachers have not read any books.\", \"i003\": \"Have the detectives found the report?\", \"i010\": \"Which shelf did the assistant leave the letters on it?\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i020",
+        "i005",
+        "i016",
+        "i013",
+        "i012",
+        "i024",
+        "i001",
+        "i009"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i020\": \"The editor read the report that contained any letters.\", \"i005\": \"No witness near the windows has ever seen the report.\", \"i016\": \"The manuscripts the editor found near the window was missing.\", \"i013\": \"Who did the manager say that the teacher thought was late?\", \"i012\": \"The doctor knows if have the assistants ever checked the reports.\", \"i024\": \"The manager is ready to reviews the report.\", \"i001\": \"An editor reviewed the letter.\", \"i009\": \"Which shelf did the assistant leave the letters on?\"}"
+    },
+    {
+      "id": "r000003",
+      "trial": 0,
+      "item_ids": [
+        "i006",
+        "i017",
+        "i008",
+        "i021",
+        "i002",
+        "i023",
+        "i004",
+        "i019"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i006\": \"The witness near the windows has ever seen the report.\", \"i017\": \"Any student may read any report.\", \"i008\": \"The librarian believes that the teachers have read any books.\", \"i021\": \"The patient without any letters left.\", \"i002\": \"A editor reviewed the letter.\", \"i023\": \"The manager is ready to review the report.\", \"i004\": \"Have the detectives find the report?\", \"i019\": \"The editor did not read the report that contained any letters.\"}"
+    },
+    {
+      "id": "r000004",
+      "trial": 1,
+      "item_ids": [
+        "i009",
+        "i014",
+        "i016",
+        "i022",
+        "i003",
+        "i008",
+        "i001",
+        "i017"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i009\": \"Which shelf did the assistant leave the letters on?\", \"i014\": \"Who did the manager say that the teacher thought that was late?\", \"i016\": \"The manuscripts the editor found near the window was missing.\", \"i022\": \"The patient without any letters has ever left.\", \"i003\": \"Have the detectives found the report?\", \"i008\": \"The librarian believes that the teachers have read any books.\", \"i001\": \"An editor reviewed the letter.\", \"i017\": \"Any student may read any report.\"}"
+    },
+    {
+      "id": "r000005",
+      "trial": 1,
+      "item_ids": [
+        "i011",
+        "i019",
+        "i021",
+        "i007",
+        "i013",
+        "i023",
+        "i002",
+        "i005"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i011\": \"The doctor knows if the assistants have ever checked the reports.\", \"i019\": \"The editor did not read the report that contained any letters.\", \"i021\": \"The patient without any letters left.\", \"i007\": \"The librarian believes that the teachers have not read any books.\", \"i013\": \"Who did the manager say that the teacher thought was late?\", \"i023\": \"The manager is ready to review the report.\", \"i002\": \"A editor reviewed the letter.\", \"i005\": \"No witness near the windows has ever seen the report.\"}"
+    },
+    {
+      "id": "r000006",
+      "trial": 1,
+      "item_ids": [
+        "i004",
+        "i012",
+        "i006",
+        "i010",
+        "i024",
+        "i018",
+        "i015",
+        "i020"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i004\": \"Have the detectives find the report?\", \"i012\": \"The doctor knows if have the assistants ever checked the reports.\", \"i006\": \"The witness near the windows has ever seen the report.\", \"i010\": \"Which shelf did the assistant leave the letters on it?\", \"i024\": \"The manager is ready to reviews the report.\", \"i018\": \"Any student read any report.\", \"i015\": \"The manuscripts the editor found near the window were missing.\", \"i020\": \"The editor read the report that contained any letters.\"}"
+    }
+  ]
+}
