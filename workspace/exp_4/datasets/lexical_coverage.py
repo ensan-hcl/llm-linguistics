@@ -6,6 +6,7 @@ from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from hashlib import file_digest
 from importlib import import_module, metadata
+from itertools import product
 from pathlib import Path
 
 from llm_linguistics.collection import load_responses
@@ -160,6 +161,30 @@ class DictionaryGrammar(Grammar):
         self.entries = entries
         self.paradigms = paradigms
         super().__init__(semantic_cases=semantic_cases)
+
+    def _word_surfaces(self) -> set[str]:
+        word_parts = {
+            rhs
+            for alternatives in self.rules.values()
+            for rhs in alternatives
+            if rhs and rhs[0].startswith(("@PARADIGM_STEM_", "@DESIRE_"))
+        }
+        internal = {
+            symbol[1:] for parts in word_parts for symbol in parts if symbol.startswith("@")
+        }
+        words = {
+            word
+            for category, forms in self.lexicon.items()
+            if category not in internal
+            for word in forms
+        }
+        for parts in word_parts:
+            surfaces = (
+                self.lexicon[symbol[1:]] if symbol.startswith("@") else (symbol,)
+                for symbol in parts
+            )
+            words.update("".join(form) for form in product(*surfaces))
+        return words
 
     def _define_current(self) -> None:
         for category, words in self.entries.items():

@@ -84,9 +84,12 @@ class Grammar:
     def normalize(sentence: str) -> str:
         return sentence.strip().translate(str.maketrans("", "", "。、「」！？、 \n\t"))
 
+    def _word_surfaces(self) -> set[str]:
+        return set().union(*self.lexicon.values())
+
     def index_surfaces(self) -> None:
         self.lexical_index = index_lexicon(self.lexicon)
-        words = set().union(*self.lexicon.values())
+        words = self._word_surfaces()
         words.update(
             symbol
             for alternatives in self.rules.values()
