@@ -1,0 +1,175 @@
+{
+  "active": "exp4",
+  "theory_revision": "f26c5a50f9c196091329564436596a01e2db948e",
+  "metadata": {
+    "c0002": {
+      "pair": "p001",
+      "source": "adversarial.json",
+      "rationale": "入る・来るの位置の格を到着と共有するときに予測が変わるかを調べる。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0012": {
+      "pair": "p001",
+      "source": "adversarial.json",
+      "rationale": "入る・来るの位置の格を到着と共有するときに予測が変わるかを調べる。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0020": {
+      "pair": "p002",
+      "source": "adversarial.json",
+      "rationale": "乗車では移動の起きる場所の格を保持する必要があるかを見る。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0009": {
+      "pair": "p002",
+      "source": "adversarial.json",
+      "rationale": "乗車では移動の起きる場所の格を保持する必要があるかを見る。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0013": {
+      "pair": "p003",
+      "source": "adversarial.json",
+      "rationale": "場所の格を共有する場合、別の名詞で到着と入室に差があるか試す。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0023": {
+      "pair": "p003",
+      "source": "adversarial.json",
+      "rationale": "場所の格を共有する場合、別の名詞で到着と入室に差があるか試す。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0010": {
+      "pair": "p004",
+      "source": "adversarial.json",
+      "rationale": "認知の人のにを相互の動作の相手に共有するときの影響を見る。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0008": {
+      "pair": "p004",
+      "source": "adversarial.json",
+      "rationale": "認知の人のにを相互の動作の相手に共有するときの影響を見る。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0019": {
+      "pair": "p005",
+      "source": "adversarial.json",
+      "rationale": "相互の動作と認知を共有すると経験者のにが失われるかを調べる。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0021": {
+      "pair": "p005",
+      "source": "adversarial.json",
+      "rationale": "相互の動作と認知を共有すると経験者のにが失われるかを調べる。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0017": {
+      "pair": "p006",
+      "source": "adversarial.json",
+      "rationale": "以前採用した到着前の節接続が候補でも維持できるか確認する。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0011": {
+      "pair": "p006",
+      "source": "adversarial.json",
+      "rationale": "以前採用した到着前の節接続が候補でも維持できるか確認する。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0005": {
+      "pair": "p007",
+      "source": "transfer.json",
+      "rationale": "相手の格を広げても時間を表すにの形に誤りが生じないかを見る。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0001": {
+      "pair": "p007",
+      "source": "transfer.json",
+      "rationale": "相手の格を広げても時間を表すにの形に誤りが生じないかを見る。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0016": {
+      "pair": "p008",
+      "source": "transfer.json",
+      "rationale": "移動手段と到着点を分けられるかを調べる。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0018": {
+      "pair": "p008",
+      "source": "transfer.json",
+      "rationale": "移動手段と到着点を分けられるかを調べる。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0014": {
+      "pair": "p009",
+      "source": "transfer.json",
+      "rationale": "場所の格と乗り物の格が同時に使えるかを見る。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0003": {
+      "pair": "p009",
+      "source": "transfer.json",
+      "rationale": "場所の格と乗り物の格が同時に使えるかを見る。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0007": {
+      "pair": "p010",
+      "source": "transfer.json",
+      "rationale": "相互の格と認知を統合した場合にも否定の文型を確かめる。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0006": {
+      "pair": "p010",
+      "source": "transfer.json",
+      "rationale": "相互の格と認知を統合した場合にも否定の文型を確かめる。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0024": {
+      "pair": "p011",
+      "source": "transfer.json",
+      "rationale": "戻る文の方向の格を維持できるか確認する。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0015": {
+      "pair": "p011",
+      "source": "transfer.json",
+      "rationale": "戻る文の方向の格を維持できるか確認する。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0004": {
+      "pair": "p012",
+      "source": "transfer.json",
+      "rationale": "着点と出発点が別の述語でも区別されるかを見る。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0022": {
+      "pair": "p012",
+      "source": "transfer.json",
+      "rationale": "着点と出発点が別の述語でも区別されるかを見る。",
+      "conjecture": false,
+      "surface_coverage": true
+    }
+  },
+  "excluded": []
+}
