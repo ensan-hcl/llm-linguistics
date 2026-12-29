@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "agent",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70208,
+  "repeats": 1,
+  "batch_size": 4,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The teacher did not open the cabinet that contained any reports.",
+      "condition": "definite_scope"
+    },
+    {
+      "id": "i002",
+      "sentence": "The teacher opened the cabinet that contained any reports.",
+      "condition": "definite_scope"
+    },
+    {
+      "id": "i003",
+      "sentence": "The assistant did not review the letters that contained any labels.",
+      "condition": "definite_scope"
+    },
+    {
+      "id": "i004",
+      "sentence": "The assistant reviewed the letters that contained any labels.",
+      "condition": "definite_scope"
+    },
+    {
+      "id": "i005",
+      "sentence": "The reviewer did not inspect the printer that contained any labels.",
+      "condition": "definite_scope"
+    },
+    {
+      "id": "i006",
+      "sentence": "The reviewer who did not inspect the printer reviewed any labels.",
+      "condition": "definite_scope"
+    },
+    {
+      "id": "i007",
+      "sentence": "No editor read the article that contained any labels.",
+      "condition": "definite_scope"
+    },
+    {
+      "id": "i008",
+      "sentence": "Every editor read the article that contained any labels.",
+      "condition": "definite_scope"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i006",
+        "i001",
+        "i007",
+        "i003"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i006\": \"The reviewer who did not inspect the printer reviewed any labels.\", \"i001\": \"The teacher did not open the cabinet that contained any reports.\", \"i007\": \"No editor read the article that contained any labels.\", \"i003\": \"The assistant did not review the letters that contained any labels.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i004",
+        "i002",
+        "i008",
+        "i005"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i004\": \"The assistant reviewed the letters that contained any labels.\", \"i002\": \"The teacher opened the cabinet that contained any reports.\", \"i008\": \"Every editor read the article that contained any labels.\", \"i005\": \"The reviewer did not inspect the printer that contained any labels.\"}"
+    }
+  ]
+}
