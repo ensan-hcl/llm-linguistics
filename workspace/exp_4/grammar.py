@@ -14,6 +14,7 @@ DOUBLE_NOMINATIVE = {"S", "A", "J", "C", "L", "F"}
 NOMINATIVE_TYPE = {
     **dict.fromkeys(MOTION, "NOM_MOBILE"),
     "E_EVENT": "NOM_EVENT",
+    "J": "NOM_STATIVE",
     **dict.fromkeys(("B", "BI"), "NOM_RECIPIENT"),
 }
 OBJECT_TYPE = {
@@ -346,6 +347,8 @@ class Grammar(Reference):
             add("GOAL_RECIP", "NP_CORE_RECIPIENT", marker)
             add("GOAL_VEHICLE", "NP_CORE_VEHICLE", marker)
         add("NOM", "@WH", "も", "が")
+        for link in ((), ("LINK_TE",)):
+            add("NOM_STATIVE", *link, "NOM")
         add("NOM_MOBILE", "NP_CORE_MOBILE", "が")
         add("NOM_MOBILE", "@WH", "が")
         add("NOM_EVENT", "NP_CORE_EVENT", "が")
