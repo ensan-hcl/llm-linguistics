@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "agent",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70224,
+  "repeats": 1,
+  "batch_size": 4,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The journalist wondered whether the doctor had read any reports.",
+      "condition": "wonder"
+    },
+    {
+      "id": "i002",
+      "sentence": "The journalist wondered whether had the doctor read any reports.",
+      "condition": "wonder"
+    },
+    {
+      "id": "i003",
+      "sentence": "The assistant wonders which letter the editor read.",
+      "condition": "wonder"
+    },
+    {
+      "id": "i004",
+      "sentence": "The assistant wonders which letter did the editor read.",
+      "condition": "wonder"
+    },
+    {
+      "id": "i005",
+      "sentence": "The doctor wondered if the nurses had ever checked the labels.",
+      "condition": "wonder"
+    },
+    {
+      "id": "i006",
+      "sentence": "The doctor wondered that the nurses checked the labels.",
+      "condition": "wonder"
+    },
+    {
+      "id": "i007",
+      "sentence": "The nurses wonder whether the editor has left.",
+      "condition": "wonder"
+    },
+    {
+      "id": "i008",
+      "sentence": "The nurses wonders whether the editor has left.",
+      "condition": "wonder"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i006",
+        "i001",
+        "i008",
+        "i004"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i006\": \"The doctor wondered that the nurses checked the labels.\", \"i001\": \"The journalist wondered whether the doctor had read any reports.\", \"i008\": \"The nurses wonders whether the editor has left.\", \"i004\": \"The assistant wonders which letter did the editor read.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i007",
+        "i003",
+        "i002",
+        "i005"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i007\": \"The nurses wonder whether the editor has left.\", \"i003\": \"The assistant wonders which letter the editor read.\", \"i002\": \"The journalist wondered whether had the doctor read any reports.\", \"i005\": \"The doctor wondered if the nurses had ever checked the labels.\"}"
+    }
+  ]
+}
