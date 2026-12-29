@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70361,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The letter got reviewed by the assistant.",
+      "condition": "get_passive"
+    },
+    {
+      "id": "i002",
+      "sentence": "The letter got review by the assistant.",
+      "condition": "get_passive"
+    },
+    {
+      "id": "i003",
+      "sentence": "The labels get checked near the printer.",
+      "condition": "get_passive"
+    },
+    {
+      "id": "i004",
+      "sentence": "The labels gets checked near the printer.",
+      "condition": "get_passive"
+    },
+    {
+      "id": "i005",
+      "sentence": "The report was getting reviewed.",
+      "condition": "get_passive"
+    },
+    {
+      "id": "i006",
+      "sentence": "The report was getting review.",
+      "condition": "get_passive"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i003",
+        "i001",
+        "i005"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i003\": \"The labels get checked near the printer.\", \"i001\": \"The letter got reviewed by the assistant.\", \"i005\": \"The report was getting reviewed.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i004",
+        "i002",
+        "i006"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i004\": \"The labels gets checked near the printer.\", \"i002\": \"The letter got review by the assistant.\", \"i006\": \"The report was getting review.\"}"
+    }
+  ]
+}
