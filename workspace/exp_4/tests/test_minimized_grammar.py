@@ -58,3 +58,17 @@ def test_decimal_and_floating_human_counts(sentence: str, accepted: bool) -> Non
 )
 def test_transfers_keep_quotation_distinct(sentence: str, accepted: bool) -> None:
     assert Grammar().accepts(sentence) == accepted
+
+
+@pytest.mark.parametrize(
+    ("sentence", "accepted"),
+    [
+        ("弟は図書館で本を3冊借りた。", True),
+        ("父はパンを3個買った。", True),
+        ("学生が公園で3冊走った。", False),
+        ("父は昨日2時間待った。", True),
+        ("子どもが公園で3回走った。", True),
+    ],
+)
+def test_bare_measure_and_object_count(sentence: str, accepted: bool) -> None:
+    assert Grammar().accepts(sentence) == accepted

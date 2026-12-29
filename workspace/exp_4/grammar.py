@@ -204,9 +204,11 @@ class Grammar(Reference):
             count = f"COUNT_{count_type}"
             add("COUNT", count)
             add(count, "CARDINAL", f"@{counter}")
+        add("COUNT_MEASURE", "CARDINAL", "@COUNTER_MEASURE")
 
     def _define_current(self) -> None:
         self.lexicon["DIGIT"] = set("0123456789０１２３４５６７８９")
+        self.lexicon["COUNTER_MEASURE"] = {"時間", "分", "秒", "日", "月", "年", "回"}
         for category in tuple(self.lexicon):
             if category.startswith("VH_"):
                 self.lexicon[f"VX_{category[3:]}"].update(self.lexicon.pop(category))
@@ -264,14 +266,18 @@ class Grammar(Reference):
         add("TOPIC_EVENT", "NP_CORE_EVENT", "は")
         add("ACC", "NP", "を")
         add("ACC", "@WH", "を")
-        add("ACC", "NP_CORE_HUMAN", "を", "COUNT_HUMAN")
+        for head, count in (
+            ("NP_CORE_HUMAN", "COUNT_HUMAN"),
+            ("NP_CORE_BOOK", "COUNT_BOOK"),
+            ("NP", "COUNT_OTHER"),
+        ):
+            add("ACC", head, "を", count)
         add("ACC", "QUESTION", "を")
         add("ACC_PATH", "NP_CORE_PATH", "を")
         add("ACC_PATH", "@WH", "を")
         add("ARG", "@WH", "でも")
         add("ARG", "@ADV")
-        add("ARG", "COUNT_OTHER")
-        add("ARG", "COUNT_BOOK")
+        add("ARG", "COUNT_MEASURE")
         add("ARG", "NP", "ながら")
         add("ARG", "@NA", "に")
         add("ARG", "@NA_STAT", "に")

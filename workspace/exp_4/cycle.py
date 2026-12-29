@@ -1,10 +1,15 @@
 import argparse
 import ast
 import inspect
+import io
 import json
+import os
 import subprocess
+import sys
+import tarfile
 from collections.abc import Callable, Mapping
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from textwrap import dedent
 
 from llm_linguistics.collection import load_responses, pending
@@ -41,6 +46,42 @@ def predictions_for(grammars: Mapping[str, Reference]) -> dict[str, Callable[[st
 
 def theories() -> dict[str, Callable[[str], float]]:
     return predictions_for({name: factory() for name, factory in THEORIES.items()})
+
+
+def prior_predictions(revision: str, sentences: list[str]) -> dict[str, float]:
+    archive = subprocess.check_output(
+        [
+            "git",
+            "archive",
+            revision,
+            "src",
+            "workspace/exp_2",
+            "workspace/exp_3",
+            "workspace/exp_4",
+        ],
+        cwd=REPO,
+    )
+    with TemporaryDirectory(prefix="exp4-prior-", dir="/tmp") as directory:
+        with tarfile.open(fileobj=io.BytesIO(archive)) as files:
+            files.extractall(directory, filter="data")
+        code = """
+import json, sys
+from workspace.exp_4.grammar import Grammar
+grammar = Grammar()
+sentences = json.load(sys.stdin)
+print(json.dumps({sentence: float(grammar.accepts(sentence)) for sentence in sentences}))
+"""
+        return json.loads(
+            subprocess.run(
+                [sys.executable, "-c", code],
+                cwd=directory,
+                env={**os.environ, "PYTHONPATH": "src:."},
+                input=json.dumps(sentences),
+                text=True,
+                check=True,
+                capture_output=True,
+            ).stdout
+        )
 
 
 def complexity(grammar: Reference) -> dict:
@@ -80,6 +121,7 @@ def prepare(
     *,
     dictionary_probe: bool,
     frame_probe: bool,
+    prior_revision: str | None,
 ) -> None:
     if git(
         "status",
@@ -118,10 +160,17 @@ def prepare(
             name: {"alias": PROBES[name], "argument_signatures": len(candidate._argument_table)}
             for name, candidate in candidates_by_frame.items()
         }
+    frozen = predictions_for(grammars)
+    if prior_revision is not None:
+        previous = prior_predictions(
+            prior_revision,
+            list(dict.fromkeys(s.strip() for p in proposals for s in (p.good, p.bad))),
+        )
+        frozen["prior_exp4"] = previous.__getitem__
     run = freeze_challenge(
         directory,
         proposals,
-        predictions_for(grammars),
+        frozen,
         active="exp4",
         revision=git("rev-parse", "HEAD"),
         coverage=grammar.segmentable,
@@ -132,6 +181,8 @@ def prepare(
         backend=backend,
     )
     write_json(directory / "complexity.json", stats())
+    if prior_revision is not None:
+        write_json(directory / "prior_theory.json", {"revision": prior_revision})
     if dictionary_info is not None:
         dictionary_info["segmentable"] = {
             name: [item.id for item in run.items if model.segmentable(item.sentence)]
@@ -183,6 +234,7 @@ def main() -> None:
     freeze.add_argument("--backend", choices=("agent", "codex"), default="agent")
     freeze.add_argument("--dictionary-probe", action="store_true")
     freeze.add_argument("--frame-probe", action="store_true")
+    freeze.add_argument("--prior-revision")
     score = commands.add_parser("score")
     score.add_argument("round", choices=sorted(p.name for p in ROOT.glob("rounds/round_*")))
     comparison = commands.add_parser("compare")
@@ -196,6 +248,9 @@ def main() -> None:
             args.backend,
             dictionary_probe=args.dictionary_probe,
             frame_probe=args.frame_probe,
+            prior_revision=git("rev-parse", "--verify", f"{args.prior_revision}^{{commit}}")
+            if args.prior_revision
+            else None,
         )
     elif args.command == "score":
         report = score_challenge(ROOT / "rounds" / args.round)
