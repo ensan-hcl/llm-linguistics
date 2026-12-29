@@ -1,0 +1,87 @@
+{
+  "revision": "a2c68271819240ef3fd62abd44695f46f3b00cd4",
+  "baseline": 0.9271758436944938,
+  "baseline_signatures": 60,
+  "segmentable_items": 1126,
+  "runs": [
+    "workspace/exp_2/runs/terra_200",
+    "workspace/exp_2/runs/terra_transfer_40",
+    "workspace/exp_3/rounds/round_001",
+    "workspace/exp_3/rounds/round_002",
+    "workspace/exp_3/rounds/round_003",
+    "workspace/exp_3/rounds/round_004",
+    "workspace/exp_3/rounds/round_005",
+    "workspace/exp_4/rounds/round_001",
+    "workspace/exp_4/rounds/round_002",
+    "workspace/exp_4/rounds/round_003",
+    "workspace/exp_4/rounds/round_004",
+    "workspace/exp_4/rounds/round_005",
+    "workspace/exp_4/rounds/round_006",
+    "workspace/exp_4/rounds/round_007",
+    "workspace/exp_4/rounds/round_008",
+    "workspace/exp_4/rounds/round_009",
+    "workspace/exp_4/rounds/round_010",
+    "workspace/exp_4/rounds/round_011",
+    "workspace/exp_4/rounds/round_012",
+    "workspace/exp_4/rounds/round_013",
+    "workspace/exp_4/rounds/round_014",
+    "workspace/exp_4/rounds/round_015",
+    "workspace/exp_4/rounds/round_016",
+    "workspace/exp_4/rounds/round_017",
+    "workspace/exp_4/rounds/round_018",
+    "workspace/exp_4/rounds/round_019",
+    "workspace/exp_4/rounds/round_020",
+    "workspace/exp_4/rounds/round_021",
+    "workspace/exp_4/rounds/round_022",
+    "workspace/exp_4/rounds/round_023",
+    "workspace/exp_4/rounds/round_024",
+    "workspace/exp_4/rounds/round_025",
+    "workspace/exp_4/rounds/round_026",
+    "workspace/exp_4/rounds/round_027",
+    "workspace/exp_4/rounds/round_028",
+    "workspace/exp_4/rounds/round_029",
+    "workspace/exp_4/rounds/round_030",
+    "workspace/exp_4/rounds/round_031",
+    "workspace/exp_4/rounds/round_032",
+    "workspace/exp_4/rounds/round_033",
+    "workspace/exp_4/external/jcola_diagnostic"
+  ],
+  "comparisons": [
+    {
+      "dropped": [
+        "motion_recipient_goal"
+      ],
+      "signatures": 60,
+      "accuracy": 0.9271758436944938,
+      "changed": 6
+    },
+    {
+      "dropped": [
+        "arrival_nonverbal_link"
+      ],
+      "signatures": 60,
+      "accuracy": 0.9271758436944938,
+      "changed": 4
+    },
+    {
+      "dropped": [
+        "arrival_nonverbal_link",
+        "motion_recipient_goal"
+      ],
+      "signatures": 60,
+      "accuracy": 0.9271758436944938,
+      "changed": 10
+    },
+    {
+      "dropped": [
+        "arrival_nonverbal_link",
+        "arrival_location",
+        "disembarking_vehicle_goal",
+        "motion_recipient_goal"
+      ],
+      "signatures": 54,
+      "accuracy": 0.9262877442273535,
+      "changed": 11
+    }
+  ]
+}
