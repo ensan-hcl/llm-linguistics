@@ -1,0 +1,480 @@
+{
+  "source": "https://github.com/osekilab/JCoLA",
+  "source_revision": "736d9eef3af04bb17e4cf59adf01325973234ff9",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Taiga Someya, Yushi Sugimoto and Yohei Oseki, JCoLA (2024)",
+  "theory_revision": "3f529b27d0ed92d03e2391b79396a49f9fbc063c",
+  "inventory": "diagnostics/lexical_coverage/jcola_fixed_inventory.json",
+  "selection": "Sample up to eight unused sentences per domain, comma presence and fixed-dictionary coverage cell. Source labels and model observations were excluded from sampling, as were earlier experiment sentences.",
+  "strata": {
+    "in_domain/comma/covered": {
+      "available": 68,
+      "selected": 8
+    },
+    "in_domain/comma/wide": {
+      "available": 70,
+      "selected": 8
+    },
+    "in_domain/no_comma/covered": {
+      "available": 303,
+      "selected": 8
+    },
+    "in_domain/no_comma/wide": {
+      "available": 298,
+      "selected": 8
+    },
+    "out_of_domain/comma/covered": {
+      "available": 6,
+      "selected": 6
+    },
+    "out_of_domain/comma/wide": {
+      "available": 21,
+      "selected": 8
+    },
+    "out_of_domain/no_comma/covered": {
+      "available": 130,
+      "selected": 8
+    },
+    "out_of_domain/no_comma/wide": {
+      "available": 310,
+      "selected": 8
+    }
+  },
+  "seed": 2026122996,
+  "items": {
+    "jc001": {
+      "domain": "out_of_domain",
+      "punctuation": "comma",
+      "coverage": "wide",
+      "uid": 9731,
+      "reference_acceptability": 1
+    },
+    "jc002": {
+      "domain": "in_domain",
+      "punctuation": "comma",
+      "coverage": "wide",
+      "uid": 3500,
+      "reference_acceptability": 0
+    },
+    "jc003": {
+      "domain": "out_of_domain",
+      "punctuation": "comma",
+      "coverage": "wide",
+      "uid": 9734,
+      "reference_acceptability": 1
+    },
+    "jc004": {
+      "domain": "in_domain",
+      "punctuation": "no_comma",
+      "coverage": "wide",
+      "uid": 7337,
+      "reference_acceptability": 1
+    },
+    "jc005": {
+      "domain": "out_of_domain",
+      "punctuation": "no_comma",
+      "coverage": "covered",
+      "uid": 9696,
+      "reference_acceptability": 1
+    },
+    "jc006": {
+      "domain": "in_domain",
+      "punctuation": "comma",
+      "coverage": "wide",
+      "uid": 6483,
+      "reference_acceptability": 1
+    },
+    "jc007": {
+      "domain": "in_domain",
+      "punctuation": "no_comma",
+      "coverage": "covered",
+      "uid": 8343,
+      "reference_acceptability": 1
+    },
+    "jc008": {
+      "domain": "in_domain",
+      "punctuation": "no_comma",
+      "coverage": "covered",
+      "uid": 5110,
+      "reference_acceptability": 1
+    },
+    "jc009": {
+      "domain": "in_domain",
+      "punctuation": "no_comma",
+      "coverage": "covered",
+      "uid": 4496,
+      "reference_acceptability": 1
+    },
+    "jc010": {
+      "domain": "in_domain",
+      "punctuation": "comma",
+      "coverage": "wide",
+      "uid": 3629,
+      "reference_acceptability": 1
+    },
+    "jc011": {
+      "domain": "out_of_domain",
+      "punctuation": "no_comma",
+      "coverage": "wide",
+      "uid": 9831,
+      "reference_acceptability": 1
+    },
+    "jc012": {
+      "domain": "out_of_domain",
+      "punctuation": "no_comma",
+      "coverage": "wide",
+      "uid": 9896,
+      "reference_acceptability": 0
+    },
+    "jc013": {
+      "domain": "out_of_domain",
+      "punctuation": "comma",
+      "coverage": "wide",
+      "uid": 9753,
+      "reference_acceptability": 1
+    },
+    "jc014": {
+      "domain": "out_of_domain",
+      "punctuation": "no_comma",
+      "coverage": "wide",
+      "uid": 9785,
+      "reference_acceptability": 1
+    },
+    "jc015": {
+      "domain": "in_domain",
+      "punctuation": "comma",
+      "coverage": "covered",
+      "uid": 6990,
+      "reference_acceptability": 0
+    },
+    "jc016": {
+      "domain": "out_of_domain",
+      "punctuation": "no_comma",
+      "coverage": "wide",
+      "uid": 9800,
+      "reference_acceptability": 1
+    },
+    "jc017": {
+      "domain": "in_domain",
+      "punctuation": "no_comma",
+      "coverage": "covered",
+      "uid": 7544,
+      "reference_acceptability": 1
+    },
+    "jc018": {
+      "domain": "in_domain",
+      "punctuation": "comma",
+      "coverage": "wide",
+      "uid": 5787,
+      "reference_acceptability": 1
+    },
+    "jc019": {
+      "domain": "out_of_domain",
+      "punctuation": "comma",
+      "coverage": "wide",
+      "uid": 8809,
+      "reference_acceptability": 1
+    },
+    "jc020": {
+      "domain": "out_of_domain",
+      "punctuation": "comma",
+      "coverage": "wide",
+      "uid": 8746,
+      "reference_acceptability": 1
+    },
+    "jc021": {
+      "domain": "in_domain",
+      "punctuation": "comma",
+      "coverage": "wide",
+      "uid": 6900,
+      "reference_acceptability": 1
+    },
+    "jc022": {
+      "domain": "in_domain",
+      "punctuation": "no_comma",
+      "coverage": "wide",
+      "uid": 507,
+      "reference_acceptability": 1
+    },
+    "jc023": {
+      "domain": "in_domain",
+      "punctuation": "no_comma",
+      "coverage": "wide",
+      "uid": 8021,
+      "reference_acceptability": 1
+    },
+    "jc024": {
+      "domain": "out_of_domain",
+      "punctuation": "comma",
+      "coverage": "covered",
+      "uid": 8884,
+      "reference_acceptability": 1
+    },
+    "jc025": {
+      "domain": "in_domain",
+      "punctuation": "no_comma",
+      "coverage": "wide",
+      "uid": 5251,
+      "reference_acceptability": 1
+    },
+    "jc026": {
+      "domain": "out_of_domain",
+      "punctuation": "no_comma",
+      "coverage": "wide",
+      "uid": 9129,
+      "reference_acceptability": 1
+    },
+    "jc027": {
+      "domain": "out_of_domain",
+      "punctuation": "comma",
+      "coverage": "covered",
+      "uid": 8820,
+      "reference_acceptability": 0
+    },
+    "jc028": {
+      "domain": "in_domain",
+      "punctuation": "comma",
+      "coverage": "covered",
+      "uid": 7075,
+      "reference_acceptability": 1
+    },
+    "jc029": {
+      "domain": "out_of_domain",
+      "punctuation": "no_comma",
+      "coverage": "wide",
+      "uid": 8861,
+      "reference_acceptability": 1
+    },
+    "jc030": {
+      "domain": "in_domain",
+      "punctuation": "no_comma",
+      "coverage": "wide",
+      "uid": 355,
+      "reference_acceptability": 1
+    },
+    "jc031": {
+      "domain": "out_of_domain",
+      "punctuation": "no_comma",
+      "coverage": "covered",
+      "uid": 9515,
+      "reference_acceptability": 1
+    },
+    "jc032": {
+      "domain": "out_of_domain",
+      "punctuation": "comma",
+      "coverage": "wide",
+      "uid": 9339,
+      "reference_acceptability": 1
+    },
+    "jc033": {
+      "domain": "out_of_domain",
+      "punctuation": "no_comma",
+      "coverage": "covered",
+      "uid": 8898,
+      "reference_acceptability": 1
+    },
+    "jc034": {
+      "domain": "out_of_domain",
+      "punctuation": "no_comma",
+      "coverage": "covered",
+      "uid": 8911,
+      "reference_acceptability": 1
+    },
+    "jc035": {
+      "domain": "out_of_domain",
+      "punctuation": "comma",
+      "coverage": "covered",
+      "uid": 9194,
+      "reference_acceptability": 1
+    },
+    "jc036": {
+      "domain": "in_domain",
+      "punctuation": "comma",
+      "coverage": "covered",
+      "uid": 727,
+      "reference_acceptability": 1
+    },
+    "jc037": {
+      "domain": "out_of_domain",
+      "punctuation": "no_comma",
+      "coverage": "covered",
+      "uid": 9651,
+      "reference_acceptability": 1
+    },
+    "jc038": {
+      "domain": "out_of_domain",
+      "punctuation": "no_comma",
+      "coverage": "covered",
+      "uid": 9816,
+      "reference_acceptability": 1
+    },
+    "jc039": {
+      "domain": "in_domain",
+      "punctuation": "no_comma",
+      "coverage": "wide",
+      "uid": 8296,
+      "reference_acceptability": 1
+    },
+    "jc040": {
+      "domain": "in_domain",
+      "punctuation": "comma",
+      "coverage": "covered",
+      "uid": 2025,
+      "reference_acceptability": 1
+    },
+    "jc041": {
+      "domain": "in_domain",
+      "punctuation": "comma",
+      "coverage": "covered",
+      "uid": 3024,
+      "reference_acceptability": 1
+    },
+    "jc042": {
+      "domain": "in_domain",
+      "punctuation": "comma",
+      "coverage": "wide",
+      "uid": 864,
+      "reference_acceptability": 1
+    },
+    "jc043": {
+      "domain": "out_of_domain",
+      "punctuation": "comma",
+      "coverage": "covered",
+      "uid": 8821,
+      "reference_acceptability": 1
+    },
+    "jc044": {
+      "domain": "in_domain",
+      "punctuation": "comma",
+      "coverage": "covered",
+      "uid": 6820,
+      "reference_acceptability": 1
+    },
+    "jc045": {
+      "domain": "out_of_domain",
+      "punctuation": "comma",
+      "coverage": "wide",
+      "uid": 8824,
+      "reference_acceptability": 0
+    },
+    "jc046": {
+      "domain": "in_domain",
+      "punctuation": "comma",
+      "coverage": "covered",
+      "uid": 1090,
+      "reference_acceptability": 1
+    },
+    "jc047": {
+      "domain": "out_of_domain",
+      "punctuation": "comma",
+      "coverage": "wide",
+      "uid": 9732,
+      "reference_acceptability": 1
+    },
+    "jc048": {
+      "domain": "in_domain",
+      "punctuation": "comma",
+      "coverage": "wide",
+      "uid": 7051,
+      "reference_acceptability": 1
+    },
+    "jc049": {
+      "domain": "out_of_domain",
+      "punctuation": "no_comma",
+      "coverage": "covered",
+      "uid": 10003,
+      "reference_acceptability": 1
+    },
+    "jc050": {
+      "domain": "out_of_domain",
+      "punctuation": "no_comma",
+      "coverage": "wide",
+      "uid": 9917,
+      "reference_acceptability": 0
+    },
+    "jc051": {
+      "domain": "in_domain",
+      "punctuation": "no_comma",
+      "coverage": "covered",
+      "uid": 3455,
+      "reference_acceptability": 1
+    },
+    "jc052": {
+      "domain": "in_domain",
+      "punctuation": "no_comma",
+      "coverage": "wide",
+      "uid": 1071,
+      "reference_acceptability": 1
+    },
+    "jc053": {
+      "domain": "in_domain",
+      "punctuation": "no_comma",
+      "coverage": "covered",
+      "uid": 2253,
+      "reference_acceptability": 1
+    },
+    "jc054": {
+      "domain": "in_domain",
+      "punctuation": "comma",
+      "coverage": "wide",
+      "uid": 2978,
+      "reference_acceptability": 1
+    },
+    "jc055": {
+      "domain": "out_of_domain",
+      "punctuation": "no_comma",
+      "coverage": "wide",
+      "uid": 9226,
+      "reference_acceptability": 0
+    },
+    "jc056": {
+      "domain": "out_of_domain",
+      "punctuation": "comma",
+      "coverage": "covered",
+      "uid": 9021,
+      "reference_acceptability": 1
+    },
+    "jc057": {
+      "domain": "out_of_domain",
+      "punctuation": "no_comma",
+      "coverage": "covered",
+      "uid": 9073,
+      "reference_acceptability": 1
+    },
+    "jc058": {
+      "domain": "in_domain",
+      "punctuation": "no_comma",
+      "coverage": "covered",
+      "uid": 7839,
+      "reference_acceptability": 0
+    },
+    "jc059": {
+      "domain": "in_domain",
+      "punctuation": "no_comma",
+      "coverage": "wide",
+      "uid": 3952,
+      "reference_acceptability": 1
+    },
+    "jc060": {
+      "domain": "in_domain",
+      "punctuation": "no_comma",
+      "coverage": "covered",
+      "uid": 6698,
+      "reference_acceptability": 0
+    },
+    "jc061": {
+      "domain": "in_domain",
+      "punctuation": "comma",
+      "coverage": "covered",
+      "uid": 5576,
+      "reference_acceptability": 0
+    },
+    "jc062": {
+      "domain": "out_of_domain",
+      "punctuation": "comma",
+      "coverage": "covered",
+      "uid": 9014,
+      "reference_acceptability": 0
+    }
+  }
+}
