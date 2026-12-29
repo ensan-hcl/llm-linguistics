@@ -107,3 +107,18 @@ def test_compositional_kanji_numbers_and_animal_counters(sentence: str, accepted
 )
 def test_negative_polarity_can_precede_a_nonclausal_topic(sentence: str, accepted: bool) -> None:
     assert Grammar().accepts(sentence) == accepted
+
+
+@pytest.mark.parametrize(
+    ("sentence", "accepted"),
+    [
+        ("食べそう。", True),
+        ("子どもそう。", False),
+        ("本を読みそうな人が来た。", True),
+        ("本を読みそうだ人が来た。", False),
+        ("犬が走りそうだった。", True),
+        ("弟は本を読み損ねた。", True),
+    ],
+)
+def test_stem_appearance_and_compounds(sentence: str, accepted: bool) -> None:
+    assert Grammar().accepts(sentence) == accepted

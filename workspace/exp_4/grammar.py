@@ -1,5 +1,5 @@
 from workspace.exp_3.grammar import Grammar as Reference
-from workspace.exp_3.lexicon import PARTICLES
+from workspace.exp_3.lexicon import PARTICLES, inflect, verb_forms
 
 TRANSITIVE = ("T", "X", "K", "Q", "S")
 MOTION = ("P", "D", "W", "G", "M")
@@ -41,6 +41,7 @@ DATIVE_ADJUNCTS = {
 class Grammar(Reference):
     extra_nouns = {"買い物": (), "鉛筆": ("N_INSTRUMENT",), "壁": ("N_SURFACE",)}
     extra_noun_classes = {"N_ANIMAL": {"犬", "猫", "鳥", "魚"}}
+    extra_compounds = {"損ねる": "ichidan"}
     quote_frames = {"Q", "X"}
     ordered_npi = True
 
@@ -240,6 +241,9 @@ class Grammar(Reference):
         for noun, extra_classes in self.extra_nouns.items():
             for category in ("N", "N_OTHER", "N_MOBILE", *extra_classes):
                 self.lexicon[category].add(noun)
+        for lemma, kind in self.extra_compounds.items():
+            for form, words in verb_forms(inflect(lemma, kind)).items():
+                self.lexicon.setdefault(f"COMPOUND_{form}", set()).update(words)
 
         add = self.add
         for form in ("plain", "polite", "directive"):
@@ -357,11 +361,25 @@ class Grammar(Reference):
         )
         for frame in FRAMES:
             nominal_predicate = frame in ("A", "J")
+            verbal_predicate = not nominal_predicate and frame != "E_EVENT"
+            stem = f"VERB_{frame}_stem_pos"
+            compounds = (
+                ("COMPOUND", "COMPOUND_I") if frame in (*INTRANSITIVE, *MOTION) else ("COMPOUND",)
+            )
             for polarity in ("pos", "neg"):
                 args = self._arguments(frame, polarity)
                 controlled_args = (
                     self._arguments(frame, polarity, controlled=True) if polarity == "pos" else None
                 )
+                if verbal_predicate:
+                    appearance = f"APPEARANCE_{frame}"
+                    if polarity == "pos":
+                        add(appearance, stem, "そう")
+                        add("ROOT", args, appearance)
+                    add("CLAUSE_adnom", args, appearance, f"@NA_adnom_{polarity}")
+                    for form in ("plain", "polite", "te", "cond", "nonpast", "past"):
+                        add(f"CLAUSE_{form}", args, appearance, f"@COP_{form}_{polarity}")
+                    add("CLAUSE_te_nonverbal", args, appearance, f"@COP_te_{polarity}")
                 for form in (*forms, "adnom") if nominal_predicate else forms:
                     if (form == "stem" and polarity == "neg") or (
                         form == "naide" and polarity == "pos"
@@ -373,7 +391,7 @@ class Grammar(Reference):
                     add(clause, args, pred)
                     if form in ("nonpast", "past") and not nominal_predicate:
                         add("CLAUSE_adnom", args, pred)
-                    if frame not in ("A", "J", "E_EVENT"):
+                    if verbal_predicate:
                         add(pred, verb)
                         if form == "te":
                             add("CLAUSE_te_verbal", args, pred)
@@ -382,10 +400,9 @@ class Grammar(Reference):
                             add("CLAUSE_controlled_stem", controlled_args, pred)
                         for focus in ((), ("は",), ("も",)):
                             add(verb, f"VERB_{frame}_te_pos", *focus, f"@AUX_{form}_{polarity}")
-                        add(verb, f"VERB_{frame}_stem_pos", f"@COMPOUND_{form}_{polarity}")
+                        for compound in compounds:
+                            add(verb, stem, f"@{compound}_{form}_{polarity}")
                         add(verb, f"VERB_{frame}_te_pos", f"@AUX_PASS_{form}_{polarity}")
-                        if frame in (*INTRANSITIVE, *MOTION):
-                            add(verb, f"VERB_{frame}_stem_pos", f"@COMPOUND_I_{form}_{polarity}")
                         inputs = (
                             TRANSITIVE
                             if frame == "B"
