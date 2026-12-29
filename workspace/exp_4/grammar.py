@@ -237,7 +237,6 @@ class Grammar:
         for kind in (
             "",
             "_PLACE",
-            "_VEHICLE",
             "_LOC",
             "_RECIPIENT",
             "_TIME",
@@ -364,8 +363,7 @@ class Grammar:
         add("LOC", "NP_CORE_LOC", "で")
         add("INST", "NP_CORE_MOBILE", "で")
         for marker in ("へ", "へも", "へは"):
-            for target in ("NP_CORE_LOC", "NP_CORE_RECIPIENT", "NP_CORE_VEHICLE"):
-                add("GOAL", target, marker)
+            add("GOAL", "NP_CORE", marker)
         add("NOM", "@WH", "も", "が")
         for link in ((), ("LINK_TE",)):
             add("NOM_STATIVE", *link, "NOM")
