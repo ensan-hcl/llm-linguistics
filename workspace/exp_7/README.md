@@ -87,12 +87,30 @@ and an existential contraction with the perfect. The pre-series model
 matched 8/16 with 8/16 sentences lexically covered. On the eight sentences
 covered by both models, agreement increased from 4/8 to 7/8. The series report
 [fifty_cycles.json](fifty_cycles.json) records the frozen grammar, the
-committed selection for each round, and the per-round outcomes. Exp7 now
-contains 612 distinct sentences and 636 recorded judgments.
+committed selection for each round, and the per-round outcomes. At that
+point exp7 had 612 distinct sentences and 636 recorded judgments.
 
 The batch runner uses the registered panels in `experiments/panels/`.
 It commits the hypothesis and forecast, obtains audited events, and then
 evaluates and commits a revision before advancing to the next panel. The third transfer panel was reserved before the last 20 cycles.
+
+## Ten cycles aligned with Japanese constructions
+
+Rounds 076–085 add 80 distinct English sentences in 20 audited Codex CLI
+sessions. The [comparison with exp4](japanese_coverage.md) identifies the
+Japanese phenomena and the English contrasts used for each round.
+
+The frozen grammar of each round matched 42 of 80 judgments in total and
+had lexical coverage for 28 of 80 sentences. The selected grammar matched
+all 80 development judgments, with full lexical coverage. Across the 556
+prior development judgments, the baseline and final grammars both matched
+547, with no losses among the previously matched examples.
+
+All ten proposals were accepted. Removal of any retained family changed
+at least one development prediction at the end of the round. Active
+families increased from 61 to 71 and expanded productions from 1,850 to
+2,099. Exp7 now contains 692 distinct sentences and 716 judgments.
+The [series results](parallel_results.json) record scores and revisions.
 
 ## Running a round
 
@@ -101,9 +119,9 @@ the panel's `cases.json` and grammar before preparing. Commit the frozen
 manifest and predictions before obtaining observations.
 
 ```sh
-PYTHONPATH=src uv run --no-sync python -m workspace.exp_7.cycle prepare round_076 --seed 70377
-PYTHONPATH=src uv run --no-sync python -m llm_linguistics pending workspace/exp_7/rounds/round_076
-PYTHONPATH=src uv run --no-sync python -m workspace.exp_7.cycle score round_076
+PYTHONPATH=src uv run --no-sync python -m workspace.exp_7.cycle prepare round_086 --seed 70386
+PYTHONPATH=src uv run --no-sync python -m llm_linguistics pending workspace/exp_7/rounds/round_086
+PYTHONPATH=src uv run --no-sync python -m workspace.exp_7.cycle score round_086
 PYTHONPATH=src uv run --no-sync python -m workspace.exp_7.cycle compare /tmp/exp7-comparison.json
 ```
 
