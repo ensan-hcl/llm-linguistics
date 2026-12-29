@@ -1,0 +1,180 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "agent",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70204,
+  "repeats": 1,
+  "batch_size": 8,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "Who did the editor think checked the labels?",
+      "condition": "subject_extraction"
+    },
+    {
+      "id": "i002",
+      "sentence": "Who did the editor think that checked the labels?",
+      "condition": "subject_extraction"
+    },
+    {
+      "id": "i003",
+      "sentence": "Who did the editor think that the intern greeted?",
+      "condition": "transfer"
+    },
+    {
+      "id": "i004",
+      "sentence": "Who did the editor think that the intern greeted him?",
+      "condition": "transfer"
+    },
+    {
+      "id": "i005",
+      "sentence": "The reviewer knows whether the intern ever read the letter.",
+      "condition": "polar_interrogatives"
+    },
+    {
+      "id": "i006",
+      "sentence": "The reviewer knows whether did the intern ever read the letter.",
+      "condition": "polar_interrogatives"
+    },
+    {
+      "id": "i007",
+      "sentence": "Which report did the teacher know that the intern checked?",
+      "condition": "island"
+    },
+    {
+      "id": "i008",
+      "sentence": "Which report did the teacher know whether the intern checked?",
+      "condition": "island"
+    },
+    {
+      "id": "i009",
+      "sentence": "The letters the teacher read were missing.",
+      "condition": "relatives"
+    },
+    {
+      "id": "i010",
+      "sentence": "The letters the teacher read them were missing.",
+      "condition": "relatives"
+    },
+    {
+      "id": "i011",
+      "sentence": "The label that was missing was dirty.",
+      "condition": "relatives"
+    },
+    {
+      "id": "i012",
+      "sentence": "The label was missing was dirty.",
+      "condition": "relatives"
+    },
+    {
+      "id": "i013",
+      "sentence": "The reviewer worked without any reports.",
+      "condition": "polarity_scope"
+    },
+    {
+      "id": "i014",
+      "sentence": "The reviewer worked with any reports.",
+      "condition": "polarity_scope"
+    },
+    {
+      "id": "i015",
+      "sentence": "The editor did not read a report that contained any letters.",
+      "condition": "polarity_scope"
+    },
+    {
+      "id": "i016",
+      "sentence": "The editor read a report that contained any letters.",
+      "condition": "polarity_scope"
+    },
+    {
+      "id": "i017",
+      "sentence": "Which assistants were ready?",
+      "condition": "transfer"
+    },
+    {
+      "id": "i018",
+      "sentence": "Which assistants was ready?",
+      "condition": "transfer"
+    },
+    {
+      "id": "i019",
+      "sentence": "Can the reviewer ever read the letters?",
+      "condition": "polar_interrogatives"
+    },
+    {
+      "id": "i020",
+      "sentence": "The reviewer can ever read the letters.",
+      "condition": "polar_interrogatives"
+    },
+    {
+      "id": "i021",
+      "sentence": "No editor near the cabinets read any letters.",
+      "condition": "polarity_scope"
+    },
+    {
+      "id": "i022",
+      "sentence": "The editor near no cabinets read any letters.",
+      "condition": "polarity_scope"
+    },
+    {
+      "id": "i023",
+      "sentence": "The artist who the intern saw was ready.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i024",
+      "sentence": "The artist who the intern saw him was ready.",
+      "condition": "transfer"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i022",
+        "i024",
+        "i018",
+        "i007",
+        "i019",
+        "i013",
+        "i002",
+        "i010"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i022\": \"The editor near no cabinets read any letters.\", \"i024\": \"The artist who the intern saw him was ready.\", \"i018\": \"Which assistants was ready?\", \"i007\": \"Which report did the teacher know that the intern checked?\", \"i019\": \"Can the reviewer ever read the letters?\", \"i013\": \"The reviewer worked without any reports.\", \"i002\": \"Who did the editor think that checked the labels?\", \"i010\": \"The letters the teacher read them were missing.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i016",
+        "i012",
+        "i003",
+        "i017",
+        "i008",
+        "i014",
+        "i006",
+        "i020"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i016\": \"The editor read a report that contained any letters.\", \"i012\": \"The label was missing was dirty.\", \"i003\": \"Who did the editor think that the intern greeted?\", \"i017\": \"Which assistants were ready?\", \"i008\": \"Which report did the teacher know whether the intern checked?\", \"i014\": \"The reviewer worked with any reports.\", \"i006\": \"The reviewer knows whether did the intern ever read the letter.\", \"i020\": \"The reviewer can ever read the letters.\"}"
+    },
+    {
+      "id": "r000003",
+      "trial": 0,
+      "item_ids": [
+        "i005",
+        "i021",
+        "i009",
+        "i004",
+        "i015",
+        "i001",
+        "i023",
+        "i011"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i005\": \"The reviewer knows whether the intern ever read the letter.\", \"i021\": \"No editor near the cabinets read any letters.\", \"i009\": \"The letters the teacher read were missing.\", \"i004\": \"Who did the editor think that the intern greeted him?\", \"i015\": \"The editor did not read a report that contained any letters.\", \"i001\": \"Who did the editor think checked the labels?\", \"i023\": \"The artist who the intern saw was ready.\", \"i011\": \"The label that was missing was dirty.\"}"
+    }
+  ]
+}
