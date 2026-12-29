@@ -1,4 +1,4 @@
-from .grammar import Grammar
+from ..grammar import Grammar
 
 
 class GenitiveRelative(Grammar):

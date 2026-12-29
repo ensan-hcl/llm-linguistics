@@ -1,25 +1,17 @@
 import argparse
-import json
-from collections.abc import Callable, Sequence
-from concurrent.futures import ProcessPoolExecutor
-from datetime import datetime, time
+from datetime import time
 from itertools import combinations
 from pathlib import Path
 from random import Random
-from statistics import mean
-from typing import TextIO
-from zoneinfo import ZoneInfo
 
-from llm_linguistics.collection import pending
-from llm_linguistics.data import Run, read_json, write_json
+from llm_linguistics.data import read_json, write_json
 
-from .compiled_audit import simplify
-from .cycle import REPO, git, run_paths
-from .frame_ablation import MergedArguments, examples
+from .cycle import REPO, git
 from .grammar import FRAMES, MOTION, TRANSITIVE, Grammar
+from .probes.frame_merge import MergedArguments
+from .search.evaluation import Example, agreement, evaluate_candidates, load_calibration, measure
 
 Alias = tuple[tuple[str, str], ...]
-Example = tuple[str, str, list[bool]]
 ZONES = (TRANSITIVE, MOTION, ("I", "C", "E", "L", "R", "F", "A", "J"), ("B", "BI"))
 
 
@@ -58,54 +50,11 @@ def candidates(grammar: Grammar, max_merges: int, limit: int, random: Random) ->
 
 def score(aliases: Alias, data: list[Example], baseline: list[bool], compiled: bool) -> dict:
     grammar = MergedArguments(dict(aliases))
-    if compiled:
-        simplify(grammar)
-    predictions = [grammar.accepts(sentence) for _, sentence, _ in data]
-    return {
-        "aliases": aliases,
-        "signatures": len(grammar._argument_table),
-        "accuracy": mean(
-            mean(prediction == answer for answer in answers)
-            for (_, _, answers), prediction in zip(data, predictions, strict=True)
-        ),
-        "changed": sum(
-            before != after for before, after in zip(baseline, predictions, strict=True)
-        ),
-    }
+    return {"aliases": aliases, **measure(grammar, data, baseline, compiled)}
 
 
 def rank(row: dict) -> tuple:
     return -row["accuracy"], row["signatures"], row["aliases"]
-
-
-def score_batchwise[Plan](
-    pool: ProcessPoolExecutor,
-    plans: Sequence[Plan],
-    data: list[Example],
-    baseline: list[bool],
-    workers: int,
-    deadline: time | None,
-    journal: TextIO,
-    phase: str,
-    compiled: bool,
-    scorer: Callable[[Plan, list[Example], list[bool], bool], dict],
-) -> list[dict]:
-    rows = []
-    for offset in range(0, len(plans), workers):
-        if deadline is not None and datetime.now(ZoneInfo("Asia/Tokyo")).time() >= deadline:
-            break
-        batch = [
-            pool.submit(scorer, plan, data, baseline, compiled)
-            for plan in plans[offset : offset + workers]
-        ]
-        for future in batch:
-            row = future.result()
-            rows.append(row)
-            journal.write(json.dumps({"phase": phase, **row}, ensure_ascii=False) + "\n")
-            journal.flush()
-        if len(rows) % (workers * 4) == 0 or len(rows) == len(plans):
-            print(phase, len(rows), len(plans), flush=True)
-    return rows
 
 
 def main() -> None:
@@ -126,39 +75,26 @@ def main() -> None:
     args = cli.parse_args()
     revision = git("rev-parse", "HEAD")
 
-    def in_fold(path: Path) -> bool:
-        if path.parent.name == "rounds":
-            return (args.after is None or args.after < path.name) and path.name <= args.through
-        return args.after is None
-
-    paths = [path for path in run_paths() if in_fold(path) and not pending(path, Run.load(path))]
-    grammar = Grammar()
-    data = [example for example in examples(paths) if grammar.segmentable(example[1])]
+    calibration = load_calibration(args.through, after=args.after, compiled=args.compiled)
+    data = calibration.data
     random = Random(args.seed)
     sample = sorted(random.sample(range(len(data)), min(args.screen_items, len(data))))
-    short = [data[index] for index in sample]
-    if args.compiled:
-        simplify(grammar)
-    baseline = [grammar.accepts(sentence) for _, sentence, _ in data]
     shortlist = read_json(args.shortlist) if args.shortlist else None
     proposals = (
         [tuple(tuple(pair) for pair in row["aliases"]) for row in shortlist["candidates"]]
         if shortlist is not None
-        else candidates(grammar, args.max_merges, args.candidates, random)
+        else candidates(Grammar(), args.max_merges, args.candidates, random)
     )
     report = {
         "revision": revision,
         "seed": args.seed,
-        "runs": [path.relative_to(REPO).as_posix() for path in paths],
+        "runs": [path.relative_to(REPO).as_posix() for path in calibration.paths],
         "segmentable_items": len(data),
-        "screen_items": len(short) if shortlist is None else 0,
+        "screen_items": len(sample) if shortlist is None else 0,
         "planned_candidates": len(proposals),
         "compiled": args.compiled,
-        "baseline_signatures": len(grammar._argument_table),
-        "baseline_accuracy": mean(
-            mean(value == answer for answer in observation)
-            for (_, _, observation), value in zip(data, baseline, strict=True)
-        ),
+        "baseline_signatures": calibration.signatures,
+        "baseline_accuracy": agreement(data, calibration.baseline),
     }
     if shortlist is not None:
         report["shortlist"] = shortlist
@@ -166,44 +102,28 @@ def main() -> None:
         "screening" if shortlist is None else "calibrating shortlist",
         len(proposals),
         "variants on",
-        len(short) if shortlist is None else len(data),
+        len(sample) if shortlist is None else len(data),
         "out of",
         len(data),
         "items",
         flush=True,
     )
-    trace = args.output.with_suffix(".jsonl")
-    with trace.open("x", encoding="utf-8") as journal, ProcessPoolExecutor(args.workers) as pool:
-        screening = []
-        finalists = proposals
-        if shortlist is None:
-            screening = score_batchwise(
-                pool,
-                proposals,
-                short,
-                [baseline[i] for i in sample],
-                args.workers,
-                args.screen_until or args.until,
-                journal,
-                "screen",
-                args.compiled,
-                score,
-            )
-            finalists = [
-                record["aliases"] for record in sorted(screening, key=rank)[: args.full_candidates]
-            ]
-        evaluated = score_batchwise(
-            pool,
-            finalists,
-            data,
-            baseline,
-            args.workers,
-            args.until,
-            journal,
-            "calibration",
-            args.compiled,
-            score,
-        )
+
+    def choose_finalists(rows: list[dict]) -> list[Alias]:
+        return [record["aliases"] for record in sorted(rows, key=rank)[: args.full_candidates]]
+
+    screening, evaluated = evaluate_candidates(
+        args.output,
+        proposals,
+        calibration,
+        sample,
+        score,
+        choose_finalists=choose_finalists if shortlist is None else None,
+        workers=args.workers,
+        screen_until=args.screen_until,
+        until=args.until,
+        compiled=args.compiled,
+    )
     write_json(
         args.output, report | {"screen": screening, "calibration": sorted(evaluated, key=rank)}
     )

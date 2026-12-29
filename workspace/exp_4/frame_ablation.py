@@ -7,28 +7,14 @@ from llm_linguistics.collection import load_responses, pending
 from llm_linguistics.data import Run, write_json
 
 from .cycle import REPO, git, run_paths
-from .grammar import FRAMES, Grammar
+from .grammar import Grammar
+from .probes.frame_merge import MergedArguments
 
 PAIRS = (("T", "Q"), ("P", "D"), ("X", "Q"))
 PROBES: dict[str, tuple[dict[str, str], tuple[str, ...]]] = {
     "generic_transfer": ({"X": "Q"}, ()),
     "general_quote": ({"T": "Q"}, ()),
 }
-
-
-class MergedArguments(Grammar):
-    def __init__(self, aliases: dict[str, str], extra_quote: tuple[str, ...] = ()) -> None:
-        if (aliases.keys() | aliases.values()) - set(FRAMES):
-            raise ValueError(f"Unknown frame in {aliases}")
-        if aliases.keys() & aliases.values():
-            raise ValueError(f"Frame mergers must point directly to retained frames: {aliases}")
-        self.aliases = aliases
-        self.quote_frames = Grammar.quote_frames.union(extra_quote)
-        super().__init__()
-
-    def _arguments(self, frame: str, polarity: str, *, controlled: bool = False) -> str:
-        frame = self.aliases.get(frame, frame)
-        return super()._arguments(frame, polarity, controlled=controlled)
 
 
 def examples(paths: list[Path]) -> list[tuple[str, str, list[bool]]]:

@@ -5,6 +5,9 @@ Terra's judgments. In each revision, address counterexamples and try to merge or
 remove grammatical assumptions in the same change. Prefer simpler candidates
 when predictive performance is comparable.
 
+The active theory lives in `grammar.py`. Experimental variants live in
+`probes/`. The two search commands share calibration and scoring in `search/`.
+
 From the repository root:
 
 ```sh

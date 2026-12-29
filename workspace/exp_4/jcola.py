@@ -125,7 +125,13 @@ def freeze(
     calibration: bool = False,
     case_ablation: bool = False,
 ) -> None:
-    inputs = ["src", "workspace/exp_2", "workspace/exp_3", ":(glob)workspace/exp_4/*.py", str(PLAN)]
+    inputs = [
+        "src",
+        "workspace/exp_2",
+        "workspace/exp_3",
+        ":(glob)workspace/exp_4/**/*.py",
+        str(PLAN),
+    ]
     if inventory is not None and inventory.resolve().is_relative_to(REPO):
         inputs.append(inventory.resolve().relative_to(REPO).as_posix())
     if git("status", "--porcelain", "--", *inputs):

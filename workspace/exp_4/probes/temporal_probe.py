@@ -1,4 +1,4 @@
-from workspace.exp_4.grammar import Grammar
+from ..grammar import Grammar
 
 
 class TemporalBoundary(Grammar):

@@ -8,10 +8,6 @@ from .cycle import ROOT, run_paths
 from .grammar import Grammar
 
 
-class FreeNPIOrder(Grammar):
-    ordered_npi = False
-
-
 def examples() -> dict[str, list[tuple[str, str]]]:
     people = ("父", "母", "弟", "先生", "学生", "友達")
     return {

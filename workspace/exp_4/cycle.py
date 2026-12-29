@@ -152,7 +152,7 @@ def prepare(
         "workspace/exp_3/grammar.py",
         "workspace/exp_3/lexicon.py",
         "workspace/exp_3/cycle.py",
-        ":(glob)workspace/exp_4/*.py",
+        ":(glob)workspace/exp_4/**/*.py",
         ":(glob)workspace/exp_*/rounds/*/manifest.json",
         f"workspace/exp_4/proposals/{round_name}",
     ):
@@ -164,24 +164,24 @@ def prepare(
     proposals = load_proposals(sorted((ROOT / "proposals" / round_name).glob("*.json")))
     grammars: dict[str, Reference] = {"exp3": Reference(), "exp4": grammar}
     if npi_probe:
-        from .npi_probe import FreeNPIOrder
+        from .probes.npi_probe import FreeNPIOrder
 
         grammars["free_npi_order"] = FreeNPIOrder()
     if genitive_probe:
-        from .genitive_probe import GenitiveRelative
+        from .probes.genitive_probe import GenitiveRelative
 
         grammars["genitive_no_object"] = GenitiveRelative(allow_object=False)
         grammars["genitive_object"] = GenitiveRelative(allow_object=True)
     if light_verb_probe:
-        from .light_verb_probe import LightVerbSelection
+        from .probes.light_verb_probe import LightVerbSelection
 
         grammars["light_verb_selection"] = LightVerbSelection()
     if content_subject_probe:
-        from .light_verb_probe import ContentSubjectSelection
+        from .probes.light_verb_probe import ContentSubjectSelection
 
         grammars["content_subject_selection"] = ContentSubjectSelection()
     if temporal_boundary_probe:
-        from .temporal_probe import TemporalBoundary
+        from .probes.temporal_probe import TemporalBoundary
 
         grammars["temporal_boundary"] = TemporalBoundary()
 
@@ -231,7 +231,7 @@ def prepare(
         for name, config in profiles.items():
             candidate: Grammar
             if "remove_restrictions" in config:
-                from .role_search import ReducedRolePolicy
+                from .probes.role_policy import ReducedRolePolicy
 
                 candidate = ReducedRolePolicy(tuple(config["remove_restrictions"]))
             else:
