@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70373,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The report is easy to read.",
+      "condition": "tough"
+    },
+    {
+      "id": "i002",
+      "sentence": "The report is easy to read it.",
+      "condition": "tough"
+    },
+    {
+      "id": "i003",
+      "sentence": "It is easy to review the report.",
+      "condition": "tough"
+    },
+    {
+      "id": "i004",
+      "sentence": "It is easy to reviews the report.",
+      "condition": "tough"
+    },
+    {
+      "id": "i005",
+      "sentence": "The letters are difficult to read.",
+      "condition": "tough"
+    },
+    {
+      "id": "i006",
+      "sentence": "The letters is difficult to read.",
+      "condition": "tough"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i001",
+        "i003",
+        "i006"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i001\": \"The report is easy to read.\", \"i003\": \"It is easy to review the report.\", \"i006\": \"The letters is difficult to read.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i005",
+        "i004",
+        "i002"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i005\": \"The letters are difficult to read.\", \"i004\": \"It is easy to reviews the report.\", \"i002\": \"The report is easy to read it.\"}"
+    }
+  ]
+}
