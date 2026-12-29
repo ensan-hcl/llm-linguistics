@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70338,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The editor was too tired to read the report.",
+      "condition": "degree_infinitives"
+    },
+    {
+      "id": "i002",
+      "sentence": "The editor was tired too to read the report.",
+      "condition": "degree_infinitives"
+    },
+    {
+      "id": "i003",
+      "sentence": "The nurse was careful enough to check the labels.",
+      "condition": "degree_infinitives"
+    },
+    {
+      "id": "i004",
+      "sentence": "The nurse was enough careful to check the labels.",
+      "condition": "degree_infinitives"
+    },
+    {
+      "id": "i005",
+      "sentence": "The interns were too tired to review the letters.",
+      "condition": "degree_infinitives"
+    },
+    {
+      "id": "i006",
+      "sentence": "The interns were too tired to reviews the letters.",
+      "condition": "degree_infinitives"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i001",
+        "i005",
+        "i003"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i001\": \"The editor was too tired to read the report.\", \"i005\": \"The interns were too tired to review the letters.\", \"i003\": \"The nurse was careful enough to check the labels.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i006",
+        "i002",
+        "i004"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i006\": \"The interns were too tired to reviews the letters.\", \"i002\": \"The editor was tired too to read the report.\", \"i004\": \"The nurse was enough careful to check the labels.\"}"
+    }
+  ]
+}
