@@ -26,3 +26,12 @@ class AddressedNominalPredicates(MergedArguments):
             arguments = self._arguments("A", polarity)
             for form in ("plain", "polite"):
                 self.add("ROOT", "GOAL", arguments, "NP", f"@COP_{form}_{polarity}")
+
+
+class ArrivalAndResultative(MergedArguments):
+    dative_adjuncts = {
+        frame: roles for frame, roles in Grammar.dative_adjuncts.items() if frame != "RES"
+    }
+
+    def __init__(self) -> None:
+        super().__init__({"G": "M"})

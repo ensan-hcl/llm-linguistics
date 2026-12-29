@@ -282,6 +282,10 @@ def prepare(
                 from .probes.frame_merge import AddressedNominalPredicates
 
                 candidate = AddressedNominalPredicates()
+            elif config.get("arrival_and_resultative"):
+                from .probes.frame_merge import ArrivalAndResultative
+
+                candidate = ArrivalAndResultative()
             elif "ease_sources" in config:
                 from .probes.role_policy import DerivedEase
 
