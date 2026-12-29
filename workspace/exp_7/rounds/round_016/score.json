@@ -1,0 +1,134 @@
+{
+  "frozen_revision": "a28bbfc4d3a4ffe63ccdcaa5c086a2eb91e08ba1",
+  "evaluation_revision": "5bd139d33bf73bfd28bf049da0d7adefc8636f6a",
+  "frozen_complexity": {
+    "syntax_source_bytes": 10199,
+    "active_rule_families": 9,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 889,
+    "lexical_categories": 60,
+    "lexical_surfaces": 410
+  },
+  "current_complexity": {
+    "syntax_source_bytes": 10199,
+    "active_rule_families": 10,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1039,
+    "lexical_categories": 60,
+    "lexical_surfaces": 410
+  },
+  "coverage": {
+    "requests": 2,
+    "expected_requests": 2,
+    "items": 8,
+    "expected_items": 8,
+    "judgments": 8,
+    "expected_judgments": 8
+  },
+  "items": {
+    "i001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i006": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i007": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i008": {
+      "n": 1,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "frozen": {
+      "residual_bits": null,
+      "zero_probability_judgments": 3,
+      "items": 8,
+      "judgments": 8,
+      "accuracy": 0.625,
+      "brier": 0.375,
+      "by_condition": {
+        "auxiliary_chains": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 8,
+          "judgments": 8,
+          "accuracy": 0.625,
+          "brier": 0.375
+        }
+      }
+    },
+    "current": {
+      "residual_bits": -0.0,
+      "zero_probability_judgments": 0,
+      "items": 8,
+      "judgments": 8,
+      "accuracy": 1,
+      "brier": 0.0,
+      "by_condition": {
+        "auxiliary_chains": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 8,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "request": "r000001",
+      "item": "i005",
+      "pair": "modal_passive",
+      "sentence": "The report will be reviewed by the editor.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    },
+    {
+      "request": "r000002",
+      "item": "i001",
+      "pair": "modal_perfect",
+      "sentence": "The assistants may have reviewed the letters.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000002",
+      "item": "i003",
+      "pair": "perfect_progressive",
+      "sentence": "The intern has been reading the book.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    }
+  ]
+}
