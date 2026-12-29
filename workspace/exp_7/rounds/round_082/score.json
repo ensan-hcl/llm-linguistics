@@ -1,0 +1,214 @@
+{
+  "frozen_revision": "59df5711788c7aead46d2e9ed52e227b3163a67a",
+  "evaluation_revision": "57debf023c30e4826360cbebc2df860a1590c7e2",
+  "current_extensions": [
+    "articles",
+    "definite_scope",
+    "coordination",
+    "retained_objects",
+    "bare_complements",
+    "auxiliary_chains",
+    "contractions",
+    "conditionals",
+    "few",
+    "only",
+    "polar_pronouns",
+    "adjunct_questions",
+    "relative_markers",
+    "wonder",
+    "adjective_extraction",
+    "contracted_existentials",
+    "optional_objects",
+    "article_sounds",
+    "mass_nouns",
+    "plural_only",
+    "invariant_plural",
+    "partitives",
+    "collectives",
+    "genitives",
+    "comparative",
+    "result_degrees",
+    "degree_infinitives",
+    "comparative_clauses",
+    "raising",
+    "existential_layers",
+    "extraposition",
+    "negative_inversion",
+    "restrictive_adverbs",
+    "neither",
+    "disjunction",
+    "both",
+    "not_only",
+    "vp_coordination",
+    "shared_object",
+    "gapping",
+    "ellipsis",
+    "tags",
+    "do_so",
+    "lexical_have",
+    "have_to",
+    "used_to",
+    "ought_to",
+    "get_passive",
+    "lexical_resultative",
+    "reflexive_resultative",
+    "local_reflexives",
+    "reciprocals",
+    "small_clauses",
+    "perception_gerunds",
+    "verbal_gerunds",
+    "prepositional_gerunds",
+    "gerund_subjects",
+    "infinitival_subjects",
+    "infinitival_questions",
+    "tough",
+    "extract_control",
+    "path_dependents",
+    "transfer_dependents",
+    "stative_perception",
+    "locative_result",
+    "floating_quantities",
+    "direct_report",
+    "desire_causative"
+  ],
+  "frozen_complexity": {
+    "syntax_source_bytes": 10735,
+    "active_rule_families": 67,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 2048,
+    "lexical_categories": 132,
+    "lexical_surfaces": 583
+  },
+  "current_complexity": {
+    "syntax_source_bytes": 10735,
+    "active_rule_families": 68,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 2054,
+    "lexical_categories": 132,
+    "lexical_surfaces": 583
+  },
+  "coverage": {
+    "requests": 2,
+    "expected_requests": 2,
+    "items": 8,
+    "expected_items": 8,
+    "judgments": 8,
+    "expected_judgments": 8
+  },
+  "items": {
+    "i001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i006": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i007": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i008": {
+      "n": 1,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "frozen": {
+      "residual_bits": null,
+      "zero_probability_judgments": 4,
+      "items": 8,
+      "judgments": 8,
+      "accuracy": 0.5,
+      "brier": 0.5,
+      "by_condition": {
+        "desire_causative": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 8,
+          "judgments": 8,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "current": {
+      "residual_bits": -0.0,
+      "zero_probability_judgments": 0,
+      "items": 8,
+      "judgments": 8,
+      "accuracy": 1,
+      "brier": 0.0,
+      "by_condition": {
+        "desire_causative": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 8,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "request": "r000001",
+      "item": "i003",
+      "pair": "desire_negation",
+      "sentence": "The nurse did not want the intern to read any letters.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000001",
+      "item": "i007",
+      "pair": "gap",
+      "sentence": "Which report did the teacher want the intern to review?",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000001",
+      "item": "i001",
+      "pair": "desire_subject",
+      "sentence": "The teacher wants the interns to write the report.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000001",
+      "item": "i005",
+      "pair": "passive_causation",
+      "sentence": "The editor was made to read the manuscript.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": true
+    }
+  ]
+}
