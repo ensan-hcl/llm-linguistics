@@ -7,14 +7,20 @@ from llm_linguistics.collection import load_responses, pending
 from llm_linguistics.data import Run, write_json
 
 from .cycle import REPO, git, run_paths
-from .grammar import Grammar
+from .grammar import FRAMES, Grammar
 
-PAIRS = (("T", "Q"), ("P", "D"), ("H", "X"), ("H", "QH"))
-PROBES = {"general_quote": ("T", "Q"), "handover_place": ("H", "X"), "recipient_only": ("QH", "H")}
+PAIRS = (("T", "Q"), ("P", "D"), ("X", "QH"))
+PROBES = {
+    "general_quote": ("T", "Q"),
+    "transfer_with_quote": ("X", "QH"),
+    "recipient_as_transfer": ("QH", "X"),
+}
 
 
 class MergedArguments(Grammar):
     def __init__(self, source: str, target: str) -> None:
+        if source not in FRAMES or target not in FRAMES:
+            raise ValueError(f"Unknown source or target frame: {source}, {target}")
         self.source = source
         self.target = target
         super().__init__()

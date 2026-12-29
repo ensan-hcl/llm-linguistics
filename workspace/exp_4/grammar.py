@@ -1,11 +1,12 @@
 from workspace.exp_3.grammar import Grammar as Reference
 from workspace.exp_3.lexicon import PARTICLES
 
-TRANSITIVE = ("T", "H", "X", "K", "Q", "QH", "S")
+TRANSITIVE = ("T", "X", "K", "Q", "QH", "S")
 MOTION = ("P", "D", "W", "G", "M")
 INTRANSITIVE = ("I", "C", "L", "R", "E", "M", "G")
 VERBAL_SOURCES = tuple(dict.fromkeys((*TRANSITIVE, *INTRANSITIVE, *MOTION)))
 COUNT_INTERRUPTERS = {"DAT_TIME", "DAT_RECIP", "DAT_PLACE", "DAT_OTHER", "LOC", "INST", "GOAL"}
+FRAMES = tuple(dict.fromkeys((*VERBAL_SOURCES, "B", "BI", "F", "RES", "E_EVENT", "A", "J")))
 
 
 class Grammar(Reference):
@@ -19,7 +20,7 @@ class Grammar(Reference):
             "ACC_PATH"
             if frame in ("P", "D", "W")
             else "ACC"
-            if frame in ("T", "H", "X", "K", "Q", "QH", "S", "B", "RES")
+            if frame in (*TRANSITIVE, "B", "RES")
             else None
         )
         neg = polarity == "neg"
@@ -51,7 +52,7 @@ class Grammar(Reference):
                 adjuncts.append("GOAL_VEHICLE")
         if frame in ("G", "P", "D", "M"):
             adjuncts.append("PURPOSE")
-        if frame in ("C", "H", "QH", "B", "BI", "F"):
+        if frame in ("C", "QH", "B", "BI", "F"):
             adjuncts.append("DAT_RECIP")
         elif frame == "X":
             adjuncts.extend(("DAT_RECIP", "DAT_PLACE"))
@@ -206,6 +207,9 @@ class Grammar(Reference):
 
     def _define_current(self) -> None:
         self.lexicon["DIGIT"] = set("0123456789０１２３４５６７８９")
+        for category in tuple(self.lexicon):
+            if category.startswith("VH_"):
+                self.lexicon[f"VX_{category[3:]}"].update(self.lexicon.pop(category))
         for noun, extra_classes in self.extra_nouns.items():
             for category in ("N", "N_OTHER", "N_MOBILE", *extra_classes):
                 self.lexicon[category].add(noun)
@@ -319,32 +323,7 @@ class Grammar(Reference):
             "directive",
             "naide",
         )
-        for frame in (
-            "I",
-            "T",
-            "P",
-            "D",
-            "W",
-            "G",
-            "M",
-            "H",
-            "X",
-            "K",
-            "Q",
-            "QH",
-            "B",
-            "BI",
-            "F",
-            "RES",
-            "E",
-            "E_EVENT",
-            "R",
-            "C",
-            "L",
-            "S",
-            "A",
-            "J",
-        ):
+        for frame in FRAMES:
             nominal_predicate = frame in ("A", "J")
             for polarity in ("pos", "neg"):
                 args = self._arguments(frame, polarity)
@@ -406,7 +385,7 @@ class Grammar(Reference):
                         if frame == "E":
                             add(pred, f"@EXIST_{form}_{polarity}")
                         if frame == "RES":
-                            for source in ("T", "H", "X", "K", "Q", "QH"):
+                            for source in ("T", "X", "K", "Q", "QH"):
                                 add(verb, f"VERB_{source}_te_pos", f"@RESULT_{form}_{polarity}")
                     if frame == "E_EVENT":
                         add(pred, f"@EXIST_EVENT_{form}_{polarity}")

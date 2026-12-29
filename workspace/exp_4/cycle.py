@@ -64,7 +64,7 @@ def complexity(grammar: Reference) -> dict:
             "noun_classes": len(lexicon.NOUN_CLASSES),
             "special_verb_frame_assignments": sum(map(len, lexicon.SPECIAL_FRAMES.values())),
         },
-        "expanded": size_proxies(grammar),
+        "expanded": {**size_proxies(grammar), "argument_signatures": len(grammar._argument_table)},
     }
 
 
