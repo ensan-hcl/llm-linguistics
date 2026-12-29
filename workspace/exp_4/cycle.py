@@ -132,6 +132,7 @@ def prepare(
     dictionary_probe: bool,
     frame_probe: bool,
     npi_probe: bool,
+    genitive_probe: bool,
     prior_revision: str | None,
     valency_path: Path | None,
 ) -> None:
@@ -160,6 +161,11 @@ def prepare(
         from .npi_probe import FreeNPIOrder
 
         grammars["free_npi_order"] = FreeNPIOrder()
+    if genitive_probe:
+        from .genitive_probe import GenitiveRelative
+
+        grammars["genitive_no_object"] = GenitiveRelative(allow_object=False)
+        grammars["genitive_object"] = GenitiveRelative(allow_object=True)
     dictionary_info = None
     if dictionary_probe:
         from .lexical_coverage import candidates
@@ -271,6 +277,7 @@ def main() -> None:
     freeze.add_argument("--valency", type=Path)
     freeze.add_argument("--frame-probe", action="store_true")
     freeze.add_argument("--npi-probe", action="store_true")
+    freeze.add_argument("--genitive-probe", action="store_true")
     freeze.add_argument("--prior-revision")
     score = commands.add_parser("score")
     score.add_argument("round", choices=sorted(p.name for p in ROOT.glob("rounds/round_*")))
@@ -286,6 +293,7 @@ def main() -> None:
             dictionary_probe=args.dictionary_probe or args.valency is not None,
             frame_probe=args.frame_probe,
             npi_probe=args.npi_probe,
+            genitive_probe=args.genitive_probe,
             prior_revision=git("rev-parse", "--verify", f"{args.prior_revision}^{{commit}}")
             if args.prior_revision
             else None,
