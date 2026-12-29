@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from functools import cache
 
 Rule = tuple[str, ...]
+LexicalIndex = dict[str, dict[str, tuple[str, ...]]]
 
 
 @dataclass(frozen=True, slots=True)
@@ -54,12 +55,23 @@ def first_characters(
     }
 
 
+def index_lexicon(lexicon: Mapping[str, Collection[str]]) -> LexicalIndex:
+    index: LexicalIndex = {}
+    for category, words in lexicon.items():
+        starts: dict[str, list[str]] = defaultdict(list)
+        for word in words:
+            starts[word[:1]].append(word)
+        index[category] = {first: tuple(values) for first, values in starts.items()}
+    return index
+
+
 def recognize(
     text: str,
     rules: Mapping[str, Sequence[Rule]],
     lexicon: Mapping[str, Collection[str]],
     root: str = "ROOT",
     first: Mapping[Rule, frozenset[str]] | None = None,
+    lexical_index: LexicalIndex | None = None,
 ) -> bool:
     """Earley recognition over characters with latent segmentation."""
     n = len(text)
@@ -81,7 +93,16 @@ def recognize(
 
     @cache
     def ends(symbol: str, position: int) -> tuple[int, ...]:
-        words = lexicon.get(symbol[1:], ()) if symbol.startswith("@") else (symbol,)
+        if not symbol.startswith("@"):
+            words = (symbol,)
+        elif lexical_index is None:
+            words = lexicon.get(symbol[1:], ())
+        else:
+            starts = lexical_index.get(symbol[1:], {})
+            if position < n:
+                words = starts.get(text[position], ()) + starts.get("", ())
+            else:
+                words = starts.get("", ())
         return tuple(position + len(word) for word in words if text.startswith(word, position))
 
     start = State("$", (root,))

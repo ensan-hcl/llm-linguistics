@@ -1,3 +1,4 @@
+from llm_linguistics.chart import index_lexicon, recognize
 from workspace.exp_3.grammar import Grammar as Reference
 from workspace.exp_3.lexicon import PARTICLES, inflect, verb_forms
 
@@ -49,6 +50,51 @@ class Grammar(Reference):
     extra_compounds = {"損ねる": "ichidan"}
     quote_frames = {"Q", "X"}
     ordered_npi = True
+
+    def __init__(self, *, semantic_cases: bool = True) -> None:
+        super().__init__(semantic_cases=semantic_cases)
+        self.index_surfaces()
+
+    def index_surfaces(self) -> None:
+        self.lexical_index = index_lexicon(self.lexicon)
+        words = set().union(*self.lexicon.values())
+        words.update(
+            symbol
+            for alternatives in self.rules.values()
+            for rhs in alternatives
+            for symbol in rhs
+            if symbol not in self.rules and not symbol.startswith("@")
+        )
+        self.surfaces = index_lexicon({"surface": words})["surface"]
+
+    def segmentable(self, sentence: str) -> bool:
+        text = self.normalize(sentence)
+        reachable = {0}
+        for position, character in enumerate(text):
+            if position in reachable:
+                reachable.update(
+                    position + len(word)
+                    for word in self.surfaces.get(character, ())
+                    if text.startswith(word, position)
+                )
+        return len(text) in reachable
+
+    def accepts(self, sentence: str) -> bool:
+        text = self.normalize(sentence)
+        if recognize(
+            text, self.rules, self.lexicon, first=self.first, lexical_index=self.lexical_index
+        ):
+            return True
+        if "、" in sentence:
+            punctuated = "、".join(self.normalize(part) for part in sentence.split("、"))
+            return recognize(
+                punctuated,
+                self.rules,
+                self.lexicon,
+                first=self.first,
+                lexical_index=self.lexical_index,
+            )
+        return False
 
     def _arguments(self, frame: str, polarity: str, *, controlled: bool = False) -> str:
         """Finite local case inventory; frames also restrict semantic roles."""

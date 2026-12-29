@@ -17,6 +17,7 @@ def simplify(grammar: Grammar) -> Quotient:
     grammar.rules = result.rules
     grammar.lexicon = {name: set(words) for name, words in result.lexicon.items()}
     grammar.first = first_characters(grammar.rules, grammar.lexicon)
+    grammar.index_surfaces()
     return result
 
 
