@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70383,
+  "repeats": 1,
+  "batch_size": 4,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "Nobody near the printer read any letters.",
+      "condition": "negative_indefinites"
+    },
+    {
+      "id": "i002",
+      "sentence": "The intern near the printer read any letters.",
+      "condition": "negative_indefinites"
+    },
+    {
+      "id": "i003",
+      "sentence": "The editor did not say anybody arrived.",
+      "condition": "negative_indefinites"
+    },
+    {
+      "id": "i004",
+      "sentence": "The editor said anybody arrived.",
+      "condition": "negative_indefinites"
+    },
+    {
+      "id": "i005",
+      "sentence": "Nobody who greeted the editor ever reviewed the article.",
+      "condition": "negative_indefinites"
+    },
+    {
+      "id": "i006",
+      "sentence": "The nurse who greeted nobody ever reviewed the article.",
+      "condition": "negative_indefinites"
+    },
+    {
+      "id": "i007",
+      "sentence": "No one checked any labels.",
+      "condition": "negative_indefinites"
+    },
+    {
+      "id": "i008",
+      "sentence": "The nurse checked any labels.",
+      "condition": "negative_indefinites"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i005",
+        "i003",
+        "i002",
+        "i008"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i005\": \"Nobody who greeted the editor ever reviewed the article.\", \"i003\": \"The editor did not say anybody arrived.\", \"i002\": \"The intern near the printer read any letters.\", \"i008\": \"The nurse checked any labels.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i004",
+        "i006",
+        "i001",
+        "i007"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i004\": \"The editor said anybody arrived.\", \"i006\": \"The nurse who greeted nobody ever reviewed the article.\", \"i001\": \"Nobody near the printer read any letters.\", \"i007\": \"No one checked any labels.\"}"
+    }
+  ]
+}
