@@ -29,8 +29,11 @@ def observations(directory: Path) -> list[tuple[str, bool]]:
 def optimize(round_name: str, proposal: str) -> None:
     directory = HERE / "rounds" / round_name
     destination = directory / "decision.json"
-    if destination.exists() or round_name == HOLDOUT:
+    if destination.exists() or round_name == HOLDOUT or not round_name.startswith("round_"):
         raise ValueError(f"Round is ineligible for selection: {round_name}")
+    hypothesis = directory / "hypothesis.json"
+    if hypothesis.exists() and read_json(hypothesis)["candidate"] != proposal:
+        raise ValueError("The proposal does not match the registered candidate.")
     before = Grammar()
     active = frozenset(before.extensions)
     frozen = read_json(directory / "freeze.json")
@@ -39,7 +42,7 @@ def optimize(round_name: str, proposal: str) -> None:
     fresh = observations(directory)
     history = [
         observation
-        for manifest in sorted(directory.parent.glob("*/manifest.json"))
+        for manifest in sorted(directory.parent.glob("round_*/manifest.json"))
         if manifest.parent.name < round_name and manifest.parent.name != HOLDOUT
         for observation in observations(manifest.parent)
     ]

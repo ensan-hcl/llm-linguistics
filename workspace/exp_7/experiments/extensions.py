@@ -54,11 +54,19 @@ def articles(r: Rules) -> None:
     r.productions["OBJECT_npi"].remove(("@DET_INDEFINITE", "NBAR_sg_npi"))
 
 
-def adjective_infinitives(r: Rules) -> None:
+def adjective_infinitives(
+    r: Rules, *, extractions: tuple[str, ...] = ("",), free_choice: bool = False
+) -> None:
     r.lexicon["TO_ADJ"] = {"ready", "happy"}
-    r.infinitives()
-    for scope in SCOPES:
-        r.add(f"BE_COMPLEMENT_{scope}", "@TO_ADJ", f"INFINITIVE_{scope}")
+    for extraction in extractions:
+        r.infinitives(extraction)
+        for scope in SCOPES:
+            complement_scope = "choice" if free_choice and scope == "plain" else scope
+            r.add(
+                f"BE_COMPLEMENT_{scope}{extraction}",
+                "@TO_ADJ",
+                f"INFINITIVE_{complement_scope}{extraction}",
+            )
 
 
 def definite_scope(r: Rules) -> None:
@@ -246,10 +254,7 @@ def wonder(r: Rules) -> None:
 
 
 def adjective_extraction(r: Rules) -> None:
-    r.lexicon["TO_ADJ"] = {"ready", "happy"}
-    r.infinitives("_gap")
-    for scope in SCOPES:
-        r.add(f"BE_COMPLEMENT_{scope}_gap", "@TO_ADJ", f"INFINITIVE_{scope}_gap")
+    adjective_infinitives(r, extractions=("", "_gap"), free_choice=True)
 
 
 EXTENSIONS: dict[str, Callable[[Rules], None]] = {
