@@ -1,0 +1,768 @@
+{
+  "coverage": {
+    "requests": 3,
+    "expected_requests": 3,
+    "items": 24,
+    "expected_items": 24,
+    "judgments": 24,
+    "expected_judgments": 24
+  },
+  "items": {
+    "c0001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0002": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0004": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0005": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0006": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0007": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0008": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0009": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0010": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0011": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0012": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0013": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0014": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0015": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0016": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0017": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0018": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0019": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0020": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0021": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0022": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0023": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0024": {
+      "n": 1,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "exp3": {
+      "residual_bits": null,
+      "zero_probability_judgments": 5,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.7916666666666666,
+      "brier": 0.20833333333333334,
+      "by_condition": {
+        "光が見える場所と名前が分かる場所": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "写真で見える対象と語の理解": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "写真の内容と理解する人": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "否定で見えない対象": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "地図で見つける場所と理解の対象": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "断片的な場所句と知覚": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "父と弟の認識の交換": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "知覚の景色と認識の内容": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "言葉を聞く相手と対象": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "話の理解と格を交替した質問": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "認識の内容と経験者": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "音が聞こえる側": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "exp4": {
+      "residual_bits": null,
+      "zero_probability_judgments": 5,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.7916666666666666,
+      "brier": 0.20833333333333334,
+      "by_condition": {
+        "光が見える場所と名前が分かる場所": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "写真で見える対象と語の理解": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "写真の内容と理解する人": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "否定で見えない対象": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "地図で見つける場所と理解の対象": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "断片的な場所句と知覚": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "父と弟の認識の交換": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "知覚の景色と認識の内容": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "言葉を聞く相手と対象": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "話の理解と格を交替した質問": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "認識の内容と経験者": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "音が聞こえる側": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "cognitive_perception_role": {
+      "residual_bits": null,
+      "zero_probability_judgments": 3,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.875,
+      "brier": 0.125,
+      "by_condition": {
+        "光が見える場所と名前が分かる場所": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "写真で見える対象と語の理解": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "写真の内容と理解する人": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "否定で見えない対象": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "地図で見つける場所と理解の対象": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "断片的な場所句と知覚": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "父と弟の認識の交換": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "知覚の景色と認識の内容": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "言葉を聞く相手と対象": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "話の理解と格を交替した質問": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "認識の内容と経験者": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "音が聞こえる側": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "perception_cognitive_role": {
+      "residual_bits": null,
+      "zero_probability_judgments": 8,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.6666666666666666,
+      "brier": 0.3333333333333333,
+      "by_condition": {
+        "光が見える場所と名前が分かる場所": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "写真で見える対象と語の理解": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "写真の内容と理解する人": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "否定で見えない対象": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "地図で見つける場所と理解の対象": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "断片的な場所句と知覚": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "父と弟の認識の交換": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "知覚の景色と認識の内容": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "言葉を聞く相手と対象": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "話の理解と格を交替した質問": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "認識の内容と経験者": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "音が聞こえる側": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "shared_cognitive_perception_locative": {
+      "residual_bits": null,
+      "zero_probability_judgments": 5,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.7916666666666666,
+      "brier": 0.20833333333333334,
+      "by_condition": {
+        "光が見える場所と名前が分かる場所": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "写真で見える対象と語の理解": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "写真の内容と理解する人": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "否定で見えない対象": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "地図で見つける場所と理解の対象": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "断片的な場所句と知覚": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "父と弟の認識の交換": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "知覚の景色と認識の内容": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "言葉を聞く相手と対象": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "話の理解と格を交替した質問": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "認識の内容と経験者": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "音が聞こえる側": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "challenge": {
+    "active": "exp4",
+    "theory_revision": "a28f920099192fc80f6751b2b12cc71e4622a4ab",
+    "pairs": 12,
+    "red_conjecture_disagreements": 4,
+    "counterexamples": 5,
+    "surface_covered_items": 24,
+    "surface_covered_counterexamples": 5,
+    "surface_gap_counterexamples": 0,
+    "by_source": {
+      "adversarial.json": {
+        "items": 12,
+        "pairs": 6,
+        "conjecture_disagreements": 4,
+        "theories": {
+          "exp3": {
+            "accuracy": 0.6666666666666666,
+            "pair_accuracy": 0.3333333333333333
+          },
+          "exp4": {
+            "accuracy": 0.6666666666666666,
+            "pair_accuracy": 0.3333333333333333
+          },
+          "cognitive_perception_role": {
+            "accuracy": 0.8333333333333334,
+            "pair_accuracy": 0.6666666666666666
+          },
+          "perception_cognitive_role": {
+            "accuracy": 0.4166666666666667,
+            "pair_accuracy": 0.16666666666666666
+          },
+          "shared_cognitive_perception_locative": {
+            "accuracy": 0.6666666666666666,
+            "pair_accuracy": 0.5
+          }
+        }
+      },
+      "transfer.json": {
+        "items": 12,
+        "pairs": 6,
+        "conjecture_disagreements": 0,
+        "theories": {
+          "exp3": {
+            "accuracy": 0.9166666666666666,
+            "pair_accuracy": 0.8333333333333334
+          },
+          "exp4": {
+            "accuracy": 0.9166666666666666,
+            "pair_accuracy": 0.8333333333333334
+          },
+          "cognitive_perception_role": {
+            "accuracy": 0.9166666666666666,
+            "pair_accuracy": 0.8333333333333334
+          },
+          "perception_cognitive_role": {
+            "accuracy": 0.9166666666666666,
+            "pair_accuracy": 0.8333333333333334
+          },
+          "shared_cognitive_perception_locative": {
+            "accuracy": 0.9166666666666666,
+            "pair_accuracy": 0.8333333333333334
+          }
+        }
+      }
+    },
+    "errors": [
+      {
+        "id": "c0017",
+        "sentence": "新しい文が弟には分かった。",
+        "condition": "父と弟の認識の交換",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p012",
+        "source": "transfer.json",
+        "rationale": "取り立てられた経験者も同じ格を使う例を調べる。",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0012",
+        "sentence": "古い写真に子供の意味が分かった。",
+        "condition": "写真の内容と理解する人",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p005",
+        "source": "adversarial.json",
+        "rationale": "認識の経験者を表すにと、物体のにを分けられるかを調べる。",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0018",
+        "sentence": "空に弟の名前が分かった。",
+        "condition": "光が見える場所と名前が分かる場所",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p003",
+        "source": "adversarial.json",
+        "rationale": "空間を表す型だけを一般化した候補と各述語の対照を比較する。",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0023",
+        "sentence": "小さな窓に弟の話が分かった。",
+        "condition": "知覚の景色と認識の内容",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p001",
+        "source": "adversarial.json",
+        "rationale": "人以外のにが示す視野と、分かるの内容を区別できるかを見る。",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0020",
+        "sentence": "古い写真に小さな猫が分かった。",
+        "condition": "写真で見える対象と語の理解",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p002",
+        "source": "adversarial.json",
+        "rationale": "抽象的な認識の文にも一般名詞句のにを許した場合を比較する。",
+        "conjecture": false,
+        "surface_coverage": true
+      }
+    ]
+  }
+}
