@@ -7,6 +7,7 @@ import os
 import subprocess
 import sys
 import tarfile
+import tomllib
 from collections.abc import Callable, Mapping
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -131,6 +132,7 @@ def prepare(
     *,
     dictionary_probe: bool,
     frame_probe: bool,
+    frame_profiles: Path | None,
     npi_probe: bool,
     genitive_probe: bool,
     light_verb_probe: bool,
@@ -198,12 +200,25 @@ def prepare(
         )
         grammars.update({name: model for name, model in augmented.items() if name != "closed"})
     frame_info = None
-    if frame_probe:
+    if frame_probe or frame_profiles is not None:
         from .frame_ablation import PROBES, MergedArguments
 
+        profiles = (
+            {
+                name: {"aliases": aliases, "extra_quote": quote}
+                for name, (aliases, quote) in PROBES.items()
+            }
+            if frame_probe
+            else {}
+        )
+        if frame_profiles is not None:
+            source = frame_profiles.resolve().relative_to(REPO).as_posix()
+            profiles.update(tomllib.loads(git("show", f"HEAD:{source}")))
+        if grammars.keys() & profiles.keys():
+            raise ValueError("Frame profiles require unique theory names.")
         candidates_by_frame = {
-            name: MergedArguments(aliases, extra_quote)
-            for name, (aliases, extra_quote) in PROBES.items()
+            name: MergedArguments(config["aliases"], tuple(config.get("extra_quote", ())))
+            for name, config in profiles.items()
         }
         grammars.update(candidates_by_frame)
         frame_info = {
@@ -297,6 +312,7 @@ def main() -> None:
     freeze.add_argument("--dictionary-probe", action="store_true")
     freeze.add_argument("--valency", type=Path)
     freeze.add_argument("--frame-probe", action="store_true")
+    freeze.add_argument("--frame-profiles", type=Path)
     freeze.add_argument("--npi-probe", action="store_true")
     freeze.add_argument("--genitive-probe", action="store_true")
     freeze.add_argument("--light-verb-probe", action="store_true")
@@ -316,6 +332,7 @@ def main() -> None:
             args.backend,
             dictionary_probe=args.dictionary_probe or args.valency is not None,
             frame_probe=args.frame_probe,
+            frame_profiles=args.frame_profiles,
             npi_probe=args.npi_probe,
             genitive_probe=args.genitive_probe,
             light_verb_probe=args.light_verb_probe,
