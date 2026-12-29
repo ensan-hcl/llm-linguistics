@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70332,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The sheep is near the window.",
+      "condition": "invariant_plural"
+    },
+    {
+      "id": "i002",
+      "sentence": "The sheep are near the window.",
+      "condition": "invariant_plural"
+    },
+    {
+      "id": "i003",
+      "sentence": "Those deer were near the garden.",
+      "condition": "invariant_plural"
+    },
+    {
+      "id": "i004",
+      "sentence": "Those deer was near the garden.",
+      "condition": "invariant_plural"
+    },
+    {
+      "id": "i005",
+      "sentence": "A deer was behind the window.",
+      "condition": "invariant_plural"
+    },
+    {
+      "id": "i006",
+      "sentence": "A deer were behind the window.",
+      "condition": "invariant_plural"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i005",
+        "i001",
+        "i003"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i005\": \"A deer was behind the window.\", \"i001\": \"The sheep is near the window.\", \"i003\": \"Those deer were near the garden.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i002",
+        "i006",
+        "i004"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i002\": \"The sheep are near the window.\", \"i006\": \"A deer were behind the window.\", \"i004\": \"Those deer was near the garden.\"}"
+    }
+  ]
+}
