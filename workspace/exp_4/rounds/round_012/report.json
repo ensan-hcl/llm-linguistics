@@ -1,0 +1,792 @@
+{
+  "coverage": {
+    "requests": 2,
+    "expected_requests": 2,
+    "items": 24,
+    "expected_items": 24,
+    "judgments": 24,
+    "expected_judgments": 24
+  },
+  "items": {
+    "c0001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0003": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0006": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0007": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0008": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0009": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0010": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0011": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0012": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0013": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0014": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0015": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0016": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0017": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0018": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0019": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0020": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0021": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0022": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0023": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0024": {
+      "n": 1,
+      "grammaticality": 1
+    }
+  },
+  "theories": {
+    "exp3": {
+      "residual_bits": null,
+      "zero_probability_judgments": 11,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.5416666666666666,
+      "brier": 0.4583333333333333,
+      "by_condition": {
+        "主語が省略された数量詞": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "伝達と伝達内容の時制": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "場所のでと別の主体の数量表現": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "引用内容と授受主体の格": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "手渡しに伴う指示の引用": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "提示に伴う発話の引用": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "発話先の場所のに": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "移送と引用の境界": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "通常の受け渡しの格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "遊離数量詞の主語との対応": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "遊離数量詞の話題との対応": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "非伝達動詞に伴う引用": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "exp4": {
+      "residual_bits": null,
+      "zero_probability_judgments": 7,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.7083333333333334,
+      "brier": 0.2916666666666667,
+      "by_condition": {
+        "主語が省略された数量詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "伝達と伝達内容の時制": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "場所のでと別の主体の数量表現": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "引用内容と授受主体の格": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "手渡しに伴う指示の引用": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "提示に伴う発話の引用": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "発話先の場所のに": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "移送と引用の境界": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "通常の受け渡しの格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "遊離数量詞の主語との対応": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "遊離数量詞の話題との対応": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "非伝達動詞に伴う引用": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "transfer_quote": {
+      "residual_bits": null,
+      "zero_probability_judgments": 4,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.8333333333333334,
+      "brier": 0.16666666666666666,
+      "by_condition": {
+        "主語が省略された数量詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "伝達と伝達内容の時制": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "場所のでと別の主体の数量表現": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "引用内容と授受主体の格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "手渡しに伴う指示の引用": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "提示に伴う発話の引用": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "発話先の場所のに": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "移送と引用の境界": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "通常の受け渡しの格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "遊離数量詞の主語との対応": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "遊離数量詞の話題との対応": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "非伝達動詞に伴う引用": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "merged_transfer_quote": {
+      "residual_bits": null,
+      "zero_probability_judgments": 4,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.8333333333333334,
+      "brier": 0.16666666666666666,
+      "by_condition": {
+        "主語が省略された数量詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "伝達と伝達内容の時制": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "場所のでと別の主体の数量表現": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "引用内容と授受主体の格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "手渡しに伴う指示の引用": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "提示に伴う発話の引用": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "発話先の場所のに": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "移送と引用の境界": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "通常の受け渡しの格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "遊離数量詞の主語との対応": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "遊離数量詞の話題との対応": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "非伝達動詞に伴う引用": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "prior_exp4": {
+      "residual_bits": null,
+      "zero_probability_judgments": 10,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.5833333333333334,
+      "brier": 0.4166666666666667,
+      "by_condition": {
+        "主語が省略された数量詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "伝達と伝達内容の時制": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "場所のでと別の主体の数量表現": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "引用内容と授受主体の格": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "手渡しに伴う指示の引用": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "提示に伴う発話の引用": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "発話先の場所のに": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "移送と引用の境界": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "通常の受け渡しの格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "遊離数量詞の主語との対応": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "遊離数量詞の話題との対応": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "非伝達動詞に伴う引用": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    }
+  },
+  "challenge": {
+    "active": "exp4",
+    "theory_revision": "636e55278ea1c11a5a0509d23058cc0f49fa67e4",
+    "pairs": 12,
+    "red_conjecture_disagreements": 2,
+    "counterexamples": 7,
+    "surface_covered_items": 21,
+    "surface_covered_counterexamples": 5,
+    "surface_gap_counterexamples": 2,
+    "by_source": {
+      "adversarial.json": {
+        "items": 12,
+        "pairs": 6,
+        "conjecture_disagreements": 2,
+        "theories": {
+          "exp3": {
+            "accuracy": 0.4166666666666667,
+            "pair_accuracy": 0.0
+          },
+          "exp4": {
+            "accuracy": 0.4166666666666667,
+            "pair_accuracy": 0.0
+          },
+          "transfer_quote": {
+            "accuracy": 0.6666666666666666,
+            "pair_accuracy": 0.3333333333333333
+          },
+          "merged_transfer_quote": {
+            "accuracy": 0.6666666666666666,
+            "pair_accuracy": 0.3333333333333333
+          },
+          "prior_exp4": {
+            "accuracy": 0.4166666666666667,
+            "pair_accuracy": 0.0
+          }
+        }
+      },
+      "transfer.json": {
+        "items": 12,
+        "pairs": 6,
+        "conjecture_disagreements": 0,
+        "theories": {
+          "exp3": {
+            "accuracy": 0.6666666666666666,
+            "pair_accuracy": 0.3333333333333333
+          },
+          "exp4": {
+            "accuracy": 1.0,
+            "pair_accuracy": 1.0
+          },
+          "transfer_quote": {
+            "accuracy": 1.0,
+            "pair_accuracy": 1.0
+          },
+          "merged_transfer_quote": {
+            "accuracy": 1.0,
+            "pair_accuracy": 1.0
+          },
+          "prior_exp4": {
+            "accuracy": 0.75,
+            "pair_accuracy": 0.5
+          }
+        }
+      }
+    },
+    "errors": [
+      {
+        "id": "c0018",
+        "sentence": "先生は駅を「早く来い」と伝えた。",
+        "condition": "発話先の場所のに",
+        "observed": false,
+        "prediction": 1.0,
+        "pair": "p004",
+        "source": "adversarial.json",
+        "rationale": "駅が伝達の受け手を換喩的に指す場合、場所のにを認めるかを調べる。",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0022",
+        "sentence": "兄は子どもに「これを読め」と本を渡した。",
+        "condition": "手渡しに伴う指示の引用",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p001",
+        "source": "adversarial.json",
+        "rationale": "授受の動作に添えられた指示を引用できるか、受け手と引用の助詞を重ねたときはどうかを調べる。",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0023",
+        "sentence": "母は会社に「早く届けろ」と荷物を送った。",
+        "condition": "移送と引用の境界",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p003",
+        "source": "adversarial.json",
+        "rationale": "移送に内容が伴う場合と単なる物理動作を比べる。どちらにも発話の読みが成り立つ可能性がある。",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0005",
+        "sentence": "父は母に「箱を開けろ」と鍵を渡した。",
+        "condition": "引用内容と授受主体の格",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p006",
+        "source": "adversarial.json",
+        "rationale": "授受動詞の引用を認める場合も、主体と対象の格が保持されるかを調べる。",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0024",
+        "sentence": "母は会社に「早く届けろ」と荷物を落とした。",
+        "condition": "移送と引用の境界",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p003",
+        "source": "adversarial.json",
+        "rationale": "移送に内容が伴う場合と単なる物理動作を比べる。どちらにも発話の読みが成り立つ可能性がある。",
+        "conjecture": false,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0015",
+        "sentence": "弟は部屋で「窓を閉めろ」と眠った。",
+        "condition": "非伝達動詞に伴う引用",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p005",
+        "source": "adversarial.json",
+        "rationale": "発話を表す述語と配置が似た非伝達の述語を比べる。",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0011",
+        "sentence": "母は学生に「ここを見ろ」と写真を見せた。",
+        "condition": "提示に伴う発話の引用",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p002",
+        "source": "adversarial.json",
+        "rationale": "口頭の指示が提示と共起できるかを調べる。後者では引用につけた助詞が衝突する。",
+        "conjecture": true,
+        "surface_coverage": true
+      }
+    ]
+  }
+}
