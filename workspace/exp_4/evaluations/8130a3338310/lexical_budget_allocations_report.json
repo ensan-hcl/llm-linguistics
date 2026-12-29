@@ -1,0 +1,245 @@
+{
+  "plan": "workspace/exp_4/evaluations/8130a3338310/lexical_budget_allocations_plan.json",
+  "revision": "8130a33383100fb93d250c5b3bf1d6b306f2afcb",
+  "settings": {
+    "closed": {
+      "allocation": null,
+      "lexical_sizes": {
+        "lemma_entries": 0,
+        "surface_assignments": 0
+      },
+      "runs": {
+        "workspace/exp_4/external/jcola_diagnostic": {
+          "items": 110,
+          "correct": 36,
+          "covered": 34,
+          "covered_correct": 26,
+          "true_positive": 25,
+          "true_negative": 11,
+          "positive": 99,
+          "negative": 11
+        },
+        "workspace/exp_4/rounds/round_024": {
+          "items": 280,
+          "correct": 83,
+          "covered": 4,
+          "covered_correct": 3,
+          "true_positive": 2,
+          "true_negative": 81,
+          "positive": 199,
+          "negative": 81
+        }
+      }
+    },
+    "balanced_180": {
+      "allocation": {
+        "modifier": 60,
+        "noun": 60,
+        "verb": 60
+      },
+      "lexical_sizes": {
+        "lemma_entries": 180,
+        "surface_assignments": 2340,
+        "total_lexical_assignments": 60032,
+        "inflection_paradigms": 13
+      },
+      "runs": {
+        "workspace/exp_4/external/jcola_diagnostic": {
+          "items": 110,
+          "correct": 58,
+          "covered": 60,
+          "covered_correct": 49,
+          "true_positive": 47,
+          "true_negative": 11,
+          "positive": 99,
+          "negative": 11
+        },
+        "workspace/exp_4/rounds/round_024": {
+          "items": 280,
+          "correct": 100,
+          "covered": 25,
+          "covered_correct": 24,
+          "true_positive": 20,
+          "true_negative": 80,
+          "positive": 199,
+          "negative": 81
+        }
+      }
+    },
+    "noun_weighted_180": {
+      "allocation": {
+        "modifier": 20,
+        "noun": 110,
+        "verb": 50
+      },
+      "lexical_sizes": {
+        "lemma_entries": 180,
+        "surface_assignments": 1779,
+        "total_lexical_assignments": 59561,
+        "inflection_paradigms": 13
+      },
+      "runs": {
+        "workspace/exp_4/external/jcola_diagnostic": {
+          "items": 110,
+          "correct": 57,
+          "covered": 58,
+          "covered_correct": 48,
+          "true_positive": 46,
+          "true_negative": 11,
+          "positive": 99,
+          "negative": 11
+        },
+        "workspace/exp_4/rounds/round_024": {
+          "items": 280,
+          "correct": 106,
+          "covered": 35,
+          "covered_correct": 33,
+          "true_positive": 27,
+          "true_negative": 79,
+          "positive": 199,
+          "negative": 81
+        }
+      }
+    },
+    "verb_weighted_180": {
+      "allocation": {
+        "modifier": 20,
+        "noun": 50,
+        "verb": 110
+      },
+      "lexical_sizes": {
+        "lemma_entries": 180,
+        "surface_assignments": 2232,
+        "total_lexical_assignments": 60014,
+        "inflection_paradigms": 13
+      },
+      "runs": {
+        "workspace/exp_4/external/jcola_diagnostic": {
+          "items": 110,
+          "correct": 55,
+          "covered": 57,
+          "covered_correct": 46,
+          "true_positive": 44,
+          "true_negative": 11,
+          "positive": 99,
+          "negative": 11
+        },
+        "workspace/exp_4/rounds/round_024": {
+          "items": 280,
+          "correct": 104,
+          "covered": 30,
+          "covered_correct": 28,
+          "true_positive": 24,
+          "true_negative": 80,
+          "positive": 199,
+          "negative": 81
+        }
+      }
+    },
+    "balanced_360": {
+      "allocation": {
+        "modifier": 120,
+        "noun": 120,
+        "verb": 120
+      },
+      "lexical_sizes": {
+        "lemma_entries": 360,
+        "surface_assignments": 3983,
+        "total_lexical_assignments": 61579,
+        "inflection_paradigms": 13
+      },
+      "runs": {
+        "workspace/exp_4/external/jcola_diagnostic": {
+          "items": 110,
+          "correct": 61,
+          "covered": 61,
+          "covered_correct": 52,
+          "true_positive": 50,
+          "true_negative": 11,
+          "positive": 99,
+          "negative": 11
+        },
+        "workspace/exp_4/rounds/round_024": {
+          "items": 280,
+          "correct": 110,
+          "covered": 41,
+          "covered_correct": 37,
+          "true_positive": 31,
+          "true_negative": 79,
+          "positive": 199,
+          "negative": 81
+        }
+      }
+    },
+    "noun_weighted_360": {
+      "allocation": {
+        "modifier": 60,
+        "noun": 200,
+        "verb": 100
+      },
+      "lexical_sizes": {
+        "lemma_entries": 360,
+        "surface_assignments": 3448,
+        "total_lexical_assignments": 61140,
+        "inflection_paradigms": 13
+      },
+      "runs": {
+        "workspace/exp_4/external/jcola_diagnostic": {
+          "items": 110,
+          "correct": 62,
+          "covered": 64,
+          "covered_correct": 53,
+          "true_positive": 51,
+          "true_negative": 11,
+          "positive": 99,
+          "negative": 11
+        },
+        "workspace/exp_4/rounds/round_024": {
+          "items": 280,
+          "correct": 110,
+          "covered": 42,
+          "covered_correct": 38,
+          "true_positive": 32,
+          "true_negative": 78,
+          "positive": 199,
+          "negative": 81
+        }
+      }
+    },
+    "verb_weighted_360": {
+      "allocation": {
+        "modifier": 60,
+        "noun": 100,
+        "verb": 200
+      },
+      "lexical_sizes": {
+        "lemma_entries": 360,
+        "surface_assignments": 4107,
+        "total_lexical_assignments": 61799,
+        "inflection_paradigms": 13
+      },
+      "runs": {
+        "workspace/exp_4/external/jcola_diagnostic": {
+          "items": 110,
+          "correct": 61,
+          "covered": 62,
+          "covered_correct": 52,
+          "true_positive": 50,
+          "true_negative": 11,
+          "positive": 99,
+          "negative": 11
+        },
+        "workspace/exp_4/rounds/round_024": {
+          "items": 280,
+          "correct": 110,
+          "covered": 41,
+          "covered_correct": 37,
+          "true_positive": 31,
+          "true_negative": 79,
+          "positive": 199,
+          "negative": 81
+        }
+      }
+    }
+  }
+}
