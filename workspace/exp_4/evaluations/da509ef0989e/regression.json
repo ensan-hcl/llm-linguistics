@@ -1,0 +1,163 @@
+{
+  "revision": "da509ef0989e78c60ae2789eee8fb8e2430f9253",
+  "complexity": {
+    "exp3": {
+      "source": {
+        "rule_sites": 144,
+        "conditionals": 68,
+        "noun_lemmas": 221,
+        "verb_lemmas": 176,
+        "noun_classes": 14,
+        "special_verb_frame_assignments": 53
+      },
+      "expanded": {
+        "productions": 9003,
+        "nonterminals": 1189,
+        "lexical_categories": 562,
+        "distinct_surface_forms": 39207
+      }
+    },
+    "exp4": {
+      "source": {
+        "rule_sites": 142,
+        "conditionals": 68,
+        "noun_lemmas": 224,
+        "verb_lemmas": 176,
+        "noun_classes": 14,
+        "special_verb_frame_assignments": 53
+      },
+      "expanded": {
+        "productions": 8874,
+        "nonterminals": 1192,
+        "lexical_categories": 562,
+        "distinct_surface_forms": 39210
+      }
+    }
+  },
+  "runs": {
+    "workspace/exp_2/runs/terra_200": {
+      "items": 200,
+      "accuracy": {
+        "exp3": 1,
+        "exp4": 1
+      },
+      "changes": []
+    },
+    "workspace/exp_2/runs/terra_transfer_40": {
+      "items": 40,
+      "accuracy": {
+        "exp3": 1,
+        "exp4": 1
+      },
+      "changes": []
+    },
+    "workspace/exp_3/rounds/round_001": {
+      "items": 48,
+      "accuracy": {
+        "exp3": 0.9791666666666666,
+        "exp4": 0.9791666666666666
+      },
+      "changes": []
+    },
+    "workspace/exp_3/rounds/round_002": {
+      "items": 48,
+      "accuracy": {
+        "exp3": 0.9583333333333334,
+        "exp4": 0.9791666666666666
+      },
+      "changes": [
+        {
+          "sentence": "父に何も言わなくてほしい。",
+          "exp3": 1.0,
+          "exp4": 0.0,
+          "judgments": [
+            false
+          ]
+        }
+      ]
+    },
+    "workspace/exp_3/rounds/round_003": {
+      "items": 40,
+      "accuracy": {
+        "exp3": 0.95,
+        "exp4": 0.95
+      },
+      "changes": []
+    },
+    "workspace/exp_3/rounds/round_004": {
+      "items": 48,
+      "accuracy": {
+        "exp3": 0.9791666666666666,
+        "exp4": 1
+      },
+      "changes": [
+        {
+          "sentence": "母は弟へ魚を食べてほしい。",
+          "exp3": 1.0,
+          "exp4": 0.0,
+          "judgments": [
+            false
+          ]
+        }
+      ]
+    },
+    "workspace/exp_3/rounds/round_005": {
+      "items": 32,
+      "accuracy": {
+        "exp3": 0.90625,
+        "exp4": 0.9375
+      },
+      "changes": [
+        {
+          "sentence": "母は子どもに野菜が食べてほしい。",
+          "exp3": 1.0,
+          "exp4": 0.0,
+          "judgments": [
+            false
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_001": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.75,
+        "exp4": 0.9166666666666666
+      },
+      "changes": [
+        {
+          "sentence": "弟は鉛筆でしか名前を書かなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "父が手紙を書いたあとに、母は買い物に行った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "父は弟に手紙が読んでほしい。",
+          "exp3": 1.0,
+          "exp4": 0.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "壁に名前が鉛筆で書いてある。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    }
+  }
+}
