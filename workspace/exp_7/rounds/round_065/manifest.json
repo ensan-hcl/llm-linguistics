@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70365,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "They greeted each other.",
+      "condition": "reciprocals"
+    },
+    {
+      "id": "i002",
+      "sentence": "He greeted each other.",
+      "condition": "reciprocals"
+    },
+    {
+      "id": "i003",
+      "sentence": "The assistants help each other.",
+      "condition": "reciprocals"
+    },
+    {
+      "id": "i004",
+      "sentence": "The assistants helps each other.",
+      "condition": "reciprocals"
+    },
+    {
+      "id": "i005",
+      "sentence": "The doctors can call each other.",
+      "condition": "reciprocals"
+    },
+    {
+      "id": "i006",
+      "sentence": "The doctors can calls each other.",
+      "condition": "reciprocals"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i002",
+        "i005",
+        "i003"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i002\": \"He greeted each other.\", \"i005\": \"The doctors can call each other.\", \"i003\": \"The assistants help each other.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i006",
+        "i001",
+        "i004"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i006\": \"The doctors can calls each other.\", \"i001\": \"They greeted each other.\", \"i004\": \"The assistants helps each other.\"}"
+    }
+  ]
+}
