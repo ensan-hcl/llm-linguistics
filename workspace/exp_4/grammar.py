@@ -28,7 +28,7 @@ NO_CLAUSE_LINK = {"E", "E_EVENT", "RES"}
 NO_DIRECTIONAL_GOAL = {"E", "E_EVENT", "R", "C", "L", "J", "W", "K", "B", "BI", "F", "RES"}
 ADJUNCT_EXCLUSIONS = {
     "LINK_TE": NO_CLAUSE_LINK | {"J"},
-    "LINK_NONVERBAL": NO_CLAUSE_LINK | {"G"},
+    "LINK_NONVERBAL": NO_CLAUSE_LINK,
     "INST": {"E", "RES"},
     "LOC": {"G", "E", "RES"},
     "GOAL": NO_DIRECTIONAL_GOAL,
@@ -36,7 +36,6 @@ ADJUNCT_EXCLUSIONS = {
 DATIVE_ADJUNCTS: dict[str, tuple[str, ...]] = {
     **dict.fromkeys(("C", "B", "BI", "F"), ("DAT_RECIP",)),
     **dict.fromkeys(("J", "R", "W", "K"), ()),
-    "X": ("DAT_RECIP", "DAT_PLACE"),
     "RES": ("DAT_PLACE", "DAT_SURFACE"),
 }
 
@@ -361,8 +360,6 @@ class Grammar:
         add("RES_INST", "NP_CORE_INSTRUMENT", "で")
         add("DAT_RECIP", "NP_CORE_RECIPIENT", "に")
         add("DAT_RECIP", "誰", "に")
-        # For unrestricted frames the union covers all NP types. Restricted
-        # frames license only the recipient subtype.
         add("DAT_OTHER", "NP", "に")
         add("LOC", "NP_CORE_LOC", "で")
         add("INST", "NP_CORE_MOBILE", "で")

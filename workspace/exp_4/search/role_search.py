@@ -30,7 +30,10 @@ def choose_candidates(random: Random, depth: int, limit: int) -> list[tuple[str,
         for name, (role, frames) in ADJUNCT_DELETIONS.items()
         if Grammar.adjunct_exclusions.get(role, set()) & frames
     )
-    settings = restrictions + tuple(DATIVE_DELETIONS)
+    dative = tuple(
+        name for name, frames in DATIVE_DELETIONS.items() if Grammar.dative_adjuncts.keys() & frames
+    )
+    settings = restrictions + dative
     result: list[tuple[str, ...]] = []
     for count in range(1, depth + 1):
         pool = list(combinations(settings, count))
