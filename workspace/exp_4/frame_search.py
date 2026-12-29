@@ -11,7 +11,7 @@ from typing import TextIO
 from zoneinfo import ZoneInfo
 
 from llm_linguistics.collection import pending
-from llm_linguistics.data import Run, write_json
+from llm_linguistics.data import Run, read_json, write_json
 
 from .compiled_audit import simplify
 from .cycle import REPO, git, run_paths
@@ -117,17 +117,20 @@ def main() -> None:
     cli.add_argument("--screen-items", type=int, default=72)
     cli.add_argument("--full-candidates", type=int, default=24)
     cli.add_argument("--through", default="round_008")
+    cli.add_argument("--after")
+    cli.add_argument("--shortlist", type=Path)
     cli.add_argument("--until", type=time.fromisoformat)
     cli.add_argument("--screen-until", type=time.fromisoformat)
     cli.add_argument("--compiled", action="store_true")
     args = cli.parse_args()
     revision = git("rev-parse", "HEAD")
-    paths = [
-        path
-        for path in run_paths()
-        if (path.parent.name != "rounds" or path.name <= args.through)
-        and not pending(path, Run.load(path))
-    ]
+
+    def in_fold(path: Path) -> bool:
+        if path.parent.name == "rounds":
+            return (args.after is None or args.after < path.name) and path.name <= args.through
+        return args.after is None
+
+    paths = [path for path in run_paths() if in_fold(path) and not pending(path, Run.load(path))]
     grammar = Grammar()
     data = [example for example in examples(paths) if grammar.segmentable(example[1])]
     random = Random(args.seed)
@@ -136,13 +139,18 @@ def main() -> None:
     if args.compiled:
         simplify(grammar)
     baseline = [grammar.accepts(sentence) for _, sentence, _ in data]
-    proposals = candidates(grammar, args.max_merges, args.candidates, random)
+    shortlist = read_json(args.shortlist) if args.shortlist else None
+    proposals = (
+        [tuple(tuple(pair) for pair in row["aliases"]) for row in shortlist["candidates"]]
+        if shortlist is not None
+        else candidates(grammar, args.max_merges, args.candidates, random)
+    )
     report = {
         "revision": revision,
         "seed": args.seed,
         "runs": [path.relative_to(REPO).as_posix() for path in paths],
         "segmentable_items": len(data),
-        "screen_items": len(short),
+        "screen_items": len(short) if shortlist is None else 0,
         "planned_candidates": len(proposals),
         "compiled": args.compiled,
         "baseline_signatures": len(grammar._argument_table),
@@ -151,11 +159,13 @@ def main() -> None:
             for (_, _, observation), value in zip(data, baseline, strict=True)
         ),
     }
+    if shortlist is not None:
+        report["shortlist"] = shortlist
     print(
-        "screening",
+        "screening" if shortlist is None else "calibrating shortlist",
         len(proposals),
         "variants on",
-        len(short),
+        len(short) if shortlist is None else len(data),
         "out of",
         len(data),
         "items",
@@ -163,20 +173,23 @@ def main() -> None:
     )
     trace = args.output.with_suffix(".jsonl")
     with trace.open("x", encoding="utf-8") as journal, ProcessPoolExecutor(args.workers) as pool:
-        screening = score_batchwise(
-            pool,
-            proposals,
-            short,
-            [baseline[i] for i in sample],
-            args.workers,
-            args.screen_until or args.until,
-            journal,
-            "screen",
-            args.compiled,
-        )
-        finalists = [
-            record["aliases"] for record in sorted(screening, key=rank)[: args.full_candidates]
-        ]
+        screening = []
+        finalists = proposals
+        if shortlist is None:
+            screening = score_batchwise(
+                pool,
+                proposals,
+                short,
+                [baseline[i] for i in sample],
+                args.workers,
+                args.screen_until or args.until,
+                journal,
+                "screen",
+                args.compiled,
+            )
+            finalists = [
+                record["aliases"] for record in sorted(screening, key=rank)[: args.full_candidates]
+            ]
         evaluated = score_batchwise(
             pool,
             finalists,
