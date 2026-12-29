@@ -34,58 +34,58 @@ def inflect(lemma: str, kind: str) -> Inflection:
         if lemma in {"行く", "いく"}:
             te, past = "って", "った"
         return Inflection(
-            lemma,
-            root + i,
-            "ない" if lemma == "ある" else root + a + "ない",
-            root + e + "ば",
-            root + o + "う",
-            root + te,
-            root + past,
-            root + a + "れる",
-            root + e + "る",
-            root + a + "せる",
+            plain=lemma,
+            stem=root + i,
+            negative="ない" if lemma == "ある" else root + a + "ない",
+            conditional=root + e + "ば",
+            volitional=root + o + "う",
+            te=root + te,
+            past=root + past,
+            passive=root + a + "れる",
+            potential=root + e + "る",
+            causative=root + a + "せる",
         )
     if kind == "ichidan":
         root = lemma[:-1]
         return Inflection(
-            lemma,
-            root,
-            root + "ない",
-            root + "れば",
-            root + "よう",
-            root + "て",
-            root + "た",
-            root + "られる",
-            root + "られる",
-            root + "させる",
+            plain=lemma,
+            stem=root,
+            negative=root + "ない",
+            conditional=root + "れば",
+            volitional=root + "よう",
+            te=root + "て",
+            past=root + "た",
+            passive=root + "られる",
+            potential=root + "られる",
+            causative=root + "させる",
         )
     if kind == "suru":
         root = lemma[:-2]
         return Inflection(
-            lemma,
-            root + "し",
-            root + "しない",
-            root + "すれば",
-            root + "しよう",
-            root + "して",
-            root + "した",
-            root + "される",
-            root + "できる",
-            root + "させる",
+            plain=lemma,
+            stem=root + "し",
+            negative=root + "しない",
+            conditional=root + "すれば",
+            volitional=root + "しよう",
+            te=root + "して",
+            past=root + "した",
+            passive=root + "される",
+            potential=root + "できる",
+            causative=root + "させる",
         )
     if kind == "kuru":
         stem, base = ("き", "こ") if lemma == "くる" else ("来", "来")
         return Inflection(
-            lemma,
-            stem,
-            base + "ない",
-            lemma[:-1] + "れば",
-            base + "よう",
-            stem + "て",
-            stem + "た",
-            base + "られる",
-            base + "られる",
-            base + "させる",
+            plain=lemma,
+            stem=stem,
+            negative=base + "ない",
+            conditional=lemma[:-1] + "れば",
+            volitional=base + "よう",
+            te=stem + "て",
+            past=stem + "た",
+            passive=base + "られる",
+            potential=base + "られる",
+            causative=base + "させる",
         )
     raise ValueError(kind)
 
