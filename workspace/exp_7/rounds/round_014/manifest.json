@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "agent",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70214,
+  "repeats": 1,
+  "batch_size": 4,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The editor persuaded the assistant to read the report.",
+      "condition": "object_control"
+    },
+    {
+      "id": "i002",
+      "sentence": "The editor persuaded to read the report.",
+      "condition": "object_control"
+    },
+    {
+      "id": "i003",
+      "sentence": "The doctor asked the nurses to check the labels.",
+      "condition": "object_control"
+    },
+    {
+      "id": "i004",
+      "sentence": "The doctor asked the nurses to checked the labels.",
+      "condition": "object_control"
+    },
+    {
+      "id": "i005",
+      "sentence": "The editor expected him to review the reports.",
+      "condition": "object_control"
+    },
+    {
+      "id": "i006",
+      "sentence": "The editor expected he to review the reports.",
+      "condition": "object_control"
+    },
+    {
+      "id": "i007",
+      "sentence": "Did the teacher persuade the intern to leave?",
+      "condition": "object_control"
+    },
+    {
+      "id": "i008",
+      "sentence": "Did the teacher persuaded the intern to leave?",
+      "condition": "object_control"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i004",
+        "i005",
+        "i002",
+        "i007"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i004\": \"The doctor asked the nurses to checked the labels.\", \"i005\": \"The editor expected him to review the reports.\", \"i002\": \"The editor persuaded to read the report.\", \"i007\": \"Did the teacher persuade the intern to leave?\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i001",
+        "i003",
+        "i008",
+        "i006"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i001\": \"The editor persuaded the assistant to read the report.\", \"i003\": \"The doctor asked the nurses to check the labels.\", \"i008\": \"Did the teacher persuaded the intern to leave?\", \"i006\": \"The editor expected he to review the reports.\"}"
+    }
+  ]
+}
