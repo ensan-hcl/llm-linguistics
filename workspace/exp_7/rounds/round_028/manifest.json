@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70328,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "Where did the mechanic repair?",
+      "condition": "optional_objects"
+    },
+    {
+      "id": "i002",
+      "sentence": "Where did the mechanic repaired?",
+      "condition": "optional_objects"
+    },
+    {
+      "id": "i003",
+      "sentence": "The interns read in the garden.",
+      "condition": "optional_objects"
+    },
+    {
+      "id": "i004",
+      "sentence": "The interns reads in the garden.",
+      "condition": "optional_objects"
+    },
+    {
+      "id": "i005",
+      "sentence": "The reviewer wrote near the printer.",
+      "condition": "optional_objects"
+    },
+    {
+      "id": "i006",
+      "sentence": "The reviewer inspected near the printer.",
+      "condition": "optional_objects"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i006",
+        "i001",
+        "i003"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i006\": \"The reviewer inspected near the printer.\", \"i001\": \"Where did the mechanic repair?\", \"i003\": \"The interns read in the garden.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i004",
+        "i005",
+        "i002"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i004\": \"The interns reads in the garden.\", \"i005\": \"The reviewer wrote near the printer.\", \"i002\": \"Where did the mechanic repaired?\"}"
+    }
+  ]
+}
