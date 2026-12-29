@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70374,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "Which report did the nurse ask the editor to read?",
+      "condition": "extract_object_control"
+    },
+    {
+      "id": "i002",
+      "sentence": "Which report did the nurse ask the editor to read it?",
+      "condition": "extract_object_control"
+    },
+    {
+      "id": "i003",
+      "sentence": "The doctor knows which letter the nurse persuaded the assistant to read.",
+      "condition": "extract_object_control"
+    },
+    {
+      "id": "i004",
+      "sentence": "The doctor knows which letter did the nurse persuade the assistant to read.",
+      "condition": "extract_object_control"
+    },
+    {
+      "id": "i005",
+      "sentence": "Who did the editor expect him to greet?",
+      "condition": "extract_object_control"
+    },
+    {
+      "id": "i006",
+      "sentence": "Who did the editor expect he to greet?",
+      "condition": "extract_object_control"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i003",
+        "i005",
+        "i001"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i003\": \"The doctor knows which letter the nurse persuaded the assistant to read.\", \"i005\": \"Who did the editor expect him to greet?\", \"i001\": \"Which report did the nurse ask the editor to read?\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i006",
+        "i002",
+        "i004"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i006\": \"Who did the editor expect he to greet?\", \"i002\": \"Which report did the nurse ask the editor to read it?\", \"i004\": \"The doctor knows which letter did the nurse persuade the assistant to read.\"}"
+    }
+  ]
+}
