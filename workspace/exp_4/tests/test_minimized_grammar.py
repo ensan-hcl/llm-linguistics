@@ -53,7 +53,8 @@ def test_decimal_and_floating_human_counts(sentence: str, accepted: bool) -> Non
         ("父は窓口に写真を渡した。", True),
         ("母は駅に写真を送った。", True),
         ("先生は子どもに「部屋に入れ」と伝えた。", True),
-        ("先生は子どもに「部屋に入れ」と渡した。", False),
+        ("先生は子どもに「部屋に入れ」と鍵を渡した。", True),
+        ("先生は子どもに「部屋に入れ」と飲んだ。", False),
     ],
 )
 def test_transfers_keep_quotation_distinct(sentence: str, accepted: bool) -> None:

@@ -1,7 +1,7 @@
 from workspace.exp_3.grammar import Grammar as Reference
 from workspace.exp_3.lexicon import PARTICLES
 
-TRANSITIVE = ("T", "X", "K", "Q", "QH", "S")
+TRANSITIVE = ("T", "X", "K", "Q", "S")
 MOTION = ("P", "D", "W", "G", "M")
 INTRANSITIVE = ("I", "C", "L", "R", "E", "M", "G")
 VERBAL_SOURCES = tuple(dict.fromkeys((*TRANSITIVE, *INTRANSITIVE, *MOTION)))
@@ -31,7 +31,7 @@ ADJUNCT_EXCLUSIONS = {
     "GOAL_VEHICLE": NO_DIRECTIONAL_GOAL | {"D"},
 }
 DATIVE_ADJUNCTS = {
-    **dict.fromkeys(("C", "QH", "B", "BI", "F"), ("DAT_RECIP",)),
+    **dict.fromkeys(("C", "B", "BI", "F"), ("DAT_RECIP",)),
     **dict.fromkeys(("J", "R", "W", "K"), ()),
     "X": ("DAT_RECIP", "DAT_PLACE"),
     "RES": ("DAT_PLACE", "DAT_SURFACE"),
@@ -41,7 +41,7 @@ DATIVE_ADJUNCTS = {
 class Grammar(Reference):
     extra_nouns = {"買い物": (), "鉛筆": ("N_INSTRUMENT",), "壁": ("N_SURFACE",)}
     extra_noun_classes = {"N_ANIMAL": {"犬", "猫", "鳥", "魚"}}
-    quote_frames = {"Q", "QH"}
+    quote_frames = {"Q", "X"}
 
     def _arguments(self, frame: str, polarity: str, *, controlled: bool = False) -> str:
         """Finite local case inventory; frames also restrict semantic roles."""
@@ -229,8 +229,9 @@ class Grammar(Reference):
         for category, words in self.extra_noun_classes.items():
             self.lexicon[category] = words & self.lexicon["N"]
         for category in tuple(self.lexicon):
-            if category.startswith("VH_"):
-                self.lexicon[f"VX_{category[3:]}"].update(self.lexicon.pop(category))
+            prefix, _, form = category.partition("_")
+            if prefix in ("VH", "VQH"):
+                self.lexicon[f"VX_{form}"].update(self.lexicon.pop(category))
         for noun, extra_classes in self.extra_nouns.items():
             for category in ("N", "N_OTHER", "N_MOBILE", *extra_classes):
                 self.lexicon[category].add(noun)
@@ -411,7 +412,7 @@ class Grammar(Reference):
                         if frame == "E":
                             add(pred, f"@EXIST_{form}_{polarity}")
                         if frame == "RES":
-                            for source in ("T", "X", "K", "Q", "QH"):
+                            for source in ("T", "X", "K", "Q"):
                                 add(verb, f"VERB_{source}_te_pos", f"@RESULT_{form}_{polarity}")
                     if frame == "E_EVENT":
                         add(pred, f"@EXIST_EVENT_{form}_{polarity}")

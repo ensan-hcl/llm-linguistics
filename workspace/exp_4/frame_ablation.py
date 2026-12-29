@@ -9,10 +9,10 @@ from llm_linguistics.data import Run, write_json
 from .cycle import REPO, git, run_paths
 from .grammar import FRAMES, Grammar
 
-PAIRS = (("T", "Q"), ("P", "D"), ("X", "QH"))
+PAIRS = (("T", "Q"), ("P", "D"), ("X", "Q"))
 PROBES: dict[str, tuple[dict[str, str], tuple[str, ...]]] = {
-    "transfer_quote": ({}, ("X",)),
-    "merged_transfer_quote": ({"QH": "X"}, ("X",)),
+    "generic_transfer": ({"X": "Q"}, ()),
+    "general_quote": ({"T": "Q"}, ()),
 }
 
 
