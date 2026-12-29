@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70344,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The editor has never inspected any cameras.",
+      "condition": "negative_adverbs"
+    },
+    {
+      "id": "i002",
+      "sentence": "The editor has inspected any cameras.",
+      "condition": "negative_adverbs"
+    },
+    {
+      "id": "i003",
+      "sentence": "The nurse never read any letters.",
+      "condition": "negative_adverbs"
+    },
+    {
+      "id": "i004",
+      "sentence": "The nurse never has reads any letters.",
+      "condition": "negative_adverbs"
+    },
+    {
+      "id": "i005",
+      "sentence": "The interns never check any labels.",
+      "condition": "negative_adverbs"
+    },
+    {
+      "id": "i006",
+      "sentence": "The interns never checks any labels.",
+      "condition": "negative_adverbs"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i001",
+        "i004",
+        "i005"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i001\": \"The editor has never inspected any cameras.\", \"i004\": \"The nurse never has reads any letters.\", \"i005\": \"The interns never check any labels.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i002",
+        "i006",
+        "i003"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i002\": \"The editor has inspected any cameras.\", \"i006\": \"The interns never checks any labels.\", \"i003\": \"The nurse never read any letters.\"}"
+    }
+  ]
+}
