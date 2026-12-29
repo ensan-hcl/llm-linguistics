@@ -133,6 +133,7 @@ def prepare(
     frame_probe: bool,
     npi_probe: bool,
     genitive_probe: bool,
+    light_verb_probe: bool,
     prior_revision: str | None,
     valency_path: Path | None,
 ) -> None:
@@ -166,6 +167,10 @@ def prepare(
 
         grammars["genitive_no_object"] = GenitiveRelative(allow_object=False)
         grammars["genitive_object"] = GenitiveRelative(allow_object=True)
+    if light_verb_probe:
+        from .light_verb_probe import LightVerbSelection
+
+        grammars["light_verb_selection"] = LightVerbSelection()
     dictionary_info = None
     if dictionary_probe:
         from .lexical_coverage import candidates
@@ -278,6 +283,7 @@ def main() -> None:
     freeze.add_argument("--frame-probe", action="store_true")
     freeze.add_argument("--npi-probe", action="store_true")
     freeze.add_argument("--genitive-probe", action="store_true")
+    freeze.add_argument("--light-verb-probe", action="store_true")
     freeze.add_argument("--prior-revision")
     score = commands.add_parser("score")
     score.add_argument("round", choices=sorted(p.name for p in ROOT.glob("rounds/round_*")))
@@ -294,6 +300,7 @@ def main() -> None:
             frame_probe=args.frame_probe,
             npi_probe=args.npi_probe,
             genitive_probe=args.genitive_probe,
+            light_verb_probe=args.light_verb_probe,
             prior_revision=git("rev-parse", "--verify", f"{args.prior_revision}^{{commit}}")
             if args.prior_revision
             else None,
