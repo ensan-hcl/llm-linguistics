@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70337,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The nurse was so tired that she left.",
+      "condition": "result_degrees"
+    },
+    {
+      "id": "i002",
+      "sentence": "The nurse was so tired that she leave.",
+      "condition": "result_degrees"
+    },
+    {
+      "id": "i003",
+      "sentence": "The doctors were so tired that they left.",
+      "condition": "result_degrees"
+    },
+    {
+      "id": "i004",
+      "sentence": "The doctors were so tired that they leaves.",
+      "condition": "result_degrees"
+    },
+    {
+      "id": "i005",
+      "sentence": "The cabinet was so dirty that the assistant cleaned it.",
+      "condition": "result_degrees"
+    },
+    {
+      "id": "i006",
+      "sentence": "The cabinet was so dirty that the assistant clean it.",
+      "condition": "result_degrees"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i003",
+        "i002",
+        "i005"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i003\": \"The doctors were so tired that they left.\", \"i002\": \"The nurse was so tired that she leave.\", \"i005\": \"The cabinet was so dirty that the assistant cleaned it.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i004",
+        "i001",
+        "i006"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i004\": \"The doctors were so tired that they leaves.\", \"i001\": \"The nurse was so tired that she left.\", \"i006\": \"The cabinet was so dirty that the assistant clean it.\"}"
+    }
+  ]
+}
