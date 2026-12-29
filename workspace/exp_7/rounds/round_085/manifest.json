@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70385,
+  "repeats": 1,
+  "batch_size": 4,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The editor looks as if she has read the letter.",
+      "condition": "evidential_linkage"
+    },
+    {
+      "id": "i002",
+      "sentence": "The editor looks as if she have read the letter.",
+      "condition": "evidential_linkage"
+    },
+    {
+      "id": "i003",
+      "sentence": "The teacher is said to have reviewed the report.",
+      "condition": "evidential_linkage"
+    },
+    {
+      "id": "i004",
+      "sentence": "The teacher is said have reviewed the report.",
+      "condition": "evidential_linkage"
+    },
+    {
+      "id": "i005",
+      "sentence": "It was reported that the assistants had left.",
+      "condition": "evidential_linkage"
+    },
+    {
+      "id": "i006",
+      "sentence": "It were reported that the assistants had left.",
+      "condition": "evidential_linkage"
+    },
+    {
+      "id": "i007",
+      "sentence": "The patients seem as if they are ready.",
+      "condition": "evidential_linkage"
+    },
+    {
+      "id": "i008",
+      "sentence": "The patients seem as if they is ready.",
+      "condition": "evidential_linkage"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i007",
+        "i003",
+        "i002",
+        "i006"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i007\": \"The patients seem as if they are ready.\", \"i003\": \"The teacher is said to have reviewed the report.\", \"i002\": \"The editor looks as if she have read the letter.\", \"i006\": \"It were reported that the assistants had left.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i001",
+        "i008",
+        "i005",
+        "i004"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i001\": \"The editor looks as if she has read the letter.\", \"i008\": \"The patients seem as if they is ready.\", \"i005\": \"It was reported that the assistants had left.\", \"i004\": \"The teacher is said have reviewed the report.\"}"
+    }
+  ]
+}
