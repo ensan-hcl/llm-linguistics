@@ -1,0 +1,1 @@
+[東京外国語大学言語モジュール「敬語」](https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/092.html) describes お + the continuative stem + になる and discusses limits for irregular and single-syllable stems. This round uses new sentences and compares a restricted candidate with an otherwise identical unrestricted candidate.

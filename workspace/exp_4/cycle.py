@@ -139,6 +139,7 @@ def prepare(
     light_verb_probe: bool,
     content_subject_probe: bool,
     temporal_boundary_probe: bool,
+    honorific_probe: bool,
     prior_revision: str | None,
     valency_path: Path | None,
 ) -> None:
@@ -184,6 +185,11 @@ def prepare(
         from .probes.temporal_probe import TemporalBoundary
 
         grammars["temporal_boundary"] = TemporalBoundary()
+    if honorific_probe:
+        from .probes.honorific_probe import HonorificProjection
+
+        grammars["honorific_restricted"] = HonorificProjection(restrict_stem=True)
+        grammars["honorific_unrestricted"] = HonorificProjection(restrict_stem=False)
 
     def normalize(sentence: str) -> str:
         if temporal_boundary_probe:
@@ -332,6 +338,7 @@ def main() -> None:
     freeze.add_argument("--light-verb-probe", action="store_true")
     freeze.add_argument("--content-subject-probe", action="store_true")
     freeze.add_argument("--temporal-boundary-probe", action="store_true")
+    freeze.add_argument("--honorific-probe", action="store_true")
     freeze.add_argument("--prior-revision")
     score = commands.add_parser("score")
     score.add_argument("round", choices=sorted(p.name for p in ROOT.glob("rounds/round_*")))
@@ -355,6 +362,7 @@ def main() -> None:
             light_verb_probe=args.light_verb_probe,
             content_subject_probe=args.content_subject_probe,
             temporal_boundary_probe=args.temporal_boundary_probe,
+            honorific_probe=args.honorific_probe,
             prior_revision=git("rev-parse", "--verify", f"{args.prior_revision}^{{commit}}")
             if args.prior_revision
             else None,
