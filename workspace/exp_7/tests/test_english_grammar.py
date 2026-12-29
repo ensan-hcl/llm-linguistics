@@ -53,3 +53,14 @@ def test_continuation_composition(grammar: Grammar, sentence: str, accepted: boo
 def test_candidate_lexicons_are_isolated() -> None:
     assert Grammar(["few"]).segmentable("Many editors left.")
     assert not Grammar([]).segmentable("Many editors left.")
+
+
+@pytest.mark.parametrize(
+    ("extension", "sentence"),
+    [
+        ("path_dependents", "The students walked the path."),
+        ("stative_perception", "The printer sounds loud."),
+    ],
+)
+def test_lexical_candidates_without_article_extension(extension: str, sentence: str) -> None:
+    assert Grammar([extension]).accepts(sentence)

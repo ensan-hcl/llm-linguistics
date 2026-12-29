@@ -8,7 +8,7 @@ def path_dependents(r: Rules) -> None:
     nouns = {"path", "road", "bridge", "hill"}
     r.lexicon["N_sg"].update(nouns)
     r.lexicon["N_pl"].update(noun + "s" for noun in nouns)
-    r.lexicon["N_sg_consonant"].update(nouns)
+    r.lexicon.setdefault("N_sg_consonant", set()).update(nouns)
     r.lexicon["PATH_NOUN"] = nouns | {noun + "s" for noun in nouns}
     r.verb_class("PATH_VERB", ("walk", "run"))
     r.verb_class("VT", ("cross",))
@@ -42,7 +42,7 @@ def stative_perception(r: Rules) -> None:
         r.lexicon[f"STATE_PERCEPTION_{form}"].discard("feeled")
         r.lexicon[f"STATE_PERCEPTION_{form}"].add("felt")
     r.lexicon["ADJ"].update(("loud", "soft"))
-    r.lexicon["ADJ_consonant"].update(("loud", "soft"))
+    r.lexicon.setdefault("ADJ_consonant", set()).update(("loud", "soft"))
     for scope in SCOPES:
         for form in FORMS:
             base_complement(r, scope, form, f"@STATE_PERCEPTION_{form}", "@ADJ")
