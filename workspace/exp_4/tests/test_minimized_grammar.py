@@ -31,3 +31,17 @@ def test_wishes_and_temporal_nominals(sentence: str, accepted: bool) -> None:
 )
 def test_finite_relatives_and_sentence_final_no(sentence: str, accepted: bool) -> None:
     assert Grammar().accepts(sentence) == accepted
+
+
+@pytest.mark.parametrize(
+    ("sentence", "accepted"),
+    [
+        ("学生が学校で3人勉強した。", True),
+        ("学生が公園で１２人走った。", True),
+        ("学生が三人歩いた。", True),
+        ("荷物が駅に3人落ちた。", False),
+        ("父は図書館で3冊の本を借りた。", True),
+    ],
+)
+def test_decimal_and_floating_human_counts(sentence: str, accepted: bool) -> None:
+    assert Grammar().accepts(sentence) == accepted

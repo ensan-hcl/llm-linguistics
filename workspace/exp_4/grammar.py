@@ -5,6 +5,7 @@ TRANSITIVE = ("T", "H", "X", "K", "Q", "QH", "S")
 MOTION = ("P", "D", "W", "G", "M")
 INTRANSITIVE = ("I", "C", "L", "R", "E", "M", "G")
 VERBAL_SOURCES = tuple(dict.fromkeys((*TRANSITIVE, *INTRANSITIVE, *MOTION)))
+COUNT_INTERRUPTERS = {"DAT_TIME", "DAT_RECIP", "DAT_PLACE", "DAT_OTHER", "LOC", "INST", "GOAL"}
 
 
 class Grammar(Reference):
@@ -94,6 +95,14 @@ class Grammar(Reference):
             return self._argument_table[signature]
         self._argument_table[signature] = args
 
+        floating_count = f"{args}_FLOAT_HUMAN"
+        if not controlled and frame != "E_EVENT":
+            between = f"{args}_COUNT_MODIFIERS"
+            self.add(between)
+            for modifier in ("@ADV", *sorted(COUNT_INTERRUPTERS.intersection(adjuncts))):
+                self.add(between, between, modifier)
+            self.add(floating_count, "NP_CORE_HUMAN", "が", between, "COUNT_HUMAN")
+
         def state(nom: int, obj: int, locked: int) -> str:
             return f"{args}_{nom}_{obj}_{locked}"
 
@@ -112,7 +121,8 @@ class Grammar(Reference):
                         if nom < max_nom:
                             self.add(state(nom + 1, obj, locked), here, nom_type)
                             if obj == 0 and frame != "E_EVENT":
-                                self.add(state(nom + 1, obj, locked), here, "COUNT_HUMAN")
+                                for count in ("COUNT_HUMAN", floating_count):
+                                    self.add(state(nom + 1, obj, locked), here, count)
                             if frame == "E_EVENT":
                                 self.add(state(nom + 1, obj, locked), here, "TOPIC_EVENT")
                     if acc and obj == 0:
@@ -181,14 +191,21 @@ class Grammar(Reference):
             add("TEMPORAL_NP", relation)
             add("TEMPORAL_NP", "NP", "の", relation)
             add("TEMPORAL_NP", "@DET", relation)
-        add("COUNT", "COUNT_OTHER")
-        add("COUNT", "COUNT_HUMAN")
-        add("COUNT", "COUNT_BOOK")
-        add("COUNT_BOOK", "@NUM", "@COUNTER_BOOK")
-        add("COUNT_OTHER", "@NUM", "@COUNTER")
-        add("COUNT_HUMAN", "@NUM", "@COUNTER_HUMAN")
+        add("CARDINAL", "@NUM")
+        add("CARDINAL", "DECIMAL")
+        add("DECIMAL", "@DIGIT")
+        add("DECIMAL", "@DIGIT", "DECIMAL")
+        for count_type, counter in (
+            ("OTHER", "COUNTER"),
+            ("HUMAN", "COUNTER_HUMAN"),
+            ("BOOK", "COUNTER_BOOK"),
+        ):
+            count = f"COUNT_{count_type}"
+            add("COUNT", count)
+            add(count, "CARDINAL", f"@{counter}")
 
     def _define_current(self) -> None:
+        self.lexicon["DIGIT"] = set("0123456789０１２３４５６７８９")
         for noun, extra_classes in self.extra_nouns.items():
             for category in ("N", "N_OTHER", "N_MOBILE", *extra_classes):
                 self.lexicon[category].add(noun)
@@ -237,8 +254,6 @@ class Grammar(Reference):
         add("NOM", "@WH", "も", "が")
         add("NOM_MOBILE", "NP_CORE_MOBILE", "が")
         add("NOM_MOBILE", "@WH", "が")
-        add("NOM", "NP_CORE_HUMAN", "が", "COUNT_HUMAN")
-        add("NOM_MOBILE", "NP_CORE_HUMAN", "が", "COUNT_HUMAN")
         add("NOM_EVENT", "NP_CORE_EVENT", "が")
         add("NOM_RECIPIENT", "NP_CORE_RECIPIENT", "が")
         add("NOM_RECIPIENT", "誰", "が")
