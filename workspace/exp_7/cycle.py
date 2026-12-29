@@ -122,6 +122,7 @@ def score(directory: Path, grammar: Grammar) -> dict:
     return {
         "frozen_revision": frozen["revision"],
         "evaluation_revision": git("rev-parse", "HEAD"),
+        "current_extensions": list(grammar.extensions),
         "frozen_complexity": frozen["complexity"],
         "current_complexity": complexity(grammar),
         **evaluated,

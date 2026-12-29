@@ -75,7 +75,7 @@ def run_round(number: int, feature: str, pairs: list[dict], workers: int) -> Non
     if read_json(cases) != pairs or read_json(hypothesis) != proposal:
         raise ValueError(f"Saved hypothesis differs for {name}")
     if decision.exists() and report.exists():
-        commit(f"refactor(exp7): close {name} {feature}", HERE / "active.json", directory)
+        commit(f"test(exp7): score {name} {feature}", directory)
         return
 
     commit(f"test(exp7): register {name} {feature}", cases, hypothesis)
@@ -90,8 +90,12 @@ def run_round(number: int, feature: str, pairs: list[dict], workers: int) -> Non
     commit(f"test(exp7): record {name} audited judgments", directory / "responses")
     if not decision.exists():
         optimize(name, feature)
-    write_json(report, score(directory, Grammar()))
-    commit(f"refactor(exp7): close {name} {feature}", HERE / "active.json", directory)
+    model = Grammar()
+    if list(model.extensions) != read_json(decision)["selected"]["active"]:
+        raise ValueError(f"Active profile differs from the recorded selection in {name}")
+    commit(f"refactor(exp7): select {name} {feature}", HERE / "active.json", decision)
+    write_json(report, score(directory, model))
+    commit(f"test(exp7): score {name} {feature}", report)
 
 
 def main() -> None:
