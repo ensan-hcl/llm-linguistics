@@ -31,7 +31,6 @@ ADJUNCT_EXCLUSIONS = {
     "INST": {"E", "RES"},
     "LOC": {"G", "E", "RES"},
     "GOAL": NO_DIRECTIONAL_GOAL,
-    "GOAL_RECIP": NO_DIRECTIONAL_GOAL.union(MOTION),
     "GOAL_VEHICLE": NO_DIRECTIONAL_GOAL | {"D"},
 }
 DATIVE_ADJUNCTS = {
@@ -155,7 +154,6 @@ class Grammar:
                 "LINK_TE",
                 "LINK_NONVERBAL",
                 "QUOTE",
-                "GOAL_RECIP",
                 "DAT_SURFACE",
                 "RES_INST",
             ]
@@ -367,8 +365,8 @@ class Grammar:
         add("LOC", "NP_CORE_LOC", "で")
         add("INST", "NP_CORE_MOBILE", "で")
         for marker in ("へ", "へも", "へは"):
-            add("GOAL", "NP_CORE_LOC", marker)
-            add("GOAL_RECIP", "NP_CORE_RECIPIENT", marker)
+            for target in ("NP_CORE_LOC", "NP_CORE_RECIPIENT"):
+                add("GOAL", target, marker)
             add("GOAL_VEHICLE", "NP_CORE_VEHICLE", marker)
         add("NOM", "@WH", "も", "が")
         for link in ((), ("LINK_TE",)):

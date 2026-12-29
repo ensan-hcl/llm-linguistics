@@ -29,26 +29,15 @@ class ReducedRolePolicy(Grammar):
         for setting in dropped:
             if setting in ADJUNCT_DELETIONS:
                 role, frames = ADJUNCT_DELETIONS[setting]
-                self.adjunct_exclusions[role].difference_update(frames)
+                if role in self.adjunct_exclusions:
+                    self.adjunct_exclusions[role].difference_update(frames)
             else:
                 for frame in DATIVE_DELETIONS[setting]:
                     self.dative_adjuncts.pop(frame)
         super().__init__()
 
 
-class UnifiedDirectionalGoal(Grammar):
-    adjunct_exclusions = {
-        role: frames for role, frames in Grammar.adjunct_exclusions.items() if role != "GOAL_RECIP"
-    }
-
-    def _define_current(self) -> None:
-        super()._define_current()
-        self.rules["GOAL"].extend(self.rules["GOAL_RECIP"])
-        if self.semantic_cases:
-            del self.rules["GOAL_RECIP"]
-
-
-class SingleDirectionalGoal(UnifiedDirectionalGoal):
+class SingleDirectionalGoal(Grammar):
     def __init__(self, *, count_dative: bool = False, semantic_cases: bool = True) -> None:
         self.goal_roles = {"GOAL", "GOAL_VEHICLE"}
         if count_dative:

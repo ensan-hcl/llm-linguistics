@@ -258,9 +258,7 @@ def prepare(
 
                 candidate = ReducedRolePolicy(tuple(config["remove_restrictions"]))
             elif config.get("unified_directional_goal"):
-                from .probes.role_policy import UnifiedDirectionalGoal
-
-                candidate = UnifiedDirectionalGoal()
+                candidate = Grammar()
             elif config.get("single_directional_goal"):
                 from .probes.role_policy import SingleDirectionalGoal
 

@@ -8,6 +8,7 @@ from statistics import mean
 from llm_linguistics.data import write_json
 
 from ..cycle import REPO, git
+from ..grammar import Grammar
 from ..probes.role_policy import ADJUNCT_DELETIONS, DATIVE_DELETIONS, ReducedRolePolicy
 from .evaluation import Example, agreement, evaluate_candidates, load_calibration, measure
 
@@ -24,7 +25,12 @@ def rank(row: dict) -> tuple:
 
 
 def choose_candidates(random: Random, depth: int, limit: int) -> list[tuple[str, ...]]:
-    settings = tuple(ADJUNCT_DELETIONS) + tuple(DATIVE_DELETIONS)
+    restrictions = tuple(
+        name
+        for name, (role, frames) in ADJUNCT_DELETIONS.items()
+        if Grammar.adjunct_exclusions.get(role, set()) & frames
+    )
+    settings = restrictions + tuple(DATIVE_DELETIONS)
     result: list[tuple[str, ...]] = []
     for count in range(1, depth + 1):
         pool = list(combinations(settings, count))

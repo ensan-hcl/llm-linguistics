@@ -152,3 +152,10 @@ def test_iru_contraction_does_not_create_a_general_empty_stem(
     sentence: str, accepted: bool
 ) -> None:
     assert Grammar().accepts(sentence) == accepted
+
+
+def test_directional_goal_can_intervene_before_a_subject_count() -> None:
+    grammar = Grammar()
+    assert grammar.accepts("学生が先生へ三人走った。")
+    assert grammar.accepts("犬が子どもへ二匹走った。")
+    assert not grammar.accepts("学生が先生へ三冊走った。")
