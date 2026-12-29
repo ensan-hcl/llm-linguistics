@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70358,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The nurse has to check the reports.",
+      "condition": "have_to"
+    },
+    {
+      "id": "i002",
+      "sentence": "The nurse have to check the reports.",
+      "condition": "have_to"
+    },
+    {
+      "id": "i003",
+      "sentence": "Did the interns have to leave?",
+      "condition": "have_to"
+    },
+    {
+      "id": "i004",
+      "sentence": "Did the interns has to leave?",
+      "condition": "have_to"
+    },
+    {
+      "id": "i005",
+      "sentence": "The doctors have to inspect the bottles.",
+      "condition": "have_to"
+    },
+    {
+      "id": "i006",
+      "sentence": "The doctors have to inspected the bottles.",
+      "condition": "have_to"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i001",
+        "i006",
+        "i004"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i001\": \"The nurse has to check the reports.\", \"i006\": \"The doctors have to inspected the bottles.\", \"i004\": \"Did the interns has to leave?\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i003",
+        "i005",
+        "i002"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i003\": \"Did the interns have to leave?\", \"i005\": \"The doctors have to inspect the bottles.\", \"i002\": \"The nurse have to check the reports.\"}"
+    }
+  ]
+}
