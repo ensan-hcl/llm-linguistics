@@ -1,0 +1,10 @@
+[shared_general_ni]
+remove_restrictions = ["cognitive_dative", "ease_dative"]
+
+[shared_locative_ni.dative_overrides]
+C = ["DAT_RECIP", "DAT_PLACE", "DAT_SURFACE"]
+F = ["DAT_RECIP", "DAT_PLACE", "DAT_SURFACE"]
+
+[shared_place_ni.dative_overrides]
+C = ["DAT_RECIP", "DAT_PLACE"]
+F = ["DAT_RECIP", "DAT_PLACE"]

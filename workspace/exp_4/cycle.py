@@ -267,10 +267,16 @@ def prepare(
         frame_info = {}
         for name, config in profiles.items():
             candidate: Grammar
-            if "remove_restrictions" in config:
+            if "remove_restrictions" in config or "dative_overrides" in config:
                 from .probes.role_policy import ReducedRolePolicy
 
-                candidate = ReducedRolePolicy(tuple(config["remove_restrictions"]))
+                candidate = ReducedRolePolicy(
+                    tuple(config.get("remove_restrictions", ())),
+                    dative_overrides={
+                        frame: tuple(roles)
+                        for frame, roles in config.get("dative_overrides", {}).items()
+                    },
+                )
             elif config.get("unified_directional_goal") or config.get("shared_vehicle_goal"):
                 candidate = Grammar()
             elif config.get("single_directional_goal"):

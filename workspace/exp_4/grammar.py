@@ -32,7 +32,7 @@ ADJUNCT_EXCLUSIONS = {
     "LOC": {"G", "E", "RES"},
     "GOAL": NO_DIRECTIONAL_GOAL,
 }
-DATIVE_ADJUNCTS = {
+DATIVE_ADJUNCTS: dict[str, tuple[str, ...]] = {
     **dict.fromkeys(("C", "B", "BI", "F"), ("DAT_RECIP",)),
     **dict.fromkeys(("J", "R", "W", "K"), ()),
     "X": ("DAT_RECIP", "DAT_PLACE"),

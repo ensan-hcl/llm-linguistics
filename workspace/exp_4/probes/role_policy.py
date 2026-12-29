@@ -21,7 +21,12 @@ DATIVE_DELETIONS = {
 
 
 class ReducedRolePolicy(Grammar):
-    def __init__(self, dropped: tuple[str, ...]) -> None:
+    def __init__(
+        self,
+        dropped: tuple[str, ...],
+        *,
+        dative_overrides: dict[str, tuple[str, ...]] | None = None,
+    ) -> None:
         self.adjunct_exclusions = {
             role: set(frames) for role, frames in Grammar.adjunct_exclusions.items()
         }
@@ -33,7 +38,9 @@ class ReducedRolePolicy(Grammar):
                     self.adjunct_exclusions[role].difference_update(frames)
             else:
                 for frame in DATIVE_DELETIONS[setting]:
-                    self.dative_adjuncts.pop(frame)
+                    self.dative_adjuncts.pop(frame, None)
+        if dative_overrides is not None:
+            self.dative_adjuncts.update(dative_overrides)
         super().__init__()
 
 
