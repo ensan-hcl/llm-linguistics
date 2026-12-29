@@ -1,0 +1,154 @@
+{
+  "frozen_revision": "9db714a1fc07bbdc50bf9fea8aeaf9274844590f",
+  "evaluation_revision": "9fad8fef25d0615164a180970ae740333313191d",
+  "frozen_complexity": {
+    "syntax_source_bytes": 10199,
+    "active_rule_families": 1,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 778,
+    "lexical_categories": 39,
+    "lexical_surfaces": 379
+  },
+  "current_complexity": {
+    "syntax_source_bytes": 10199,
+    "active_rule_families": 2,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 784,
+    "lexical_categories": 40,
+    "lexical_surfaces": 379
+  },
+  "coverage": {
+    "requests": 2,
+    "expected_requests": 2,
+    "items": 8,
+    "expected_items": 8,
+    "judgments": 8,
+    "expected_judgments": 8
+  },
+  "items": {
+    "i001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i006": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i007": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i008": {
+      "n": 1,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "frozen": {
+      "residual_bits": null,
+      "zero_probability_judgments": 5,
+      "items": 8,
+      "judgments": 8,
+      "accuracy": 0.375,
+      "brier": 0.625,
+      "by_condition": {
+        "adjective_infinitives": {
+          "residual_bits": null,
+          "zero_probability_judgments": 5,
+          "items": 8,
+          "judgments": 8,
+          "accuracy": 0.375,
+          "brier": 0.625
+        }
+      }
+    },
+    "current": {
+      "residual_bits": null,
+      "zero_probability_judgments": 1,
+      "items": 8,
+      "judgments": 8,
+      "accuracy": 0.875,
+      "brier": 0.125,
+      "by_condition": {
+        "adjective_infinitives": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 8,
+          "judgments": 8,
+          "accuracy": 0.875,
+          "brier": 0.125
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "request": "r000001",
+      "item": "i001",
+      "pair": "ready",
+      "sentence": "The nurse was ready to check the bottles.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000001",
+      "item": "i006",
+      "pair": "negation",
+      "sentence": "The reviewer was ready to read any manuscripts.",
+      "observed": true,
+      "frozen": false,
+      "current": false,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000002",
+      "item": "i007",
+      "pair": "agreement",
+      "sentence": "The teachers are ready to review the books.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000002",
+      "item": "i003",
+      "pair": "happy",
+      "sentence": "The interns were happy to greet the editor.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000002",
+      "item": "i005",
+      "pair": "negation",
+      "sentence": "The reviewer was not ready to read any manuscripts.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": true
+    }
+  ]
+}
