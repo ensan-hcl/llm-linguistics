@@ -46,3 +46,57 @@ class UnifiedDirectionalGoal(Grammar):
         self.rules["GOAL"].extend(self.rules["GOAL_RECIP"])
         if self.semantic_cases:
             del self.rules["GOAL_RECIP"]
+
+
+class SingleDirectionalGoal(UnifiedDirectionalGoal):
+    def __init__(self, *, count_dative: bool = False, semantic_cases: bool = True) -> None:
+        self.goal_roles = {"GOAL", "GOAL_VEHICLE"}
+        if count_dative:
+            self.goal_roles.add("DAT_OTHER")
+        super().__init__(semantic_cases=semantic_cases)
+
+    def _define_current(self) -> None:
+        super()._define_current()
+        if not self.semantic_cases:
+            return
+        argument_sets = {
+            self._arguments(frame, polarity, controlled=controlled)
+            for frame in MOTION
+            for polarity, controlled in (("pos", False), ("neg", False), ("pos", True))
+        }
+        for arguments in sorted(argument_sets):
+            self._limit_goals(arguments)
+
+    def _limit_goals(self, arguments: str) -> None:
+        local = {}
+        pending = [arguments]
+        while pending:
+            name = pending.pop()
+            if name in local:
+                continue
+            local[name] = self.rules[name]
+            pending.extend(
+                symbol
+                for rhs in local[name]
+                for symbol in rhs
+                if symbol.startswith(arguments + "_") and symbol in self.rules
+            )
+        for name in local:
+            del self.rules[name]
+        # Each local projection contributes zero or one goal. Embedded clauses
+        # use their own argument sets.
+        for name, alternatives in local.items():
+            for rhs in alternatives:
+                children = [index for index, symbol in enumerate(rhs) if symbol in local]
+                projected = [f"{symbol}_GOALS_0" if symbol in local else symbol for symbol in rhs]
+                goals = sum(symbol in self.goal_roles for symbol in rhs)
+                if goals == 1:
+                    self.add(f"{name}_GOALS_1", *projected)
+                elif goals == 0:
+                    self.add(f"{name}_GOALS_0", *projected)
+                    for index in children:
+                        one_goal = projected.copy()
+                        one_goal[index] = f"{rhs[index]}_GOALS_1"
+                        self.add(f"{name}_GOALS_1", *one_goal)
+        for count in (0, 1):
+            self.add(arguments, f"{arguments}_GOALS_{count}")

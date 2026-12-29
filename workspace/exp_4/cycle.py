@@ -248,6 +248,10 @@ def prepare(
                 from .probes.role_policy import UnifiedDirectionalGoal
 
                 candidate = UnifiedDirectionalGoal()
+            elif config.get("single_directional_goal"):
+                from .probes.role_policy import SingleDirectionalGoal
+
+                candidate = SingleDirectionalGoal(count_dative=config.get("count_dative", False))
             elif config.get("stative_post_link"):
                 from .probes.stative_link import PostLinkStative
 
