@@ -97,7 +97,8 @@ def double_objects(r: Rules) -> None:
 
 
 def retained_objects(r: Rules) -> None:
-    r.verb_class("DIT", ("send", "write"))
+    double_objects(r)
+    r.verb_class("DIT", ("read",))
     for scope in SCOPES:
         passive = f"DIT_PASSIVE_{scope}"
         r.add(f"BE_COMPLEMENT_{scope}", passive)
