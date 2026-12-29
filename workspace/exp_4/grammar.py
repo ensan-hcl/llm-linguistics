@@ -215,7 +215,6 @@ class Grammar(Reference):
             "_PLACE",
             "_VEHICLE",
             "_LOC",
-            "_OTHER",
             "_RECIPIENT",
             "_TIME",
             "_EVENT",
@@ -236,7 +235,7 @@ class Grammar(Reference):
                 add(np, np, coordinator, np)
                 add(np, np, coordinator, np, coordinator)
             add(np, np, "NOMINAL_FOCUS")
-        for kind in ("", "_MOBILE", "_OTHER", "_RECIPIENT"):
+        for kind in ("", "_MOBILE", "_RECIPIENT"):
             types = SUBJECT_COUNT_TYPES if kind == "_RECIPIENT" else COUNTED_TYPES
             for count_type in types:
                 add(f"NP_CORE{kind}", f"NP_CORE_{count_type}")
@@ -296,7 +295,7 @@ class Grammar(Reference):
             if prefix in ("VH", "VQH"):
                 self.lexicon[f"VX_{form}"].update(self.lexicon.pop(category))
         for noun, extra_classes in self.extra_nouns.items():
-            for category in ("N", "N_OTHER", "N_MOBILE", *extra_classes):
+            for category in ("N", "N_MOBILE", *extra_classes):
                 self.lexicon[category].add(noun)
         for lemma, kind in self.extra_compounds.items():
             for form, words in verb_forms(inflect(lemma, kind)).items():

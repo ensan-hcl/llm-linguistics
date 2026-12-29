@@ -97,9 +97,9 @@ def lexical_entries(
             if kind == "地名":
                 categories = ("N", "N_PLACE", "N_LOC", "N_PATH")
             elif kind == "人名":
-                categories = ("N", "N_OTHER", "N_MOBILE", "N_HUMAN", "N_RECIPIENT")
+                categories = ("N", "N_MOBILE", "N_HUMAN", "N_RECIPIENT")
             else:
-                categories = ("N", "N_OTHER", "N_MOBILE")
+                categories = ("N", "N_MOBILE")
             for category in categories:
                 add(nominal, category, lemma)
         elif group == "形状詞":

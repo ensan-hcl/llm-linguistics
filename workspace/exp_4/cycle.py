@@ -104,6 +104,7 @@ def complexity(grammar: Reference) -> dict:
         and (node.func.id if isinstance(node.func, ast.Name) else node.func.attr) == "add"
         for node in nodes
     )
+    noun_classes = set(lexicon.NOUN_CLASSES) | getattr(grammar, "extra_noun_classes", {}).keys()
     return {
         "source": {
             "rule_sites": rule_sites,
@@ -112,8 +113,8 @@ def complexity(grammar: Reference) -> dict:
             "verb_lemmas": len(lexicon.verbs()),
             "compound_lemmas": len(lexicon.COMPOUNDS)
             + len(getattr(grammar, "extra_compounds", {})),
-            "noun_classes": len(lexicon.NOUN_CLASSES)
-            + len(getattr(grammar, "extra_noun_classes", {})),
+            "noun_classes": len(noun_classes),
+            "used_noun_classes": len(noun_classes & grammar.lexicon.keys()),
             "special_verb_frame_assignments": sum(map(len, lexicon.SPECIAL_FRAMES.values())),
         },
         "expanded": {**size_proxies(grammar), "argument_signatures": len(grammar._argument_table)},
