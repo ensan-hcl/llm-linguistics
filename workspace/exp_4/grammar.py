@@ -5,7 +5,7 @@ from llm_linguistics.chart import first_characters, index_lexicon, recognize
 
 from .theory.lexicon import PARTICLES, build_lexicon, inflect, verb_forms, verbs
 
-TRANSITIVE = ("T", "X", "K", "Q", "S")
+TRANSITIVE = ("T", "X", "K", "S")
 MOTION = ("P", "W", "G", "M")
 INTRANSITIVE = ("I", "C", "L", "R", "E", "M", "G")
 VERBAL_SOURCES = tuple(dict.fromkeys((*TRANSITIVE, *INTRANSITIVE, *MOTION)))
@@ -51,7 +51,7 @@ class Grammar:
     }
     extra_noun_classes = {"N_ANIMAL": {"犬", "猫", "鳥", "魚"}}
     extra_compounds = {"損ねる": "ichidan"}
-    quote_frames = {"Q", "X"}
+    quote_frames = {"X"}
     adjunct_exclusions = ADJUNCT_EXCLUSIONS
     dative_adjuncts = DATIVE_ADJUNCTS
     nominative_types = NOMINATIVE_TYPE
@@ -314,8 +314,8 @@ class Grammar:
         for category, words in self.extra_noun_classes.items():
             self.lexicon[category] = words & self.lexicon["N"]
         for category in tuple(self.lexicon):
-            if category.startswith("VQH_"):
-                form = category.removeprefix("VQH_")
+            prefix, _, form = category.partition("_")
+            if prefix in ("VQ", "VQH"):
                 self.lexicon[f"VX_{form}"].update(self.lexicon.pop(category))
         for noun, extra_classes in self.extra_nouns.items():
             for category in ("N", "N_MOBILE", *extra_classes):
@@ -542,7 +542,7 @@ class Grammar:
                         if frame == "E":
                             add(pred, f"@EXIST_{form}_{polarity}")
                         if frame == "RES":
-                            for source in ("T", "X", "K", "Q"):
+                            for source in ("T", "X", "K"):
                                 add(verb, f"VERB_{source}_te_pos", f"@RESULT_{form}_{polarity}")
                     if frame == "E_EVENT":
                         add(pred, f"@EXIST_EVENT_{form}_{polarity}")

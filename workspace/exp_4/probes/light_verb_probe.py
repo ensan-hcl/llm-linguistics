@@ -23,7 +23,7 @@ class ContentNominals(Grammar):
 
 
 class ContentSubjectSelection(ContentNominals):
-    nominative_types = {**Grammar.nominative_types, **dict.fromkeys(("T", "Q"), "NOM_NONCONTENT")}
+    nominative_types = {**Grammar.nominative_types, **dict.fromkeys(("T", "X"), "NOM_NONCONTENT")}
 
 
 class LightVerbSelection(ContentNominals):

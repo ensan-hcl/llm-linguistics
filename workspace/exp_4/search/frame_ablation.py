@@ -10,10 +10,9 @@ from ..grammar import Grammar
 from ..probes.frame_merge import MergedArguments
 from .evaluation import examples
 
-PAIRS = (("T", "Q"), ("X", "Q"))
+PAIRS = (("T", "X"),)
 PROBES: dict[str, tuple[dict[str, str], tuple[str, ...]]] = {
-    "generic_transfer": ({"X": "Q"}, ()),
-    "general_quote": ({"T": "Q"}, ()),
+    "general_quote": ({"T": "X"}, ()),
 }
 
 
