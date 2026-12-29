@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "agent",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70218,
+  "repeats": 1,
+  "batch_size": 4,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "If the intern reads any articles, the editor will smile.",
+      "condition": "conditionals"
+    },
+    {
+      "id": "i002",
+      "sentence": "If the intern reads any articles, the editor will smiled.",
+      "condition": "conditionals"
+    },
+    {
+      "id": "i003",
+      "sentence": "The teacher will smile if the assistant reads any letters.",
+      "condition": "conditionals"
+    },
+    {
+      "id": "i004",
+      "sentence": "The teacher will smiles if the assistant reads any letters.",
+      "condition": "conditionals"
+    },
+    {
+      "id": "i005",
+      "sentence": "If the nurse has ever read the recipe, the nurse will smile.",
+      "condition": "conditionals"
+    },
+    {
+      "id": "i006",
+      "sentence": "If the nurse reads the manual, the nurse has ever smiled.",
+      "condition": "conditionals"
+    },
+    {
+      "id": "i007",
+      "sentence": "If the doctors check the labels, the intern will leave.",
+      "condition": "conditionals"
+    },
+    {
+      "id": "i008",
+      "sentence": "If the doctors checks the labels, the intern will leave.",
+      "condition": "conditionals"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i006",
+        "i001",
+        "i004",
+        "i007"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i006\": \"If the nurse reads the manual, the nurse has ever smiled.\", \"i001\": \"If the intern reads any articles, the editor will smile.\", \"i004\": \"The teacher will smiles if the assistant reads any letters.\", \"i007\": \"If the doctors check the labels, the intern will leave.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i008",
+        "i005",
+        "i003",
+        "i002"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i008\": \"If the doctors checks the labels, the intern will leave.\", \"i005\": \"If the nurse has ever read the recipe, the nurse will smile.\", \"i003\": \"The teacher will smile if the assistant reads any letters.\", \"i002\": \"If the intern reads any articles, the editor will smiled.\"}"
+    }
+  ]
+}
