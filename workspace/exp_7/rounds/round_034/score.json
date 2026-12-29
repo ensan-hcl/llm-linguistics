@@ -1,0 +1,126 @@
+{
+  "frozen_revision": "c541462e18d212a9e843c638b1cd69d0a88634be",
+  "evaluation_revision": "7759418f62ab652fc0b2a7bd65055b2f73cfd5c5",
+  "frozen_complexity": {
+    "syntax_source_bytes": 10405,
+    "active_rule_families": 24,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1330,
+    "lexical_categories": 66,
+    "lexical_surfaces": 451
+  },
+  "current_complexity": {
+    "syntax_source_bytes": 10405,
+    "active_rule_families": 25,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1331,
+    "lexical_categories": 67,
+    "lexical_surfaces": 457
+  },
+  "coverage": {
+    "requests": 2,
+    "expected_requests": 2,
+    "items": 6,
+    "expected_items": 6,
+    "judgments": 6,
+    "expected_judgments": 6
+  },
+  "items": {
+    "i001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i006": {
+      "n": 1,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "frozen": {
+      "residual_bits": null,
+      "zero_probability_judgments": 3,
+      "items": 6,
+      "judgments": 6,
+      "accuracy": 0.5,
+      "brier": 0.5,
+      "by_condition": {
+        "collectives": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "current": {
+      "residual_bits": -0.0,
+      "zero_probability_judgments": 0,
+      "items": 6,
+      "judgments": 6,
+      "accuracy": 1,
+      "brier": 0.0,
+      "by_condition": {
+        "collectives": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "request": "r000001",
+      "item": "i001",
+      "pair": "plural_collective",
+      "sentence": "The committee are ready.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    },
+    {
+      "request": "r000001",
+      "item": "i005",
+      "pair": "plural_attraction",
+      "sentence": "The families are ready.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    },
+    {
+      "request": "r000001",
+      "item": "i003",
+      "pair": "singular_collective",
+      "sentence": "The team is quiet.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    }
+  ]
+}
