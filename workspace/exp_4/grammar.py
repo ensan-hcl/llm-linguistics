@@ -31,7 +31,7 @@ ADJUNCT_EXCLUSIONS = {
     "INST": {"E", "RES"},
     "LOC": {"G", "E", "RES"},
     "GOAL": NO_DIRECTIONAL_GOAL,
-    "GOAL_VEHICLE": NO_DIRECTIONAL_GOAL | {"D"},
+    "GOAL_VEHICLE": NO_DIRECTIONAL_GOAL,
 }
 DATIVE_ADJUNCTS = {
     **dict.fromkeys(("C", "B", "BI", "F"), ("DAT_RECIP",)),
