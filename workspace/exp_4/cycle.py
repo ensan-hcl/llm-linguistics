@@ -216,7 +216,8 @@ def prepare(
 
         grammars["body_part_vocabulary"] = BodyPartVocabulary()
         grammars["body_part_subject"] = BodyPartSubject()
-        grammars["body_subject_with_adjuncts"] = BodyPartSubject(intervening_adjuncts=True)
+        grammars["body_subject_with_adjuncts"] = BodyPartSubject(intervening_adjuncts="local")
+        grammars["body_subject_shared_modifiers"] = BodyPartSubject(intervening_adjuncts="count")
         grammars["generalized_intransitive_subject"] = GeneralizedIntransitiveSubject()
         grammars["body_based_adjectives"] = BodyPartSubject(replace_adjective_double=True)
 
