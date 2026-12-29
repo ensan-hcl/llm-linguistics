@@ -9,60 +9,56 @@ COUNT_INTERRUPTERS = {"DAT_TIME", "DAT_RECIP", "DAT_PLACE", "DAT_OTHER", "LOC", 
 FRAMES = tuple(dict.fromkeys((*VERBAL_SOURCES, "B", "BI", "F", "RES", "E_EVENT", "A", "J")))
 COUNTED_TYPES = ("HUMAN", "BOOK", "ANIMAL")
 SUBJECT_COUNT_TYPES = ("HUMAN", "ANIMAL")
+DOUBLE_NOMINATIVE = {"S", "A", "J", "C", "L", "F"}
+NOMINATIVE_TYPE = {
+    **dict.fromkeys(MOTION, "NOM_MOBILE"),
+    "E_EVENT": "NOM_EVENT",
+    **dict.fromkeys(("B", "BI"), "NOM_RECIPIENT"),
+}
+OBJECT_TYPE = {
+    **dict.fromkeys(("P", "D", "W"), "ACC_PATH"),
+    **dict.fromkeys((*TRANSITIVE, "B", "RES"), "ACC"),
+}
+NO_CLAUSE_LINK = {"E", "E_EVENT", "RES"}
+NO_DIRECTIONAL_GOAL = {"E", "E_EVENT", "R", "C", "L", "J", "W", "K", "B", "BI", "F", "RES"}
+ADJUNCT_EXCLUSIONS = {
+    "LINK_TE": NO_CLAUSE_LINK | {"J"},
+    "LINK_NONVERBAL": NO_CLAUSE_LINK | {"G"},
+    "INST": {"E", "RES"},
+    "LOC": {"G", "E", "RES"},
+    "GOAL": NO_DIRECTIONAL_GOAL,
+    "GOAL_RECIP": NO_DIRECTIONAL_GOAL.union(MOTION),
+    "GOAL_VEHICLE": NO_DIRECTIONAL_GOAL | {"D"},
+}
+DATIVE_ADJUNCTS = {
+    **dict.fromkeys(("C", "QH", "B", "BI", "F"), ("DAT_RECIP",)),
+    **dict.fromkeys(("J", "R", "W", "K"), ()),
+    "X": ("DAT_RECIP", "DAT_PLACE"),
+    "RES": ("DAT_PLACE", "DAT_SURFACE"),
+}
 
 
 class Grammar(Reference):
     extra_nouns = {"買い物": (), "鉛筆": ("N_INSTRUMENT",), "壁": ("N_SURFACE",)}
     extra_noun_classes = {"N_ANIMAL": {"犬", "猫", "鳥", "魚"}}
+    quote_frames = {"Q", "QH"}
 
     def _arguments(self, frame: str, polarity: str, *, controlled: bool = False) -> str:
         """Finite local case inventory; frames also restrict semantic roles."""
         args = f"ARGS_{frame}_{polarity}" + ("_CONTROL" if controlled else "")
-        max_nom = 0 if controlled else 2 if frame in ("S", "A", "J", "C", "L", "F") else 1
-        acc = (
-            "ACC_PATH"
-            if frame in ("P", "D", "W")
-            else "ACC"
-            if frame in (*TRANSITIVE, "B", "RES")
-            else None
-        )
+        max_nom = 0 if controlled else 1 + int(frame in DOUBLE_NOMINATIVE)
+        acc = OBJECT_TYPE.get(frame)
         neg = polarity == "neg"
-        adjuncts = ["ARG", "DAT_TIME"]
-        nom_type = "NOM"
-        if frame in ("P", "D", "W", "G", "M"):
-            nom_type = "NOM_MOBILE"
-        elif frame == "E_EVENT":
-            nom_type = "NOM_EVENT"
-        elif frame in ("B", "BI"):
-            nom_type = "NOM_RECIPIENT"
-        if frame not in ("E", "E_EVENT", "J", "RES"):
-            adjuncts.append("LINK_TE")
-        if frame not in ("G", "E", "E_EVENT", "RES"):
-            adjuncts.append("LINK_NONVERBAL")
-        if frame in ("Q", "QH"):
-            adjuncts.append("QUOTE")
-        if frame == "RES":
-            adjuncts.append("RES_INST")
-        elif frame != "E":
-            adjuncts.append("INST")
-        if frame not in ("G", "E", "RES"):
-            adjuncts.append("LOC")
-        if frame not in ("E", "E_EVENT", "R", "C", "L", "J", "W", "K", "B", "BI", "F", "RES"):
-            adjuncts.append("GOAL")
-            if frame not in MOTION:
-                adjuncts.append("GOAL_RECIP")
-            if frame != "D":
-                adjuncts.append("GOAL_VEHICLE")
-        if frame in ("G", "P", "D", "M"):
-            adjuncts.append("PURPOSE")
-        if frame in ("C", "QH", "B", "BI", "F"):
-            adjuncts.append("DAT_RECIP")
-        elif frame == "X":
-            adjuncts.extend(("DAT_RECIP", "DAT_PLACE"))
-        elif frame == "RES":
-            adjuncts.extend(("DAT_PLACE", "DAT_SURFACE"))
-        elif frame not in ("J", "R", "W", "K"):
-            adjuncts.append("DAT_OTHER")
+        nom_type = NOMINATIVE_TYPE.get(frame, "NOM")
+        adjuncts = [
+            "ARG",
+            "DAT_TIME",
+            *(role for role, excluded in ADJUNCT_EXCLUSIONS.items() if frame not in excluded),
+            *(("QUOTE",) if frame in self.quote_frames else ()),
+            *(("RES_INST",) if frame == "RES" else ()),
+            *(("PURPOSE",) if frame in {"G", "P", "D", "M"} else ()),
+            *DATIVE_ADJUNCTS.get(frame, ("DAT_OTHER",)),
+        ]
         if not self.semantic_cases:
             adjuncts = [
                 "ARG",
