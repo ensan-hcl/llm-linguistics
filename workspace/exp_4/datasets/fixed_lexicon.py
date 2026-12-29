@@ -15,6 +15,7 @@ from ..cycle import REPO, git, predictions_for, run_paths
 from ..grammar import Grammar
 from .jcola import PLAN, SOURCE, rows, source_revision
 from .lexical_coverage import (
+    DERIVATION_MODES,
     DictionaryGrammar,
     LexicalToken,
     jmdict_valency,
@@ -123,7 +124,7 @@ def models(
     base: Grammar,
     *,
     derive_verbs: bool = False,
-    include_desire: bool = True,
+    desire: lexicon.DesireProjection = "forms",
 ) -> tuple[dict[str, Grammar], dict]:
     found = {}
     sizes = {}
@@ -131,20 +132,21 @@ def models(
     for number in budgets:
         name = f"fixed_{number}"
         if derive_verbs:
-            name += "_derived" if include_desire else "_voice"
+            name += {"forms": "_derived", "none": "_voice", "stem": "_factored"}[desire]
         tokens = [
             LexicalToken(**row["token"])
             for rows in inventory["pools"].values()
             for row in rows[:number]
         ]
         nominal, other = lexical_entries(
-            tokens, base, valency, derive_verbs=derive_verbs, include_desire=include_desire
+            tokens, base, valency, derive_verbs=derive_verbs, desire=desire
         )
         entries = nominal | other
         found[name] = DictionaryGrammar(entries, semantic_cases=base.semantic_cases)
         sizes[name] = {
             "lemma_entries": len(tokens),
             "surface_assignments": sum(map(len, entries.values())),
+            "total_lexical_assignments": sum(map(len, found[name].lexicon.values())),
         }
     return found, sizes
 
@@ -158,9 +160,9 @@ def evaluate_budgets(
     inventory = read_json(inventory_file)
     variants, sizes = models(inventory, BUDGETS, base)
     if derive_verbs:
-        for desire in (True, False):
+        for _, desire in DERIVATION_MODES:
             derived, derived_sizes = models(
-                inventory, BUDGETS, base, derive_verbs=True, include_desire=desire
+                inventory, BUDGETS, base, derive_verbs=True, desire=desire
             )
             variants.update(derived)
             sizes.update(derived_sizes)

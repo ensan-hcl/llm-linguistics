@@ -1,0 +1,24 @@
+from workspace.exp_4.datasets.lexical_coverage import (
+    DictionaryGrammar,
+    LexicalToken,
+    lexical_entries,
+)
+from workspace.exp_4.grammar import Grammar
+
+
+def test_factored_desire_accepts_the_materialized_forms() -> None:
+    base = Grammar()
+    token = LexicalToken("植え", "植える", "動詞", "一般", "一般", "下一段")
+    valency = {"植える": {"T"}}
+    _, materialized = lexical_entries([token], base, valency, derive_verbs=True)
+    _, factored = lexical_entries([token], base, valency, derive_verbs=True, desire="stem")
+    materialized_grammar = DictionaryGrammar(materialized)
+    factored_grammar = DictionaryGrammar(factored)
+
+    for sentence, expected in (
+        ("先生は花を植えたい。", True),
+        ("先生は花を植えさせたくない。", True),
+        ("先生は花を植えさせるたい。", False),
+    ):
+        assert materialized_grammar.accepts(sentence) == expected
+        assert factored_grammar.accepts(sentence) == expected

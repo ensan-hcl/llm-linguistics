@@ -1,5 +1,6 @@
 from collections import defaultdict
 from dataclasses import dataclass
+from typing import Literal
 
 from workspace.exp_2 import morphology as base
 
@@ -710,8 +711,11 @@ def adjective_forms(lemma: str) -> dict[str, set[str]]:
     return result
 
 
+DesireProjection = Literal["forms", "stem", "none"]
+
+
 def verb_projections(
-    frame: str, forms: base.Inflection, *, include_desire: bool = True
+    frame: str, forms: base.Inflection, *, desire: DesireProjection = "forms"
 ) -> list[tuple[str, dict[str, set[str]]]]:
     transitive = {"T", "H", "Q", "QH", "X", "K"}
     projections = [(frame, forms)]
@@ -737,9 +741,11 @@ def verb_projections(
     entries = []
     for role, conjugation in dict.fromkeys(projections):
         entries.append((f"V{role}", verb_forms(conjugation)))
-        if include_desire:
-            stative = "S" if role in transitive else role
+        stative = "S" if role in transitive else role
+        if desire == "forms":
             entries.append((f"V{stative}", adjective_forms(conjugation.stem + "たい")))
+        elif desire == "stem":
+            entries.append((f"DESIRE_{stative}", {"stem_pos": {conjugation.stem}}))
     return entries
 
 

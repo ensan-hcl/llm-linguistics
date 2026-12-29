@@ -101,14 +101,15 @@ def grammar_candidates(
         details["contextual_dictionary"] = dictionary
     if inventory is not None:
         from .fixed_lexicon import models as fixed_models
+        from .lexical_coverage import DERIVATION_MODES
 
         source = read_json(inventory)
         fixed, sizes = fixed_models(source, budgets, grammar)
         models.update(fixed)
         if derive_verbs:
-            for desire in (True, False):
+            for _, desire in DERIVATION_MODES:
                 derived, derived_sizes = fixed_models(
-                    source, (max(budgets),), grammar, derive_verbs=True, include_desire=desire
+                    source, (max(budgets),), grammar, derive_verbs=True, desire=desire
                 )
                 models.update(derived)
                 sizes.update(derived_sizes)

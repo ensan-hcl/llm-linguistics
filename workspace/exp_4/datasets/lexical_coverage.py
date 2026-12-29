@@ -16,6 +16,12 @@ from workspace.exp_3 import lexicon
 
 from ..grammar import Grammar
 
+DERIVATION_MODES: tuple[tuple[str, lexicon.DesireProjection], ...] = (
+    ("derived_verbs", "forms"),
+    ("derived_voice", "none"),
+    ("derived_factored", "stem"),
+)
+
 
 @dataclass(frozen=True)
 class LexicalToken:
@@ -65,7 +71,7 @@ def lexical_entries(
     applied: dict[str, list[str]] | None = None,
     *,
     derive_verbs: bool = False,
-    include_desire: bool = True,
+    desire: lexicon.DesireProjection = "forms",
 ) -> tuple[dict[str, set[str]], dict[str, set[str]]]:
     existing_verbs = {entry.lemma for entry in lexicon.verbs()}
     valency = valency if valency is not None else {}
@@ -88,7 +94,7 @@ def lexical_entries(
         inflected = lexicon.inflect(lemma, inflection)
         for frame in frames:
             projections = (
-                lexicon.verb_projections(frame, inflected, include_desire=include_desire)
+                lexicon.verb_projections(frame, inflected, desire=desire)
                 if derive_verbs
                 else [(f"V{frame}", lexicon.verb_forms(inflected))]
             )
@@ -144,6 +150,19 @@ class DictionaryGrammar(Grammar):
         for category, words in self.entries.items():
             self.lexicon.setdefault(category, set()).update(words)
         super()._define_current()
+        stems = {
+            name.removeprefix("DESIRE_").removesuffix("_stem_pos"): name
+            for name in self.entries
+            if name.startswith("DESIRE_") and name.endswith("_stem_pos")
+        }
+        if stems:
+            for form, suffixes in lexicon.adjective_forms("たい").items():
+                suffix = f"DESIRE_SUFFIX_{form}"
+                for frame, stem in stems.items():
+                    verb = f"VERB_{frame}_{form}"
+                    if verb in self.rules:
+                        self.lexicon[suffix] = suffixes
+                        self.add(verb, f"@{stem}", f"@{suffix}")
 
 
 def candidates(
@@ -186,9 +205,9 @@ def candidates(
         }
         details["added_entries"]["valency_other"] = sum(map(len, restricted_other.values()))
     if derive_verbs:
-        for name, desire in (("derived_verbs", True), ("derived_voice", False)):
+        for name, desire in DERIVATION_MODES:
             derived_nominal, derived_other = lexical_entries(
-                tokens, base, valency, derive_verbs=True, include_desire=desire
+                tokens, base, valency, derive_verbs=True, desire=desire
             )
             models[name] = DictionaryGrammar(derived_nominal | derived_other)
             details["added_entries"][f"{name}_other"] = sum(map(len, derived_other.values()))
