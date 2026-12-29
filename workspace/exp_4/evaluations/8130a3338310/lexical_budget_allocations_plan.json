@@ -1,0 +1,43 @@
+{
+  "theory_revision": "8130a33383100fb93d250c5b3bf1d6b306f2afcb",
+  "inventory": "workspace/exp_4/diagnostics/lexical_coverage/jcola_fixed_inventory.json",
+  "inventory_sha256": "65e91bb5ff7257c7c57696bd0ca3342def3998e26873421235c2b4b6dcee0903",
+  "runs": [
+    "workspace/exp_4/external/jcola_diagnostic",
+    "workspace/exp_4/rounds/round_024"
+  ],
+  "selection": "Within each category retain the top-ranked entries from the existing unlabelled JCoLA training inventory.",
+  "variants": {
+    "balanced_180": {
+      "modifier": 60,
+      "noun": 60,
+      "verb": 60
+    },
+    "noun_weighted_180": {
+      "modifier": 20,
+      "noun": 110,
+      "verb": 50
+    },
+    "verb_weighted_180": {
+      "modifier": 20,
+      "noun": 50,
+      "verb": 110
+    },
+    "balanced_360": {
+      "modifier": 120,
+      "noun": 120,
+      "verb": 120
+    },
+    "noun_weighted_360": {
+      "modifier": 60,
+      "noun": 200,
+      "verb": 100
+    },
+    "verb_weighted_360": {
+      "modifier": 60,
+      "noun": 100,
+      "verb": 200
+    }
+  },
+  "compact_inflection": true
+}
