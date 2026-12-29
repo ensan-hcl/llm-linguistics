@@ -84,6 +84,7 @@ def choose_candidates(random: Random, depth: int, limit: int) -> list[tuple[str,
         pool = list(combinations(settings, count))
         quota = min(len(pool), (limit - len(result)) // (depth - count + 1))
         result.extend(random.sample(pool, quota))
+    random.shuffle(result)
     return result
 
 
@@ -154,6 +155,7 @@ def main() -> None:
             pool_at_depth = [row for row in screened if len(row["dropped"]) == count]
             quota = args.full_candidates // args.max_drops
             finalists.extend(row["dropped"] for row in sorted(pool_at_depth, key=rank)[:quota])
+        random.shuffle(finalists)
         full = score_batchwise(
             pool,
             finalists,
