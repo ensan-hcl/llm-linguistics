@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70369,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The editor left without reading any letters.",
+      "condition": "prepositional_gerunds"
+    },
+    {
+      "id": "i002",
+      "sentence": "The editor left without read any letters.",
+      "condition": "prepositional_gerunds"
+    },
+    {
+      "id": "i003",
+      "sentence": "The nurse smiled after reading the book.",
+      "condition": "prepositional_gerunds"
+    },
+    {
+      "id": "i004",
+      "sentence": "The nurse smiled after read the book.",
+      "condition": "prepositional_gerunds"
+    },
+    {
+      "id": "i005",
+      "sentence": "The assistant worked by checking the labels.",
+      "condition": "prepositional_gerunds"
+    },
+    {
+      "id": "i006",
+      "sentence": "The assistant worked by check the labels.",
+      "condition": "prepositional_gerunds"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i001",
+        "i006",
+        "i003"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i001\": \"The editor left without reading any letters.\", \"i006\": \"The assistant worked by check the labels.\", \"i003\": \"The nurse smiled after reading the book.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i004",
+        "i002",
+        "i005"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i004\": \"The nurse smiled after read the book.\", \"i002\": \"The editor left without read any letters.\", \"i005\": \"The assistant worked by checking the labels.\"}"
+    }
+  ]
+}
