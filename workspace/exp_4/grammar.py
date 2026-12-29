@@ -1,4 +1,5 @@
 from collections import defaultdict
+from collections.abc import Mapping
 
 from llm_linguistics.chart import first_characters, index_lexicon, recognize
 
@@ -42,6 +43,7 @@ DATIVE_ADJUNCTS: dict[str, tuple[str, ...]] = {
 
 class Grammar:
     frames = FRAMES
+    ease_sources: Mapping[str, tuple[str, ...]] = {"F": VERBAL_SOURCES}
     extra_nouns = {
         "買い物": (),
         "鉛筆": ("N_INSTRUMENT",),
@@ -529,9 +531,8 @@ class Grammar:
                             add(verb, f"VERB_{source}_te_pos", f"@RECEIVE_{form}_{polarity}")
                             if polarity == "neg":
                                 add(verb, f"VERB_{source}_naide_neg", f"@WISH_{form}_pos")
-                        if frame == "F":
-                            for source in VERBAL_SOURCES:
-                                add(verb, f"VERB_{source}_stem_pos", f"@EASE_{form}_{polarity}")
+                        for source in self.ease_sources.get(frame, ()):
+                            add(verb, f"VERB_{source}_stem_pos", f"@EASE_{form}_{polarity}")
                         if polarity == "neg":
                             add(verb, f"VERB_{frame}_naide_neg", f"@AUX_{form}_pos")
                         if form == "polite":

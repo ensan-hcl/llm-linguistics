@@ -268,7 +268,11 @@ def prepare(
         frame_info = {}
         for name, config in profiles.items():
             candidate: Grammar
-            if "remove_restrictions" in config or "dative_overrides" in config:
+            if "ease_sources" in config:
+                from .probes.role_policy import DerivedEase
+
+                candidate = DerivedEase(config["ease_sources"])
+            elif "remove_restrictions" in config or "dative_overrides" in config:
                 from .probes.role_policy import ReducedRolePolicy
 
                 candidate = ReducedRolePolicy(
@@ -294,6 +298,7 @@ def prepare(
             frame_info[name] = {
                 **config,
                 "quote_frames": sorted(candidate.quote_frames),
+                "frames": len(candidate.frames),
                 "argument_signatures": len(candidate._argument_table),
             }
     frozen = predictions_for(grammars)

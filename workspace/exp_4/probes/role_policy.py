@@ -1,4 +1,4 @@
-from ..grammar import MOTION, Grammar
+from ..grammar import MOTION, VERBAL_SOURCES, Grammar
 
 ADJUNCT_DELETIONS = {
     "stative_te_link": ("LINK_TE", {"J"}),
@@ -41,6 +41,17 @@ class ReducedRolePolicy(Grammar):
                     self.dative_adjuncts.pop(frame, None)
         if dative_overrides is not None:
             self.dative_adjuncts.update(dative_overrides)
+        super().__init__()
+
+
+class DerivedEase(Grammar):
+    frames = tuple(frame for frame in Grammar.frames if frame != "F")
+
+    def __init__(self, policy: str) -> None:
+        self.ease_sources = {
+            "source": {frame: (frame,) for frame in VERBAL_SOURCES},
+            "potential": {"S": VERBAL_SOURCES},
+        }[policy]
         super().__init__()
 
 
