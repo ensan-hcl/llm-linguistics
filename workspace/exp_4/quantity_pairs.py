@@ -39,10 +39,39 @@ def pool() -> dict[str, list[tuple[str, str]]]:
     }
 
 
-def prepare(round_name: str, seed: int, per_family: int) -> None:
+def typed_kanji_pool() -> dict[str, list[tuple[str, str]]]:
+    numerals = ("十一", "十三", "二十三", "百五", "百二十五")
+    return {
+        "kanji_human_subject": [
+            (f"{human}が{location}{number}人{verb}。", f"{human}が{location}{number}匹{verb}。")
+            for human, location, number, verb in product(HUMANS, LOCATIONS, numerals, MOVEMENT)
+        ],
+        "kanji_animal_subject": [
+            (f"{animal}が{location}{number}匹{verb}。", f"{animal}が{location}{number}冊{verb}。")
+            for animal, location, number, verb in product(
+                ("犬", "猫"), ("庭で", "公園で", "部屋で"), numerals, ("走った", "歩いた", "眠った")
+            )
+        ],
+        "kanji_counted_book": [
+            (
+                f"{human}は{location}本を{number}冊{verb}。",
+                f"{human}は{location}本を{number}羽{verb}。",
+            )
+            for human, location, number, verb in product(
+                HUMANS, ("図書館で", "学校で", "部屋で"), numerals, ("読んだ", "借りた", "見た")
+            )
+        ],
+        "kanji_duration": [
+            (f"{human}は{location}{number}分{verb}。", f"{human}は{location}{number}羽{verb}。")
+            for human, location, number, verb in product(HUMANS, LOCATIONS, numerals, MOVEMENT)
+        ],
+    }
+
+
+def prepare(round_name: str, seed: int, per_family: int, *, typed_kanji: bool) -> None:
     if per_family < 1:
         raise ValueError("Sample size must be positive.")
-    available = pool()
+    available = typed_kanji_pool() if typed_kanji else pool()
     random = Random(seed)
     seen = {
         Grammar.normalize(item.sentence) for path in run_paths() for item in Run.load(path).items
@@ -77,8 +106,9 @@ def main() -> None:
     parser.add_argument("round")
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--per-family", type=int, default=8)
+    parser.add_argument("--typed-kanji", action="store_true")
     args = parser.parse_args()
-    prepare(args.round, args.seed, args.per_family)
+    prepare(args.round, args.seed, args.per_family, typed_kanji=args.typed_kanji)
 
 
 if __name__ == "__main__":

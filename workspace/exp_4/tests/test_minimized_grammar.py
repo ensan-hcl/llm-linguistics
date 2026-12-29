@@ -72,3 +72,19 @@ def test_transfers_keep_quotation_distinct(sentence: str, accepted: bool) -> Non
 )
 def test_bare_measure_and_object_count(sentence: str, accepted: bool) -> None:
     assert Grammar().accepts(sentence) == accepted
+
+
+@pytest.mark.parametrize(
+    ("sentence", "accepted"),
+    [
+        ("学生が公園で十五人走った。", True),
+        ("弟は本を二十三冊読んだ。", True),
+        ("父は12万枚の紙を買った。", True),
+        ("弟は本を十百冊読んだ。", False),
+        ("弟は本を三羽読んだ。", False),
+        ("父は鳥を三羽見た。", True),
+        ("犬が庭で二匹歩いた。", True),
+    ],
+)
+def test_compositional_kanji_numbers_and_animal_counters(sentence: str, accepted: bool) -> None:
+    assert Grammar().accepts(sentence) == accepted

@@ -7,10 +7,13 @@ INTRANSITIVE = ("I", "C", "L", "R", "E", "M", "G")
 VERBAL_SOURCES = tuple(dict.fromkeys((*TRANSITIVE, *INTRANSITIVE, *MOTION)))
 COUNT_INTERRUPTERS = {"DAT_TIME", "DAT_RECIP", "DAT_PLACE", "DAT_OTHER", "LOC", "INST", "GOAL"}
 FRAMES = tuple(dict.fromkeys((*VERBAL_SOURCES, "B", "BI", "F", "RES", "E_EVENT", "A", "J")))
+COUNTED_TYPES = ("HUMAN", "BOOK", "ANIMAL")
+SUBJECT_COUNT_TYPES = ("HUMAN", "ANIMAL")
 
 
 class Grammar(Reference):
     extra_nouns = {"買い物": (), "鉛筆": ("N_INSTRUMENT",), "壁": ("N_SURFACE",)}
+    extra_noun_classes = {"N_ANIMAL": {"犬", "猫", "鳥", "魚"}}
 
     def _arguments(self, frame: str, polarity: str, *, controlled: bool = False) -> str:
         """Finite local case inventory; frames also restrict semantic roles."""
@@ -96,13 +99,16 @@ class Grammar(Reference):
             return self._argument_table[signature]
         self._argument_table[signature] = args
 
-        floating_count = f"{args}_FLOAT_HUMAN"
+        floating_count = f"{args}_FLOAT_COUNT"
         if not controlled and frame != "E_EVENT":
             between = f"{args}_COUNT_MODIFIERS"
             self.add(between)
             for modifier in ("@ADV", *sorted(COUNT_INTERRUPTERS.intersection(adjuncts))):
                 self.add(between, between, modifier)
-            self.add(floating_count, "NP_CORE_HUMAN", "が", between, "COUNT_HUMAN")
+            for count_type in SUBJECT_COUNT_TYPES:
+                self.add(
+                    floating_count, f"NP_CORE_{count_type}", "が", between, f"COUNT_{count_type}"
+                )
 
         def state(nom: int, obj: int, locked: int) -> str:
             return f"{args}_{nom}_{obj}_{locked}"
@@ -122,7 +128,10 @@ class Grammar(Reference):
                         if nom < max_nom:
                             self.add(state(nom + 1, obj, locked), here, nom_type)
                             if obj == 0 and frame != "E_EVENT":
-                                for count in ("COUNT_HUMAN", floating_count):
+                                for count in (
+                                    *(f"COUNT_{kind}" for kind in SUBJECT_COUNT_TYPES),
+                                    floating_count,
+                                ):
                                     self.add(state(nom + 1, obj, locked), here, count)
                             if frame == "E_EVENT":
                                 self.add(state(nom + 1, obj, locked), here, "TOPIC_EVENT")
@@ -155,16 +164,15 @@ class Grammar(Reference):
             "_SURFACE",
             "_INSTRUMENT",
             "_BOOK",
+            "_ANIMAL",
         ):
             np = f"NP_CORE{kind}"
             add(np, f"@N{kind}")
             add(np, "@DET", np)
             add(np, "NP_GENITIVE", "の", np)
             add(np, "COUNT_OTHER", "の", np)
-            if kind == "_HUMAN":
-                add(np, "COUNT_HUMAN", "の", np)
-            if kind == "_BOOK":
-                add(np, "COUNT_BOOK", "の", np)
+            if kind.removeprefix("_") in COUNTED_TYPES:
+                add(np, f"COUNT{kind}", "の", np)
             add(np, "@WH", "の", np)
             add(np, "CLAUSE_adnom", np)
             for coordinator in ("と", "や"):
@@ -174,12 +182,10 @@ class Grammar(Reference):
                 add(np, np, focus)
             for case in ("に", "で", "へ", "から", "まで", "と"):
                 add(np, "NP", case, "の", np)
-        add("NP_CORE", "NP_CORE_HUMAN")
-        add("NP_CORE", "NP_CORE_BOOK")
-        for kind in ("_MOBILE", "_RECIPIENT", "_OTHER"):
-            add(f"NP_CORE{kind}", "NP_CORE_HUMAN")
-        for kind in ("_MOBILE", "_OTHER"):
-            add(f"NP_CORE{kind}", "NP_CORE_BOOK")
+        for kind in ("", "_MOBILE", "_OTHER", "_RECIPIENT"):
+            types = SUBJECT_COUNT_TYPES if kind == "_RECIPIENT" else COUNTED_TYPES
+            for count_type in types:
+                add(f"NP_CORE{kind}", f"NP_CORE_{count_type}")
         add("NP_GENITIVE", "NP_CORE")
         add("NP_GENITIVE", "CLAUSE_adnom", "の")
         add("NP", "NP_CORE")
@@ -196,10 +202,23 @@ class Grammar(Reference):
         add("CARDINAL", "DECIMAL")
         add("DECIMAL", "@DIGIT")
         add("DECIMAL", "@DIGIT", "DECIMAL")
+        lower = "@KANJI_DIGIT"
+        small = "KANJI_NUMBER_千"
+        for unit in "十百千万億兆":
+            current = f"KANJI_NUMBER_{unit}"
+            add(current, lower)
+            for prefix in (
+                ((), ("@KANJI_DIGIT",)) if unit in "十百千" else ((), (small,), ("DECIMAL",))
+            ):
+                add(current, *prefix, unit)
+                add(current, *prefix, unit, lower)
+            lower = current
+        add("CARDINAL", lower)
         for count_type, counter in (
             ("OTHER", "COUNTER"),
             ("HUMAN", "COUNTER_HUMAN"),
             ("BOOK", "COUNTER_BOOK"),
+            ("ANIMAL", "COUNTER_ANIMAL"),
         ):
             count = f"COUNT_{count_type}"
             add("COUNT", count)
@@ -208,7 +227,13 @@ class Grammar(Reference):
 
     def _define_current(self) -> None:
         self.lexicon["DIGIT"] = set("0123456789０１２３４５６７８９")
+        self.lexicon["KANJI_DIGIT"] = set("一二三四五六七八九")
+        self.lexicon["NUM"].difference_update("一二三四五六七八九十百千万")
         self.lexicon["COUNTER_MEASURE"] = {"時間", "分", "秒", "日", "月", "年", "回"}
+        self.lexicon["COUNTER_ANIMAL"] = {"匹", "羽"}
+        self.lexicon["COUNTER"].difference_update(self.lexicon["COUNTER_ANIMAL"])
+        for category, words in self.extra_noun_classes.items():
+            self.lexicon[category] = words & self.lexicon["N"]
         for category in tuple(self.lexicon):
             if category.startswith("VH_"):
                 self.lexicon[f"VX_{category[3:]}"].update(self.lexicon.pop(category))
@@ -269,6 +294,7 @@ class Grammar(Reference):
         for head, count in (
             ("NP_CORE_HUMAN", "COUNT_HUMAN"),
             ("NP_CORE_BOOK", "COUNT_BOOK"),
+            ("NP_CORE_ANIMAL", "COUNT_ANIMAL"),
             ("NP", "COUNT_OTHER"),
         ):
             add("ACC", head, "を", count)
