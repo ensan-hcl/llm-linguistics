@@ -133,6 +133,7 @@ def prepare(
     *,
     dictionary_probe: bool,
     unrestricted_dictionary_probe: bool,
+    derived_dictionary_probe: bool,
     frame_probe: bool,
     frame_profiles: Path | None,
     npi_probe: bool,
@@ -205,6 +206,7 @@ def prepare(
             grammar,
             [sentence for proposal in proposals for sentence in (proposal.good, proposal.bad)],
             valency_path,
+            derive_verbs=derived_dictionary_probe,
         )
         grammars.update({name: model for name, model in augmented.items() if name != "closed"})
         if unrestricted_dictionary_probe:
@@ -335,6 +337,7 @@ def main() -> None:
     freeze.add_argument("--backend", choices=("agent", "codex"), default="agent")
     freeze.add_argument("--dictionary-probe", action="store_true")
     freeze.add_argument("--unrestricted-dictionary-probe", action="store_true")
+    freeze.add_argument("--derived-dictionary-probe", action="store_true")
     freeze.add_argument("--valency", type=Path)
     freeze.add_argument("--frame-probe", action="store_true")
     freeze.add_argument("--frame-profiles", type=Path)
@@ -358,8 +361,10 @@ def main() -> None:
             args.backend,
             dictionary_probe=args.dictionary_probe
             or args.unrestricted_dictionary_probe
+            or args.derived_dictionary_probe
             or args.valency is not None,
             unrestricted_dictionary_probe=args.unrestricted_dictionary_probe,
+            derived_dictionary_probe=args.derived_dictionary_probe,
             frame_probe=args.frame_probe,
             frame_profiles=args.frame_profiles,
             npi_probe=args.npi_probe,

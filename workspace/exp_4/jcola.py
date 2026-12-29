@@ -81,6 +81,7 @@ def grammar_candidates(
     budgets: tuple[int, ...],
     *,
     case_ablation: bool = False,
+    derive_verbs: bool = False,
 ) -> tuple[dict[str, Reference], dict]:
     grammar = Grammar()
     models: dict[str, Reference] = {"exp3": Reference(), "exp4": grammar}
@@ -88,7 +89,9 @@ def grammar_candidates(
     if valency is not None:
         from .lexical_coverage import DictionaryGrammar, candidates
 
-        augmented, dictionary = candidates(grammar, [item.sentence for item in items], valency)
+        augmented, dictionary = candidates(
+            grammar, [item.sentence for item in items], valency, derive_verbs=derive_verbs
+        )
         models.update({name: model for name, model in augmented.items() if name != "closed"})
         valency_model = augmented["valency"]
         if case_ablation and isinstance(valency_model, DictionaryGrammar):
@@ -124,6 +127,7 @@ def freeze(
     *,
     calibration: bool = False,
     case_ablation: bool = False,
+    derive_verbs: bool = False,
 ) -> None:
     inputs = [
         "src",
@@ -154,7 +158,7 @@ def freeze(
     if directory.exists():
         raise ValueError(f"Run already exists: {directory}")
     models, details = grammar_candidates(
-        items, valency, inventory, budgets, case_ablation=case_ablation
+        items, valency, inventory, budgets, case_ablation=case_ablation, derive_verbs=derive_verbs
     )
     run = prepare(
         items,
@@ -180,7 +184,12 @@ def freeze(
         if len(responses) != len(diagnostic.requests):
             raise ValueError("The diagnostic observations are incomplete.")
         fitted_models, _ = grammar_candidates(
-            diagnostic.items, valency, inventory, budgets, case_ablation=case_ablation
+            diagnostic.items,
+            valency,
+            inventory,
+            budgets,
+            case_ablation=case_ablation,
+            derive_verbs=derive_verbs,
         )
         calibration_predictions = predict(diagnostic.items, predictions_for(fitted_models))
         training_ids = {item.id for item in diagnostic.items}
@@ -284,6 +293,7 @@ def main() -> None:
     freeze_parser.add_argument("--fixed-budget", action="append", type=int)
     freeze_parser.add_argument("--calibrate", action="store_true")
     freeze_parser.add_argument("--case-ablation", action="store_true")
+    freeze_parser.add_argument("--derive-verbs", action="store_true")
     score_parser = commands.add_parser("score")
     score_parser.add_argument("fold", choices=FOLDS)
     args = cli.parse_args()
@@ -298,6 +308,7 @@ def main() -> None:
             tuple(args.fixed_budget or (40, 120, 360)),
             calibration=args.calibrate,
             case_ablation=args.case_ablation,
+            derive_verbs=args.derive_verbs,
         )
     else:
         score(args.fold)

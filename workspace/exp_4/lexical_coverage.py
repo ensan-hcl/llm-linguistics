@@ -63,27 +63,38 @@ def lexical_entries(
     grammar: Grammar,
     valency: Mapping[str, set[str]] | None = None,
     applied: dict[str, list[str]] | None = None,
+    *,
+    derive_verbs: bool = False,
 ) -> tuple[dict[str, set[str]], dict[str, set[str]]]:
     existing_verbs = {entry.lemma for entry in lexicon.verbs()}
     valency = valency if valency is not None else {}
     nominal: dict[str, set[str]] = defaultdict(set)
     other: dict[str, set[str]] = defaultdict(set)
+    generated_verbs: set[tuple[str, str]] = set()
 
     def add(target: dict[str, set[str]], category: str, form: str) -> None:
         if form and form not in grammar.lexicon.get(category, ()):
             target[category].add(form)
 
     def add_verb(lemma: str, inflection: str) -> None:
-        if lemma in existing_verbs:
+        if lemma in existing_verbs or (lemma, inflection) in generated_verbs:
             return
+        generated_verbs.add((lemma, inflection))
         known_frames = valency.get(lemma) or valency.get(lemma.removesuffix("する"))
         if known_frames and applied is not None:
             applied[lemma] = sorted(known_frames)
         frames = known_frames or {"I", "T"}
-        for form, words in lexicon.verb_forms(lexicon.inflect(lemma, inflection)).items():
-            for frame in frames:
-                for word in words:
-                    add(other, f"V{frame}_{form}", word)
+        inflected = lexicon.inflect(lemma, inflection)
+        for frame in frames:
+            projections = (
+                lexicon.verb_projections(frame, inflected)
+                if derive_verbs
+                else [(f"V{frame}", lexicon.verb_forms(inflected))]
+            )
+            for prefix, forms in projections:
+                for form, words in forms.items():
+                    for word in words:
+                        add(other, f"{prefix}_{form}", word)
 
     for token in tokens:
         lemma, group, kind = token.lemma, token.group, token.kind
@@ -135,7 +146,11 @@ class DictionaryGrammar(Grammar):
 
 
 def candidates(
-    base: Grammar, sentences: list[str], valency_path: Path | None = None
+    base: Grammar,
+    sentences: list[str],
+    valency_path: Path | None = None,
+    *,
+    derive_verbs: bool = False,
 ) -> tuple[dict[str, Grammar], dict]:
     tokens = list(dict.fromkeys(tokenize(sentences)))
     nominal, other = lexical_entries(tokens, base)
@@ -155,11 +170,10 @@ def candidates(
             for name, entries in (("nominal", nominal), ("other", other))
         },
     }
+    valency = jmdict_valency(valency_path) if valency_path is not None else None
     if valency_path is not None:
         applied: dict[str, list[str]] = {}
-        restricted_nominal, restricted_other = lexical_entries(
-            tokens, base, jmdict_valency(valency_path), applied
-        )
+        restricted_nominal, restricted_other = lexical_entries(tokens, base, valency, applied)
         models["valency"] = DictionaryGrammar(restricted_nominal | restricted_other)
         with valency_path.open("rb") as handle:
             details["jmdict_sha256"] = file_digest(handle, "sha256").hexdigest()
@@ -170,14 +184,26 @@ def candidates(
             "licence": "https://www.edrdg.org/edrdg/licence.html",
         }
         details["added_entries"]["valency_other"] = sum(map(len, restricted_other.values()))
+    if derive_verbs:
+        derived_nominal, derived_other = lexical_entries(tokens, base, valency, derive_verbs=True)
+        models["derived_verbs"] = DictionaryGrammar(derived_nominal | derived_other)
+        details["added_entries"]["derived_verbs_other"] = sum(map(len, derived_other.values()))
     return models, details
 
 
-def evaluate_coverage(directory: Path, output: Path, valency_path: Path | None = None) -> None:
+def evaluate_coverage(
+    directory: Path,
+    output: Path,
+    valency_path: Path | None = None,
+    *,
+    derive_verbs: bool = False,
+) -> None:
     from .cycle import git
 
     run = Run.load(directory)
-    models, details = candidates(Grammar(), [item.sentence for item in run.items], valency_path)
+    models, details = candidates(
+        Grammar(), [item.sentence for item in run.items], valency_path, derive_verbs=derive_verbs
+    )
     probabilities = predict(
         run.items,
         {
@@ -204,8 +230,9 @@ def main() -> None:
     parser.add_argument("run", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--valency", type=Path)
+    parser.add_argument("--derive-verbs", action="store_true")
     args = parser.parse_args()
-    evaluate_coverage(args.run, args.output, args.valency)
+    evaluate_coverage(args.run, args.output, args.valency, derive_verbs=args.derive_verbs)
 
 
 if __name__ == "__main__":
