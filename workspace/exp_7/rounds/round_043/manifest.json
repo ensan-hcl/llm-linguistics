@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70343,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "Never has the editor inspected the camera.",
+      "condition": "negative_inversion"
+    },
+    {
+      "id": "i002",
+      "sentence": "Never the editor has inspected the camera.",
+      "condition": "negative_inversion"
+    },
+    {
+      "id": "i003",
+      "sentence": "Rarely do the reviewers visit the garden.",
+      "condition": "negative_inversion"
+    },
+    {
+      "id": "i004",
+      "sentence": "Rarely does the reviewers visit the garden.",
+      "condition": "negative_inversion"
+    },
+    {
+      "id": "i005",
+      "sentence": "Seldom did the doctor read any reports.",
+      "condition": "negative_inversion"
+    },
+    {
+      "id": "i006",
+      "sentence": "Seldom the doctor did read any reports.",
+      "condition": "negative_inversion"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i006",
+        "i004",
+        "i001"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i006\": \"Seldom the doctor did read any reports.\", \"i004\": \"Rarely does the reviewers visit the garden.\", \"i001\": \"Never has the editor inspected the camera.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i005",
+        "i002",
+        "i003"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i005\": \"Seldom did the doctor read any reports.\", \"i002\": \"Never the editor has inspected the camera.\", \"i003\": \"Rarely do the reviewers visit the garden.\"}"
+    }
+  ]
+}
