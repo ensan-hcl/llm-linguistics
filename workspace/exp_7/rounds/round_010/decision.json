@@ -1,0 +1,70 @@
+{
+  "proposal": "coordination",
+  "previous_observations": 128,
+  "new_observations": 8,
+  "before": {
+    "active": [
+      "articles",
+      "adjective_infinitives",
+      "definite_scope",
+      "existentials"
+    ],
+    "prior_matches": 127,
+    "new_matches": 4,
+    "prior_matches_lost": 0,
+    "complexity": {
+      "syntax_source_bytes": 10199,
+      "active_rule_families": 4,
+      "syntax_branches": 12,
+      "rule_declaration_sites": 79,
+      "productions": 814,
+      "lexical_categories": 40,
+      "lexical_surfaces": 379
+    }
+  },
+  "candidate": {
+    "active": [
+      "articles",
+      "adjective_infinitives",
+      "definite_scope",
+      "existentials",
+      "coordination"
+    ],
+    "prior_matches": 127,
+    "new_matches": 8,
+    "prior_matches_lost": 0,
+    "complexity": {
+      "syntax_source_bytes": 10199,
+      "active_rule_families": 5,
+      "syntax_branches": 12,
+      "rule_declaration_sites": 79,
+      "productions": 820,
+      "lexical_categories": 40,
+      "lexical_surfaces": 379
+    }
+  },
+  "accepted": true,
+  "removed_by_ablation": [],
+  "ablation_eligible_families": 5,
+  "selected": {
+    "active": [
+      "articles",
+      "adjective_infinitives",
+      "definite_scope",
+      "existentials",
+      "coordination"
+    ],
+    "prior_matches": 127,
+    "new_matches": 8,
+    "prior_matches_lost": 0,
+    "complexity": {
+      "syntax_source_bytes": 10199,
+      "active_rule_families": 5,
+      "syntax_branches": 12,
+      "rule_declaration_sites": 79,
+      "productions": 820,
+      "lexical_categories": 40,
+      "lexical_surfaces": 379
+    }
+  }
+}
