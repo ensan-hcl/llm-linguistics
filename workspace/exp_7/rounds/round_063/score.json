@@ -1,0 +1,126 @@
+{
+  "frozen_revision": "41d536ff63e83bf996ca4ecf1891babd4efa0fa2",
+  "evaluation_revision": "fd8092493d2e4fa6b1fa44a609e8fbce1e46d7f4",
+  "frozen_complexity": {
+    "syntax_source_bytes": 10576,
+    "active_rule_families": 51,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1682,
+    "lexical_categories": 82,
+    "lexical_surfaces": 486
+  },
+  "current_complexity": {
+    "syntax_source_bytes": 10576,
+    "active_rule_families": 52,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1710,
+    "lexical_categories": 87,
+    "lexical_surfaces": 495
+  },
+  "coverage": {
+    "requests": 2,
+    "expected_requests": 2,
+    "items": 6,
+    "expected_items": 6,
+    "judgments": 6,
+    "expected_judgments": 6
+  },
+  "items": {
+    "i001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i006": {
+      "n": 1,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "frozen": {
+      "residual_bits": null,
+      "zero_probability_judgments": 3,
+      "items": 6,
+      "judgments": 6,
+      "accuracy": 0.5,
+      "brier": 0.5,
+      "by_condition": {
+        "reflexive_resultative": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "current": {
+      "residual_bits": -0.0,
+      "zero_probability_judgments": 0,
+      "items": 6,
+      "judgments": 6,
+      "accuracy": 1,
+      "brier": 0.0,
+      "by_condition": {
+        "reflexive_resultative": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "request": "r000001",
+      "item": "i001",
+      "pair": "subject",
+      "sentence": "She wiped herself dry.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    },
+    {
+      "request": "r000001",
+      "item": "i005",
+      "pair": "plural",
+      "sentence": "They washed themselves clean.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    },
+    {
+      "request": "r000002",
+      "item": "i003",
+      "pair": "gender",
+      "sentence": "He washed himself clean.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    }
+  ]
+}
