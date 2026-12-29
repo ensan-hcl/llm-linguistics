@@ -1,5 +1,6 @@
 import argparse
 import subprocess
+from hashlib import file_digest
 from pathlib import Path
 from random import Random
 from statistics import mean
@@ -9,7 +10,7 @@ from llm_linguistics.data import Item, Run, parse_json, read_json, write_json
 from llm_linguistics.evaluation import evaluate
 from llm_linguistics.theory import predict
 
-from .cycle import ROOT, git, predictions_for, run_paths
+from .cycle import REPO, ROOT, git, predictions_for, run_paths
 from .grammar import Grammar, Reference
 
 SOURCE = "https://github.com/osekilab/JCoLA"
@@ -78,22 +79,39 @@ def grammar_candidates(
     valency: Path | None,
     inventory: Path | None,
     budgets: tuple[int, ...],
+    *,
+    case_ablation: bool = False,
 ) -> tuple[dict[str, Reference], dict]:
     grammar = Grammar()
     models: dict[str, Reference] = {"exp3": Reference(), "exp4": grammar}
     details = {}
     if valency is not None:
-        from .lexical_coverage import candidates
+        from .lexical_coverage import DictionaryGrammar, candidates
 
         augmented, dictionary = candidates(grammar, [item.sentence for item in items], valency)
         models.update({name: model for name, model in augmented.items() if name != "closed"})
+        valency_model = augmented["valency"]
+        if case_ablation and isinstance(valency_model, DictionaryGrammar):
+            models["valency_unrestricted"] = DictionaryGrammar(
+                valency_model.entries, semantic_cases=False
+            )
         details["contextual_dictionary"] = dictionary
     if inventory is not None:
         from .fixed_lexicon import models as fixed_models
 
-        fixed, sizes = fixed_models(read_json(inventory), budgets, grammar)
+        source = read_json(inventory)
+        fixed, sizes = fixed_models(source, budgets, grammar)
         models.update(fixed)
-        details["fixed_dictionary"] = {"inventory": str(inventory), "lexical_sizes": sizes}
+        if case_ablation:
+            unrestricted, _ = fixed_models(source, (max(budgets),), Grammar(semantic_cases=False))
+            models.update({f"{name}_unrestricted": model for name, model in unrestricted.items()})
+        with inventory.open("rb") as handle:
+            checksum = file_digest(handle, "sha256").hexdigest()
+        details["fixed_dictionary"] = {
+            "inventory": str(inventory),
+            "sha256": checksum,
+            "lexical_sizes": sizes,
+        }
     return models, details
 
 
@@ -105,7 +123,13 @@ def freeze(
     budgets: tuple[int, ...] = (40, 120, 360),
     *,
     calibration: bool = False,
+    case_ablation: bool = False,
 ) -> None:
+    inputs = ["src", "workspace/exp_2", "workspace/exp_3", ":(glob)workspace/exp_4/*.py", str(PLAN)]
+    if inventory is not None and inventory.resolve().is_relative_to(REPO):
+        inputs.append(inventory.resolve().relative_to(REPO).as_posix())
+    if git("status", "--porcelain", "--", *inputs):
+        raise ValueError("Commit theory and JCoLA inputs before freezing predictions.")
     selection = read_json(PLAN)
     if source_revision(source) != selection["source_revision"]:
         raise ValueError("JCoLA checkout does not match the frozen sample plan.")
@@ -123,7 +147,9 @@ def freeze(
     directory = EXTERNAL / f"jcola_{fold}"
     if directory.exists():
         raise ValueError(f"Run already exists: {directory}")
-    models, details = grammar_candidates(items, valency, inventory, budgets)
+    models, details = grammar_candidates(
+        items, valency, inventory, budgets, case_ablation=case_ablation
+    )
     run = prepare(
         items,
         backend="codex",
@@ -147,7 +173,9 @@ def freeze(
         responses = load_responses(diagnostic_path, diagnostic)
         if len(responses) != len(diagnostic.requests):
             raise ValueError("The diagnostic observations are incomplete.")
-        fitted_models, _ = grammar_candidates(diagnostic.items, valency, inventory, budgets)
+        fitted_models, _ = grammar_candidates(
+            diagnostic.items, valency, inventory, budgets, case_ablation=case_ablation
+        )
         calibration_predictions = predict(diagnostic.items, predictions_for(fitted_models))
         training_ids = {item.id for item in diagnostic.items}
         fits = {}
@@ -162,7 +190,6 @@ def freeze(
                 item.id: rates[category(item.id, predictions[name], test_covered)] for item in items
             }
         details["calibration"] = fits
-    run.save(directory)
     write_json(directory / "predictions.json", predictions)
     write_json(
         directory / "provenance.json",
@@ -177,6 +204,7 @@ def freeze(
             "segmentable": covered,
         },
     )
+    run.save(directory)
     print(len(items), "items", len(run.requests), "requests")
 
 
@@ -205,6 +233,23 @@ def score(fold: str) -> None:
                 else None,
             }
         )
+    report["paired_agreement"] = {}
+    for name in predictions:
+        variant = name.removesuffix("_calibrated")
+        if variant == "exp3":
+            continue
+        reference = (
+            variant.removesuffix("_unrestricted") if variant.endswith("_unrestricted") else "exp3"
+        )
+        if name.endswith("_calibrated"):
+            reference = f"{reference}_calibrated"
+        own = [(predictions[name][item] >= 0.5) == answer for item, answer in observed]
+        baseline = [(predictions[reference][item] >= 0.5) == answer for item, answer in observed]
+        report["paired_agreement"][name] = {
+            "reference": reference,
+            "model_only": sum(a and not b for a, b in zip(own, baseline, strict=True)),
+            "reference_only": sum(b and not a for a, b in zip(own, baseline, strict=True)),
+        }
     report["dataset_reference_agreement"] = {
         condition: sum(
             report["items"][item.id]["grammaticality"]
@@ -232,6 +277,7 @@ def main() -> None:
     freeze_parser.add_argument("--fixed-inventory", type=Path)
     freeze_parser.add_argument("--fixed-budget", action="append", type=int)
     freeze_parser.add_argument("--calibrate", action="store_true")
+    freeze_parser.add_argument("--case-ablation", action="store_true")
     score_parser = commands.add_parser("score")
     score_parser.add_argument("fold", choices=FOLDS)
     args = cli.parse_args()
@@ -245,6 +291,7 @@ def main() -> None:
             args.fixed_inventory,
             tuple(args.fixed_budget or (40, 120, 360)),
             calibration=args.calibrate,
+            case_ablation=args.case_ablation,
         )
     else:
         score(args.fold)
