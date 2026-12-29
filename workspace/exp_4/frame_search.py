@@ -1,16 +1,19 @@
 import argparse
 import json
+from collections.abc import Sequence
 from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime, time
 from itertools import combinations
 from pathlib import Path
 from random import Random
 from statistics import mean
+from typing import TextIO
 from zoneinfo import ZoneInfo
 
 from llm_linguistics.collection import pending
 from llm_linguistics.data import Run, write_json
 
+from .compiled_audit import simplify
 from .cycle import REPO, git, run_paths
 from .frame_ablation import MergedArguments, examples
 from .grammar import FRAMES, MOTION, TRANSITIVE, Grammar
@@ -33,22 +36,30 @@ def candidates(grammar: Grammar, max_merges: int, limit: int, random: Random) ->
             if 0 < difference <= 2:
                 singles.extend(((left, right), (right, left)))
     proposed: list[Alias] = [(pair,) for pair in singles]
-    for count in range(2, max_merges + 1):
-        combinations_ = [
-            pairs
-            for pairs in combinations(singles, count)
-            if len({first for first, _ in pairs}) == count
-            and not {first for first, _ in pairs} & {second for _, second in pairs}
-        ]
-        random.shuffle(combinations_)
-        proposed.extend(combinations_[: max(0, limit - len(proposed))])
-        if len(proposed) >= limit:
-            break
+    last_depth = min(max_merges, len(singles))
+    for count in range(2, last_depth + 1):
+        quota = max(0, (limit - len(proposed)) // (last_depth - count + 1))
+        sampled: set[Alias] = set()
+        for _ in range(quota * 50):
+            pairs = tuple(sorted(random.sample(singles, count)))
+            sources = {first for first, _ in pairs}
+            if (
+                len(sources) != count
+                or sources & {second for _, second in pairs}
+                or pairs in sampled
+            ):
+                continue
+            sampled.add(pairs)
+            proposed.append(pairs)
+            if len(sampled) == quota:
+                break
     return proposed[:limit]
 
 
-def score(aliases: Alias, data: list[Example], baseline: list[bool]) -> dict:
+def score(aliases: Alias, data: list[Example], baseline: list[bool], compiled: bool) -> dict:
     grammar = MergedArguments(dict(aliases))
+    if compiled:
+        simplify(grammar)
     predictions = [grammar.accepts(sentence) for _, sentence, _ in data]
     return {
         "aliases": aliases,
@@ -67,13 +78,23 @@ def rank(row: dict) -> tuple:
     return -row["accuracy"], row["signatures"], row["aliases"]
 
 
-def score_batchwise(pool, aliases, data, baseline, workers, deadline, journal, phase) -> list[dict]:
+def score_batchwise(
+    pool: ProcessPoolExecutor,
+    aliases: Sequence[Alias],
+    data: list[Example],
+    baseline: list[bool],
+    workers: int,
+    deadline: time | None,
+    journal: TextIO,
+    phase: str,
+    compiled: bool,
+) -> list[dict]:
     rows = []
     for offset in range(0, len(aliases), workers):
         if deadline is not None and datetime.now(ZoneInfo("Asia/Tokyo")).time() >= deadline:
             break
         batch = [
-            pool.submit(score, alias, data, baseline)
+            pool.submit(score, alias, data, baseline, compiled)
             for alias in aliases[offset : offset + workers]
         ]
         for future in batch:
@@ -92,12 +113,15 @@ def main() -> None:
     cli.add_argument("--seed", type=int, default=2026122910)
     cli.add_argument("--workers", type=int, default=3)
     cli.add_argument("--candidates", type=int, default=160)
-    cli.add_argument("--max-merges", type=int, choices=(1, 2, 3), default=2)
+    cli.add_argument("--max-merges", type=int, choices=range(1, 7), default=2)
     cli.add_argument("--screen-items", type=int, default=72)
     cli.add_argument("--full-candidates", type=int, default=24)
     cli.add_argument("--through", default="round_008")
     cli.add_argument("--until", type=time.fromisoformat)
+    cli.add_argument("--screen-until", type=time.fromisoformat)
+    cli.add_argument("--compiled", action="store_true")
     args = cli.parse_args()
+    revision = git("rev-parse", "HEAD")
     paths = [
         path
         for path in run_paths()
@@ -109,21 +133,34 @@ def main() -> None:
     random = Random(args.seed)
     sample = sorted(random.sample(range(len(data)), min(args.screen_items, len(data))))
     short = [data[index] for index in sample]
+    if args.compiled:
+        simplify(grammar)
     baseline = [grammar.accepts(sentence) for _, sentence, _ in data]
     proposals = candidates(grammar, args.max_merges, args.candidates, random)
     report = {
-        "revision": git("rev-parse", "HEAD"),
+        "revision": revision,
         "seed": args.seed,
         "runs": [path.relative_to(REPO).as_posix() for path in paths],
         "segmentable_items": len(data),
         "screen_items": len(short),
         "planned_candidates": len(proposals),
+        "compiled": args.compiled,
         "baseline_signatures": len(grammar._argument_table),
         "baseline_accuracy": mean(
             mean(value == answer for answer in observation)
             for (_, _, observation), value in zip(data, baseline, strict=True)
         ),
     }
+    print(
+        "screening",
+        len(proposals),
+        "variants on",
+        len(short),
+        "out of",
+        len(data),
+        "items",
+        flush=True,
+    )
     trace = args.output.with_suffix(".jsonl")
     with trace.open("x", encoding="utf-8") as journal, ProcessPoolExecutor(args.workers) as pool:
         screening = score_batchwise(
@@ -132,9 +169,10 @@ def main() -> None:
             short,
             [baseline[i] for i in sample],
             args.workers,
-            args.until,
+            args.screen_until or args.until,
             journal,
             "screen",
+            args.compiled,
         )
         finalists = [
             record["aliases"] for record in sorted(screening, key=rank)[: args.full_candidates]
@@ -148,6 +186,7 @@ def main() -> None:
             args.until,
             journal,
             "calibration",
+            args.compiled,
         )
     write_json(
         args.output, report | {"screen": screening, "calibration": sorted(evaluated, key=rank)}

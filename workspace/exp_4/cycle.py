@@ -34,7 +34,14 @@ def git(*args: str) -> str:
 
 
 def run_paths() -> list[Path]:
-    return [*previous_runs(), *(p.parent for p in sorted(ROOT.glob("rounds/*/manifest.json")))]
+    return [
+        *previous_runs(),
+        *(
+            p.parent
+            for folder in ("rounds", "external")
+            for p in sorted(ROOT.glob(f"{folder}/*/manifest.json"))
+        ),
+    ]
 
 
 def predictions_for(grammars: Mapping[str, Reference]) -> dict[str, Callable[[str], float]]:
@@ -130,9 +137,14 @@ def prepare(
         "--porcelain",
         "--",
         "src",
-        "workspace/exp_2",
-        "workspace/exp_3",
-        str(ROOT.relative_to(REPO)),
+        "workspace/exp_2/grammar.py",
+        "workspace/exp_2/morphology.py",
+        "workspace/exp_3/grammar.py",
+        "workspace/exp_3/lexicon.py",
+        "workspace/exp_3/cycle.py",
+        ":(glob)workspace/exp_4/*.py",
+        ":(glob)workspace/exp_*/rounds/*/manifest.json",
+        f"workspace/exp_4/proposals/{round_name}",
     ):
         raise ValueError("Commit the theory, workflow and proposals before freezing predictions.")
     directory = ROOT / "rounds" / round_name
