@@ -11,7 +11,12 @@ from .grammar import Grammar
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-THEORY_FILES = (HERE / "grammar.py", HERE / "lexicon.py")
+THEORY_FILES = (
+    HERE / "grammar.py",
+    HERE / "lexicon.py",
+    HERE / "active.json",
+    HERE / "experiments" / "extensions.py",
+)
 
 
 def git(*arguments: str) -> str:
@@ -27,6 +32,7 @@ def complexity(grammar: Grammar) -> dict[str, int]:
     nodes = list(ast.walk(ast.parse(source)))
     return {
         "syntax_source_bytes": len(source.encode()),
+        "active_rule_families": len(grammar.extensions),
         "syntax_branches": sum(isinstance(node, ast.If | ast.IfExp) for node in nodes),
         "rule_declaration_sites": sum(
             isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "add"
