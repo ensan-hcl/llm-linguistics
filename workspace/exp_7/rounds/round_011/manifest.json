@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "agent",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70211,
+  "repeats": 1,
+  "batch_size": 4,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The editor sent the assistant a report.",
+      "condition": "double_objects"
+    },
+    {
+      "id": "i002",
+      "sentence": "The editor sent she a report.",
+      "condition": "double_objects"
+    },
+    {
+      "id": "i003",
+      "sentence": "The nurse wrote him a letter.",
+      "condition": "double_objects"
+    },
+    {
+      "id": "i004",
+      "sentence": "The nurse wrote he a letter.",
+      "condition": "double_objects"
+    },
+    {
+      "id": "i005",
+      "sentence": "The journalist sent her a manuscript.",
+      "condition": "double_objects"
+    },
+    {
+      "id": "i006",
+      "sentence": "The journalist read her a manuscript.",
+      "condition": "double_objects"
+    },
+    {
+      "id": "i007",
+      "sentence": "Did the teacher send them the books?",
+      "condition": "double_objects"
+    },
+    {
+      "id": "i008",
+      "sentence": "Did the teacher sent them the books?",
+      "condition": "double_objects"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i005",
+        "i003",
+        "i008",
+        "i002"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i005\": \"The journalist sent her a manuscript.\", \"i003\": \"The nurse wrote him a letter.\", \"i008\": \"Did the teacher sent them the books?\", \"i002\": \"The editor sent she a report.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i004",
+        "i001",
+        "i007",
+        "i006"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i004\": \"The nurse wrote he a letter.\", \"i001\": \"The editor sent the assistant a report.\", \"i007\": \"Did the teacher send them the books?\", \"i006\": \"The journalist read her a manuscript.\"}"
+    }
+  ]
+}
