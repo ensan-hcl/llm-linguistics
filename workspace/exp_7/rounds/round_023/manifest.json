@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "agent",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70223,
+  "repeats": 1,
+  "batch_size": 4,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The printer which arrived was ready.",
+      "condition": "relative_markers"
+    },
+    {
+      "id": "i002",
+      "sentence": "The printer whom arrived was ready.",
+      "condition": "relative_markers"
+    },
+    {
+      "id": "i003",
+      "sentence": "The books which the teacher read were missing.",
+      "condition": "relative_markers"
+    },
+    {
+      "id": "i004",
+      "sentence": "The books which the teacher read them were missing.",
+      "condition": "relative_markers"
+    },
+    {
+      "id": "i005",
+      "sentence": "The doctor whom the intern saw was ready.",
+      "condition": "relative_markers"
+    },
+    {
+      "id": "i006",
+      "sentence": "The doctor whom saw the intern was ready.",
+      "condition": "relative_markers"
+    },
+    {
+      "id": "i007",
+      "sentence": "The article which the nurse has found is ready.",
+      "condition": "relative_markers"
+    },
+    {
+      "id": "i008",
+      "sentence": "The article which the nurse has find is ready.",
+      "condition": "relative_markers"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i006",
+        "i001",
+        "i007",
+        "i003"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i006\": \"The doctor whom saw the intern was ready.\", \"i001\": \"The printer which arrived was ready.\", \"i007\": \"The article which the nurse has found is ready.\", \"i003\": \"The books which the teacher read were missing.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i004",
+        "i002",
+        "i008",
+        "i005"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i004\": \"The books which the teacher read them were missing.\", \"i002\": \"The printer whom arrived was ready.\", \"i008\": \"The article which the nurse has find is ready.\", \"i005\": \"The doctor whom the intern saw was ready.\"}"
+    }
+  ]
+}
