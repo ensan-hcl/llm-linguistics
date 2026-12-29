@@ -1,0 +1,948 @@
+{
+  "coverage": {
+    "requests": 3,
+    "expected_requests": 3,
+    "items": 24,
+    "expected_items": 24,
+    "judgments": 24,
+    "expected_judgments": 24
+  },
+  "items": {
+    "c0001": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0002": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0003": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0004": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0006": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0007": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0008": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0009": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0010": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0011": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0012": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0013": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0014": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0015": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0016": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0017": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0018": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0019": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0020": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0021": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0022": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0023": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0024": {
+      "n": 1,
+      "grammaticality": 1
+    }
+  },
+  "theories": {
+    "exp3": {
+      "residual_bits": null,
+      "zero_probability_judgments": 3,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.875,
+      "brier": 0.125,
+      "by_condition": {
+        "乗る場所と到着の位置": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "到着と前置された状態の節": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "到着の着点を表す格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着地点と車両の方向": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "方向を示すへと学校": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "普通の出発と移動手段": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "理解される内容と経験者の格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "着く動詞と入る動詞の位置の格": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "移動の着点と乗車": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "結婚に先立つ時間の表現": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "結婚の相手と認知の経験者": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "認知の否定と対照": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "exp4": {
+      "residual_bits": null,
+      "zero_probability_judgments": 1,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.9583333333333334,
+      "brier": 0.041666666666666664,
+      "by_condition": {
+        "乗る場所と到着の位置": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着と前置された状態の節": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着の着点を表す格": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "到着地点と車両の方向": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "方向を示すへと学校": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "普通の出発と移動手段": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "理解される内容と経験者の格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "着く動詞と入る動詞の位置の格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "移動の着点と乗車": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "結婚に先立つ時間の表現": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "結婚の相手と認知の経験者": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "認知の否定と対照": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "arrival_as_directional_motion": {
+      "residual_bits": null,
+      "zero_probability_judgments": 1,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.9583333333333334,
+      "brier": 0.041666666666666664,
+      "by_condition": {
+        "乗る場所と到着の位置": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着と前置された状態の節": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着の着点を表す格": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "到着地点と車両の方向": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "方向を示すへと学校": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "普通の出発と移動手段": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "理解される内容と経験者の格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "着く動詞と入る動詞の位置の格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "移動の着点と乗車": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "結婚に先立つ時間の表現": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "結婚の相手と認知の経験者": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "認知の否定と対照": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "directional_motion_as_arrival": {
+      "residual_bits": null,
+      "zero_probability_judgments": 1,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.9583333333333334,
+      "brier": 0.041666666666666664,
+      "by_condition": {
+        "乗る場所と到着の位置": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着と前置された状態の節": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着の着点を表す格": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "到着地点と車両の方向": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "方向を示すへと学校": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "普通の出発と移動手段": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "理解される内容と経験者の格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "着く動詞と入る動詞の位置の格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "移動の着点と乗車": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "結婚に先立つ時間の表現": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "結婚の相手と認知の経験者": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "認知の否定と対照": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "reciprocal_as_cognitive": {
+      "residual_bits": null,
+      "zero_probability_judgments": 2,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.9166666666666666,
+      "brier": 0.08333333333333333,
+      "by_condition": {
+        "乗る場所と到着の位置": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着と前置された状態の節": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着の着点を表す格": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "到着地点と車両の方向": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "方向を示すへと学校": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "普通の出発と移動手段": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "理解される内容と経験者の格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "着く動詞と入る動詞の位置の格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "移動の着点と乗車": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "結婚に先立つ時間の表現": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "結婚の相手と認知の経験者": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "認知の否定と対照": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "cognitive_as_reciprocal": {
+      "residual_bits": null,
+      "zero_probability_judgments": 2,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.9166666666666666,
+      "brier": 0.08333333333333333,
+      "by_condition": {
+        "乗る場所と到着の位置": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着と前置された状態の節": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着の着点を表す格": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "到着地点と車両の方向": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "方向を示すへと学校": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "普通の出発と移動手段": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "理解される内容と経験者の格": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "着く動詞と入る動詞の位置の格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "移動の着点と乗車": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "結婚に先立つ時間の表現": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "結婚の相手と認知の経験者": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "認知の否定と対照": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "combined_merge": {
+      "residual_bits": null,
+      "zero_probability_judgments": 2,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.9166666666666666,
+      "brier": 0.08333333333333333,
+      "by_condition": {
+        "乗る場所と到着の位置": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着と前置された状態の節": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着の着点を表す格": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "到着地点と車両の方向": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "方向を示すへと学校": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "普通の出発と移動手段": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "理解される内容と経験者の格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "着く動詞と入る動詞の位置の格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "移動の着点と乗車": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "結婚に先立つ時間の表現": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "結婚の相手と認知の経験者": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "認知の否定と対照": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "challenge": {
+    "active": "exp4",
+    "theory_revision": "f26c5a50f9c196091329564436596a01e2db948e",
+    "pairs": 12,
+    "red_conjecture_disagreements": 2,
+    "counterexamples": 1,
+    "surface_covered_items": 24,
+    "surface_covered_counterexamples": 1,
+    "surface_gap_counterexamples": 0,
+    "by_source": {
+      "adversarial.json": {
+        "items": 12,
+        "pairs": 6,
+        "conjecture_disagreements": 2,
+        "theories": {
+          "exp3": {
+            "accuracy": 0.75,
+            "pair_accuracy": 0.5
+          },
+          "exp4": {
+            "accuracy": 0.9166666666666666,
+            "pair_accuracy": 0.8333333333333334
+          },
+          "arrival_as_directional_motion": {
+            "accuracy": 0.9166666666666666,
+            "pair_accuracy": 0.8333333333333334
+          },
+          "directional_motion_as_arrival": {
+            "accuracy": 0.9166666666666666,
+            "pair_accuracy": 0.8333333333333334
+          },
+          "reciprocal_as_cognitive": {
+            "accuracy": 0.8333333333333334,
+            "pair_accuracy": 0.6666666666666666
+          },
+          "cognitive_as_reciprocal": {
+            "accuracy": 0.8333333333333334,
+            "pair_accuracy": 0.6666666666666666
+          },
+          "combined_merge": {
+            "accuracy": 0.8333333333333334,
+            "pair_accuracy": 0.6666666666666666
+          }
+        }
+      },
+      "transfer.json": {
+        "items": 12,
+        "pairs": 6,
+        "conjecture_disagreements": 0,
+        "theories": {
+          "exp3": {
+            "accuracy": 1.0,
+            "pair_accuracy": 1.0
+          },
+          "exp4": {
+            "accuracy": 1.0,
+            "pair_accuracy": 1.0
+          },
+          "arrival_as_directional_motion": {
+            "accuracy": 1.0,
+            "pair_accuracy": 1.0
+          },
+          "directional_motion_as_arrival": {
+            "accuracy": 1.0,
+            "pair_accuracy": 1.0
+          },
+          "reciprocal_as_cognitive": {
+            "accuracy": 1.0,
+            "pair_accuracy": 1.0
+          },
+          "cognitive_as_reciprocal": {
+            "accuracy": 1.0,
+            "pair_accuracy": 1.0
+          },
+          "combined_merge": {
+            "accuracy": 1.0,
+            "pair_accuracy": 1.0
+          }
+        }
+      }
+    },
+    "errors": [
+      {
+        "id": "c0012",
+        "sentence": "このバスは午後に病院で着いた。",
+        "condition": "到着の着点を表す格",
+        "observed": false,
+        "prediction": 1.0,
+        "pair": "p001",
+        "source": "adversarial.json",
+        "rationale": "入る・来るの位置の格を到着と共有するときに予測が変わるかを調べる。",
+        "conjecture": false,
+        "surface_coverage": true
+      }
+    ]
+  }
+}
