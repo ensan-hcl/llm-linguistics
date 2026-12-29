@@ -1,0 +1,3042 @@
+{
+  "revision": "e85f6427f24fb6c22e7681705c087dfccdf6fd31",
+  "complexity": {
+    "exp3": {
+      "source": {
+        "rule_sites": 144,
+        "conditionals": 68,
+        "frames": 24,
+        "noun_lemmas": 221,
+        "verb_lemmas": 176,
+        "compound_lemmas": 7,
+        "noun_classes": 14,
+        "used_noun_classes": 14,
+        "special_verb_frame_assignments": 53
+      },
+      "expanded": {
+        "productions": 9003,
+        "nonterminals": 1189,
+        "lexical_categories": 562,
+        "distinct_surface_forms": 39207,
+        "argument_signatures": 66
+      }
+    },
+    "exp4": {
+      "source": {
+        "rule_sites": 142,
+        "conditionals": 58,
+        "frames": 19,
+        "noun_lemmas": 225,
+        "verb_lemmas": 176,
+        "compound_lemmas": 8,
+        "noun_classes": 15,
+        "used_noun_classes": 13,
+        "special_verb_frame_assignments": 53
+      },
+      "expanded": {
+        "productions": 6632,
+        "nonterminals": 735,
+        "lexical_categories": 446,
+        "distinct_surface_forms": 39262,
+        "argument_signatures": 54
+      }
+    }
+  },
+  "runs": {
+    "workspace/exp_2/runs/terra_200": {
+      "items": 200,
+      "accuracy": {
+        "exp3": 1,
+        "exp4": 1
+      },
+      "changes": []
+    },
+    "workspace/exp_2/runs/terra_transfer_40": {
+      "items": 40,
+      "accuracy": {
+        "exp3": 1,
+        "exp4": 0.975
+      },
+      "changes": [
+        {
+          "sentence": "庭に花が二つ咲いた。",
+          "exp3": 1.0,
+          "exp4": 0.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_3/rounds/round_001": {
+      "items": 48,
+      "accuracy": {
+        "exp3": 0.9791666666666666,
+        "exp4": 0.9583333333333334
+      },
+      "changes": [
+        {
+          "sentence": "電車は駅で着いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        }
+      ]
+    },
+    "workspace/exp_3/rounds/round_002": {
+      "items": 48,
+      "accuracy": {
+        "exp3": 0.9583333333333334,
+        "exp4": 0.9375
+      },
+      "changes": [
+        {
+          "sentence": "妹はバスへ降りた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "父に何も言わなくてほしい。",
+          "exp3": 1.0,
+          "exp4": 0.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "先生は答えに教えた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        }
+      ]
+    },
+    "workspace/exp_3/rounds/round_003": {
+      "items": 40,
+      "accuracy": {
+        "exp3": 0.95,
+        "exp4": 0.925
+      },
+      "changes": [
+        {
+          "sentence": "母は京都を荷物に送った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        }
+      ]
+    },
+    "workspace/exp_3/rounds/round_004": {
+      "items": 48,
+      "accuracy": {
+        "exp3": 0.9791666666666666,
+        "exp4": 0.9791666666666666
+      },
+      "changes": [
+        {
+          "sentence": "私はこの本に読みやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "母は弟へ魚を食べてほしい。",
+          "exp3": 1.0,
+          "exp4": 0.0,
+          "judgments": [
+            false
+          ]
+        }
+      ]
+    },
+    "workspace/exp_3/rounds/round_005": {
+      "items": 32,
+      "accuracy": {
+        "exp3": 0.90625,
+        "exp4": 0.84375
+      },
+      "changes": [
+        {
+          "sentence": "猫を二冊見ながら写真を撮った。",
+          "exp3": 1.0,
+          "exp4": 0.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "母は子どもに野菜が食べてほしい。",
+          "exp3": 1.0,
+          "exp4": 0.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "この漢字は子どもへも書きやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "先生は学生へ早く教室に入ってもらった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_001": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.75,
+        "exp4": 0.875
+      },
+      "changes": [
+        {
+          "sentence": "弟は鉛筆でしか名前を書かなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "母は弟へ学校へ行ってほしい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "父が手紙を書いたあとに、母は買い物に行った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "父は弟に手紙が読んでほしい。",
+          "exp3": 1.0,
+          "exp4": 0.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "壁に名前が鉛筆で書いてある。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_002": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.8333333333333334,
+        "exp4": 0.75
+      },
+      "changes": [
+        {
+          "sentence": "先生は子どもへ図書館へ来てほしい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "父は子どもに新聞が読んでほしい。",
+          "exp3": 1.0,
+          "exp4": 0.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_003": {
+      "items": 32,
+      "accuracy": {
+        "exp3": 0.46875,
+        "exp4": 0.5625
+      },
+      "changes": [
+        {
+          "sentence": "誰かが何を読んだの？",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "食べそう。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "何を誰かが読んだの？",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_004": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.7083333333333334,
+        "exp4": 0.8333333333333334
+      },
+      "changes": [
+        {
+          "sentence": "この店の昼食は安いの？",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "母はいつ学校に行くの？",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "弟は図書館で何を読んだの？",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_005": {
+      "items": 116,
+      "accuracy": {
+        "exp3": 0.39655172413793105,
+        "exp4": 0.4051724137931034
+      },
+      "changes": [
+        {
+          "sentence": "学生が4人家を買った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_006": {
+      "items": 76,
+      "accuracy": {
+        "exp3": 0.2894736842105263,
+        "exp4": 0.2894736842105263
+      },
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_007": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.75,
+        "exp4": 0.9583333333333334
+      },
+      "changes": [
+        {
+          "sentence": "店員は荷物に京都の駅を送った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "子どもは森に写真を貸した。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "父は新しい資料を学校の窓口に渡した。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "父は新しい資料に学校の窓口を渡した。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "母は駅に切符を見せた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_008": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.4583333333333333,
+        "exp4": 0.9166666666666666
+      },
+      "changes": [
+        {
+          "sentence": "母は図書館で2冊の本を借りた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "先生が公園で3人歩いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "学生が公園で4人走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "母は子どもが庭で2人遊んでいるのを見た。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "先生は弟に「手紙を読め」と渡した。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "学生はこの資料を教室の窓口に渡した。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "子どもが朝に１２人駅へ行った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "学生はこの資料に教室の窓口を渡した。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "先生が教室に3人来た。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "学生が駅に3人着いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "店員は会社に25枚の紙を届けた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_009": {
+      "items": 48,
+      "accuracy": {
+        "exp3": 0.5,
+        "exp4": 1
+      },
+      "changes": [
+        {
+          "sentence": "生徒は公園で4時間遊んだ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "学生が公園で十五人眠った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "先生は学校で4時間勉強した。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "4人の生徒が学校で走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "先生は庭で１２時間遊んだ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "１２人の友達が部屋で遊んだ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "先生が学校で十五人眠った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "子どもは学校で本を2冊借りた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "先生は図書館で本を十五冊見た。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "4人の先生が庭で勉強した。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "学生は部屋で本を2冊借りた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "2人の学生が公園で勉強した。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "友達は図書館で本を十五冊借りた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "学生は図書館で本を3冊読んだ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "学生は庭で3時間眠った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "生徒は学校で本を2冊借りた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "4人の子どもが公園で走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "子どもが公園で十五人遊んだ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "先生は教室で3時間勉強した。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "先生が学校で3人眠った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "子どもは教室で１２時間走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "友達が部屋で3人勉強した。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "子どもが庭で十五人勉強した。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "十五人の友達が庭で眠った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_010": {
+      "items": 58,
+      "accuracy": {
+        "exp3": 0.3448275862068966,
+        "exp4": 0.3448275862068966
+      },
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_011": {
+      "items": 48,
+      "accuracy": {
+        "exp3": 0.5,
+        "exp4": 1
+      },
+      "changes": [
+        {
+          "sentence": "生徒は学校で本を二十三冊見た。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "学生が学校で百二十五人走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "猫が部屋で二十三匹眠った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "生徒は教室で二十三分眠った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "猫が部屋で十三匹歩いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "友達が庭で十三人眠った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "生徒が学校で百二十五人眠った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "友達は教室で十一分走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "生徒が庭で百二十五人走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "子どもは部屋で十一分眠った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "猫が公園で十三匹歩いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "子どもは部屋で本を十一冊見た。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "子どもは学校で本を百二十五冊借りた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "犬が部屋で十三匹眠った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "生徒が教室で十一人走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "生徒は学校で本を十三冊読んだ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "学生が公園で十一人眠った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "子どもは学校で十一分走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "先生は部屋で本を二十三冊見た。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "先生は学校で百二十五分眠った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "猫が部屋で百二十五匹眠った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "猫が公園で十一匹歩いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "先生は学校で本を十一冊借りた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "先生は学校で十三分遊んだ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_012": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.5416666666666666,
+        "exp4": 0.8333333333333334
+      },
+      "changes": [
+        {
+          "sentence": "生徒は部屋で十一人待った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "公園で十二人遊んだ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "母は会社に「早く届けろ」と荷物を送った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "父は母に「箱を開けろ」と鍵を渡した。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "子どもが公園で二十三人走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "母は学生に「ここを見ろ」と写真を見せた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "学生が庭で4人歩いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_013": {
+      "items": 16,
+      "accuracy": {
+        "exp3": 0.75,
+        "exp4": 0.875
+      },
+      "changes": [
+        {
+          "sentence": "先生は学生を「早く返せ」と本を貸した。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "母は弟に「この本を読め」と箱を送った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "先生は学生に「早く返せ」と本を貸した。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "父は弟に「すぐ来い」と鍵を渡した。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_014": {
+      "items": 40,
+      "accuracy": {
+        "exp3": 0.7,
+        "exp4": 0.95
+      },
+      "changes": [
+        {
+          "sentence": "誰にも母は電話しなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "誰にも弟は話さなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "何も父は書かなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "誰にも父は話さなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "何も弟は読まなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "誰にも学生は話さなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "何も母は書かなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "誰にも父は電話しなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "何も友達は書かなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "何も先生は読まなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_015": {
+      "items": 48,
+      "accuracy": {
+        "exp3": 0.75,
+        "exp4": 1
+      },
+      "changes": [
+        {
+          "sentence": "誰にも母は話さなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "誰にも妹の友人は電話しなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "何も母は読まなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "誰にも先生は話さなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "何も学生は読まなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "誰にも学生は荷物を送らなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "誰にも学生は電話しなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "誰にも弟は荷物を送らなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "何もその先生は書かなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "何も学生は書かなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "何も友達は読まなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "何も弟は書かなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_016": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.4583333333333333,
+        "exp4": 1
+      },
+      "changes": [
+        {
+          "sentence": "この子は話しそうです。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "犬が公園を走りそう。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "子どもは図書館で本を借りそうだ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "本を読み損ねた学生が来た。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "弟は明日京都に行くそうだ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "雨が降りそうで、子どもは家に帰った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "先生は手紙を書き損ねなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "弟は明日京都に行きそうだ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "雨が降りそうな空だ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "弟が話しそうなら、母は電話した。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "祖母は午後に眠りそうだった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "父は本を読みそうな人を知っている。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "母は昼食を食べそう。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_017": {
+      "items": 16,
+      "accuracy": {
+        "exp3": 0.375,
+        "exp4": 0.9375
+      },
+      "changes": [
+        {
+          "sentence": "弟は昨日公園を歩いてそうだ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "この人は医者だそうだ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "母は朝食を食べたそうです。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "弟は昨日公園を歩いたそうだ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "部屋は寒いそうで、父は窓を閉めた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "この店の野菜は高いそうです。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "父は明日来そうな人を知っている。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "先生は早く帰りそうです。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "学生は明日大学に行かないそうだ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_018": {
+      "items": 20,
+      "accuracy": {
+        "exp3": 0.9,
+        "exp4": 0.9
+      },
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_019": {
+      "items": 16,
+      "accuracy": {
+        "exp3": 0.625,
+        "exp4": 1
+      },
+      "changes": [
+        {
+          "sentence": "その手紙はもう読まれてる。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "弟は図書館で本を読んでる。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "昨日母が読んでた本を弟が借りた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "弟はまだ寝てそう。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "弟は部屋で待ってます。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "父は雨が降ってそうだと言った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_020": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.5833333333333334,
+        "exp4": 0.5833333333333334
+      },
+      "changes": [
+        {
+          "sentence": "先生は子どもが名前を書くことがしてほしい。",
+          "exp3": 1.0,
+          "exp4": 0.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "先生は子どもが名前を書くことにしてほしい。",
+          "exp3": 1.0,
+          "exp4": 0.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_021": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.8333333333333334,
+        "exp4": 0.9166666666666666
+      },
+      "changes": [
+        {
+          "sentence": "母は買い物をしてあとで水を飲んだ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "母は買い物をしたあとで水を飲んだ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_022": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.75,
+        "exp4": 0.75
+      },
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_023": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.5833333333333334,
+        "exp4": 0.5416666666666666
+      },
+      "changes": [
+        {
+          "sentence": "弟をこの手紙が読みやすかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "弟は新しい鉛筆がほしい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "弟に新しい鉛筆がほしい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_024": {
+      "items": 280,
+      "accuracy": {
+        "exp3": 0.29642857142857143,
+        "exp4": 0.29642857142857143
+      },
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_025": {
+      "items": 40,
+      "accuracy": {
+        "exp3": 0.775,
+        "exp4": 0.775
+      },
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_026": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.7083333333333334,
+        "exp4": 0.7083333333333334
+      },
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_027": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.5416666666666666,
+        "exp4": 0.5833333333333334
+      },
+      "changes": [
+        {
+          "sentence": "先生は店で買い物をしました。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_028": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.7916666666666666,
+        "exp4": 0.9166666666666666
+      },
+      "changes": [
+        {
+          "sentence": "妹は赤い鉛筆がほしい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "母は学生に窓が閉めないでほしい。",
+          "exp3": 1.0,
+          "exp4": 0.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "私は父に図書館で手紙が書いてほしい。",
+          "exp3": 1.0,
+          "exp4": 0.0,
+          "judgments": [
+            false
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_029": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.5416666666666666,
+        "exp4": 0.5416666666666666
+      },
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_030": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.5416666666666666,
+        "exp4": 0.5416666666666666
+      },
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_031": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.75,
+        "exp4": 0.8333333333333334
+      },
+      "changes": [
+        {
+          "sentence": "母は父に部屋の大きな窓が磨いてほしい。",
+          "exp3": 1.0,
+          "exp4": 0.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "弟は母に新しい手紙が送ってほしい。",
+          "exp3": 1.0,
+          "exp4": 0.0,
+          "judgments": [
+            false
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_032": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.5416666666666666,
+        "exp4": 0.5833333333333334
+      },
+      "changes": [
+        {
+          "sentence": "父は弟に店で買い物をさせませんでした。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_033": {
+      "items": 32,
+      "accuracy": {
+        "exp3": 0.75,
+        "exp4": 0.875
+      },
+      "changes": [
+        {
+          "sentence": "電車が学校で着いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "朝は静かで母が駅に着いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "学生は公園の近くの先生へ走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "父は子どもへ走って行った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "弟が友達へ歩いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "道が明るくてバスが駅に着いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_034": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.625,
+        "exp4": 0.875
+      },
+      "changes": [
+        {
+          "sentence": "先生は公園で泣いていた子どもへ歩いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "夜の道が暗くて父は店に着いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "弟は図書館の前にいた母へ走って行った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "学生が二人学校の先生へ歩いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "友達は午後に学校で到着した。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "道が広くて電車が駅に着いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "子どもが三人先生へ走って行った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "父は店から母へ走って行った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_035": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.4583333333333333,
+        "exp4": 0.875
+      },
+      "changes": [
+        {
+          "sentence": "子どもが図書館へ三冊走った。",
+          "exp3": 1.0,
+          "exp4": 0.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "先生へ学生が四冊急いで走った。",
+          "exp3": 1.0,
+          "exp4": 0.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "学生が電車へ四羽走った。",
+          "exp3": 1.0,
+          "exp4": 0.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "犬が子どもへ二匹走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "生徒が公園にいた先生へ五人歩いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "子どもが父へ朝に二人走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "学生が電車へ四人走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "学生が新しい先生へ三人走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "弟は先生へ公園の道を走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "生徒が公園にいた先生へ五羽歩いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "妹は本を学校で二匹読んだ。",
+          "exp3": 1.0,
+          "exp4": 0.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "妹は本を学校で二冊読んだ。",
+          "exp3": 1.0,
+          "exp4": 0.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "弟は公園の前にいた友人へ走って行った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "子どもが図書館へ三人走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_036": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.6666666666666666,
+        "exp4": 0.7916666666666666
+      },
+      "changes": [
+        {
+          "sentence": "弟は店から母へ歩いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "先生は学生へ教室に入ってもらった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "学生が先生へ友達へ四人走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "父は子どもへ学校へ行ってほしい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "母は朝へ新しい店へ歩いて行った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "学生が友達へ四人走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "父は広い道を友達へ走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "父は公園に先生へ歩いて行った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "弟は店へ母へ歩いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_037": {
+      "items": 20,
+      "accuracy": {
+        "exp3": 0.55,
+        "exp4": 0.8
+      },
+      "changes": [
+        {
+          "sentence": "弟は学校へ行って、私は母へ走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "弟は店の前にいた父へ歩いて行った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "私は朝に学校の先生へ走って行きました。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "犬が父の友達へ四匹来た。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "母は父へ病院へ来てほしい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "妹は公園で本を読んでいた弟へ走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "弟は店へ父へ歩いて行った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "私は朝へ学校の先生へ走って行きました。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "母は駅で電車を降りて友達へ走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_038": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.5833333333333334,
+        "exp4": 0.5833333333333334
+      },
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_039": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.5833333333333334,
+        "exp4": 0.5833333333333334
+      },
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_040": {
+      "items": 20,
+      "accuracy": {
+        "exp3": 0.5,
+        "exp4": 0.55
+      },
+      "changes": [
+        {
+          "sentence": "学校で子どもが先生へ二人歩いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_041": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.7083333333333334,
+        "exp4": 1
+      },
+      "changes": [
+        {
+          "sentence": "先生は新しい車へ降りた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "妹は今朝新しい電車へ降りた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "子どもは先生のバスへ降りた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "弟は急いで公園の先生へ走って帰った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "母は子どもにバスへ降りてほしい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "母は上の部屋から電車へ降りた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "子どもは駅で新しいバスへ降りた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_042": {
+      "items": 20,
+      "accuracy": {
+        "exp3": 0.7,
+        "exp4": 0.9
+      },
+      "changes": [
+        {
+          "sentence": "学生が新しい電車へ六冊走った。",
+          "exp3": 1.0,
+          "exp4": 0.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "学生が白い車へ二人降りた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "妹と弟が公園へ二冊走って行った。",
+          "exp3": 1.0,
+          "exp4": 0.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "父は上の部屋から古い車へ降りた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_043": {
+      "items": 20,
+      "accuracy": {
+        "exp3": 0.65,
+        "exp4": 0.8
+      },
+      "changes": [
+        {
+          "sentence": "学校の前からこの駅に行きやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "この鉛筆は机に置きやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "公園にこの古い本が読みやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_044": {
+      "items": 20,
+      "accuracy": {
+        "exp3": 0.6,
+        "exp4": 0.75
+      },
+      "changes": [
+        {
+          "sentence": "この道から家に帰りやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "私は新しい部屋にこの新聞が読みやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "この本は小さい机に置きやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_045": {
+      "items": 20,
+      "accuracy": {
+        "exp3": 0.55,
+        "exp4": 0.9
+      },
+      "changes": [
+        {
+          "sentence": "父は写真に手紙を運んだ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "父は机に荷物を運んだ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "母は壁に写真を運んだ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "母は箱に弟の手紙を届けた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "道は静かでバスが学校に着いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "弟は家の窓にこの本を運んだ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "先生は壁に今日のことを伝えた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_046": {
+      "items": 20,
+      "accuracy": {
+        "exp3": 0.85,
+        "exp4": 0.95
+      },
+      "changes": [
+        {
+          "sentence": "その道は公園へ行きやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "私は長い新聞に読みやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "この道なら学校の前から公園に行きやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "この紙は小さな机に置きやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_047": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.6666666666666666,
+        "exp4": 0.7916666666666666
+      },
+      "changes": [
+        {
+          "sentence": "道が暗くて雨で、バスは駅に着いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "父は椅子に写真を届けた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "駅員は先生の机に荷物を届けた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "父は約束に写真を届けた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "母は手紙にかばんを送った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "道路が細くて、車は駅に着いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "母はかばんに手紙を送った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_048": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.6666666666666666,
+        "exp4": 0.875
+      },
+      "changes": [
+        {
+          "sentence": "この道なら駅へ歩きやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "弟はこの箱を机の下へ運びやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "弟は父の名前を鉛筆で書ける。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "この鉛筆は約束に置きやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "この本なら駅へ読みやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "この道は公園へ歩きやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "弟はこの箱へ机の下を運びやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "私はこの長い手紙を読みやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "大きな荷物は壁に置きやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "この道は公園へ駅へ歩きやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "兄は赤い手紙に読みやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_049": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.6666666666666666,
+        "exp4": 0.875
+      },
+      "changes": [
+        {
+          "sentence": "この小さな箱は机の上に置きやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "私がこの新しい本が読みやすい。",
+          "exp3": 1.0,
+          "exp4": 0.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "新しい新聞は学校へ読みやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "この道なら学校へ走りやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "この小さな車は細い道を通りやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "友達は新しい道から車で駅に着きやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "この小さな箱は長い新聞に読みやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "先生は子供に荷物を送りやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "このバスに子供が乗りやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_050": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.7916666666666666,
+        "exp4": 0.9583333333333334
+      },
+      "changes": [
+        {
+          "sentence": "私は青い紙の名前を読みやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "旅行の後なら図書館へ帰りやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "この小さな車は橋を渡りやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "この大きな箱なら、机の上に読みやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "この大きな箱なら、机の上に運びやすい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "夜はこの山の上に着きにくい。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_051": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.7083333333333334,
+        "exp4": 0.9583333333333334
+      },
+      "changes": [
+        {
+          "sentence": "私は森やバスへも走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "母は学校や資料へ会社の本を送った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "母は駅や新聞へ荷物を運んだ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "母は駅や電車へ荷物を運んだ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "父は病院や新幹線へ荷物を届けた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "父は名前へ走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "父は先生や駅へ手紙を送った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "先生は家や車へ戻った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_052": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.7916666666666666,
+        "exp4": 0.7916666666666666
+      },
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_053": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.5416666666666666,
+        "exp4": 0.9583333333333334
+      },
+      "changes": [
+        {
+          "sentence": "父は古い約束へ小さな荷物を送った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "弟は明るい光へ走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "子どもは小さな音へ歩いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "弟は昨日の予定へ走った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "兄は静かな言葉へ座った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            false
+          ]
+        },
+        {
+          "sentence": "母は車や駅へは歩いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "子どもは小さな質問へ歩いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "弟は青い絵へ歩いた。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "弟は青い絵へ本を読んだ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "兄は赤い椅子へ座った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "母は黒い机へ荷物を運んだ。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "父は古いかばんへ小さな荷物を送った。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_054": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.875,
+        "exp4": 0.875
+      },
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_055": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.625,
+        "exp4": 0.7083333333333334
+      },
+      "changes": [
+        {
+          "sentence": "何もその弟は答えなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "何も父と母は買わなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_056": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.875,
+        "exp4": 0.875
+      },
+      "changes": []
+    },
+    "workspace/exp_4/rounds/round_057": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.7083333333333334,
+        "exp4": 0.875
+      },
+      "changes": [
+        {
+          "sentence": "どこにも彼女は来なかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "誰にも大きな音は聞こえなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "何も子供は見えなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "どこにも父と弟は戻らなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/rounds/round_058": {
+      "items": 24,
+      "accuracy": {
+        "exp3": 0.6666666666666666,
+        "exp4": 0.75
+      },
+      "changes": [
+        {
+          "sentence": "何も父は会議の前に書かなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        },
+        {
+          "sentence": "誰も今朝は学校に着かなかった。",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    },
+    "workspace/exp_4/external/jcola_diagnostic": {
+      "items": 110,
+      "accuracy": {
+        "exp3": 0.3181818181818182,
+        "exp4": 0.32727272727272727
+      },
+      "changes": [
+        {
+          "sentence": "誰も何を読まなかったの？",
+          "exp3": 0.0,
+          "exp4": 1.0,
+          "judgments": [
+            true
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,487 @@
+{
+  "coverage": {
+    "requests": 21,
+    "expected_requests": 21,
+    "items": 7,
+    "expected_items": 7,
+    "judgments": 21,
+    "expected_judgments": 21
+  },
+  "items": {
+    "c0005": {
+      "n": 3,
+      "grammaticality": 0.3333333333333333,
+      "sentence": "友達は公園で三冊走った。",
+      "original": 1,
+      "repetitions": [
+        false,
+        false,
+        true
+      ]
+    },
+    "c0008": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "小さな子供はこの長い手紙を登りやすい。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0020": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "学生が長い手紙を歩いた。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0021": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "台所が図書館へ出発した。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0022": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "森が友達の家へ戻った。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0023": {
+      "n": 3,
+      "grammaticality": 0.3333333333333333,
+      "sentence": "弟はこの長い新聞を駅へ走った。",
+      "original": 0,
+      "repetitions": [
+        true,
+        false,
+        false
+      ]
+    },
+    "c0024": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "学校が駅へ急に着いた。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "theories": {
+    "exp3": {
+      "residual_bits": null,
+      "zero_probability_judgments": 18,
+      "items": 7,
+      "judgments": 21,
+      "accuracy": 0.14285714285714285,
+      "brier": 0.8571428571428571,
+      "by_condition": {
+        "二重の場所に見える移動文": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "場所での動きと数える種類": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0.3333333333333333,
+          "brier": 0.6666666666666666
+        },
+        "戻るの主語と地名": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "歩くの経路と普通の対格": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "登るの経路を使う容易性": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "移動の主語と学校の着点": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "走る方向と経路の違い": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.3333333333333333
+        }
+      }
+    },
+    "exp4": {
+      "residual_bits": null,
+      "zero_probability_judgments": 17,
+      "items": 7,
+      "judgments": 21,
+      "accuracy": 0.19047619047619047,
+      "brier": 0.8095238095238095,
+      "by_condition": {
+        "二重の場所に見える移動文": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "場所での動きと数える種類": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.3333333333333333
+        },
+        "戻るの主語と地名": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "歩くの経路と普通の対格": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "登るの経路を使う容易性": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "移動の主語と学校の着点": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "走る方向と経路の違い": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.3333333333333333
+        }
+      }
+    },
+    "ordinary_path_objects": {
+      "residual_bits": null,
+      "zero_probability_judgments": 12,
+      "items": 7,
+      "judgments": 21,
+      "accuracy": 0.42857142857142855,
+      "brier": 0.5714285714285714,
+      "by_condition": {
+        "二重の場所に見える移動文": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "場所での動きと数える種類": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.3333333333333333
+        },
+        "戻るの主語と地名": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "歩くの経路と普通の対格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "登るの経路を使う容易性": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "移動の主語と学校の着点": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "走る方向と経路の違い": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0.3333333333333333,
+          "brier": 0.6666666666666666
+        }
+      }
+    },
+    "ordinary_movement_subjects": {
+      "residual_bits": null,
+      "zero_probability_judgments": 8,
+      "items": 7,
+      "judgments": 21,
+      "accuracy": 0.6190476190476191,
+      "brier": 0.38095238095238093,
+      "by_condition": {
+        "二重の場所に見える移動文": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "場所での動きと数える種類": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.3333333333333333
+        },
+        "戻るの主語と地名": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "歩くの経路と普通の対格": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "登るの経路を使う容易性": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "移動の主語と学校の着点": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "走る方向と経路の違い": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.3333333333333333
+        }
+      }
+    },
+    "ordinary_movement_cases": {
+      "residual_bits": null,
+      "zero_probability_judgments": 3,
+      "items": 7,
+      "judgments": 21,
+      "accuracy": 0.8571428571428571,
+      "brier": 0.14285714285714285,
+      "by_condition": {
+        "二重の場所に見える移動文": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "場所での動きと数える種類": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.3333333333333333
+        },
+        "戻るの主語と地名": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "歩くの経路と普通の対格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "登るの経路を使う容易性": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "移動の主語と学校の着点": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "走る方向と経路の違い": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0.3333333333333333,
+          "brier": 0.6666666666666666
+        }
+      }
+    },
+    "flat_semantic_cases": {
+      "residual_bits": null,
+      "zero_probability_judgments": 3,
+      "items": 7,
+      "judgments": 21,
+      "accuracy": 0.8571428571428571,
+      "brier": 0.14285714285714285,
+      "by_condition": {
+        "二重の場所に見える移動文": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "場所での動きと数える種類": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.3333333333333333
+        },
+        "戻るの主語と地名": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "歩くの経路と普通の対格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "登るの経路を使う容易性": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "移動の主語と学校の着点": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "走る方向と経路の違い": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0.3333333333333333,
+          "brier": 0.6666666666666666
+        }
+      }
+    }
+  }
+}
