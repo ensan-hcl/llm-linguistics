@@ -1,0 +1,180 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "agent",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70201,
+  "repeats": 1,
+  "batch_size": 8,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The key on the cabinets is missing.",
+      "condition": "agreement"
+    },
+    {
+      "id": "i002",
+      "sentence": "The key on the cabinets are missing.",
+      "condition": "agreement"
+    },
+    {
+      "id": "i003",
+      "sentence": "The labels that the teacher checks are dirty.",
+      "condition": "agreement"
+    },
+    {
+      "id": "i004",
+      "sentence": "The labels that the teacher checks is dirty.",
+      "condition": "agreement"
+    },
+    {
+      "id": "i005",
+      "sentence": "The intern and the editor were ready.",
+      "condition": "agreement"
+    },
+    {
+      "id": "i006",
+      "sentence": "The intern and the editor was ready.",
+      "condition": "agreement"
+    },
+    {
+      "id": "i007",
+      "sentence": "The doctor who checks the reports is ready.",
+      "condition": "agreement"
+    },
+    {
+      "id": "i008",
+      "sentence": "The doctor who check the reports is ready.",
+      "condition": "agreement"
+    },
+    {
+      "id": "i009",
+      "sentence": "A reviewer checked the report.",
+      "condition": "determiner_number"
+    },
+    {
+      "id": "i010",
+      "sentence": "A reviewers checked the report.",
+      "condition": "determiner_number"
+    },
+    {
+      "id": "i011",
+      "sentence": "These labels are dirty.",
+      "condition": "determiner_number"
+    },
+    {
+      "id": "i012",
+      "sentence": "These label is dirty.",
+      "condition": "determiner_number"
+    },
+    {
+      "id": "i013",
+      "sentence": "This cabinet is open.",
+      "condition": "determiner_number"
+    },
+    {
+      "id": "i014",
+      "sentence": "This cabinets are open.",
+      "condition": "determiner_number"
+    },
+    {
+      "id": "i015",
+      "sentence": "Each student read the book.",
+      "condition": "determiner_number"
+    },
+    {
+      "id": "i016",
+      "sentence": "Each students read the book.",
+      "condition": "determiner_number"
+    },
+    {
+      "id": "i017",
+      "sentence": "Does the editor review the letters?",
+      "condition": "auxiliary_forms"
+    },
+    {
+      "id": "i018",
+      "sentence": "Do the editor review the letters?",
+      "condition": "auxiliary_forms"
+    },
+    {
+      "id": "i019",
+      "sentence": "Did the assistants check the labels?",
+      "condition": "auxiliary_forms"
+    },
+    {
+      "id": "i020",
+      "sentence": "Did the assistants checked the labels?",
+      "condition": "auxiliary_forms"
+    },
+    {
+      "id": "i021",
+      "sentence": "The teacher has written the report.",
+      "condition": "auxiliary_forms"
+    },
+    {
+      "id": "i022",
+      "sentence": "The teacher has wrote the report.",
+      "condition": "auxiliary_forms"
+    },
+    {
+      "id": "i023",
+      "sentence": "Those children were quiet.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i024",
+      "sentence": "That children were quiet.",
+      "condition": "transfer"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i017",
+        "i001",
+        "i011",
+        "i006",
+        "i016",
+        "i014",
+        "i008",
+        "i009"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i017\": \"Does the editor review the letters?\", \"i001\": \"The key on the cabinets is missing.\", \"i011\": \"These labels are dirty.\", \"i006\": \"The intern and the editor was ready.\", \"i016\": \"Each students read the book.\", \"i014\": \"This cabinets are open.\", \"i008\": \"The doctor who check the reports is ready.\", \"i009\": \"A reviewer checked the report.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i012",
+        "i020",
+        "i015",
+        "i022",
+        "i002",
+        "i024",
+        "i013",
+        "i003"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i012\": \"These label is dirty.\", \"i020\": \"Did the assistants checked the labels?\", \"i015\": \"Each student read the book.\", \"i022\": \"The teacher has wrote the report.\", \"i002\": \"The key on the cabinets are missing.\", \"i024\": \"That children were quiet.\", \"i013\": \"This cabinet is open.\", \"i003\": \"The labels that the teacher checks are dirty.\"}"
+    },
+    {
+      "id": "r000003",
+      "trial": 0,
+      "item_ids": [
+        "i023",
+        "i007",
+        "i010",
+        "i019",
+        "i021",
+        "i005",
+        "i018",
+        "i004"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i023\": \"Those children were quiet.\", \"i007\": \"The doctor who checks the reports is ready.\", \"i010\": \"A reviewers checked the report.\", \"i019\": \"Did the assistants check the labels?\", \"i021\": \"The teacher has written the report.\", \"i005\": \"The intern and the editor were ready.\", \"i018\": \"Do the editor review the letters?\", \"i004\": \"The labels that the teacher checks is dirty.\"}"
+    }
+  ]
+}
