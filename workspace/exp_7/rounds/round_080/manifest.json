@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70380,
+  "repeats": 1,
+  "batch_size": 4,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "Three interns arrived at the garden.",
+      "condition": "floating_quantities"
+    },
+    {
+      "id": "i002",
+      "sentence": "Three intern arrived at the garden.",
+      "condition": "floating_quantities"
+    },
+    {
+      "id": "i003",
+      "sentence": "The teacher checked two labels.",
+      "condition": "floating_quantities"
+    },
+    {
+      "id": "i004",
+      "sentence": "The teacher checked two label.",
+      "condition": "floating_quantities"
+    },
+    {
+      "id": "i005",
+      "sentence": "The nurses each reviewed the reports.",
+      "condition": "floating_quantities"
+    },
+    {
+      "id": "i006",
+      "sentence": "The nurses each reviews the reports.",
+      "condition": "floating_quantities"
+    },
+    {
+      "id": "i007",
+      "sentence": "The assistants waited three hours near the window.",
+      "condition": "floating_quantities"
+    },
+    {
+      "id": "i008",
+      "sentence": "The assistants waited three hour near the window.",
+      "condition": "floating_quantities"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i002",
+        "i004",
+        "i006",
+        "i008"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i002\": \"Three intern arrived at the garden.\", \"i004\": \"The teacher checked two label.\", \"i006\": \"The nurses each reviews the reports.\", \"i008\": \"The assistants waited three hour near the window.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i007",
+        "i001",
+        "i005",
+        "i003"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i007\": \"The assistants waited three hours near the window.\", \"i001\": \"Three interns arrived at the garden.\", \"i005\": \"The nurses each reviewed the reports.\", \"i003\": \"The teacher checked two labels.\"}"
+    }
+  ]
+}
