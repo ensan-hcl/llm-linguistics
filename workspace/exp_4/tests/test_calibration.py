@@ -1,5 +1,5 @@
 from llm_linguistics.collection import Response
-from workspace.exp_4.calibration import category, fit
+from workspace.exp_4.datasets.calibration import category, fit
 
 
 def test_unknown_words_do_not_train_the_grammatical_rejection_bucket() -> None:

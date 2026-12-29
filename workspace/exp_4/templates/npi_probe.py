@@ -4,8 +4,8 @@ from random import Random
 
 from llm_linguistics.data import Run, write_json
 
-from .cycle import ROOT, run_paths
-from .grammar import Grammar
+from ..cycle import ROOT, run_paths
+from ..grammar import Grammar
 
 
 def examples() -> dict[str, list[tuple[str, str]]]:

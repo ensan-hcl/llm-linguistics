@@ -8,15 +8,29 @@ from statistics import mean
 from typing import TextIO
 from zoneinfo import ZoneInfo
 
-from llm_linguistics.collection import pending
+from llm_linguistics.collection import load_responses, pending
 from llm_linguistics.data import Run
 
-from ..compiled_audit import simplify
-from ..cycle import run_paths
-from ..frame_ablation import examples
+from ..analysis.compiled_audit import simplify
+from ..cycle import REPO, run_paths
 from ..grammar import Grammar
 
 Example = tuple[str, str, list[bool]]
+
+
+def examples(paths: list[Path]) -> list[tuple[str, str, list[bool]]]:
+    data = []
+    for path in paths:
+        run = Run.load(path)
+        if pending(path, run):
+            raise ValueError(f"Incomplete calibration run: {path}")
+        responses = load_responses(path, run)
+        label = path.relative_to(REPO).as_posix()
+        data.extend(
+            (label, item.sentence, [r.answers[item.id] for r in responses if item.id in r.answers])
+            for item in run.items
+        )
+    return data
 
 
 @dataclass

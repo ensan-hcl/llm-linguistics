@@ -6,10 +6,10 @@ from random import Random
 
 from llm_linguistics.data import read_json, write_json
 
-from .cycle import REPO, git
-from .grammar import FRAMES, MOTION, TRANSITIVE, Grammar
-from .probes.frame_merge import MergedArguments
-from .search.evaluation import Example, agreement, evaluate_candidates, load_calibration, measure
+from ..cycle import REPO, git
+from ..grammar import FRAMES, MOTION, TRANSITIVE, Grammar
+from ..probes.frame_merge import MergedArguments
+from .evaluation import Example, agreement, evaluate_candidates, load_calibration, measure
 
 Alias = tuple[tuple[str, str], ...]
 ZONES = (TRANSITIVE, MOTION, ("I", "C", "E", "L", "R", "F", "A", "J"), ("B", "BI"))

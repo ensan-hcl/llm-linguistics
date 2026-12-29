@@ -11,8 +11,8 @@ from llm_linguistics.evaluation import evaluate
 from llm_linguistics.theory import predict
 from workspace.exp_3 import lexicon
 
-from .cycle import REPO, git, predictions_for, run_paths
-from .grammar import Grammar
+from ..cycle import REPO, git, predictions_for, run_paths
+from ..grammar import Grammar
 from .jcola import PLAN, SOURCE, rows, source_revision
 from .lexical_coverage import (
     DictionaryGrammar,

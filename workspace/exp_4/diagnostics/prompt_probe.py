@@ -5,7 +5,7 @@ from statistics import mean
 from llm_linguistics.collection import load_responses, pending, prepare
 from llm_linguistics.data import Item, Run, read_json, write_json
 
-from .cycle import ROOT, git
+from ..cycle import ROOT, git
 
 PAIRS = {
     "wish_case": ("父は子どもに新聞を読んでほしい。", "父は子どもに新聞が読んでほしい。"),

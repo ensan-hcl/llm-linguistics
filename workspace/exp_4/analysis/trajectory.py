@@ -4,7 +4,7 @@ from pathlib import Path
 
 from llm_linguistics.data import Run, read_json, write_json
 
-from .cycle import ROOT, git, stats
+from ..cycle import ROOT, git, stats
 
 
 def summarize(output: Path, through: str) -> None:

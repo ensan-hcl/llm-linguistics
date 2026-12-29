@@ -5,8 +5,11 @@ Terra's judgments. In each revision, address counterexamples and try to merge or
 remove grammatical assumptions in the same change. Prefer simpler candidates
 when predictive performance is comparable.
 
-The active theory lives in `grammar.py`. Experimental variants live in
-`probes/`. The two search commands share calibration and scoring in `search/`.
+The entry point is `cycle.py` and the active theory is `grammar.py`.
+`probes/` holds candidate grammars, `search/` holds searches and their shared
+evaluation, `datasets/` holds external datasets and inventories, `templates/`
+generates challenge pairs, and `analysis/` contains audits and summaries.
+`diagnostics/` contains replications and their data.
 
 From the repository root:
 
@@ -15,6 +18,13 @@ uv run python -m workspace.exp_4.cycle prepare round_001 --seed 2026122901
 uv run llm-linguistics pending workspace/exp_4/rounds/round_001
 uv run python -m workspace.exp_4.cycle score round_001
 uv run python -m workspace.exp_4.cycle compare /tmp/exp4-regression.json
+```
+
+```sh
+uv run python -m workspace.exp_4.search.frame_search /tmp/exp4-frames.json --compiled
+uv run python -m workspace.exp_4.search.role_search /tmp/exp4-roles.json --through round_025 --seed 2026122933
+uv run python -m workspace.exp_4.analysis.trajectory /tmp/exp4-trajectory.json --through round_025
+uv run python -m workspace.exp_4.datasets.jcola freeze /path/to/JCoLA holdout
 ```
 
 Commit the theory and pair proposals before freezing. Commit the frozen inputs

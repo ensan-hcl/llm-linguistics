@@ -200,7 +200,7 @@ def prepare(
 
     dictionary_info = None
     if dictionary_probe:
-        from .lexical_coverage import DictionaryGrammar, candidates
+        from .datasets.lexical_coverage import DictionaryGrammar, candidates
 
         augmented, dictionary_info = candidates(
             grammar,
@@ -218,7 +218,7 @@ def prepare(
             )
     frame_info = None
     if frame_probe or frame_profiles is not None:
-        from .frame_ablation import PROBES, MergedArguments
+        from .search.frame_ablation import PROBES, MergedArguments
 
         profiles: dict[str, dict] = (
             {

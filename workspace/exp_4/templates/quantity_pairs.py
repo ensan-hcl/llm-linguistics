@@ -4,8 +4,8 @@ from random import Random
 
 from llm_linguistics.data import Run, write_json
 
-from .cycle import ROOT, run_paths
-from .grammar import Grammar
+from ..cycle import ROOT, run_paths
+from ..grammar import Grammar
 
 HUMANS = ("子ども", "学生", "生徒", "先生", "友達")
 LOCATIONS = ("教室で", "公園で", "学校で", "庭で", "部屋で")

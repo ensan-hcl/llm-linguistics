@@ -5,7 +5,7 @@ from llm_linguistics.collection import load_responses, prepare
 from llm_linguistics.data import Run, read_json, write_json
 from llm_linguistics.evaluation import evaluate
 
-from .cycle import REPO, ROOT, git
+from ..cycle import REPO, ROOT, git
 
 
 def freeze(source: Path, directory: Path, ids: list[str], seed: int, repeats: int) -> None:

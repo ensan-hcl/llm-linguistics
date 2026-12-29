@@ -6,11 +6,11 @@ from llm_linguistics.collection import pending
 from llm_linguistics.data import Run, read_json, write_json
 from workspace.exp_3.cycle import size_proxies
 
+from ..cycle import REPO, git, run_paths
+from ..datasets.fixed_lexicon import models
+from ..grammar import Grammar
+from ..search.evaluation import examples
 from .compiled_audit import simplify
-from .cycle import REPO, git, run_paths
-from .fixed_lexicon import models
-from .frame_ablation import examples
-from .grammar import Grammar
 
 INVENTORY = Path("workspace/exp_4/diagnostics/lexical_coverage/jcola_fixed_inventory.json")
 

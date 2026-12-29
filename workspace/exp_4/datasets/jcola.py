@@ -10,8 +10,8 @@ from llm_linguistics.data import Item, Run, parse_json, read_json, write_json
 from llm_linguistics.evaluation import evaluate
 from llm_linguistics.theory import predict
 
-from .cycle import REPO, ROOT, git, predictions_for, run_paths
-from .grammar import Grammar, Reference
+from ..cycle import REPO, ROOT, git, predictions_for, run_paths
+from ..grammar import Grammar, Reference
 
 SOURCE = "https://github.com/osekilab/JCoLA"
 LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"

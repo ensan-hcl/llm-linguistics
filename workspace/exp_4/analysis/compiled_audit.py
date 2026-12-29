@@ -8,8 +8,8 @@ from llm_linguistics.collection import pending
 from llm_linguistics.data import Run, write_json
 from workspace.exp_3.cycle import size_proxies
 
-from .cycle import REPO, git, run_paths
-from .grammar import Grammar
+from ..cycle import REPO, git, run_paths
+from ..grammar import Grammar
 
 
 def simplify(grammar: Grammar) -> Quotient:

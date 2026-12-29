@@ -7,9 +7,9 @@ from statistics import mean
 
 from llm_linguistics.data import write_json
 
-from .cycle import REPO, git
-from .probes.role_policy import ADJUNCT_DELETIONS, DATIVE_DELETIONS, ReducedRolePolicy
-from .search.evaluation import Example, agreement, evaluate_candidates, load_calibration, measure
+from ..cycle import REPO, git
+from ..probes.role_policy import ADJUNCT_DELETIONS, DATIVE_DELETIONS, ReducedRolePolicy
+from .evaluation import Example, agreement, evaluate_candidates, load_calibration, measure
 
 
 def score(

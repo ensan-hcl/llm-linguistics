@@ -14,7 +14,7 @@ from llm_linguistics.evaluation import evaluate
 from llm_linguistics.theory import predict
 from workspace.exp_3 import lexicon
 
-from .grammar import Grammar
+from ..grammar import Grammar
 
 
 @dataclass(frozen=True)
@@ -198,7 +198,7 @@ def evaluate_coverage(
     *,
     derive_verbs: bool = False,
 ) -> None:
-    from .cycle import git
+    from ..cycle import git
 
     run = Run.load(directory)
     models, details = candidates(
