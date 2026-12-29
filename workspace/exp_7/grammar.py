@@ -61,6 +61,7 @@ def predicates(add: Add) -> None:
         add(f"{vp}_gap", f"@VT_{form}")
         for suffix in ("", "_gap"):
             add(vp + suffix, vp + suffix, "PP")
+            add(vp + suffix, "ever", vp + suffix)
     for person, (present, do, have, be, past_be) in AGREEMENT.items():
         subject = f"SUBJECT_{person}"
         add("CLAUSE", subject, f"PREDICATE_{person}")

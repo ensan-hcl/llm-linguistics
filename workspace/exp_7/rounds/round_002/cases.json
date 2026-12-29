@@ -1,0 +1,14 @@
+[
+  {"name":"episodic_any","condition":"polarity","sentences":["The editor checked any labels.","The editor did not check any labels."]},
+  {"name":"question_any","condition":"polarity","sentences":["Did the reviewer read any letters?","The reviewer read any letters."]},
+  {"name":"perfect_ever","condition":"polarity","sentences":["The intern has ever read the book.","Has the intern ever read the book?"]},
+  {"name":"negative_subject","condition":"polarity","sentences":["No editor read any reports.","Every editor read any reports."]},
+  {"name":"relative_scope","condition":"scope","sentences":["The assistant who did not smile checked any labels.","The assistant who smiled did not check any labels."]},
+  {"name":"embedded_negation","condition":"scope","sentences":["The reviewer said that the intern did not read any letters.","The reviewer said that the intern read any letters."]},
+  {"name":"matrix_negation","condition":"scope","sentences":["The reviewer did not believe that the intern read any letters.","The reviewer believes that the intern read any letters."]},
+  {"name":"negative_perfect_ever","condition":"polarity","sentences":["The editor has not ever reviewed the letter.","The editor has ever reviewed the letter."]},
+  {"name":"modal_subject_any","condition":"transfer","sentences":["Any editor can read the letter.","Any editor read the letter."]},
+  {"name":"modal_object_any","condition":"transfer","sentences":["The editor can read any report.","The editor read any report."]},
+  {"name":"relative_internal_any","condition":"scope","sentences":["The editor who did not read any letters arrived.","The editor who read any letters arrived."]},
+  {"name":"question_ever","condition":"transfer","sentences":["Did the reviewer ever check the labels?","The reviewer ever checked the labels."]}
+]
