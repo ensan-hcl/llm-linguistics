@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70346,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "Neither editor has ever reviewed the report.",
+      "condition": "neither"
+    },
+    {
+      "id": "i002",
+      "sentence": "Neither editors has ever reviewed the report.",
+      "condition": "neither"
+    },
+    {
+      "id": "i003",
+      "sentence": "Neither Alice nor the doctor was ready.",
+      "condition": "neither"
+    },
+    {
+      "id": "i004",
+      "sentence": "Neither Alice nor the doctor am ready.",
+      "condition": "neither"
+    },
+    {
+      "id": "i005",
+      "sentence": "Neither nurse greeted any patients.",
+      "condition": "neither"
+    },
+    {
+      "id": "i006",
+      "sentence": "Every nurse greeted any patients.",
+      "condition": "neither"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i004",
+        "i005",
+        "i001"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i004\": \"Neither Alice nor the doctor am ready.\", \"i005\": \"Neither nurse greeted any patients.\", \"i001\": \"Neither editor has ever reviewed the report.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i002",
+        "i006",
+        "i003"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i002\": \"Neither editors has ever reviewed the report.\", \"i006\": \"Every nurse greeted any patients.\", \"i003\": \"Neither Alice nor the doctor was ready.\"}"
+    }
+  ]
+}
