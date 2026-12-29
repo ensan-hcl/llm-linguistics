@@ -81,25 +81,11 @@ PREPOSITIONS = [
     "from",
     "at",
 ]
-DETERMINERS = [
-    "the",
-    "a",
-    "an",
-    "this",
-    "that",
-    "these",
-    "those",
-    "some",
-    "any",
-    "no",
-    "each",
-    "every",
-    "both",
-    "all",
-    "my",
-    "her",
-    "their",
-]
+DETERMINERS = {
+    "DET_COMMON": {"the", "some", "any", "no", "all", "my", "her", "their"},
+    "DET_sg": {"a", "an", "this", "that", "each", "every"},
+    "DET_pl": {"these", "those", "both"},
+}
 NAMES = ["alice", "ben", "clara", "dan", "emma", "frank", "grace", "henry", "iris", "jack"]
 VERBS = {
     "VI": "work laugh smile arrive sleep leave wait return run speak walk sing disappear rest",
@@ -156,7 +142,7 @@ def entries() -> dict[str, set[str]]:
     lexicon.update(
         ADJ=set(ADJECTIVES),
         PREP=set(PREPOSITIONS),
-        DET=set(DETERMINERS),
+        **DETERMINERS,
         NAME=set(NAMES),
         SUBJ_sg={"he", "she", "it"},
         SUBJ_pl={"you", "we", "they"},

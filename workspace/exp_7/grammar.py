@@ -6,7 +6,6 @@ from llm_linguistics.chart import Rule, first_characters, index_lexicon, recogni
 from .lexicon import entries
 
 Add = Callable[..., None]
-PERSONS = ("first", "sg", "pl")
 FORMS = ("base", "sg", "past", "part", "ing")
 
 # Subject features select a present form and the corresponding auxiliaries.
@@ -19,6 +18,10 @@ AGREEMENT = {
 
 def nominals(add: Add) -> None:
     add("PP", "@PREP", "OBJECT")
+    for marker in ("that", "who"):
+        add("REL_MARKER", marker)
+    for person in AGREEMENT:
+        add("OBJECT_RELATIVE", f"SUBJECT_{person}", f"PREDICATE_{person}_gap")
     for number in ("sg", "pl"):
         nominal = f"NBAR_{number}"
         noun_phrase = f"NP_{number}"
@@ -26,12 +29,13 @@ def nominals(add: Add) -> None:
         add(nominal, "@ADJ", nominal)
         add(nominal, nominal, "PP")
         add(nominal, nominal, f"REL_{number}")
-        add(noun_phrase, "@DET", nominal)
+        add(noun_phrase, "@DET_COMMON", nominal)
+        add(noun_phrase, f"@DET_{number}", nominal)
         add("OBJECT", noun_phrase)
         add(f"SUBJECT_{number}", noun_phrase)
         add(f"SUBJECT_{number}", f"@SUBJ_{number}")
-        for marker in ("that", "who"):
-            add(f"REL_{number}", marker, f"PREDICATE_{number}")
+        add(f"REL_{number}", "REL_MARKER", f"PREDICATE_{number}")
+        add(f"REL_{number}", "REL_MARKER", "OBJECT_RELATIVE")
     add("NP_sg", "@NAME")
     add("NP_pl", "NBAR_pl")
     add("SUBJECT_first", "i")
@@ -42,27 +46,25 @@ def nominals(add: Add) -> None:
 def predicates(add: Add) -> None:
     add("COMPLEMENT", "CLAUSE")
     add("COMPLEMENT", "that", "CLAUSE")
-    add("BE_COMPLEMENT", "@ADJ")
-    add("BE_COMPLEMENT", "OBJECT")
-    add("BE_COMPLEMENT", "PP")
-    add("BE_COMPLEMENT", "VP_ing")
-    add("BE_COMPLEMENT", "PASSIVE")
+    for complement in ("@ADJ", "OBJECT", "PP", "VP_ing", "PASSIVE"):
+        add("BE_COMPLEMENT", complement)
+    add("BE_COMPLEMENT_gap", "VP_ing_gap")
     add("PASSIVE", "@VT_part")
     add("PASSIVE", "PASSIVE", "by", "OBJECT")
+    add("NEGATION")
+    add("NEGATION", "not")
     for form in FORMS:
         vp = f"VP_{form}"
         add(vp, f"@VI_{form}")
         add(vp, f"@VT_{form}", "OBJECT")
         add(vp, f"@VC_{form}", "COMPLEMENT")
-        add(vp, vp, "PP")
+        add(f"{vp}_gap", f"@VT_{form}")
+        for suffix in ("", "_gap"):
+            add(vp + suffix, vp + suffix, "PP")
     for person, (present, do, have, be, past_be) in AGREEMENT.items():
-        assert person in PERSONS
         subject = f"SUBJECT_{person}"
-        predicate = f"PREDICATE_{person}"
-        add("CLAUSE", subject, predicate)
-        add(predicate, f"VP_{present}")
-        add(predicate, "VP_past")
-        for auxiliary, complement in (
+        add("CLAUSE", subject, f"PREDICATE_{person}")
+        auxiliaries = (
             (do, "VP_base"),
             ("did", "VP_base"),
             (have, "VP_part"),
@@ -70,11 +72,15 @@ def predicates(add: Add) -> None:
             (be, "BE_COMPLEMENT"),
             (past_be, "BE_COMPLEMENT"),
             ("@MODAL", "VP_base"),
-        ):
-            add(predicate, auxiliary, complement)
-            add(predicate, auxiliary, "not", complement)
-            add("QUESTION", auxiliary, subject, complement)
-            add("QUESTION", auxiliary, subject, "not", complement)
+        )
+        for suffix in ("", "_gap"):
+            predicate = f"PREDICATE_{person}{suffix}"
+            for form in (present, "past"):
+                add(predicate, f"VP_{form}{suffix}")
+            for auxiliary, complement in auxiliaries:
+                add(predicate, auxiliary, "NEGATION", complement + suffix)
+        for auxiliary, complement in auxiliaries:
+            add("QUESTION", auxiliary, subject, "NEGATION", complement)
 
 
 class Grammar:
