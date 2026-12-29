@@ -1,0 +1,296 @@
+{
+  "frozen_revision": "4837d49ad2b82649c4bb66524bcd85de700ee3d8",
+  "evaluation_revision": "7da3dbcb61ef6752731a057d46978114f11fc4f3",
+  "frozen_complexity": {
+    "syntax_source_bytes": 8048,
+    "syntax_branches": 9,
+    "rule_declaration_sites": 65,
+    "productions": 467,
+    "lexical_categories": 34,
+    "lexical_surfaces": 380
+  },
+  "current_complexity": {
+    "syntax_source_bytes": 9545,
+    "syntax_branches": 10,
+    "rule_declaration_sites": 79,
+    "productions": 764,
+    "lexical_categories": 35,
+    "lexical_surfaces": 379
+  },
+  "coverage": {
+    "requests": 3,
+    "expected_requests": 3,
+    "items": 24,
+    "expected_items": 24,
+    "judgments": 24,
+    "expected_judgments": 24
+  },
+  "items": {
+    "i001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i006": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i007": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i008": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i009": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i010": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i011": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i012": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i013": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i014": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i015": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i016": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i017": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i018": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i019": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i020": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i021": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i022": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i023": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i024": {
+      "n": 1,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "frozen": {
+      "residual_bits": null,
+      "zero_probability_judgments": 5,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.7916666666666666,
+      "brier": 0.20833333333333334,
+      "by_condition": {
+        "island": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "polar_interrogatives": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 4,
+          "judgments": 4,
+          "accuracy": 0.75,
+          "brier": 0.25
+        },
+        "polarity_scope": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.3333333333333333
+        },
+        "relatives": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 4,
+          "judgments": 4,
+          "accuracy": 0.75,
+          "brier": 0.25
+        },
+        "subject_extraction": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "transfer": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "current": {
+      "residual_bits": -0.0,
+      "zero_probability_judgments": 0,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 1,
+      "brier": 0.0,
+      "by_condition": {
+        "island": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "polar_interrogatives": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 4,
+          "judgments": 4,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "polarity_scope": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "relatives": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 4,
+          "judgments": 4,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "subject_extraction": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "transfer": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "request": "r000001",
+      "item": "i013",
+      "pair": "without_any",
+      "sentence": "The reviewer worked without any reports.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000003",
+      "item": "i005",
+      "pair": "whether_ever",
+      "sentence": "The reviewer knows whether the intern ever read the letter.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000003",
+      "item": "i009",
+      "pair": "unmarked_object_relative",
+      "sentence": "The letters the teacher read were missing.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000003",
+      "item": "i015",
+      "pair": "npi_inside_object_relative",
+      "sentence": "The editor did not read a report that contained any letters.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000003",
+      "item": "i001",
+      "pair": "long_subject_trace",
+      "sentence": "Who did the editor think checked the labels?",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": true
+    }
+  ]
+}
