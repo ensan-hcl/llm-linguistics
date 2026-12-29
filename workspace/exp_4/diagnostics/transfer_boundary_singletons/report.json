@@ -1,0 +1,239 @@
+{
+  "coverage": {
+    "requests": 15,
+    "expected_requests": 15,
+    "items": 5,
+    "expected_items": 5,
+    "judgments": 15,
+    "expected_judgments": 15
+  },
+  "items": {
+    "c0008": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "母は手紙にかばんを送った。",
+      "original": 0,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0009": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "駅員は先生の机に荷物を届けた。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0010": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "母はかばんに手紙を送った。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0012": {
+      "n": 3,
+      "grammaticality": 0.6666666666666666,
+      "sentence": "父は約束に写真を届けた。",
+      "original": 0,
+      "repetitions": [
+        false,
+        true,
+        true
+      ]
+    },
+    "c0016": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "父は椅子に写真を届けた。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "theories": {
+    "exp3": {
+      "residual_bits": null,
+      "zero_probability_judgments": 14,
+      "items": 5,
+      "judgments": 15,
+      "accuracy": 0.06666666666666667,
+      "brier": 0.9333333333333333,
+      "by_condition": {
+        "位置と人の複合的な目標": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "家具と抽象名詞を着点にする配達": {
+          "residual_bits": null,
+          "zero_probability_judgments": 5,
+          "items": 2,
+          "judgments": 6,
+          "accuracy": 0.16666666666666666,
+          "brier": 0.8333333333333333
+        },
+        "容器を目標にする発送": {
+          "residual_bits": null,
+          "zero_probability_judgments": 6,
+          "items": 2,
+          "judgments": 6,
+          "accuracy": 0,
+          "brier": 1.0
+        }
+      }
+    },
+    "exp4": {
+      "residual_bits": null,
+      "zero_probability_judgments": 14,
+      "items": 5,
+      "judgments": 15,
+      "accuracy": 0.06666666666666667,
+      "brier": 0.9333333333333333,
+      "by_condition": {
+        "位置と人の複合的な目標": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "家具と抽象名詞を着点にする配達": {
+          "residual_bits": null,
+          "zero_probability_judgments": 5,
+          "items": 2,
+          "judgments": 6,
+          "accuracy": 0.16666666666666666,
+          "brier": 0.8333333333333333
+        },
+        "容器を目標にする発送": {
+          "residual_bits": null,
+          "zero_probability_judgments": 6,
+          "items": 2,
+          "judgments": 6,
+          "accuracy": 0,
+          "brier": 1.0
+        }
+      }
+    },
+    "transfer_general_ni": {
+      "residual_bits": null,
+      "zero_probability_judgments": 1,
+      "items": 5,
+      "judgments": 15,
+      "accuracy": 0.9333333333333333,
+      "brier": 0.06666666666666667,
+      "by_condition": {
+        "位置と人の複合的な目標": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "家具と抽象名詞を着点にする配達": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 6,
+          "accuracy": 0.8333333333333333,
+          "brier": 0.16666666666666666
+        },
+        "容器を目標にする発送": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 6,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "arrival_nonverbal_link": {
+      "residual_bits": null,
+      "zero_probability_judgments": 14,
+      "items": 5,
+      "judgments": 15,
+      "accuracy": 0.06666666666666667,
+      "brier": 0.9333333333333333,
+      "by_condition": {
+        "位置と人の複合的な目標": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "家具と抽象名詞を着点にする配達": {
+          "residual_bits": null,
+          "zero_probability_judgments": 5,
+          "items": 2,
+          "judgments": 6,
+          "accuracy": 0.16666666666666666,
+          "brier": 0.8333333333333333
+        },
+        "容器を目標にする発送": {
+          "residual_bits": null,
+          "zero_probability_judgments": 6,
+          "items": 2,
+          "judgments": 6,
+          "accuracy": 0,
+          "brier": 1.0
+        }
+      }
+    },
+    "general_transfer_and_arrival": {
+      "residual_bits": null,
+      "zero_probability_judgments": 1,
+      "items": 5,
+      "judgments": 15,
+      "accuracy": 0.9333333333333333,
+      "brier": 0.06666666666666667,
+      "by_condition": {
+        "位置と人の複合的な目標": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "家具と抽象名詞を着点にする配達": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 6,
+          "accuracy": 0.8333333333333333,
+          "brier": 0.16666666666666666
+        },
+        "容器を目標にする発送": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 6,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  }
+}
