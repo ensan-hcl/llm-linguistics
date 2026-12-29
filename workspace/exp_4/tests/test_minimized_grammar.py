@@ -15,3 +15,19 @@ from workspace.exp_4.grammar import Grammar
 )
 def test_wishes_and_temporal_nominals(sentence: str, accepted: bool) -> None:
     assert Grammar().accepts(sentence) == accepted
+
+
+@pytest.mark.parametrize(
+    ("sentence", "accepted"),
+    [
+        ("弟が何を読んだの？", True),
+        ("母は何を食べるの？", True),
+        ("先生は弟が書いた手紙を読んだ。", True),
+        ("先生は弟が書く手紙を読んだ。", True),
+        ("医者だ人が来た。", False),
+        ("医者だった人が来た。", True),
+        ("弟は本を読もう人に会った。", False),
+    ],
+)
+def test_finite_relatives_and_sentence_final_no(sentence: str, accepted: bool) -> None:
+    assert Grammar().accepts(sentence) == accepted

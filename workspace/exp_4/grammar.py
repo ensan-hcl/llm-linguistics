@@ -199,6 +199,7 @@ class Grammar(Reference):
             for particle in ("ね", "よ", "よね", "かな"):
                 add("ROOT", f"CLAUSE_{form}", particle)
         add("ROOT", "QUESTION")
+        add("ROOT", "CLAUSE_adnom", "の")
         for form in ("stem", "te"):
             add("ROOT", f"CLAUSE_{form}", "、", "ROOT")
         self._nominals()
@@ -294,7 +295,6 @@ class Grammar(Reference):
 
         forms = (
             "plain",
-            "adnom",
             "polite",
             "te",
             "cond",
@@ -330,12 +330,13 @@ class Grammar(Reference):
             "A",
             "J",
         ):
+            nominal_predicate = frame in ("A", "J")
             for polarity in ("pos", "neg"):
                 args = self._arguments(frame, polarity)
                 controlled_args = (
                     self._arguments(frame, polarity, controlled=True) if polarity == "pos" else None
                 )
-                for form in forms:
+                for form in (*forms, "adnom") if nominal_predicate else forms:
                     if (form == "stem" and polarity == "neg") or (
                         form == "naide" and polarity == "pos"
                     ):
@@ -344,6 +345,8 @@ class Grammar(Reference):
                     pred = f"PRED_{frame}_{form}_{polarity}"
                     verb = f"VERB_{frame}_{form}_{polarity}"
                     add(clause, args, pred)
+                    if form in ("nonpast", "past") and not nominal_predicate:
+                        add("CLAUSE_adnom", args, pred)
                     if frame not in ("A", "J", "E_EVENT"):
                         add(pred, verb)
                         if form == "te":
@@ -392,7 +395,7 @@ class Grammar(Reference):
                                 add(verb, f"VERB_{source}_te_pos", f"@RESULT_{form}_{polarity}")
                     if frame == "E_EVENT":
                         add(pred, f"@EXIST_EVENT_{form}_{polarity}")
-                    if frame in ("A", "J") and form not in ("stem", "directive", "naide"):
+                    if nominal_predicate and form not in ("stem", "directive", "naide"):
                         if form == "te":
                             add("CLAUSE_te_nonverbal", args, pred)
                         adjective = "A" if frame == "A" else "A_STAT"
@@ -405,7 +408,7 @@ class Grammar(Reference):
                         if polarity == "pos":
                             add(clause, args, "@SCALE_ADV", f"@{adjective}_{form}_{polarity}")
                             add(clause, args, "@SCALE_ADV", na, f"@{cop}_{form}_{polarity}")
-                if frame in ("A", "J") and polarity == "pos":
+                if nominal_predicate and polarity == "pos":
                     if frame == "A":
                         add("CLAUSE_bare", args, "NP")
                     add("CLAUSE_bare", args, "@NA" if frame == "A" else "@NA_STAT")
