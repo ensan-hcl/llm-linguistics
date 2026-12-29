@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70326,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "There weren't any patients in the garden.",
+      "condition": "contracted_existentials"
+    },
+    {
+      "id": "i002",
+      "sentence": "There wasn't any patients in the garden.",
+      "condition": "contracted_existentials"
+    },
+    {
+      "id": "i003",
+      "sentence": "Aren't there any reports near the printer?",
+      "condition": "contracted_existentials"
+    },
+    {
+      "id": "i004",
+      "sentence": "Isn't there any reports near the printer?",
+      "condition": "contracted_existentials"
+    },
+    {
+      "id": "i005",
+      "sentence": "There isn't a letter on the table.",
+      "condition": "contracted_existentials"
+    },
+    {
+      "id": "i006",
+      "sentence": "There aren't a letter on the table.",
+      "condition": "contracted_existentials"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i002",
+        "i005",
+        "i004"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i002\": \"There wasn't any patients in the garden.\", \"i005\": \"There isn't a letter on the table.\", \"i004\": \"Isn't there any reports near the printer?\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i006",
+        "i001",
+        "i003"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i006\": \"There aren't a letter on the table.\", \"i001\": \"There weren't any patients in the garden.\", \"i003\": \"Aren't there any reports near the printer?\"}"
+    }
+  ]
+}
