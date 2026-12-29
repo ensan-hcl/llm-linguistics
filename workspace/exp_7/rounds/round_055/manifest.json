@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70355,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The editor did so near the cabinet.",
+      "condition": "do_so"
+    },
+    {
+      "id": "i002",
+      "sentence": "The editor did does so near the cabinet.",
+      "condition": "do_so"
+    },
+    {
+      "id": "i003",
+      "sentence": "The interns can do so near the printer.",
+      "condition": "do_so"
+    },
+    {
+      "id": "i004",
+      "sentence": "The interns can does so near the printer.",
+      "condition": "do_so"
+    },
+    {
+      "id": "i005",
+      "sentence": "Did the nurse do so in the garden?",
+      "condition": "do_so"
+    },
+    {
+      "id": "i006",
+      "sentence": "Did the nurse did so in the garden?",
+      "condition": "do_so"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i004",
+        "i002",
+        "i006"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i004\": \"The interns can does so near the printer.\", \"i002\": \"The editor did does so near the cabinet.\", \"i006\": \"Did the nurse did so in the garden?\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i003",
+        "i005",
+        "i001"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i003\": \"The interns can do so near the printer.\", \"i005\": \"Did the nurse do so in the garden?\", \"i001\": \"The editor did so near the cabinet.\"}"
+    }
+  ]
+}
