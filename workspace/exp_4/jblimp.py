@@ -14,7 +14,9 @@ URL = "https://github.com/osekilab/JBLiMP"
 LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
 
 
-def prepare(source: Path, round_name: str, seed: int) -> None:
+def prepare(source: Path, round_name: str, seed: int, per_phenomenon: int = 1) -> None:
+    if per_phenomenon < 1:
+        raise ValueError("The per-phenomenon sample size must be positive.")
     output = ROOT / "proposals" / round_name
     revision = subprocess.check_output(
         ["git", "-C", str(source), "rev-parse", "HEAD"], text=True
@@ -43,8 +45,13 @@ def prepare(source: Path, round_name: str, seed: int) -> None:
         else:
             groups[row["phenomenon"]].append(proposal)
     random = Random(seed)
-    stratified = [random.choice(groups[category]) for category in sorted(groups)]
-    write_json(output / "jblimp_covered.json", covered)
+    stratified = [
+        proposal
+        for category in sorted(groups)
+        for proposal in random.sample(groups[category], min(per_phenomenon, len(groups[category])))
+    ]
+    if covered:
+        write_json(output / "jblimp_covered.json", covered)
     write_json(output / "jblimp_stratified.json", stratified)
     (output / "SOURCE.md").write_text(
         f"# JBLiMP\n\nTaiga Someya and Yohei Oseki (2023), JBLiMP. "
@@ -54,8 +61,9 @@ def prepare(source: Path, round_name: str, seed: int) -> None:
         "apply to the copied sentences in this round's manifest and reports.\n\n"
         "Selection removed pairs with previously observed or repeated normalized "
         "sentences. The covered stratum contains every eligible pair whose two "
-        "sentences are segmentable by exp3. The other stratum samples one remaining "
-        f"pair per phenomenon with seed `{seed}`. The original labels are proposals.\n",
+        "sentences are segmentable by exp3. The other stratum samples up to "
+        f"{per_phenomenon} remaining pairs per phenomenon with seed `{seed}`. "
+        "The original labels are proposals.\n",
         encoding="utf-8",
     )
 
@@ -65,8 +73,9 @@ def main() -> None:
     parser.add_argument("source", type=Path)
     parser.add_argument("round")
     parser.add_argument("--seed", type=int, required=True)
+    parser.add_argument("--per-phenomenon", type=int, default=1)
     args = parser.parse_args()
-    prepare(args.source, args.round, args.seed)
+    prepare(args.source, args.round, args.seed, args.per_phenomenon)
 
 
 if __name__ == "__main__":

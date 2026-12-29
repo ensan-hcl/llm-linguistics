@@ -35,6 +35,7 @@ def freeze_challenge(
     batch_size: int = 20,
     language: str = "ja",
     variety: str = "現代標準日本語",
+    backend: str = "agent",
     normalize: Callable[[str], str] = str.strip,
 ) -> Run:
     if active not in theories:
@@ -72,6 +73,7 @@ def freeze_challenge(
     predictions = predict(items, theories)
     run = prepare(
         items,
+        backend=backend,
         language=language,
         variety=variety,
         seed=seed,

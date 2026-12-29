@@ -21,6 +21,9 @@ and the protocol in `AGENTS.md`. `adversarial.json` targets current theory gaps.
 labels are conjectures. `score` uses frozen predictions, while `compare` runs
 the current grammar on completed exp2, exp3, and exp4 observations.
 
+Use `prepare --backend codex` for a separate event-audited CLI run, then run
+`llm-linguistics collect RUN`. Keep CLI runs and agent runs identifiable by backend.
+
 `stats` counts source rule sites and conditional expressions in the active
 grammar methods, along with selected dictionary declarations. Expanded grammar
 counts are recorded separately. These are proxies and have no combined score.

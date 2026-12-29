@@ -68,7 +68,7 @@ def stats() -> dict:
     return {name: complexity(factory()) for name, factory in THEORIES.items()}
 
 
-def prepare(round_name: str, seed: int, batch_size: int) -> None:
+def prepare(round_name: str, seed: int, batch_size: int, backend: str) -> None:
     if git(
         "status",
         "--porcelain",
@@ -94,6 +94,7 @@ def prepare(round_name: str, seed: int, batch_size: int) -> None:
         previous=(item.sentence for path in run_paths() for item in Run.load(path).items),
         seed=seed,
         batch_size=batch_size,
+        backend=backend,
     )
     write_json(directory / "complexity.json", stats())
     print(f"{len(run.items)} items / {len(run.requests)} requests")
@@ -136,13 +137,14 @@ def main() -> None:
     )
     freeze.add_argument("--seed", type=int, required=True)
     freeze.add_argument("--batch-size", type=int, default=16)
+    freeze.add_argument("--backend", choices=("agent", "codex"), default="agent")
     score = commands.add_parser("score")
     score.add_argument("round", choices=sorted(p.name for p in ROOT.glob("rounds/round_*")))
     comparison = commands.add_parser("compare")
     comparison.add_argument("output", type=Path)
     args = parser.parse_args()
     if args.command == "prepare":
-        prepare(args.round, args.seed, args.batch_size)
+        prepare(args.round, args.seed, args.batch_size, args.backend)
     elif args.command == "score":
         report = score_challenge(ROOT / "rounds" / args.round)
         print(json.dumps(report["challenge"]["by_source"], indent=2))
