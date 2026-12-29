@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70357,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The doctor has the keys.",
+      "condition": "lexical_have"
+    },
+    {
+      "id": "i002",
+      "sentence": "The doctor have the keys.",
+      "condition": "lexical_have"
+    },
+    {
+      "id": "i003",
+      "sentence": "The assistant had the report.",
+      "condition": "lexical_have"
+    },
+    {
+      "id": "i004",
+      "sentence": "The assistant have the report.",
+      "condition": "lexical_have"
+    },
+    {
+      "id": "i005",
+      "sentence": "The interns have had the labels.",
+      "condition": "lexical_have"
+    },
+    {
+      "id": "i006",
+      "sentence": "The interns have has the labels.",
+      "condition": "lexical_have"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i006",
+        "i003",
+        "i001"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i006\": \"The interns have has the labels.\", \"i003\": \"The assistant had the report.\", \"i001\": \"The doctor has the keys.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i002",
+        "i005",
+        "i004"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i002\": \"The doctor have the keys.\", \"i005\": \"The interns have had the labels.\", \"i004\": \"The assistant have the report.\"}"
+    }
+  ]
+}
