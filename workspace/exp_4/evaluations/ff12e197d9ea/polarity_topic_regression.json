@@ -1,0 +1,1297 @@
+{
+  "revision": "ff12e197d9eabfb162aace6819bb4af7cdd4bdd3",
+  "surface_filter": [
+    "何も",
+    "誰も",
+    "誰にも",
+    "どこにも"
+  ],
+  "complexity": {
+    "active": {
+      "source": {
+        "rule_sites": 142,
+        "conditionals": 58,
+        "frames": 20,
+        "noun_lemmas": 225,
+        "verb_lemmas": 176,
+        "compound_lemmas": 8,
+        "noun_classes": 15,
+        "used_noun_classes": 13,
+        "special_verb_frame_assignments": 53
+      },
+      "expanded": {
+        "productions": 6864,
+        "nonterminals": 752,
+        "lexical_categories": 462,
+        "distinct_surface_forms": 39262,
+        "argument_signatures": 54
+      }
+    },
+    "general_npi_topic": {
+      "source": {
+        "rule_sites": 47,
+        "conditionals": 26,
+        "frames": 20,
+        "noun_lemmas": 225,
+        "verb_lemmas": 176,
+        "compound_lemmas": 8,
+        "noun_classes": 15,
+        "used_noun_classes": 13,
+        "special_verb_frame_assignments": 53
+      },
+      "expanded": {
+        "productions": 6859,
+        "nonterminals": 750,
+        "lexical_categories": 462,
+        "distinct_surface_forms": 39262,
+        "argument_signatures": 54
+      }
+    },
+    "object_frame_npi_topic": {
+      "source": {
+        "rule_sites": 47,
+        "conditionals": 26,
+        "frames": 20,
+        "noun_lemmas": 225,
+        "verb_lemmas": 176,
+        "compound_lemmas": 8,
+        "noun_classes": 15,
+        "used_noun_classes": 13,
+        "special_verb_frame_assignments": 53
+      },
+      "expanded": {
+        "productions": 6864,
+        "nonterminals": 752,
+        "lexical_categories": 462,
+        "distinct_surface_forms": 39262,
+        "argument_signatures": 54
+      }
+    },
+    "no_special_npi_topic": {
+      "source": {
+        "rule_sites": 47,
+        "conditionals": 26,
+        "frames": 20,
+        "noun_lemmas": 225,
+        "verb_lemmas": 176,
+        "compound_lemmas": 8,
+        "noun_classes": 15,
+        "used_noun_classes": 13,
+        "special_verb_frame_assignments": 53
+      },
+      "expanded": {
+        "productions": 6850,
+        "nonterminals": 750,
+        "lexical_categories": 462,
+        "distinct_surface_forms": 39262,
+        "argument_signatures": 54
+      }
+    },
+    "free_npi_order": {
+      "source": {
+        "rule_sites": 142,
+        "conditionals": 58,
+        "frames": 20,
+        "noun_lemmas": 225,
+        "verb_lemmas": 176,
+        "compound_lemmas": 8,
+        "noun_classes": 15,
+        "used_noun_classes": 13,
+        "special_verb_frame_assignments": 53
+      },
+      "expanded": {
+        "productions": 6249,
+        "nonterminals": 696,
+        "lexical_categories": 462,
+        "distinct_surface_forms": 39262,
+        "argument_signatures": 54
+      }
+    }
+  },
+  "data": {
+    "active": {
+      "total": {
+        "judgments": 159,
+        "correct": 143,
+        "wins": 0,
+        "losses": 0
+      },
+      "by_run": {
+        "workspace/exp_2/runs/terra_200": {
+          "judgments": 4,
+          "correct": 4,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_3/rounds/round_001": {
+          "judgments": 6,
+          "correct": 6,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_3/rounds/round_002": {
+          "judgments": 4,
+          "correct": 4,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_3/rounds/round_005": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_003": {
+          "judgments": 1,
+          "correct": 1,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_005": {
+          "judgments": 6,
+          "correct": 4,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_006": {
+          "judgments": 1,
+          "correct": 0,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_014": {
+          "judgments": 40,
+          "correct": 38,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_015": {
+          "judgments": 48,
+          "correct": 48,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_055": {
+          "judgments": 22,
+          "correct": 15,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_057": {
+          "judgments": 22,
+          "correct": 19,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/external/jcola_diagnostic": {
+          "judgments": 3,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "prediction_changes": []
+    },
+    "general_npi_topic": {
+      "total": {
+        "judgments": 159,
+        "correct": 135,
+        "wins": 7,
+        "losses": 15
+      },
+      "by_run": {
+        "workspace/exp_2/runs/terra_200": {
+          "judgments": 4,
+          "correct": 4,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_3/rounds/round_001": {
+          "judgments": 6,
+          "correct": 5,
+          "wins": 0,
+          "losses": 1
+        },
+        "workspace/exp_3/rounds/round_002": {
+          "judgments": 4,
+          "correct": 4,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_3/rounds/round_005": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_003": {
+          "judgments": 1,
+          "correct": 1,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_005": {
+          "judgments": 6,
+          "correct": 4,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_006": {
+          "judgments": 1,
+          "correct": 0,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_014": {
+          "judgments": 40,
+          "correct": 33,
+          "wins": 0,
+          "losses": 5
+        },
+        "workspace/exp_4/rounds/round_015": {
+          "judgments": 48,
+          "correct": 42,
+          "wins": 0,
+          "losses": 6
+        },
+        "workspace/exp_4/rounds/round_055": {
+          "judgments": 22,
+          "correct": 18,
+          "wins": 5,
+          "losses": 2
+        },
+        "workspace/exp_4/rounds/round_057": {
+          "judgments": 22,
+          "correct": 20,
+          "wins": 2,
+          "losses": 1
+        },
+        "workspace/exp_4/external/jcola_diagnostic": {
+          "judgments": 3,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "prediction_changes": [
+        {
+          "run": "workspace/exp_3/rounds/round_001",
+          "sentence": "何も食べた学生は眠らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_014",
+          "sentence": "何も読んだ人は帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_014",
+          "sentence": "何も読んだ人は眠らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_014",
+          "sentence": "何も読んだ子どもは帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_014",
+          "sentence": "何も書いた人は帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_014",
+          "sentence": "何も食べた先生は帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_015",
+          "sentence": "何も書いた子どもは眠らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_015",
+          "sentence": "何も食べた学生は図書館に行かなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_015",
+          "sentence": "何も食べた学生は帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_015",
+          "sentence": "何も食べた子どもは帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_015",
+          "sentence": "何も書いた人は眠らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_015",
+          "sentence": "何も食べた人は眠らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "誰にも本が好きな兄は話さなかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "何も赤い服の子供は買わなかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "何も昔の本を持っていた男は帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "誰も三人の子供は見なかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "何も赤い紙の名前は書かなかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "何も食べた父は昼に眠らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "何も昔の本を持っていた男は買わなかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_057",
+          "sentence": "何も料理を作った弟は買わなかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_057",
+          "sentence": "何も二人の学生は書かなかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_057",
+          "sentence": "何も友達の本を読んだ学生は今朝帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        }
+      ]
+    },
+    "object_frame_npi_topic": {
+      "total": {
+        "judgments": 159,
+        "correct": 141,
+        "wins": 7,
+        "losses": 9
+      },
+      "by_run": {
+        "workspace/exp_2/runs/terra_200": {
+          "judgments": 4,
+          "correct": 4,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_3/rounds/round_001": {
+          "judgments": 6,
+          "correct": 6,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_3/rounds/round_002": {
+          "judgments": 4,
+          "correct": 4,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_3/rounds/round_005": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_003": {
+          "judgments": 1,
+          "correct": 1,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_005": {
+          "judgments": 6,
+          "correct": 4,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_006": {
+          "judgments": 1,
+          "correct": 0,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_014": {
+          "judgments": 40,
+          "correct": 34,
+          "wins": 0,
+          "losses": 4
+        },
+        "workspace/exp_4/rounds/round_015": {
+          "judgments": 48,
+          "correct": 45,
+          "wins": 0,
+          "losses": 3
+        },
+        "workspace/exp_4/rounds/round_055": {
+          "judgments": 22,
+          "correct": 19,
+          "wins": 5,
+          "losses": 1
+        },
+        "workspace/exp_4/rounds/round_057": {
+          "judgments": 22,
+          "correct": 20,
+          "wins": 2,
+          "losses": 1
+        },
+        "workspace/exp_4/external/jcola_diagnostic": {
+          "judgments": 3,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "prediction_changes": [
+        {
+          "run": "workspace/exp_4/rounds/round_014",
+          "sentence": "何も読んだ人は帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_014",
+          "sentence": "何も読んだ子どもは帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_014",
+          "sentence": "何も書いた人は帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_014",
+          "sentence": "何も食べた先生は帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_015",
+          "sentence": "何も食べた学生は図書館に行かなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_015",
+          "sentence": "何も食べた学生は帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_015",
+          "sentence": "何も食べた子どもは帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "誰にも本が好きな兄は話さなかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "何も赤い服の子供は買わなかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "何も昔の本を持っていた男は帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "誰も三人の子供は見なかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "何も赤い紙の名前は書かなかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "何も昔の本を持っていた男は買わなかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_057",
+          "sentence": "何も料理を作った弟は買わなかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_057",
+          "sentence": "何も二人の学生は書かなかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_057",
+          "sentence": "何も友達の本を読んだ学生は今朝帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        }
+      ]
+    },
+    "no_special_npi_topic": {
+      "total": {
+        "judgments": 159,
+        "correct": 133,
+        "wins": 7,
+        "losses": 17
+      },
+      "by_run": {
+        "workspace/exp_2/runs/terra_200": {
+          "judgments": 4,
+          "correct": 4,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_3/rounds/round_001": {
+          "judgments": 6,
+          "correct": 6,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_3/rounds/round_002": {
+          "judgments": 4,
+          "correct": 4,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_3/rounds/round_005": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_003": {
+          "judgments": 1,
+          "correct": 1,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_005": {
+          "judgments": 6,
+          "correct": 4,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_006": {
+          "judgments": 1,
+          "correct": 0,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_014": {
+          "judgments": 40,
+          "correct": 32,
+          "wins": 0,
+          "losses": 6
+        },
+        "workspace/exp_4/rounds/round_015": {
+          "judgments": 48,
+          "correct": 43,
+          "wins": 0,
+          "losses": 5
+        },
+        "workspace/exp_4/rounds/round_055": {
+          "judgments": 22,
+          "correct": 19,
+          "wins": 5,
+          "losses": 1
+        },
+        "workspace/exp_4/rounds/round_057": {
+          "judgments": 22,
+          "correct": 16,
+          "wins": 2,
+          "losses": 5
+        },
+        "workspace/exp_4/external/jcola_diagnostic": {
+          "judgments": 3,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "prediction_changes": [
+        {
+          "run": "workspace/exp_4/rounds/round_014",
+          "sentence": "何も読んだ人は帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_014",
+          "sentence": "誰にも母は電話しなかった。",
+          "observed": [
+            true
+          ],
+          "active": true,
+          "candidate": false
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_014",
+          "sentence": "何も読んだ子どもは帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_014",
+          "sentence": "誰にも父は電話しなかった。",
+          "observed": [
+            true
+          ],
+          "active": true,
+          "candidate": false
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_014",
+          "sentence": "何も書いた人は帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_014",
+          "sentence": "何も食べた先生は帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_015",
+          "sentence": "何も食べた学生は図書館に行かなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_015",
+          "sentence": "誰にも妹の友人は電話しなかった。",
+          "observed": [
+            true
+          ],
+          "active": true,
+          "candidate": false
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_015",
+          "sentence": "何も食べた学生は帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_015",
+          "sentence": "誰にも学生は電話しなかった。",
+          "observed": [
+            true
+          ],
+          "active": true,
+          "candidate": false
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_015",
+          "sentence": "何も食べた子どもは帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "誰にも本が好きな兄は話さなかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "何も赤い服の子供は買わなかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "何も昔の本を持っていた男は帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "誰も三人の子供は見なかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "何も赤い紙の名前は書かなかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "何も昔の本を持っていた男は買わなかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_057",
+          "sentence": "何も料理を作った弟は買わなかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_057",
+          "sentence": "何も二人の学生は書かなかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_057",
+          "sentence": "どこにも彼女は来なかった。",
+          "observed": [
+            true
+          ],
+          "active": true,
+          "candidate": false
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_057",
+          "sentence": "誰にも大きな音は聞こえなかった。",
+          "observed": [
+            true
+          ],
+          "active": true,
+          "candidate": false
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_057",
+          "sentence": "何も子供は見えなかった。",
+          "observed": [
+            true
+          ],
+          "active": true,
+          "candidate": false
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_057",
+          "sentence": "どこにも父と弟は戻らなかった。",
+          "observed": [
+            true
+          ],
+          "active": true,
+          "candidate": false
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_057",
+          "sentence": "何も友達の本を読んだ学生は今朝帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        }
+      ]
+    },
+    "free_npi_order": {
+      "total": {
+        "judgments": 159,
+        "correct": 136,
+        "wins": 8,
+        "losses": 15
+      },
+      "by_run": {
+        "workspace/exp_2/runs/terra_200": {
+          "judgments": 4,
+          "correct": 4,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_3/rounds/round_001": {
+          "judgments": 6,
+          "correct": 5,
+          "wins": 0,
+          "losses": 1
+        },
+        "workspace/exp_3/rounds/round_002": {
+          "judgments": 4,
+          "correct": 4,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_3/rounds/round_005": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_003": {
+          "judgments": 1,
+          "correct": 1,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_005": {
+          "judgments": 6,
+          "correct": 4,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_006": {
+          "judgments": 1,
+          "correct": 0,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_014": {
+          "judgments": 40,
+          "correct": 33,
+          "wins": 0,
+          "losses": 5
+        },
+        "workspace/exp_4/rounds/round_015": {
+          "judgments": 48,
+          "correct": 42,
+          "wins": 0,
+          "losses": 6
+        },
+        "workspace/exp_4/rounds/round_055": {
+          "judgments": 22,
+          "correct": 18,
+          "wins": 5,
+          "losses": 2
+        },
+        "workspace/exp_4/rounds/round_057": {
+          "judgments": 22,
+          "correct": 21,
+          "wins": 3,
+          "losses": 1
+        },
+        "workspace/exp_4/external/jcola_diagnostic": {
+          "judgments": 3,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "prediction_changes": [
+        {
+          "run": "workspace/exp_3/rounds/round_001",
+          "sentence": "何も食べた学生は眠らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_014",
+          "sentence": "何も読んだ人は帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_014",
+          "sentence": "何も読んだ人は眠らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_014",
+          "sentence": "何も読んだ子どもは帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_014",
+          "sentence": "何も書いた人は帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_014",
+          "sentence": "何も食べた先生は帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_015",
+          "sentence": "何も書いた子どもは眠らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_015",
+          "sentence": "何も食べた学生は図書館に行かなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_015",
+          "sentence": "何も食べた学生は帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_015",
+          "sentence": "何も食べた子どもは帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_015",
+          "sentence": "何も書いた人は眠らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_015",
+          "sentence": "何も食べた人は眠らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "誰にも本が好きな兄は話さなかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "何も赤い服の子供は買わなかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "何も昔の本を持っていた男は帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "誰も三人の子供は見なかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "何も赤い紙の名前は書かなかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "何も食べた父は昼に眠らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_055",
+          "sentence": "何も昔の本を持っていた男は買わなかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_057",
+          "sentence": "何も料理を作った弟は買わなかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_057",
+          "sentence": "何も二人の学生は書かなかった。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_057",
+          "sentence": "母は誰にも弟が来なかったと言った。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_057",
+          "sentence": "何も友達の本を読んだ学生は今朝帰らなかった。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        }
+      ]
+    }
+  }
+}

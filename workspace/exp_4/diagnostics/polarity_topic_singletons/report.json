@@ -1,0 +1,381 @@
+{
+  "coverage": {
+    "requests": 21,
+    "expected_requests": 21,
+    "items": 7,
+    "expected_items": 7,
+    "judgments": 21,
+    "expected_judgments": 21
+  },
+  "items": {
+    "c0002": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "何も赤い服の子供は買わなかった。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0004": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "何も赤い紙の名前は書かなかった。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0006": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "誰にも本が好きな兄は話さなかった。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0007": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "誰も三人の子供は見なかった。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0016": {
+      "n": 3,
+      "grammaticality": 0.6666666666666666,
+      "sentence": "何も昔の本を持っていた男は帰らなかった。",
+      "original": 0,
+      "repetitions": [
+        true,
+        true,
+        false
+      ]
+    },
+    "c0019": {
+      "n": 3,
+      "grammaticality": 0,
+      "sentence": "何も食べた父は昼に眠らなかった。",
+      "original": 0,
+      "repetitions": [
+        false,
+        false,
+        false
+      ]
+    },
+    "c0021": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "何も昔の本を持っていた男は買わなかった。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "theories": {
+    "exp3": {
+      "residual_bits": null,
+      "zero_probability_judgments": 17,
+      "items": 7,
+      "judgments": 21,
+      "accuracy": 0.19047619047619047,
+      "brier": 0.8095238095238095,
+      "by_condition": {
+        "前置した極性と主題への格の重複": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "否定極性表現の後の形容詞付き主題": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "節で修飾した主題と主節の述語": {
+          "residual_bits": null,
+          "zero_probability_judgments": 5,
+          "items": 2,
+          "judgments": 6,
+          "accuracy": 0.16666666666666666,
+          "brier": 0.8333333333333333
+        },
+        "経験者の主題と誰にも": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "誰もに後続する数量主題": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "連体節内の極性と否定": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "exp4": {
+      "residual_bits": null,
+      "zero_probability_judgments": 17,
+      "items": 7,
+      "judgments": 21,
+      "accuracy": 0.19047619047619047,
+      "brier": 0.8095238095238095,
+      "by_condition": {
+        "前置した極性と主題への格の重複": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "否定極性表現の後の形容詞付き主題": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "節で修飾した主題と主節の述語": {
+          "residual_bits": null,
+          "zero_probability_judgments": 5,
+          "items": 2,
+          "judgments": 6,
+          "accuracy": 0.16666666666666666,
+          "brier": 0.8333333333333333
+        },
+        "経験者の主題と誰にも": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "誰もに後続する数量主題": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "連体節内の極性と否定": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "free_npi_order": {
+      "residual_bits": null,
+      "zero_probability_judgments": 4,
+      "items": 7,
+      "judgments": 21,
+      "accuracy": 0.8095238095238095,
+      "brier": 0.19047619047619047,
+      "by_condition": {
+        "前置した極性と主題への格の重複": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "否定極性表現の後の形容詞付き主題": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "節で修飾した主題と主節の述語": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 6,
+          "accuracy": 0.8333333333333333,
+          "brier": 0.16666666666666666
+        },
+        "経験者の主題と誰にも": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "誰もに後続する数量主題": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "連体節内の極性と否定": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        }
+      }
+    },
+    "general_npi_topic": {
+      "residual_bits": null,
+      "zero_probability_judgments": 4,
+      "items": 7,
+      "judgments": 21,
+      "accuracy": 0.8095238095238095,
+      "brier": 0.19047619047619047,
+      "by_condition": {
+        "前置した極性と主題への格の重複": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "否定極性表現の後の形容詞付き主題": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "節で修飾した主題と主節の述語": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 6,
+          "accuracy": 0.8333333333333333,
+          "brier": 0.16666666666666666
+        },
+        "経験者の主題と誰にも": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "誰もに後続する数量主題": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "連体節内の極性と否定": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        }
+      }
+    },
+    "object_frame_npi_topic": {
+      "residual_bits": null,
+      "zero_probability_judgments": 1,
+      "items": 7,
+      "judgments": 21,
+      "accuracy": 0.9523809523809523,
+      "brier": 0.047619047619047616,
+      "by_condition": {
+        "前置した極性と主題への格の重複": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "否定極性表現の後の形容詞付き主題": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "節で修飾した主題と主節の述語": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 6,
+          "accuracy": 0.8333333333333333,
+          "brier": 0.16666666666666666
+        },
+        "経験者の主題と誰にも": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "誰もに後続する数量主題": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "連体節内の極性と否定": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  }
+}

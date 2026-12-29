@@ -1,0 +1,546 @@
+{
+  "coverage": {
+    "requests": 24,
+    "expected_requests": 24,
+    "items": 8,
+    "expected_items": 8,
+    "judgments": 24,
+    "expected_judgments": 24
+  },
+  "items": {
+    "c0006": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "誰にも大きな音は聞こえなかった。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0008": {
+      "n": 3,
+      "grammaticality": 0,
+      "sentence": "何も友達の本を読んだ学生は今朝帰らなかった。",
+      "original": 0,
+      "repetitions": [
+        false,
+        false,
+        false
+      ]
+    },
+    "c0013": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "どこにも父と弟は戻らなかった。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0017": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "どこにも彼女は来なかった。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0018": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "母は誰にも弟が来なかったと言った。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0022": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "何も子供は見えなかった。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0023": {
+      "n": 3,
+      "grammaticality": 0.6666666666666666,
+      "sentence": "何も料理を作った弟は買わなかった。",
+      "original": 1,
+      "repetitions": [
+        false,
+        true,
+        true
+      ]
+    },
+    "c0024": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "何も二人の学生は書かなかった。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "theories": {
+    "exp3": {
+      "residual_bits": null,
+      "zero_probability_judgments": 20,
+      "items": 8,
+      "judgments": 24,
+      "accuracy": 0.16666666666666666,
+      "brier": 0.8333333333333334,
+      "by_condition": {
+        "単純な主題と方向の否定": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "引用内外の否定の違い": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "方向表現と人の並列主題": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "知覚の否定と単純な主題": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "知覚の否定と形容詞の主題": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "購入の否定と節付き主題": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0.3333333333333333,
+          "brier": 0.6666666666666666
+        },
+        "連体節内の極性と主節外の主題": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "量の主題と否定の独立": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        }
+      }
+    },
+    "exp4": {
+      "residual_bits": null,
+      "zero_probability_judgments": 8,
+      "items": 8,
+      "judgments": 24,
+      "accuracy": 0.6666666666666666,
+      "brier": 0.3333333333333333,
+      "by_condition": {
+        "単純な主題と方向の否定": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "引用内外の否定の違い": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "方向表現と人の並列主題": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "知覚の否定と単純な主題": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "知覚の否定と形容詞の主題": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "購入の否定と節付き主題": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0.3333333333333333,
+          "brier": 0.6666666666666666
+        },
+        "連体節内の極性と主節外の主題": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "量の主題と否定の独立": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        }
+      }
+    },
+    "free_npi_order": {
+      "residual_bits": null,
+      "zero_probability_judgments": 4,
+      "items": 8,
+      "judgments": 24,
+      "accuracy": 0.8333333333333334,
+      "brier": 0.16666666666666666,
+      "by_condition": {
+        "単純な主題と方向の否定": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "引用内外の否定の違い": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "方向表現と人の並列主題": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "知覚の否定と単純な主題": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "知覚の否定と形容詞の主題": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "購入の否定と節付き主題": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.3333333333333333
+        },
+        "連体節内の極性と主節外の主題": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "量の主題と否定の独立": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "general_npi_topic": {
+      "residual_bits": null,
+      "zero_probability_judgments": 7,
+      "items": 8,
+      "judgments": 24,
+      "accuracy": 0.7083333333333334,
+      "brier": 0.2916666666666667,
+      "by_condition": {
+        "単純な主題と方向の否定": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "引用内外の否定の違い": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "方向表現と人の並列主題": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "知覚の否定と単純な主題": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "知覚の否定と形容詞の主題": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "購入の否定と節付き主題": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.3333333333333333
+        },
+        "連体節内の極性と主節外の主題": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "量の主題と否定の独立": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "object_frame_npi_topic": {
+      "residual_bits": null,
+      "zero_probability_judgments": 7,
+      "items": 8,
+      "judgments": 24,
+      "accuracy": 0.7083333333333334,
+      "brier": 0.2916666666666667,
+      "by_condition": {
+        "単純な主題と方向の否定": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "引用内外の否定の違い": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "方向表現と人の並列主題": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "知覚の否定と単純な主題": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "知覚の否定と形容詞の主題": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "購入の否定と節付き主題": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.3333333333333333
+        },
+        "連体節内の極性と主節外の主題": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "量の主題と否定の独立": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "no_special_npi_topic": {
+      "residual_bits": null,
+      "zero_probability_judgments": 19,
+      "items": 8,
+      "judgments": 24,
+      "accuracy": 0.20833333333333331,
+      "brier": 0.7916666666666666,
+      "by_condition": {
+        "単純な主題と方向の否定": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "引用内外の否定の違い": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "方向表現と人の並列主題": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "知覚の否定と単純な主題": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "知覚の否定と形容詞の主題": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "購入の否定と節付き主題": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.3333333333333333
+        },
+        "連体節内の極性と主節外の主題": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "量の主題と否定の独立": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  }
+}
