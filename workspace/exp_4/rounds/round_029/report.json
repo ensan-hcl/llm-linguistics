@@ -1,0 +1,726 @@
+{
+  "coverage": {
+    "requests": 2,
+    "expected_requests": 2,
+    "items": 24,
+    "expected_items": 24,
+    "judgments": 24,
+    "expected_judgments": 24
+  },
+  "items": {
+    "c0001": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0002": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0006": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0007": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0008": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0009": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0010": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0011": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0012": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0013": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0014": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0015": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0016": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0017": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0018": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0019": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0020": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0021": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0022": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0023": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0024": {
+      "n": 1,
+      "grammaticality": 1
+    }
+  },
+  "theories": {
+    "exp3": {
+      "residual_bits": null,
+      "zero_probability_judgments": 11,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.5416666666666666,
+      "brier": 0.4583333333333333,
+      "by_condition": {
+        "いるの語幹と尊敬形式": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "するの尊敬形式": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "出るの尊敬形式": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "寝るの語幹と尊敬形式": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "尊敬語の疑問文": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "昔の出来事の尊敬語": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "来るの尊敬形式": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "渡すの尊敬語の連体形": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "見るの語幹と尊敬形式": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "読みますとお読みになります": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "起きると尊敬形式": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "降りると尊敬形式": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "exp4": {
+      "residual_bits": null,
+      "zero_probability_judgments": 11,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.5416666666666666,
+      "brier": 0.4583333333333333,
+      "by_condition": {
+        "いるの語幹と尊敬形式": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "するの尊敬形式": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "出るの尊敬形式": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "寝るの語幹と尊敬形式": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "尊敬語の疑問文": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "昔の出来事の尊敬語": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "来るの尊敬形式": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "渡すの尊敬語の連体形": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "見るの語幹と尊敬形式": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "読みますとお読みになります": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "起きると尊敬形式": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "降りると尊敬形式": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "honorific_restricted": {
+      "residual_bits": null,
+      "zero_probability_judgments": 7,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.7083333333333334,
+      "brier": 0.2916666666666667,
+      "by_condition": {
+        "いるの語幹と尊敬形式": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "するの尊敬形式": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "出るの尊敬形式": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "寝るの語幹と尊敬形式": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "尊敬語の疑問文": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "昔の出来事の尊敬語": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "来るの尊敬形式": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "渡すの尊敬語の連体形": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "見るの語幹と尊敬形式": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "読みますとお読みになります": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "起きると尊敬形式": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "降りると尊敬形式": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "honorific_unrestricted": {
+      "residual_bits": null,
+      "zero_probability_judgments": 7,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.7083333333333334,
+      "brier": 0.2916666666666667,
+      "by_condition": {
+        "いるの語幹と尊敬形式": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "するの尊敬形式": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "出るの尊敬形式": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "寝るの語幹と尊敬形式": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "尊敬語の疑問文": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "昔の出来事の尊敬語": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "来るの尊敬形式": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "渡すの尊敬語の連体形": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "見るの語幹と尊敬形式": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "読みますとお読みになります": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "起きると尊敬形式": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "降りると尊敬形式": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "challenge": {
+    "active": "exp4",
+    "theory_revision": "2e29a6534838b3043384da260a1dd970705079f3",
+    "pairs": 12,
+    "red_conjecture_disagreements": 3,
+    "counterexamples": 11,
+    "surface_covered_items": 4,
+    "surface_covered_counterexamples": 0,
+    "surface_gap_counterexamples": 11,
+    "by_source": {
+      "adversarial.json": {
+        "items": 12,
+        "pairs": 6,
+        "conjecture_disagreements": 3,
+        "theories": {
+          "exp3": {
+            "accuracy": 0.5833333333333334,
+            "pair_accuracy": 0.3333333333333333
+          },
+          "exp4": {
+            "accuracy": 0.5833333333333334,
+            "pair_accuracy": 0.3333333333333333
+          },
+          "honorific_restricted": {
+            "accuracy": 0.5833333333333334,
+            "pair_accuracy": 0.3333333333333333
+          },
+          "honorific_unrestricted": {
+            "accuracy": 0.5833333333333334,
+            "pair_accuracy": 0.3333333333333333
+          }
+        }
+      },
+      "transfer.json": {
+        "items": 12,
+        "pairs": 6,
+        "conjecture_disagreements": 0,
+        "theories": {
+          "exp3": {
+            "accuracy": 0.5,
+            "pair_accuracy": 0.0
+          },
+          "exp4": {
+            "accuracy": 0.5,
+            "pair_accuracy": 0.0
+          },
+          "honorific_restricted": {
+            "accuracy": 0.8333333333333334,
+            "pair_accuracy": 0.6666666666666666
+          },
+          "honorific_unrestricted": {
+            "accuracy": 0.8333333333333334,
+            "pair_accuracy": 0.6666666666666666
+          }
+        }
+      }
+    },
+    "errors": [
+      {
+        "id": "c0014",
+        "sentence": "先生は教室で生徒の新しい絵をお見になりました。",
+        "condition": "見るの語幹と尊敬形式",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p001",
+        "source": "adversarial.json",
+        "rationale": "見るにお〜になるを用いるかを新しい目的語で再検証する。",
+        "conjecture": false,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0017",
+        "sentence": "先生は黒板に大きな名前をお書きになりました。",
+        "condition": "昔の出来事の尊敬語",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p012",
+        "source": "transfer.json",
+        "rationale": "他動詞の目的語と場所を置き、尊敬語の後部の活用を比較する。",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0022",
+        "sentence": "先生がその窓をお開けになりますか。",
+        "condition": "尊敬語の疑問文",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p011",
+        "source": "transfer.json",
+        "rationale": "疑問標識が尊敬述語の終わりに置かれる形を比較する。",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0020",
+        "sentence": "先生は午前中に学校をお出になった。",
+        "condition": "出るの尊敬形式",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p002",
+        "source": "adversarial.json",
+        "rationale": "一音節の出るが尊敬形式に現れる場合をテ形と対照する。",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0012",
+        "sentence": "先生は部屋で古い手紙をお読みになります。",
+        "condition": "読みますとお読みになります",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p010",
+        "source": "transfer.json",
+        "rationale": "和語の読むに用いる接頭辞のおとごを比較する。",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0007",
+        "sentence": "先生は今朝、六時にお起きになりました。",
+        "condition": "起きると尊敬形式",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p007",
+        "source": "transfer.json",
+        "rationale": "似た意味の起きるでより長い語幹を対照にする。",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0013",
+        "sentence": "先生がお渡しになった本を私は読みました。",
+        "condition": "渡すの尊敬語の連体形",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p009",
+        "source": "transfer.json",
+        "rationale": "前回のテ形による別の連結解釈を避けて、連体修飾になる形式を比較する。",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0015",
+        "sentence": "先生は朝に部屋の掃除をしました。",
+        "condition": "するの尊敬形式",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p004",
+        "source": "adversarial.json",
+        "rationale": "するの動作名詞を変えて自由な尊敬形成が観測されるかを調べる。",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0024",
+        "sentence": "先生は朝に部屋の掃除をおしになりました。",
+        "condition": "するの尊敬形式",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p004",
+        "source": "adversarial.json",
+        "rationale": "するの動作名詞を変えて自由な尊敬形成が観測されるかを調べる。",
+        "conjecture": false,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0019",
+        "sentence": "先生は学校の前で車をお降りになりました。",
+        "condition": "降りると尊敬形式",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p008",
+        "source": "transfer.json",
+        "rationale": "乗り物の対格を引き継ぐ尊敬語で連用形とテ形を比較する。",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0016",
+        "sentence": "先生は昨夜早くお寝になりました。",
+        "condition": "寝るの語幹と尊敬形式",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p005",
+        "source": "adversarial.json",
+        "rationale": "寝るへのお〜になるの適用を過去丁寧形で再度調べる。",
+        "conjecture": false,
+        "surface_coverage": false
+      }
+    ]
+  }
+}
