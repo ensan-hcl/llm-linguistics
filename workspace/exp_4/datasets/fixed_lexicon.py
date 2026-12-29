@@ -22,6 +22,7 @@ from .lexical_coverage import (
     lexical_entries,
     tokenize,
 )
+from .paradigms import InflectionParadigms
 
 BUDGETS = (40, 120, 360)
 TRAIN_PATH = Path("data/jcola-v1.0/in_domain_train-v1.0.json")
@@ -125,29 +126,38 @@ def models(
     *,
     derive_verbs: bool = False,
     desire: lexicon.DesireProjection = "forms",
+    factor_paradigms: bool = False,
 ) -> tuple[dict[str, Grammar], dict]:
     found = {}
     sizes = {}
     valency = {lemma: set(frames) for lemma, frames in inventory["valency"].items()}
     for number in budgets:
         name = f"fixed_{number}"
-        if derive_verbs:
+        if factor_paradigms:
+            name += "_paradigms"
+        elif derive_verbs:
             name += {"forms": "_derived", "none": "_voice", "stem": "_factored"}[desire]
         tokens = [
             LexicalToken(**row["token"])
             for rows in inventory["pools"].values()
             for row in rows[:number]
         ]
+        paradigms = InflectionParadigms() if factor_paradigms else None
         nominal, other = lexical_entries(
-            tokens, base, valency, derive_verbs=derive_verbs, desire=desire
+            tokens, base, valency, derive_verbs=derive_verbs, desire=desire, paradigms=paradigms
         )
         entries = nominal | other
-        found[name] = DictionaryGrammar(entries, semantic_cases=base.semantic_cases)
+        found[name] = DictionaryGrammar(
+            entries, semantic_cases=base.semantic_cases, paradigms=paradigms
+        )
+        stored_paradigms = paradigms.size() if paradigms is not None else 0
         sizes[name] = {
             "lemma_entries": len(tokens),
-            "surface_assignments": sum(map(len, entries.values())),
+            "surface_assignments": sum(map(len, entries.values())) + stored_paradigms,
             "total_lexical_assignments": sum(map(len, found[name].lexicon.values())),
         }
+        if paradigms is not None:
+            sizes[name]["inflection_paradigms"] = len(paradigms.endings)
     return found, sizes
 
 
@@ -166,6 +176,11 @@ def evaluate_budgets(
             )
             variants.update(derived)
             sizes.update(derived_sizes)
+        factored, factored_sizes = models(
+            inventory, BUDGETS, base, derive_verbs=True, factor_paradigms=True
+        )
+        variants.update(factored)
+        sizes.update(factored_sizes)
     hypotheses = {"closed": base, **variants}
     predictions = predict(run.items, predictions_for(hypotheses))
     report = evaluate(run, load_responses(directory, run), predictions)

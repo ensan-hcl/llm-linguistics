@@ -15,6 +15,7 @@ from llm_linguistics.theory import predict
 from workspace.exp_3 import lexicon
 
 from ..grammar import Grammar
+from .paradigms import InflectionParadigms
 
 DERIVATION_MODES: tuple[tuple[str, lexicon.DesireProjection], ...] = (
     ("derived_verbs", "forms"),
@@ -72,6 +73,7 @@ def lexical_entries(
     *,
     derive_verbs: bool = False,
     desire: lexicon.DesireProjection = "forms",
+    paradigms: InflectionParadigms | None = None,
 ) -> tuple[dict[str, set[str]], dict[str, set[str]]]:
     existing_verbs = {entry.lemma for entry in lexicon.verbs()}
     valency = valency if valency is not None else {}
@@ -99,6 +101,12 @@ def lexical_entries(
                 else [(f"V{frame}", lexicon.verb_forms(inflected))]
             )
             for prefix, forms in projections:
+                if (
+                    paradigms is not None
+                    and prefix.startswith("V")
+                    and paradigms.add(prefix.removeprefix("V"), forms)
+                ):
+                    continue
                 for form, words in forms.items():
                     for word in words:
                         add(other, f"{prefix}_{form}", word)
@@ -142,14 +150,23 @@ def lexical_entries(
 
 
 class DictionaryGrammar(Grammar):
-    def __init__(self, entries: dict[str, set[str]], *, semantic_cases: bool = True) -> None:
+    def __init__(
+        self,
+        entries: dict[str, set[str]],
+        *,
+        semantic_cases: bool = True,
+        paradigms: InflectionParadigms | None = None,
+    ) -> None:
         self.entries = entries
+        self.paradigms = paradigms
         super().__init__(semantic_cases=semantic_cases)
 
     def _define_current(self) -> None:
         for category, words in self.entries.items():
             self.lexicon.setdefault(category, set()).update(words)
         super()._define_current()
+        if self.paradigms is not None:
+            self.paradigms.install(self)
         stems = {
             name.removeprefix("DESIRE_").removesuffix("_stem_pos"): name
             for name in self.entries
@@ -211,6 +228,15 @@ def candidates(
             )
             models[name] = DictionaryGrammar(derived_nominal | derived_other)
             details["added_entries"][f"{name}_other"] = sum(map(len, derived_other.values()))
+        paradigms = InflectionParadigms()
+        derived_nominal, derived_other = lexical_entries(
+            tokens, base, valency, derive_verbs=True, paradigms=paradigms
+        )
+        models["derived_paradigms"] = DictionaryGrammar(
+            derived_nominal | derived_other, paradigms=paradigms
+        )
+        stored = paradigms.size() + sum(map(len, derived_other.values()))
+        details["added_entries"]["derived_paradigms_other"] = stored
     return models, details
 
 
