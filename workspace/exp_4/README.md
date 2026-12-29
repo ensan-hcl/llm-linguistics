@@ -24,6 +24,12 @@ the current grammar on completed exp2, exp3, and exp4 observations.
 Use `prepare --backend codex` for a separate event-audited CLI run, then run
 `llm-linguistics collect RUN`. Keep CLI runs and agent runs identifiable by backend.
 
+`prepare --dictionary-probe` compares the closed grammar with optional lexical
+entries from SudachiPy 0.7.0 and SudachiDict small 20261015. `--valency JMdict_e.gz`
+also freezes a variant with [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html)
+transitivity tags. Its checksum and the applied tags are recorded with the run
+under the [EDRDG dictionary licence](https://www.edrdg.org/edrdg/licence.html).
+
 `stats` counts source rule sites and conditional expressions in the active
 grammar methods, along with selected dictionary declarations. Expanded grammar
 counts are recorded separately. These are proxies and have no combined score.

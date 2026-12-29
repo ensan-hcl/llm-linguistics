@@ -1,5 +1,9 @@
 import argparse
+import gzip
+import xml.etree.ElementTree as ET
 from collections import defaultdict
+from collections.abc import Mapping
+from hashlib import file_digest
 from importlib import import_module, metadata
 from pathlib import Path
 
@@ -12,18 +16,52 @@ from workspace.exp_3 import lexicon
 from .grammar import Grammar
 
 
+def jmdict_valency(path: Path) -> dict[str, set[str]]:
+    roles = {"transitive verb": "T", "intransitive verb": "I"}
+    result: dict[str, set[str]] = defaultdict(set)
+    with gzip.open(path, "rb") as archive:
+        events = ET.iterparse(archive, events=("start", "end"))
+        _, root = next(events)
+        for event, entry in events:
+            if event != "end" or entry.tag != "entry":
+                continue
+            frames = {roles[tag.text] for tag in entry.findall("sense/pos") if tag.text in roles}
+            if frames:
+                for form in (*entry.findall("k_ele/keb"), *entry.findall("r_ele/reb")):
+                    if form.text:
+                        result[form.text].update(frames)
+            root.clear()
+    return dict(result)
+
+
 def lexical_entries(
-    sentences: list[str], grammar: Grammar
+    sentences: list[str],
+    grammar: Grammar,
+    valency: Mapping[str, set[str]] | None = None,
+    applied: dict[str, list[str]] | None = None,
 ) -> tuple[dict[str, set[str]], dict[str, set[str]]]:
     dictionary = import_module("sudachipy.dictionary")
     tokenizer = dictionary.Dictionary(dict="small").tokenizer()
     existing_verbs = {entry.lemma for entry in lexicon.verbs()}
+    valency = valency if valency is not None else {}
     nominal: dict[str, set[str]] = defaultdict(set)
     other: dict[str, set[str]] = defaultdict(set)
 
     def add(target: dict[str, set[str]], category: str, form: str) -> None:
         if form and form not in grammar.lexicon.get(category, ()):
             target[category].add(form)
+
+    def add_verb(lemma: str, inflection: str) -> None:
+        if lemma in existing_verbs:
+            return
+        known_frames = valency.get(lemma) or valency.get(lemma.removesuffix("する"))
+        if known_frames and applied is not None:
+            applied[lemma] = sorted(known_frames)
+        frames = known_frames or {"I", "T"}
+        for form, words in lexicon.verb_forms(lexicon.inflect(lemma, inflection)).items():
+            for frame in frames:
+                for word in words:
+                    add(other, f"V{frame}_{form}", word)
 
     for sentence in sentences:
         for token in tokenizer.tokenize(sentence):
@@ -34,6 +72,8 @@ def lexical_entries(
             if group == "名詞" and subtype == "数詞":
                 add(nominal, "NUM", token.surface())
             elif group in ("名詞", "代名詞"):
+                if kind.startswith("サ変"):
+                    add_verb(lemma + "する", "suru")
                 if lemma in lexicon.NOUNS or lemma in grammar.extra_nouns:
                     continue
                 if kind == "地名":
@@ -61,10 +101,7 @@ def lexical_entries(
                     inflection = "suru"
                 else:
                     continue
-                for form, words in lexicon.verb_forms(lexicon.inflect(lemma, inflection)).items():
-                    for frame in ("I", "T"):
-                        for word in words:
-                            add(other, f"V{frame}_{form}", word)
+                add_verb(lemma, inflection)
     return dict(nominal), dict(other)
 
 
@@ -79,7 +116,9 @@ class DictionaryGrammar(Grammar):
         super()._define_current()
 
 
-def candidates(base: Grammar, sentences: list[str]) -> tuple[dict[str, Grammar], dict]:
+def candidates(
+    base: Grammar, sentences: list[str], valency_path: Path | None = None
+) -> tuple[dict[str, Grammar], dict]:
     nominal, other = lexical_entries(sentences, base)
     extended: dict[str, set[str]] = defaultdict(set)
     for entries in (nominal, other):
@@ -97,14 +136,29 @@ def candidates(base: Grammar, sentences: list[str]) -> tuple[dict[str, Grammar],
             for name, entries in (("nominal", nominal), ("other", other))
         },
     }
+    if valency_path is not None:
+        applied: dict[str, list[str]] = {}
+        restricted_nominal, restricted_other = lexical_entries(
+            sentences, base, jmdict_valency(valency_path), applied
+        )
+        models["valency"] = DictionaryGrammar(restricted_nominal | restricted_other)
+        with valency_path.open("rb") as handle:
+            details["jmdict_sha256"] = file_digest(handle, "sha256").hexdigest()
+        details["jmdict_applied_valency"] = dict(sorted(applied.items()))
+        details["jmdict_source"] = {
+            "download": "https://www.edrdg.org/pub/Nihongo/JMdict_e.gz",
+            "attribution": "Electronic Dictionary Research and Development Group, JMdict",
+            "licence": "https://www.edrdg.org/edrdg/licence.html",
+        }
+        details["added_entries"]["valency_other"] = sum(map(len, restricted_other.values()))
     return models, details
 
 
-def evaluate_coverage(directory: Path, output: Path) -> None:
+def evaluate_coverage(directory: Path, output: Path, valency_path: Path | None = None) -> None:
     from .cycle import git
 
     run = Run.load(directory)
-    models, details = candidates(Grammar(), [item.sentence for item in run.items])
+    models, details = candidates(Grammar(), [item.sentence for item in run.items], valency_path)
     probabilities = predict(
         run.items,
         {
@@ -130,8 +184,9 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("run", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--valency", type=Path)
     args = parser.parse_args()
-    evaluate_coverage(args.run, args.output)
+    evaluate_coverage(args.run, args.output, args.valency)
 
 
 if __name__ == "__main__":

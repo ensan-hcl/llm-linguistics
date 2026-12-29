@@ -122,6 +122,7 @@ def prepare(
     dictionary_probe: bool,
     frame_probe: bool,
     prior_revision: str | None,
+    valency_path: Path | None,
 ) -> None:
     if git(
         "status",
@@ -146,8 +147,9 @@ def prepare(
         augmented, dictionary_info = candidates(
             grammar,
             [sentence for proposal in proposals for sentence in (proposal.good, proposal.bad)],
+            valency_path,
         )
-        grammars.update({name: augmented[name] for name in ("nominal", "morphology")})
+        grammars.update({name: model for name, model in augmented.items() if name != "closed"})
     frame_info = None
     if frame_probe:
         from .frame_ablation import PROBES, MergedArguments
@@ -233,6 +235,7 @@ def main() -> None:
     freeze.add_argument("--batch-size", type=int, default=16)
     freeze.add_argument("--backend", choices=("agent", "codex"), default="agent")
     freeze.add_argument("--dictionary-probe", action="store_true")
+    freeze.add_argument("--valency", type=Path)
     freeze.add_argument("--frame-probe", action="store_true")
     freeze.add_argument("--prior-revision")
     score = commands.add_parser("score")
@@ -246,11 +249,12 @@ def main() -> None:
             args.seed,
             args.batch_size,
             args.backend,
-            dictionary_probe=args.dictionary_probe,
+            dictionary_probe=args.dictionary_probe or args.valency is not None,
             frame_probe=args.frame_probe,
             prior_revision=git("rev-parse", "--verify", f"{args.prior_revision}^{{commit}}")
             if args.prior_revision
             else None,
+            valency_path=args.valency,
         )
     elif args.command == "score":
         report = score_challenge(ROOT / "rounds" / args.round)
