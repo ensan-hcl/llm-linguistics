@@ -1,0 +1,125 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "agent",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70226,
+  "repeats": 1,
+  "batch_size": 8,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "Has the quiet intern read the nurse a report?",
+      "condition": "transfer"
+    },
+    {
+      "id": "i002",
+      "sentence": "Has the quiet intern read she a report?",
+      "condition": "transfer"
+    },
+    {
+      "id": "i003",
+      "sentence": "The editor hoped to have reviewed the letters.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i004",
+      "sentence": "The editor hoped to have review the letters.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i005",
+      "sentence": "There aren't any labels near the cameras.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i006",
+      "sentence": "There isn't any labels near the cameras.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i007",
+      "sentence": "The nurse asked him to check the label.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i008",
+      "sentence": "The nurse asked he to check the label.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i009",
+      "sentence": "Only the intern has ever been invited.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i010",
+      "sentence": "The intern has ever been invited.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i011",
+      "sentence": "The reviewer wondered when the editor had reviewed the manuscript.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i012",
+      "sentence": "The reviewer wondered when had the editor reviewed the manuscript.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i013",
+      "sentence": "Which manuscript had the journalist been ready to review?",
+      "condition": "transfer"
+    },
+    {
+      "id": "i014",
+      "sentence": "Which manuscript had the journalist been ready to review it?",
+      "condition": "transfer"
+    },
+    {
+      "id": "i015",
+      "sentence": "Few reviewers who were ready to leave had ever reviewed any articles.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i016",
+      "sentence": "A few reviewers who were ready to leave had ever reviewed any articles.",
+      "condition": "transfer"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i005",
+        "i013",
+        "i012",
+        "i001",
+        "i003",
+        "i015",
+        "i010",
+        "i008"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i005\": \"There aren't any labels near the cameras.\", \"i013\": \"Which manuscript had the journalist been ready to review?\", \"i012\": \"The reviewer wondered when had the editor reviewed the manuscript.\", \"i001\": \"Has the quiet intern read the nurse a report?\", \"i003\": \"The editor hoped to have reviewed the letters.\", \"i015\": \"Few reviewers who were ready to leave had ever reviewed any articles.\", \"i010\": \"The intern has ever been invited.\", \"i008\": \"The nurse asked he to check the label.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i009",
+        "i016",
+        "i014",
+        "i007",
+        "i011",
+        "i004",
+        "i002",
+        "i006"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i009\": \"Only the intern has ever been invited.\", \"i016\": \"A few reviewers who were ready to leave had ever reviewed any articles.\", \"i014\": \"Which manuscript had the journalist been ready to review it?\", \"i007\": \"The nurse asked him to check the label.\", \"i011\": \"The reviewer wondered when the editor had reviewed the manuscript.\", \"i004\": \"The editor hoped to have review the letters.\", \"i002\": \"Has the quiet intern read she a report?\", \"i006\": \"There isn't any labels near the cameras.\"}"
+    }
+  ]
+}
