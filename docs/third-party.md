@@ -1,0 +1,22 @@
+# Third-party data
+
+The [MIT License](../LICENSE) covers the project's original software and
+documentation. The following external materials retain their upstream licenses.
+
+- **JBLiMP** by Taiga Someya and Yohei Oseki (2023). Exp4 includes selected
+  benchmark sentences, also reproduced in its prompts and reports.
+  [Source](https://github.com/osekilab/JBLiMP/tree/87ea6d2c1b67e5305789f4815f3a06bd1ec37aa2) ·
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- **JCoLA** by Taiga Someya, Yushi Sugimoto, and Yohei Oseki (2024). Exp4
+  includes sampled sentences, prompts and reports that reproduce them, and
+  a lexical inventory derived from the training split.
+  [Source](https://github.com/osekilab/JCoLA/tree/736d9eef3af04bb17e4cf59adf01325973234ff9) ·
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- **JMdict** by James William Breen and the Electronic Dictionary Research
+  and Development Group. Exp4 incorporates selected transitivity tags in
+  dictionary diagnostics and the lexical inventory.
+  [Source](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project) ·
+  [EDRDG dictionary licence (CC BY-SA 4.0)](https://www.edrdg.org/edrdg/licence.html)
+- **SudachiDict** by Works Applications. Exp4 records token attributes
+  obtained using SudachiDict Small.
+  [Source and upstream notices](https://github.com/WorksApplications/SudachiDict#licenses)
