@@ -118,19 +118,28 @@ def select(source: Path, valency_path: Path, output: Path) -> None:
 
 
 def models(
-    inventory: dict, budgets: tuple[int, ...], base: Grammar, *, derive_verbs: bool = False
+    inventory: dict,
+    budgets: tuple[int, ...],
+    base: Grammar,
+    *,
+    derive_verbs: bool = False,
+    include_desire: bool = True,
 ) -> tuple[dict[str, Grammar], dict]:
     found = {}
     sizes = {}
     valency = {lemma: set(frames) for lemma, frames in inventory["valency"].items()}
     for number in budgets:
-        name = f"fixed_{number}" + ("_derived" if derive_verbs else "")
+        name = f"fixed_{number}"
+        if derive_verbs:
+            name += "_derived" if include_desire else "_voice"
         tokens = [
             LexicalToken(**row["token"])
             for rows in inventory["pools"].values()
             for row in rows[:number]
         ]
-        nominal, other = lexical_entries(tokens, base, valency, derive_verbs=derive_verbs)
+        nominal, other = lexical_entries(
+            tokens, base, valency, derive_verbs=derive_verbs, include_desire=include_desire
+        )
         entries = nominal | other
         found[name] = DictionaryGrammar(entries, semantic_cases=base.semantic_cases)
         sizes[name] = {
@@ -148,9 +157,12 @@ def evaluate_budgets(
     inventory = read_json(inventory_file)
     variants, sizes = models(inventory, BUDGETS, base)
     if derive_verbs:
-        derived, derived_sizes = models(inventory, BUDGETS, base, derive_verbs=True)
-        variants.update(derived)
-        sizes.update(derived_sizes)
+        for desire in (True, False):
+            derived, derived_sizes = models(
+                inventory, BUDGETS, base, derive_verbs=True, include_desire=desire
+            )
+            variants.update(derived)
+            sizes.update(derived_sizes)
     hypotheses = {"closed": base, **variants}
     predictions = predict(run.items, predictions_for(hypotheses))
     report = evaluate(run, load_responses(directory, run), predictions)

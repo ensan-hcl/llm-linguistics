@@ -710,7 +710,9 @@ def adjective_forms(lemma: str) -> dict[str, set[str]]:
     return result
 
 
-def verb_projections(frame: str, forms: base.Inflection) -> list[tuple[str, dict[str, set[str]]]]:
+def verb_projections(
+    frame: str, forms: base.Inflection, *, include_desire: bool = True
+) -> list[tuple[str, dict[str, set[str]]]]:
     transitive = {"T", "H", "Q", "QH", "X", "K"}
     projections = [(frame, forms)]
     if forms.plain != RESULTATIVE:
@@ -734,9 +736,10 @@ def verb_projections(frame: str, forms: base.Inflection) -> list[tuple[str, dict
 
     entries = []
     for role, conjugation in dict.fromkeys(projections):
-        stative = "S" if role in transitive else role
         entries.append((f"V{role}", verb_forms(conjugation)))
-        entries.append((f"V{stative}", adjective_forms(conjugation.stem + "たい")))
+        if include_desire:
+            stative = "S" if role in transitive else role
+            entries.append((f"V{stative}", adjective_forms(conjugation.stem + "たい")))
     return entries
 
 

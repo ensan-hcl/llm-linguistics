@@ -106,11 +106,12 @@ def grammar_candidates(
         fixed, sizes = fixed_models(source, budgets, grammar)
         models.update(fixed)
         if derive_verbs:
-            derived, derived_sizes = fixed_models(
-                source, (max(budgets),), grammar, derive_verbs=True
-            )
-            models.update(derived)
-            sizes.update(derived_sizes)
+            for desire in (True, False):
+                derived, derived_sizes = fixed_models(
+                    source, (max(budgets),), grammar, derive_verbs=True, include_desire=desire
+                )
+                models.update(derived)
+                sizes.update(derived_sizes)
         if case_ablation:
             unrestricted, _ = fixed_models(source, (max(budgets),), Grammar(semantic_cases=False))
             models.update({f"{name}_unrestricted": model for name, model in unrestricted.items()})

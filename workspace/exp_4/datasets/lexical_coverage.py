@@ -65,6 +65,7 @@ def lexical_entries(
     applied: dict[str, list[str]] | None = None,
     *,
     derive_verbs: bool = False,
+    include_desire: bool = True,
 ) -> tuple[dict[str, set[str]], dict[str, set[str]]]:
     existing_verbs = {entry.lemma for entry in lexicon.verbs()}
     valency = valency if valency is not None else {}
@@ -87,7 +88,7 @@ def lexical_entries(
         inflected = lexicon.inflect(lemma, inflection)
         for frame in frames:
             projections = (
-                lexicon.verb_projections(frame, inflected)
+                lexicon.verb_projections(frame, inflected, include_desire=include_desire)
                 if derive_verbs
                 else [(f"V{frame}", lexicon.verb_forms(inflected))]
             )
@@ -185,9 +186,12 @@ def candidates(
         }
         details["added_entries"]["valency_other"] = sum(map(len, restricted_other.values()))
     if derive_verbs:
-        derived_nominal, derived_other = lexical_entries(tokens, base, valency, derive_verbs=True)
-        models["derived_verbs"] = DictionaryGrammar(derived_nominal | derived_other)
-        details["added_entries"]["derived_verbs_other"] = sum(map(len, derived_other.values()))
+        for name, desire in (("derived_verbs", True), ("derived_voice", False)):
+            derived_nominal, derived_other = lexical_entries(
+                tokens, base, valency, derive_verbs=True, include_desire=desire
+            )
+            models[name] = DictionaryGrammar(derived_nominal | derived_other)
+            details["added_entries"][f"{name}_other"] = sum(map(len, derived_other.values()))
     return models, details
 
 
