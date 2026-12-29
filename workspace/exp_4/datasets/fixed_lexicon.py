@@ -152,6 +152,7 @@ def models(
 def evaluate_budgets(
     inventory_file: Path, directory: Path, output: Path, *, derive_verbs: bool = False
 ) -> None:
+    revision = git("rev-parse", "HEAD")
     base = Grammar()
     run = Run.load(directory)
     inventory = read_json(inventory_file)
@@ -166,7 +167,7 @@ def evaluate_budgets(
     hypotheses = {"closed": base, **variants}
     predictions = predict(run.items, predictions_for(hypotheses))
     report = evaluate(run, load_responses(directory, run), predictions)
-    report["revision"] = git("rev-parse", "HEAD")
+    report["revision"] = revision
     report["inventory"] = inventory_file.relative_to(REPO).as_posix()
     report["lexical_sizes"] = sizes
     for name, model in hypotheses.items():
