@@ -1,0 +1,126 @@
+{
+  "frozen_revision": "f4a2c999df27803e496a74f15066914c4d321ce0",
+  "evaluation_revision": "e67602332d331d9778806c3c845a36ccd190b79c",
+  "frozen_complexity": {
+    "syntax_source_bytes": 10486,
+    "active_rule_families": 43,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1584,
+    "lexical_categories": 77,
+    "lexical_surfaces": 477
+  },
+  "current_complexity": {
+    "syntax_source_bytes": 10486,
+    "active_rule_families": 44,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1595,
+    "lexical_categories": 77,
+    "lexical_surfaces": 477
+  },
+  "coverage": {
+    "requests": 2,
+    "expected_requests": 2,
+    "items": 6,
+    "expected_items": 6,
+    "judgments": 6,
+    "expected_judgments": 6
+  },
+  "items": {
+    "i001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i006": {
+      "n": 1,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "frozen": {
+      "residual_bits": null,
+      "zero_probability_judgments": 3,
+      "items": 6,
+      "judgments": 6,
+      "accuracy": 0.5,
+      "brier": 0.5,
+      "by_condition": {
+        "tags": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "current": {
+      "residual_bits": -0.0,
+      "zero_probability_judgments": 0,
+      "items": 6,
+      "judgments": 6,
+      "accuracy": 1,
+      "brier": 0.0,
+      "by_condition": {
+        "tags": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "request": "r000001",
+      "item": "i003",
+      "pair": "copula",
+      "sentence": "The doctors were ready, weren't they?",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000002",
+      "item": "i001",
+      "pair": "perfect",
+      "sentence": "The interns have found the report, haven't they?",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000002",
+      "item": "i005",
+      "pair": "singular",
+      "sentence": "He was tired, wasn't he?",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": true
+    }
+  ]
+}
