@@ -1,0 +1,26 @@
+[
+  {
+    "name": "root",
+    "condition": "extract_object_control",
+    "sentences": [
+      "Which report did the nurse ask the editor to read?",
+      "Which report did the nurse ask the editor to read it?"
+    ]
+  },
+  {
+    "name": "embedded",
+    "condition": "extract_object_control",
+    "sentences": [
+      "The doctor knows which letter the nurse persuaded the assistant to read.",
+      "The doctor knows which letter did the nurse persuade the assistant to read."
+    ]
+  },
+  {
+    "name": "case",
+    "condition": "extract_object_control",
+    "sentences": [
+      "Who did the editor expect him to greet?",
+      "Who did the editor expect he to greet?"
+    ]
+  }
+]
