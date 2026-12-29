@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70351,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The editor checked and repaired the printer.",
+      "condition": "shared_object"
+    },
+    {
+      "id": "i002",
+      "sentence": "The editor checked and repairs the printer.",
+      "condition": "shared_object"
+    },
+    {
+      "id": "i003",
+      "sentence": "The nurses will inspect and repair the camera.",
+      "condition": "shared_object"
+    },
+    {
+      "id": "i004",
+      "sentence": "The nurses will inspected and repair the camera.",
+      "condition": "shared_object"
+    },
+    {
+      "id": "i005",
+      "sentence": "The teachers have checked and repaired the cabinet.",
+      "condition": "shared_object"
+    },
+    {
+      "id": "i006",
+      "sentence": "The teachers have check and repaired the cabinet.",
+      "condition": "shared_object"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i001",
+        "i003",
+        "i006"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i001\": \"The editor checked and repaired the printer.\", \"i003\": \"The nurses will inspect and repair the camera.\", \"i006\": \"The teachers have check and repaired the cabinet.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i004",
+        "i005",
+        "i002"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i004\": \"The nurses will inspected and repair the camera.\", \"i005\": \"The teachers have checked and repaired the cabinet.\", \"i002\": \"The editor checked and repairs the printer.\"}"
+    }
+  ]
+}
