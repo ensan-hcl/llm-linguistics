@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70352,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "Alice reviewed the invoice, and Ben the report.",
+      "condition": "gapping"
+    },
+    {
+      "id": "i002",
+      "sentence": "Alice reviewed the invoice, and him the report.",
+      "condition": "gapping"
+    },
+    {
+      "id": "i003",
+      "sentence": "The teacher checked the label, and the nurse the bottle.",
+      "condition": "gapping"
+    },
+    {
+      "id": "i004",
+      "sentence": "The teacher checked the label, and her the bottle.",
+      "condition": "gapping"
+    },
+    {
+      "id": "i005",
+      "sentence": "The assistant repaired the camera and the intern the printer.",
+      "condition": "gapping"
+    },
+    {
+      "id": "i006",
+      "sentence": "The assistant repaired the camera and the intern she the printer.",
+      "condition": "gapping"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i003",
+        "i006",
+        "i001"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i003\": \"The teacher checked the label, and the nurse the bottle.\", \"i006\": \"The assistant repaired the camera and the intern she the printer.\", \"i001\": \"Alice reviewed the invoice, and Ben the report.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i002",
+        "i004",
+        "i005"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i002\": \"Alice reviewed the invoice, and him the report.\", \"i004\": \"The teacher checked the label, and her the bottle.\", \"i005\": \"The assistant repaired the camera and the intern the printer.\"}"
+    }
+  ]
+}
