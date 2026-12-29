@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70336,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The nurses were more careful than the doctors.",
+      "condition": "comparative"
+    },
+    {
+      "id": "i002",
+      "sentence": "The nurses were more carefuler than the doctors.",
+      "condition": "comparative"
+    },
+    {
+      "id": "i003",
+      "sentence": "The teacher was taller than the editor.",
+      "condition": "comparative"
+    },
+    {
+      "id": "i004",
+      "sentence": "The teacher was more taller than the editor.",
+      "condition": "comparative"
+    },
+    {
+      "id": "i005",
+      "sentence": "The intern was quieter than her.",
+      "condition": "comparative"
+    },
+    {
+      "id": "i006",
+      "sentence": "The intern was quieter than she.",
+      "condition": "comparative"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i002",
+        "i004",
+        "i006"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i002\": \"The nurses were more carefuler than the doctors.\", \"i004\": \"The teacher was more taller than the editor.\", \"i006\": \"The intern was quieter than she.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i005",
+        "i003",
+        "i001"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i005\": \"The intern was quieter than her.\", \"i003\": \"The teacher was taller than the editor.\", \"i001\": \"The nurses were more careful than the doctors.\"}"
+    }
+  ]
+}
