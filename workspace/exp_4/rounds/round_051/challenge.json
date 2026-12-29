@@ -1,0 +1,175 @@
+{
+  "active": "exp4",
+  "theory_revision": "d6c574c6f84cbd12d8155a55c6945143b3c1512a",
+  "metadata": {
+    "c0010": {
+      "pair": "p001",
+      "source": "adversarial.json",
+      "rationale": "乗り物と場所を同じ種類の着点にした場合の境界を試す。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0003": {
+      "pair": "p001",
+      "source": "adversarial.json",
+      "rationale": "乗り物と場所を同じ種類の着点にした場合の境界を試す。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0014": {
+      "pair": "p002",
+      "source": "adversarial.json",
+      "rationale": "場所と乗り物を列挙して一つの格標識を付けられるかを試す。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0020": {
+      "pair": "p002",
+      "source": "adversarial.json",
+      "rationale": "場所と乗り物を列挙して一つの格標識を付けられるかを試す。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0008": {
+      "pair": "p003",
+      "source": "adversarial.json",
+      "rationale": "場所と乗り物を一つの着点の名詞句にできるかを見る。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0002": {
+      "pair": "p003",
+      "source": "adversarial.json",
+      "rationale": "場所と乗り物を一つの着点の名詞句にできるかを見る。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0013": {
+      "pair": "p004",
+      "source": "adversarial.json",
+      "rationale": "移動動詞でも、場所と乗り物をまとめたへ句を調べる。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0011": {
+      "pair": "p004",
+      "source": "adversarial.json",
+      "rationale": "移動動詞でも、場所と乗り物をまとめたへ句を調べる。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0006": {
+      "pair": "p005",
+      "source": "adversarial.json",
+      "rationale": "人と場所・乗り物を一つにする候補との差を比較する。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0017": {
+      "pair": "p005",
+      "source": "adversarial.json",
+      "rationale": "人と場所・乗り物を一つにする候補との差を比較する。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0004": {
+      "pair": "p006",
+      "source": "adversarial.json",
+      "rationale": "目標になりにくい一般名詞も方向句に許した場合の予測を調べる。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0022": {
+      "pair": "p006",
+      "source": "adversarial.json",
+      "rationale": "目標になりにくい一般名詞も方向句に許した場合の予測を調べる。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0015": {
+      "pair": "p007",
+      "source": "transfer.json",
+      "rationale": "乗り物だけを並べた既存の用法が保たれるかを見る。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0021": {
+      "pair": "p007",
+      "source": "transfer.json",
+      "rationale": "乗り物だけを並べた既存の用法が保たれるかを見る。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0023": {
+      "pair": "p008",
+      "source": "transfer.json",
+      "rationale": "場所だけを並べた場合の格標識を読む。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0018": {
+      "pair": "p008",
+      "source": "transfer.json",
+      "rationale": "場所だけを並べた場合の格標識を読む。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0009": {
+      "pair": "p009",
+      "source": "transfer.json",
+      "rationale": "受け手が複数でも方向格の付け方を保てるかを見る。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0007": {
+      "pair": "p009",
+      "source": "transfer.json",
+      "rationale": "受け手が複数でも方向格の付け方を保てるかを見る。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0024": {
+      "pair": "p010",
+      "source": "transfer.json",
+      "rationale": "着点の型をまとめても移動手段の格と区別されるかを見る。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0016": {
+      "pair": "p010",
+      "source": "transfer.json",
+      "rationale": "着点の型をまとめても移動手段の格と区別されるかを見る。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0019": {
+      "pair": "p011",
+      "source": "transfer.json",
+      "rationale": "方向句を任意の名詞に広げたときの結果を確かめる。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0012": {
+      "pair": "p011",
+      "source": "transfer.json",
+      "rationale": "方向句を任意の名詞に広げたときの結果を確かめる。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0005": {
+      "pair": "p012",
+      "source": "transfer.json",
+      "rationale": "並列全体に方向と係助詞が付く場合の順序を調べる。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0001": {
+      "pair": "p012",
+      "source": "transfer.json",
+      "rationale": "並列全体に方向と係助詞が付く場合の順序を調べる。",
+      "conjecture": false,
+      "surface_coverage": true
+    }
+  },
+  "excluded": []
+}
