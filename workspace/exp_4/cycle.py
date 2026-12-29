@@ -111,7 +111,7 @@ def prepare(
         from .frame_ablation import PROBES, MergedArguments
 
         candidates_by_frame = {
-            name: MergedArguments(source, target) for name, (source, target) in PROBES.items()
+            name: MergedArguments({source: target}) for name, (source, target) in PROBES.items()
         }
         grammars.update(candidates_by_frame)
         frame_info = {

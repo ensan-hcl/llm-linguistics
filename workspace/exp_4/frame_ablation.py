@@ -18,15 +18,16 @@ PROBES = {
 
 
 class MergedArguments(Grammar):
-    def __init__(self, source: str, target: str) -> None:
-        if source not in FRAMES or target not in FRAMES:
-            raise ValueError(f"Unknown source or target frame: {source}, {target}")
-        self.source = source
-        self.target = target
+    def __init__(self, aliases: dict[str, str]) -> None:
+        if (aliases.keys() | aliases.values()) - set(FRAMES):
+            raise ValueError(f"Unknown frame in {aliases}")
+        if aliases.keys() & aliases.values():
+            raise ValueError(f"Frame mergers must point directly to retained frames: {aliases}")
+        self.aliases = aliases
         super().__init__()
 
     def _arguments(self, frame: str, polarity: str, *, controlled: bool = False) -> str:
-        frame = self.target if frame == self.source else frame
+        frame = self.aliases.get(frame, frame)
         return super()._arguments(frame, polarity, controlled=controlled)
 
 
@@ -51,7 +52,7 @@ def evaluate(
     data: list[tuple[str, str, list[bool]]],
     reference: list[bool],
 ) -> dict:
-    model = MergedArguments(source, target)
+    model = MergedArguments({source: target})
     predictions = [model.accepts(sentence) for _, sentence, _ in data]
     changes = [
         {"run": label, "sentence": sentence, "observed": observed, "from": before, "to": after}
