@@ -1,0 +1,586 @@
+{
+  "coverage": {
+    "requests": 3,
+    "expected_requests": 3,
+    "items": 32,
+    "expected_items": 32,
+    "judgments": 32,
+    "expected_judgments": 32
+  },
+  "items": {
+    "c0001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0006": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0007": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0008": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0009": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0010": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0011": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0012": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0013": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0014": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0015": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0016": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0017": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0018": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0019": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0020": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0021": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0022": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0023": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0024": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0025": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0026": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0027": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0028": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0029": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0030": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0031": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0032": {
+      "n": 1,
+      "grammaticality": 1
+    }
+  },
+  "theories": {
+    "exp3": {
+      "residual_bits": null,
+      "zero_probability_judgments": 17,
+      "items": 32,
+      "judgments": 32,
+      "accuracy": 0.46875,
+      "brier": 0.53125,
+      "by_condition": {
+        "NPI licensing": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "argument structure": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.3333333333333333
+        },
+        "binding": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "control/raising": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "ellipsis": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "filler-gap": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 4,
+          "judgments": 4,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "island effects": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "morphology": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "nominal structure": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 4,
+          "judgments": 4,
+          "accuracy": 0.75,
+          "brier": 0.25
+        },
+        "quantifiers": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "verbal agreement": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 4,
+          "judgments": 4,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "exp4": {
+      "residual_bits": null,
+      "zero_probability_judgments": 17,
+      "items": 32,
+      "judgments": 32,
+      "accuracy": 0.46875,
+      "brier": 0.53125,
+      "by_condition": {
+        "NPI licensing": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "argument structure": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.3333333333333333
+        },
+        "binding": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "control/raising": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "ellipsis": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "filler-gap": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 4,
+          "judgments": 4,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "island effects": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "morphology": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "nominal structure": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 4,
+          "judgments": 4,
+          "accuracy": 0.75,
+          "brier": 0.25
+        },
+        "quantifiers": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "verbal agreement": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 4,
+          "judgments": 4,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    }
+  },
+  "challenge": {
+    "active": "exp4",
+    "theory_revision": "7e028d949e23f7bf96862a5836f104e000da887a",
+    "pairs": 16,
+    "red_conjecture_disagreements": 9,
+    "counterexamples": 17,
+    "surface_covered_items": 10,
+    "surface_covered_counterexamples": 2,
+    "surface_gap_counterexamples": 15,
+    "by_source": {
+      "jblimp_covered.json": {
+        "items": 10,
+        "pairs": 5,
+        "conjecture_disagreements": 3,
+        "theories": {
+          "exp3": {
+            "accuracy": 0.8,
+            "pair_accuracy": 0.8
+          },
+          "exp4": {
+            "accuracy": 0.8,
+            "pair_accuracy": 0.8
+          }
+        }
+      },
+      "jblimp_stratified.json": {
+        "items": 22,
+        "pairs": 11,
+        "conjecture_disagreements": 6,
+        "theories": {
+          "exp3": {
+            "accuracy": 0.3181818181818182,
+            "pair_accuracy": 0.09090909090909091
+          },
+          "exp4": {
+            "accuracy": 0.3181818181818182,
+            "pair_accuracy": 0.09090909090909091
+          }
+        }
+      }
+    },
+    "errors": [
+      {
+        "id": "c0010",
+        "sentence": "伊藤先生にジョンからそのことを伝えた。",
+        "condition": "verbal agreement",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p016",
+        "source": "jblimp_stratified.json",
+        "rationale": "JBLiMP validated pair 288 at 87ea6d2c1b67e5305789f4815f3a06bd1ec37aa2.",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0026",
+        "sentence": "太郎が倒れ損ねた。",
+        "condition": "control/raising",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p009",
+        "source": "jblimp_stratified.json",
+        "rationale": "JBLiMP validated pair 303 at 87ea6d2c1b67e5305789f4815f3a06bd1ec37aa2.",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0032",
+        "sentence": "誰かが何を読んだの？",
+        "condition": "filler-gap",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p003",
+        "source": "jblimp_covered.json",
+        "rationale": "JBLiMP validated pair 139 at 87ea6d2c1b67e5305789f4815f3a06bd1ec37aa2.",
+        "conjecture": false,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0003",
+        "sentence": "太郎が驚愕した。",
+        "condition": "filler-gap",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p011",
+        "source": "jblimp_stratified.json",
+        "rationale": "JBLiMP validated pair 46 at 87ea6d2c1b67e5305789f4815f3a06bd1ec37aa2.",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0023",
+        "sentence": "伊藤先生にジョンからそのことをお伝えになった。",
+        "condition": "verbal agreement",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p016",
+        "source": "jblimp_stratified.json",
+        "rationale": "JBLiMP validated pair 288 at 87ea6d2c1b67e5305789f4815f3a06bd1ec37aa2.",
+        "conjecture": false,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0027",
+        "sentence": "太郎がその本を読んだから花子が怒ったのだ。",
+        "condition": "island effects",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p012",
+        "source": "jblimp_stratified.json",
+        "rationale": "JBLiMP validated pair 1 at 87ea6d2c1b67e5305789f4815f3a06bd1ec37aa2.",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0007",
+        "sentence": "太郎が学校でみんなをみんな見たわけではない。",
+        "condition": "quantifiers",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p015",
+        "source": "jblimp_stratified.json",
+        "rationale": "JBLiMP validated pair 362 at 87ea6d2c1b67e5305789f4815f3a06bd1ec37aa2.",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0025",
+        "sentence": "ビルが倒れ損ねた。",
+        "condition": "control/raising",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p009",
+        "source": "jblimp_stratified.json",
+        "rationale": "JBLiMP validated pair 303 at 87ea6d2c1b67e5305789f4815f3a06bd1ec37aa2.",
+        "conjecture": false,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0008",
+        "sentence": "食べそう。",
+        "condition": "morphology",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p013",
+        "source": "jblimp_stratified.json",
+        "rationale": "JBLiMP validated pair 48 at 87ea6d2c1b67e5305789f4815f3a06bd1ec37aa2.",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0030",
+        "sentence": "子犬のジョンの餌の与え方は独特だ。",
+        "condition": "argument structure",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p007",
+        "source": "jblimp_stratified.json",
+        "rationale": "JBLiMP validated pair 113 at 87ea6d2c1b67e5305789f4815f3a06bd1ec37aa2.",
+        "conjecture": false,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0028",
+        "sentence": "太郎がしたのは驚愕だ。",
+        "condition": "filler-gap",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p011",
+        "source": "jblimp_stratified.json",
+        "rationale": "JBLiMP validated pair 46 at 87ea6d2c1b67e5305789f4815f3a06bd1ec37aa2.",
+        "conjecture": false,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0006",
+        "sentence": "何を誰かが読んだの？",
+        "condition": "filler-gap",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p003",
+        "source": "jblimp_covered.json",
+        "rationale": "JBLiMP validated pair 139 at 87ea6d2c1b67e5305789f4815f3a06bd1ec37aa2.",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0021",
+        "sentence": "ジョンがもし何か盗んだら、逮捕されるだろう。",
+        "condition": "NPI licensing",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p006",
+        "source": "jblimp_stratified.json",
+        "rationale": "JBLiMP validated pair 358 at 87ea6d2c1b67e5305789f4815f3a06bd1ec37aa2.",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0011",
+        "sentence": "東京での食事は良かったが、京都での食事は悲惨だった。",
+        "condition": "ellipsis",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p010",
+        "source": "jblimp_stratified.json",
+        "rationale": "JBLiMP validated pair 134 at 87ea6d2c1b67e5305789f4815f3a06bd1ec37aa2.",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0016",
+        "sentence": "東京での食事は良かったが、京都でのは悲惨だった。",
+        "condition": "ellipsis",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p010",
+        "source": "jblimp_stratified.json",
+        "rationale": "JBLiMP validated pair 134 at 87ea6d2c1b67e5305789f4815f3a06bd1ec37aa2.",
+        "conjecture": false,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0024",
+        "sentence": "ジョンは事件の2時間後にメアリーに会った。",
+        "condition": "nominal structure",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p014",
+        "source": "jblimp_stratified.json",
+        "rationale": "JBLiMP validated pair 330 at 87ea6d2c1b67e5305789f4815f3a06bd1ec37aa2.",
+        "conjecture": true,
+        "surface_coverage": false
+      },
+      {
+        "id": "c0031",
+        "sentence": "ジョンの子犬の餌の与え方は独特だ。",
+        "condition": "argument structure",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p007",
+        "source": "jblimp_stratified.json",
+        "rationale": "JBLiMP validated pair 113 at 87ea6d2c1b67e5305789f4815f3a06bd1ec37aa2.",
+        "conjecture": true,
+        "surface_coverage": false
+      }
+    ]
+  }
+}
