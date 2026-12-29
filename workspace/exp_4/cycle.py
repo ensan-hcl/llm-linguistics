@@ -278,6 +278,10 @@ def prepare(
                 from .probes.benefactive_probe import BenefactiveByBase
 
                 candidate = BenefactiveByBase()
+            elif config.get("nominal_address"):
+                from .probes.frame_merge import AddressedNominalPredicates
+
+                candidate = AddressedNominalPredicates()
             elif "ease_sources" in config:
                 from .probes.role_policy import DerivedEase
 

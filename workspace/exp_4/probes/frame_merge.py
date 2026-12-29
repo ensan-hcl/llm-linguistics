@@ -14,3 +14,15 @@ class MergedArguments(Grammar):
     def _arguments(self, frame: str, polarity: str, *, controlled: bool = False) -> str:
         frame = self.aliases.get(frame, frame)
         return super()._arguments(frame, polarity, controlled=controlled)
+
+
+class AddressedNominalPredicates(MergedArguments):
+    def __init__(self) -> None:
+        super().__init__({"A": "L"})
+
+    def _define_current(self) -> None:
+        super()._define_current()
+        for polarity in ("pos", "neg"):
+            arguments = self._arguments("A", polarity)
+            for form in ("plain", "polite"):
+                self.add("ROOT", "GOAL", arguments, "NP", f"@COP_{form}_{polarity}")
