@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70353,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The doctor inspected the printer, and the nurse did too.",
+      "condition": "ellipsis"
+    },
+    {
+      "id": "i002",
+      "sentence": "The doctor inspected the printer, and the nurse does too.",
+      "condition": "ellipsis"
+    },
+    {
+      "id": "i003",
+      "sentence": "Alice has reviewed the report, and Ben has too.",
+      "condition": "ellipsis"
+    },
+    {
+      "id": "i004",
+      "sentence": "Alice has reviewed the report, and Ben have too.",
+      "condition": "ellipsis"
+    },
+    {
+      "id": "i005",
+      "sentence": "The editor can read the report and the nurse can too.",
+      "condition": "ellipsis"
+    },
+    {
+      "id": "i006",
+      "sentence": "The editor can read the report and her can too.",
+      "condition": "ellipsis"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i003",
+        "i001",
+        "i006"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i003\": \"Alice has reviewed the report, and Ben has too.\", \"i001\": \"The doctor inspected the printer, and the nurse did too.\", \"i006\": \"The editor can read the report and her can too.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i005",
+        "i002",
+        "i004"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i005\": \"The editor can read the report and the nurse can too.\", \"i002\": \"The doctor inspected the printer, and the nurse does too.\", \"i004\": \"Alice has reviewed the report, and Ben have too.\"}"
+    }
+  ]
+}
