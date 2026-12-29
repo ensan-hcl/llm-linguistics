@@ -92,7 +92,7 @@ VERBS = {
     "VI": "work laugh smile arrive sleep leave wait return run speak walk sing disappear rest",
     "VT": (
         "read see find check review send open clean fix like call leave inspect photograph visit "
-        "finish write repair examine greet help follow collect notice invite watch hire borrow"
+        "finish write repair examine greet help follow collect notice invite watch hire borrow contain"
     ),
     "VC": "say think claim know believe report hear remember promise admit guess",
     "VQ": "know hear remember",
@@ -151,5 +151,6 @@ def entries() -> dict[str, set[str]]:
         OBJ={"me", "you", "him", "her", "it", "us", "them"},
         MODAL={"can", "could", "will", "would", "may", "might", "should", "must"},
         WH_PRONOUN={"who", "what"},
+        POLAR_COMP={"whether", "if"},
     )
     return dict(lexicon)
