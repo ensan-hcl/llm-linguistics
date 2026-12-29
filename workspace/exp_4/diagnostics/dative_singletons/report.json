@@ -1,0 +1,384 @@
+{
+  "coverage": {
+    "requests": 40,
+    "expected_requests": 40,
+    "items": 10,
+    "expected_items": 10,
+    "judgments": 40,
+    "expected_judgments": 40
+  },
+  "items": {
+    "c0001": {
+      "n": 4,
+      "grammaticality": 0.75,
+      "sentence": "机に弟の答えが分かった。",
+      "original": 1,
+      "repetitions": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "c0005": {
+      "n": 4,
+      "grammaticality": 1,
+      "sentence": "学校の前からこの駅に行きやすい。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "c0006": {
+      "n": 4,
+      "grammaticality": 0,
+      "sentence": "学校の前からこの駅がに行きやすい。",
+      "original": 0,
+      "repetitions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "c0007": {
+      "n": 4,
+      "grammaticality": 1,
+      "sentence": "私は駅で弟の名前が分かった。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "c0010": {
+      "n": 4,
+      "grammaticality": 0,
+      "sentence": "公園にこの古い本が読みやすい。",
+      "original": 1,
+      "repetitions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "c0013": {
+      "n": 4,
+      "grammaticality": 0,
+      "sentence": "この鉛筆は机をに置きやすい。",
+      "original": 0,
+      "repetitions": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "c0016": {
+      "n": 4,
+      "grammaticality": 0.5,
+      "sentence": "私は駅に弟の名前が分かった。",
+      "original": 1,
+      "repetitions": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    "c0017": {
+      "n": 4,
+      "grammaticality": 1,
+      "sentence": "公園でこの古い本が読みやすい。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "c0019": {
+      "n": 4,
+      "grammaticality": 1,
+      "sentence": "この鉛筆は机に置きやすい。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "c0020": {
+      "n": 4,
+      "grammaticality": 1,
+      "sentence": "母に弟の答えが分かった。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "theories": {
+    "exp3": {
+      "residual_bits": null,
+      "zero_probability_judgments": 13,
+      "items": 10,
+      "judgments": 40,
+      "accuracy": 0.675,
+      "brier": 0.325,
+      "by_condition": {
+        "出発点と到着点を含む容易さ": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "分かるの経験者と非経験者": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.625,
+          "brier": 0.375
+        },
+        "場所のにと読む容易さ": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "置く場所のにと容易さ": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "認識が起きた場所の助詞": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.75,
+          "brier": 0.25
+        }
+      }
+    },
+    "exp4": {
+      "residual_bits": null,
+      "zero_probability_judgments": 13,
+      "items": 10,
+      "judgments": 40,
+      "accuracy": 0.675,
+      "brier": 0.325,
+      "by_condition": {
+        "出発点と到着点を含む容易さ": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "分かるの経験者と非経験者": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.625,
+          "brier": 0.375
+        },
+        "場所のにと読む容易さ": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "置く場所のにと容易さ": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "認識が起きた場所の助詞": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.75,
+          "brier": 0.25
+        }
+      }
+    },
+    "cognitive_general_ni": {
+      "residual_bits": null,
+      "zero_probability_judgments": 11,
+      "items": 10,
+      "judgments": 40,
+      "accuracy": 0.725,
+      "brier": 0.275,
+      "by_condition": {
+        "出発点と到着点を含む容易さ": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "分かるの経験者と非経験者": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.875,
+          "brier": 0.125
+        },
+        "場所のにと読む容易さ": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "置く場所のにと容易さ": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "認識が起きた場所の助詞": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.75,
+          "brier": 0.25
+        }
+      }
+    },
+    "ease_general_ni": {
+      "residual_bits": null,
+      "zero_probability_judgments": 9,
+      "items": 10,
+      "judgments": 40,
+      "accuracy": 0.775,
+      "brier": 0.225,
+      "by_condition": {
+        "出発点と到着点を含む容易さ": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "分かるの経験者と非経験者": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.625,
+          "brier": 0.375
+        },
+        "場所のにと読む容易さ": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "置く場所のにと容易さ": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "認識が起きた場所の助詞": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.75,
+          "brier": 0.25
+        }
+      }
+    },
+    "shared_general_ni": {
+      "residual_bits": null,
+      "zero_probability_judgments": 7,
+      "items": 10,
+      "judgments": 40,
+      "accuracy": 0.825,
+      "brier": 0.175,
+      "by_condition": {
+        "出発点と到着点を含む容易さ": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "分かるの経験者と非経験者": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.875,
+          "brier": 0.125
+        },
+        "場所のにと読む容易さ": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "置く場所のにと容易さ": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "認識が起きた場所の助詞": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.75,
+          "brier": 0.25
+        }
+      }
+    }
+  }
+}
