@@ -8,7 +8,15 @@ from llm_linguistics.evaluation import evaluate
 from ..cycle import REPO, ROOT, git
 
 
-def freeze(source: Path, directory: Path, ids: list[str], seed: int, repeats: int) -> None:
+def freeze(
+    source: Path,
+    directory: Path,
+    ids: list[str],
+    seed: int,
+    repeats: int,
+    *,
+    batch_size: int = 1,
+) -> None:
     original = Run.load(source)
     selected = set(ids)
     items = [item for item in original.items if item.id in selected]
@@ -20,7 +28,7 @@ def freeze(source: Path, directory: Path, ids: list[str], seed: int, repeats: in
         language="ja",
         variety="現代標準日本語",
         seed=seed,
-        batch_size=1,
+        batch_size=batch_size,
         repeats=repeats,
     )
     frozen = read_json(source / "predictions.json")
@@ -34,7 +42,7 @@ def freeze(source: Path, directory: Path, ids: list[str], seed: int, repeats: in
             "revision": git("rev-parse", "HEAD"),
             "source": source.relative_to(REPO).as_posix(),
             "original_items": ids,
-            "sampling": "Fresh singleton judgments for selected items",
+            "batch_size": batch_size,
         },
     )
     run.save(directory)
@@ -65,6 +73,7 @@ def main() -> None:
     start.add_argument("ids", nargs="+")
     start.add_argument("--seed", type=int, required=True)
     start.add_argument("--repeats", type=int, default=4)
+    start.add_argument("--batch-size", type=int, default=1)
     start.add_argument("--external", action="store_true")
     finish = commands.add_parser("score")
     finish.add_argument("name")
@@ -72,7 +81,7 @@ def main() -> None:
     destination = ROOT / "diagnostics" / args.name
     if args.command == "freeze":
         source = ROOT / ("external" if args.external else "rounds") / args.run
-        freeze(source, destination, args.ids, args.seed, args.repeats)
+        freeze(source, destination, args.ids, args.seed, args.repeats, batch_size=args.batch_size)
     else:
         score(destination)
 
