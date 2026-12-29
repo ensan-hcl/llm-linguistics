@@ -1,0 +1,11 @@
+[recipient_direction]
+remove_restrictions = ["motion_recipient_goal"]
+
+[arrival_link]
+remove_restrictions = ["arrival_nonverbal_link"]
+
+[recipient_and_arrival_link]
+remove_restrictions = ["motion_recipient_goal", "arrival_nonverbal_link"]
+
+[broader_motion]
+remove_restrictions = ["arrival_nonverbal_link", "arrival_location", "disembarking_vehicle_goal", "motion_recipient_goal"]
