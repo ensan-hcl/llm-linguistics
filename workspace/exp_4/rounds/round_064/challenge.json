@@ -1,0 +1,175 @@
+{
+  "active": "exp4",
+  "theory_revision": "eb945d4e842661e87bd643770b91ef450917aaaa",
+  "metadata": {
+    "c0019": {
+      "pair": "p001",
+      "source": "adversarial.json",
+      "rationale": "一つの並列名詞句がある場合と、方向句を二つ置く場合を比べる。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0010": {
+      "pair": "p001",
+      "source": "adversarial.json",
+      "rationale": "一つの並列名詞句がある場合と、方向句を二つ置く場合を比べる。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0001": {
+      "pair": "p002",
+      "source": "adversarial.json",
+      "rationale": "着点の重複をへだけで数える場合と、にを含める場合を比較する。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0015": {
+      "pair": "p002",
+      "source": "adversarial.json",
+      "rationale": "着点の重複をへだけで数える場合と、にを含める場合を比較する。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0021": {
+      "pair": "p003",
+      "source": "adversarial.json",
+      "rationale": "乗る対象と移動の方向が、同じ節または中の節にある場合を比べる。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0011": {
+      "pair": "p003",
+      "source": "adversarial.json",
+      "rationale": "乗る対象と移動の方向が、同じ節または中の節にある場合を比べる。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0006": {
+      "pair": "p004",
+      "source": "adversarial.json",
+      "rationale": "着点の中に別の場所が入る場合と、外に別の着点を置く場合を比べる。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0012": {
+      "pair": "p004",
+      "source": "adversarial.json",
+      "rationale": "着点の中に別の場所が入る場合と、外に別の着点を置く場合を比べる。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0005": {
+      "pair": "p005",
+      "source": "adversarial.json",
+      "rationale": "会う相手のにと目的のにを、移動の着点と区別する。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0003": {
+      "pair": "p005",
+      "source": "adversarial.json",
+      "rationale": "会う相手のにと目的のにを、移動の着点と区別する。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0007": {
+      "pair": "p006",
+      "source": "adversarial.json",
+      "rationale": "別の節にある二つの着点と一つの節の着点を比べる。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0009": {
+      "pair": "p006",
+      "source": "adversarial.json",
+      "rationale": "別の節にある二つの着点と一つの節の着点を比べる。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0022": {
+      "pair": "p007",
+      "source": "transfer.json",
+      "rationale": "移動手段と一つの着点の併用を維持するか見る。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0014": {
+      "pair": "p007",
+      "source": "transfer.json",
+      "rationale": "移動手段と一つの着点の併用を維持するか見る。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0023": {
+      "pair": "p008",
+      "source": "transfer.json",
+      "rationale": "別の動詞の着点が個別に使われるときの格を確認する。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0004": {
+      "pair": "p008",
+      "source": "transfer.json",
+      "rationale": "別の動詞の着点が個別に使われるときの格を確認する。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0008": {
+      "pair": "p009",
+      "source": "transfer.json",
+      "rationale": "出発点のからと着点のへを区別できるかを見る。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0017": {
+      "pair": "p009",
+      "source": "transfer.json",
+      "rationale": "出発点のからと着点のへを区別できるかを見る。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0018": {
+      "pair": "p010",
+      "source": "transfer.json",
+      "rationale": "方向の数え方を変えても転送の一般のにが保たれるか見る。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0016": {
+      "pair": "p010",
+      "source": "transfer.json",
+      "rationale": "方向の数え方を変えても転送の一般のにが保たれるか見る。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0020": {
+      "pair": "p011",
+      "source": "transfer.json",
+      "rationale": "閉じた節に含まれる着点が外の着点の数と別かを確認する。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0013": {
+      "pair": "p011",
+      "source": "transfer.json",
+      "rationale": "閉じた節に含まれる着点が外の着点の数と別かを確認する。",
+      "conjecture": false,
+      "surface_coverage": true
+    },
+    "c0002": {
+      "pair": "p012",
+      "source": "transfer.json",
+      "rationale": "方向の状態を増やす候補が数量詞を扱えるかを見る。",
+      "conjecture": true,
+      "surface_coverage": true
+    },
+    "c0024": {
+      "pair": "p012",
+      "source": "transfer.json",
+      "rationale": "方向の状態を増やす候補が数量詞を扱えるかを見る。",
+      "conjecture": false,
+      "surface_coverage": true
+    }
+  },
+  "excluded": []
+}
