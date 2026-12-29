@@ -7,11 +7,12 @@ from pathlib import Path
 from llm_linguistics.chart import Rule, first_characters, index_lexicon, recognize
 from llm_linguistics.data import read_json
 
+from .experiments.clausal_proposals import CLAUSAL_PROPOSALS
 from .experiments.extensions import EXTENSIONS, Rules
 from .experiments.nominal_proposals import NOMINAL_PROPOSALS
 from .lexicon import entries
 
-HYPOTHESES = EXTENSIONS | NOMINAL_PROPOSALS
+HYPOTHESES = EXTENSIONS | NOMINAL_PROPOSALS | CLAUSAL_PROPOSALS
 
 Add = Callable[..., None]
 FORMS = ("base", "sg", "past", "part", "ing")

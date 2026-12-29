@@ -17,6 +17,7 @@ THEORY_FILES = (
     HERE / "active.json",
     HERE / "experiments" / "extensions.py",
     HERE / "experiments" / "nominal_proposals.py",
+    HERE / "experiments" / "clausal_proposals.py",
 )
 
 
