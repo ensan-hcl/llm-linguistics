@@ -105,6 +105,12 @@ def grammar_candidates(
         source = read_json(inventory)
         fixed, sizes = fixed_models(source, budgets, grammar)
         models.update(fixed)
+        if derive_verbs:
+            derived, derived_sizes = fixed_models(
+                source, (max(budgets),), grammar, derive_verbs=True
+            )
+            models.update(derived)
+            sizes.update(derived_sizes)
         if case_ablation:
             unrestricted, _ = fixed_models(source, (max(budgets),), Grammar(semantic_cases=False))
             models.update({f"{name}_unrestricted": model for name, model in unrestricted.items()})
@@ -129,6 +135,7 @@ def freeze(
     case_ablation: bool = False,
     derive_verbs: bool = False,
 ) -> None:
+    revision = git("rev-parse", "HEAD")
     inputs = [
         "src",
         "workspace/exp_2",
@@ -213,7 +220,7 @@ def freeze(
             "source": SOURCE,
             "source_revision": selection["source_revision"],
             "license": LICENSE,
-            "theory_revision": git("rev-parse", "HEAD"),
+            "theory_revision": revision,
             "items": provenance,
             "settings": details,
             "segmentable": covered,

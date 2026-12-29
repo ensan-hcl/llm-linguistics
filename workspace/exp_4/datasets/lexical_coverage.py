@@ -200,6 +200,7 @@ def evaluate_coverage(
 ) -> None:
     from ..cycle import git
 
+    revision = git("rev-parse", "HEAD")
     run = Run.load(directory)
     models, details = candidates(
         Grammar(), [item.sentence for item in run.items], valency_path, derive_verbs=derive_verbs
@@ -219,7 +220,7 @@ def evaluate_coverage(
             report["items"][item.id]["grammaticality"] != probabilities[name][item.id]
             for item in covered
         )
-    report["revision"] = git("rev-parse", "HEAD")
+    report["revision"] = revision
     report["run"] = directory.name
     report.update(details)
     write_json(output, report)

@@ -145,6 +145,7 @@ def prepare(
     prior_revision: str | None,
     valency_path: Path | None,
 ) -> None:
+    revision = git("rev-parse", "HEAD")
     if git(
         "status",
         "--porcelain",
@@ -230,7 +231,7 @@ def prepare(
         )
         if frame_profiles is not None:
             source = frame_profiles.resolve().relative_to(REPO).as_posix()
-            for name, config in tomllib.loads(git("show", f"HEAD:{source}")).items():
+            for name, config in tomllib.loads(git("show", f"{revision}:{source}")).items():
                 if name in profiles:
                     raise ValueError(f"Duplicate frame profile: {name}")
                 profiles[name] = config
@@ -267,7 +268,7 @@ def prepare(
         proposals,
         frozen,
         active="exp4",
-        revision=git("rev-parse", "HEAD"),
+        revision=revision,
         coverage=grammar.segmentable,
         normalize=normalize,
         previous=(item.sentence for path in run_paths() for item in Run.load(path).items),

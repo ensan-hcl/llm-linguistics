@@ -118,19 +118,19 @@ def select(source: Path, valency_path: Path, output: Path) -> None:
 
 
 def models(
-    inventory: dict, budgets: tuple[int, ...], base: Grammar
+    inventory: dict, budgets: tuple[int, ...], base: Grammar, *, derive_verbs: bool = False
 ) -> tuple[dict[str, Grammar], dict]:
     found = {}
     sizes = {}
     valency = {lemma: set(frames) for lemma, frames in inventory["valency"].items()}
     for number in budgets:
-        name = f"fixed_{number}"
+        name = f"fixed_{number}" + ("_derived" if derive_verbs else "")
         tokens = [
             LexicalToken(**row["token"])
             for rows in inventory["pools"].values()
             for row in rows[:number]
         ]
-        nominal, other = lexical_entries(tokens, base, valency)
+        nominal, other = lexical_entries(tokens, base, valency, derive_verbs=derive_verbs)
         entries = nominal | other
         found[name] = DictionaryGrammar(entries, semantic_cases=base.semantic_cases)
         sizes[name] = {
@@ -140,10 +140,17 @@ def models(
     return found, sizes
 
 
-def evaluate_budgets(inventory_file: Path, directory: Path, output: Path) -> None:
+def evaluate_budgets(
+    inventory_file: Path, directory: Path, output: Path, *, derive_verbs: bool = False
+) -> None:
     base = Grammar()
     run = Run.load(directory)
-    variants, sizes = models(read_json(inventory_file), BUDGETS, base)
+    inventory = read_json(inventory_file)
+    variants, sizes = models(inventory, BUDGETS, base)
+    if derive_verbs:
+        derived, derived_sizes = models(inventory, BUDGETS, base, derive_verbs=True)
+        variants.update(derived)
+        sizes.update(derived_sizes)
     hypotheses = {"closed": base, **variants}
     predictions = predict(run.items, predictions_for(hypotheses))
     report = evaluate(run, load_responses(directory, run), predictions)
@@ -168,11 +175,14 @@ def main() -> None:
     score.add_argument("inventory", type=Path)
     score.add_argument("run", type=Path)
     score.add_argument("output", type=Path)
+    score.add_argument("--derive-verbs", action="store_true")
     args = parser.parse_args()
     if args.command == "select":
         select(args.source, args.valency, args.output)
     else:
-        evaluate_budgets(args.inventory.resolve(), args.run, args.output)
+        evaluate_budgets(
+            args.inventory.resolve(), args.run, args.output, derive_verbs=args.derive_verbs
+        )
 
 
 if __name__ == "__main__":
