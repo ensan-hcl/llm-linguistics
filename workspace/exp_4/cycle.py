@@ -73,7 +73,13 @@ def stats() -> dict:
 
 
 def prepare(
-    round_name: str, seed: int, batch_size: int, backend: str, *, dictionary_probe: bool
+    round_name: str,
+    seed: int,
+    batch_size: int,
+    backend: str,
+    *,
+    dictionary_probe: bool,
+    frame_probe: bool,
 ) -> None:
     if git(
         "status",
@@ -100,6 +106,18 @@ def prepare(
             [sentence for proposal in proposals for sentence in (proposal.good, proposal.bad)],
         )
         grammars.update({name: augmented[name] for name in ("nominal", "morphology")})
+    frame_info = None
+    if frame_probe:
+        from .frame_ablation import PROBES, MergedArguments
+
+        candidates_by_frame = {
+            name: MergedArguments(source, target) for name, (source, target) in PROBES.items()
+        }
+        grammars.update(candidates_by_frame)
+        frame_info = {
+            name: {"alias": PROBES[name], "argument_signatures": len(candidate._argument_table)}
+            for name, candidate in candidates_by_frame.items()
+        }
     run = freeze_challenge(
         directory,
         proposals,
@@ -120,6 +138,8 @@ def prepare(
             for name, model in grammars.items()
         }
         write_json(directory / "dictionary_probe.json", dictionary_info)
+    if frame_info is not None:
+        write_json(directory / "frame_probe.json", frame_info)
     print(f"{len(run.items)} items / {len(run.requests)} requests")
 
 
@@ -162,6 +182,7 @@ def main() -> None:
     freeze.add_argument("--batch-size", type=int, default=16)
     freeze.add_argument("--backend", choices=("agent", "codex"), default="agent")
     freeze.add_argument("--dictionary-probe", action="store_true")
+    freeze.add_argument("--frame-probe", action="store_true")
     score = commands.add_parser("score")
     score.add_argument("round", choices=sorted(p.name for p in ROOT.glob("rounds/round_*")))
     comparison = commands.add_parser("compare")
@@ -174,6 +195,7 @@ def main() -> None:
             args.batch_size,
             args.backend,
             dictionary_probe=args.dictionary_probe,
+            frame_probe=args.frame_probe,
         )
     elif args.command == "score":
         report = score_challenge(ROOT / "rounds" / args.round)

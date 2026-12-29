@@ -10,6 +10,7 @@ from .cycle import REPO, git, run_paths
 from .grammar import Grammar
 
 PAIRS = (("T", "Q"), ("P", "D"), ("H", "X"), ("H", "QH"))
+PROBES = {"general_quote": ("T", "Q"), "handover_place": ("H", "X"), "recipient_only": ("QH", "H")}
 
 
 class MergedArguments(Grammar):
