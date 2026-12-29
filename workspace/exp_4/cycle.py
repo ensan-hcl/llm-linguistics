@@ -55,7 +55,7 @@ def complexity(grammar: Reference) -> dict:
         "source": {
             "rule_sites": rule_sites,
             "conditionals": sum(isinstance(node, ast.If | ast.IfExp) for node in nodes),
-            "noun_lemmas": len(lexicon.NOUNS),
+            "noun_lemmas": len(lexicon.NOUNS) + len(getattr(grammar, "extra_nouns", {})),
             "verb_lemmas": len(lexicon.verbs()),
             "noun_classes": len(lexicon.NOUN_CLASSES),
             "special_verb_frame_assignments": sum(map(len, lexicon.SPECIAL_FRAMES.values())),

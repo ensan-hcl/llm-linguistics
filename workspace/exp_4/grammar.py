@@ -1,7 +1,6 @@
 from workspace.exp_3.grammar import Grammar as Reference
 from workspace.exp_3.lexicon import PARTICLES
 
-
 TRANSITIVE = ("T", "H", "X", "K", "Q", "QH", "S")
 MOTION = ("P", "D", "W", "G", "M")
 INTRANSITIVE = ("I", "C", "L", "R", "E", "M", "G")
@@ -9,6 +8,8 @@ VERBAL_SOURCES = tuple(dict.fromkeys((*TRANSITIVE, *INTRANSITIVE, *MOTION)))
 
 
 class Grammar(Reference):
+    extra_nouns = {"買い物": (), "鉛筆": ("N_INSTRUMENT",), "壁": ("N_SURFACE",)}
+
     def _arguments(self, frame: str, polarity: str, *, controlled: bool = False) -> str:
         """Finite local case inventory; frames also restrict semantic roles."""
         args = f"ARGS_{frame}_{polarity}" + ("_CONTROL" if controlled else "")
@@ -29,7 +30,7 @@ class Grammar(Reference):
             nom_type = "NOM_EVENT"
         elif frame in ("B", "BI"):
             nom_type = "NOM_RECIPIENT"
-        if frame not in ("E", "E_EVENT", "RES"):
+        if frame not in ("E", "E_EVENT", "J", "RES"):
             adjuncts.append("LINK_TE")
         if frame not in ("G", "E", "E_EVENT", "RES"):
             adjuncts.append("LINK_NONVERBAL")
@@ -56,7 +57,7 @@ class Grammar(Reference):
         elif frame == "RES":
             adjuncts.extend(("DAT_PLACE", "DAT_SURFACE"))
         elif frame not in ("J", "R", "W", "K"):
-            adjuncts.extend(("DAT_RECIP", "DAT_OTHER"))
+            adjuncts.append("DAT_OTHER")
         if not self.semantic_cases:
             adjuncts = [
                 "ARG",
@@ -162,8 +163,6 @@ class Grammar(Reference):
                 add(np, np, focus)
             for case in ("に", "で", "へ", "から", "まで", "と"):
                 add(np, "NP", case, "の", np)
-        add("NP_CORE_PATH", "NP_CORE_PLACE", "の", "@N_BEFORE")
-        add("NP_CORE_PATH", "NP_CORE_PLACE", "の", "@N_AFTER")
         add("NP_CORE", "NP_CORE_HUMAN")
         add("NP_CORE", "NP_CORE_BOOK")
         for kind in ("_MOBILE", "_RECIPIENT", "_OTHER"):
@@ -175,12 +174,13 @@ class Grammar(Reference):
         add("NP", "NP_CORE")
         add("NP", "COUNT")
         add("NP", "CLAUSE_adnom", "の")
-        add("NP", "CLAUSE_nonpast", "@N_BEFORE")
-        add("NP", "CLAUSE_past", "@N_AFTER")
-        for relation in ("@N_BEFORE", "@N_AFTER"):
-            add("NP", relation)
-            add("NP", "NP", "の", relation)
-            add("NP", "@DET", relation)
+        add("NP", "TEMPORAL_NP")
+        for form, relation in (("nonpast", "@N_BEFORE"), ("past", "@N_AFTER")):
+            add("NP_CORE_PATH", "NP_CORE_PLACE", "の", relation)
+            add("TEMPORAL_NP", f"CLAUSE_{form}", relation)
+            add("TEMPORAL_NP", relation)
+            add("TEMPORAL_NP", "NP", "の", relation)
+            add("TEMPORAL_NP", "@DET", relation)
         add("COUNT", "COUNT_OTHER")
         add("COUNT", "COUNT_HUMAN")
         add("COUNT", "COUNT_BOOK")
@@ -189,13 +189,18 @@ class Grammar(Reference):
         add("COUNT_HUMAN", "@NUM", "@COUNTER_HUMAN")
 
     def _define_current(self) -> None:
+        for noun, extra_classes in self.extra_nouns.items():
+            for category in ("N", "N_OTHER", "N_MOBILE", *extra_classes):
+                self.lexicon[category].add(noun)
+
         add = self.add
         for form in ("plain", "polite", "directive"):
             add("ROOT", f"CLAUSE_{form}")
             for particle in ("ね", "よ", "よね", "かな"):
                 add("ROOT", f"CLAUSE_{form}", particle)
         add("ROOT", "QUESTION")
-        add("ROOT", "CLAUSE_stem", "、", "ROOT")
+        for form in ("stem", "te"):
+            add("ROOT", f"CLAUSE_{form}", "、", "ROOT")
         self._nominals()
 
         for particle in PARTICLES:
@@ -212,8 +217,8 @@ class Grammar(Reference):
             }.get(particle, "ARG")
             add(category, "@WH", particle)
         add("DAT_TIME", "NP_CORE_TIME", "に")
-        add("DAT_TIME", "CLAUSE_nonpast", "@N_BEFORE", "に")
-        add("DAT_TIME", "CLAUSE_past", "@N_AFTER", "に")
+        for particle in ("に", "で"):
+            add("DAT_TIME", "TEMPORAL_NP", particle)
         add("DAT_PLACE", "NP_CORE_PLACE", "に")
         add("DAT_SURFACE", "NP_CORE_SURFACE", "に")
         add("RES_INST", "NP_CORE_INSTRUMENT", "で")
@@ -223,8 +228,7 @@ class Grammar(Reference):
         # frames license only the recipient subtype.
         add("DAT_OTHER", "NP", "に")
         add("LOC", "NP_CORE_LOC", "で")
-        add("INST", "NP_CORE_OTHER", "で")
-        add("INST", "NP_CORE_VEHICLE", "で")
+        add("INST", "NP_CORE_MOBILE", "で")
         for marker in ("へ", "へも", "へは"):
             add("GOAL", "NP_CORE_LOC", marker)
             add("GOAL_RECIP", "NP_CORE_RECIPIENT", marker)
