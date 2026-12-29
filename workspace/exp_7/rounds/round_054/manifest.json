@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70354,
+  "repeats": 1,
+  "batch_size": 3,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The interns have found the report, haven't they?",
+      "condition": "tags"
+    },
+    {
+      "id": "i002",
+      "sentence": "The interns have found the report, hasn't they?",
+      "condition": "tags"
+    },
+    {
+      "id": "i003",
+      "sentence": "The doctors were ready, weren't they?",
+      "condition": "tags"
+    },
+    {
+      "id": "i004",
+      "sentence": "The doctors were ready, wasn't they?",
+      "condition": "tags"
+    },
+    {
+      "id": "i005",
+      "sentence": "He was tired, wasn't he?",
+      "condition": "tags"
+    },
+    {
+      "id": "i006",
+      "sentence": "He was tired, weren't he?",
+      "condition": "tags"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i002",
+        "i006",
+        "i003"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i002\": \"The interns have found the report, hasn't they?\", \"i006\": \"He was tired, weren't he?\", \"i003\": \"The doctors were ready, weren't they?\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i004",
+        "i001",
+        "i005"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i004\": \"The doctors were ready, wasn't they?\", \"i001\": \"The interns have found the report, haven't they?\", \"i005\": \"He was tired, wasn't he?\"}"
+    }
+  ]
+}
