@@ -1,0 +1,210 @@
+{
+  "frozen_revision": "7378c6c8ce3f3dbee730e2bf6e1d2c778b3d2cff",
+  "evaluation_revision": "41dc53202f66ec15c9d7dd59a256f0b54adee094",
+  "current_extensions": [
+    "articles",
+    "definite_scope",
+    "coordination",
+    "retained_objects",
+    "bare_complements",
+    "auxiliary_chains",
+    "contractions",
+    "conditionals",
+    "few",
+    "only",
+    "polar_pronouns",
+    "adjunct_questions",
+    "relative_markers",
+    "wonder",
+    "adjective_extraction",
+    "contracted_existentials",
+    "optional_objects",
+    "article_sounds",
+    "mass_nouns",
+    "plural_only",
+    "invariant_plural",
+    "partitives",
+    "collectives",
+    "genitives",
+    "comparative",
+    "result_degrees",
+    "degree_infinitives",
+    "comparative_clauses",
+    "raising",
+    "existential_layers",
+    "extraposition",
+    "negative_inversion",
+    "restrictive_adverbs",
+    "neither",
+    "disjunction",
+    "both",
+    "not_only",
+    "vp_coordination",
+    "shared_object",
+    "gapping",
+    "ellipsis",
+    "tags",
+    "do_so",
+    "lexical_have",
+    "have_to",
+    "used_to",
+    "ought_to",
+    "get_passive",
+    "lexical_resultative",
+    "reflexive_resultative",
+    "local_reflexives",
+    "reciprocals",
+    "small_clauses",
+    "perception_gerunds",
+    "verbal_gerunds",
+    "prepositional_gerunds",
+    "gerund_subjects",
+    "infinitival_subjects",
+    "infinitival_questions",
+    "tough",
+    "extract_control",
+    "path_dependents",
+    "transfer_dependents",
+    "stative_perception"
+  ],
+  "frozen_complexity": {
+    "syntax_source_bytes": 10735,
+    "active_rule_families": 63,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1869,
+    "lexical_categories": 109,
+    "lexical_surfaces": 536
+  },
+  "current_complexity": {
+    "syntax_source_bytes": 10735,
+    "active_rule_families": 64,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1886,
+    "lexical_categories": 114,
+    "lexical_surfaces": 558
+  },
+  "coverage": {
+    "requests": 2,
+    "expected_requests": 2,
+    "items": 8,
+    "expected_items": 8,
+    "judgments": 8,
+    "expected_judgments": 8
+  },
+  "items": {
+    "i001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i006": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i007": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i008": {
+      "n": 1,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "frozen": {
+      "residual_bits": null,
+      "zero_probability_judgments": 4,
+      "items": 8,
+      "judgments": 8,
+      "accuracy": 0.5,
+      "brier": 0.5,
+      "by_condition": {
+        "stative_perception": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 8,
+          "judgments": 8,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "current": {
+      "residual_bits": -0.0,
+      "zero_probability_judgments": 0,
+      "items": 8,
+      "judgments": 8,
+      "accuracy": 1,
+      "brier": 0.0,
+      "by_condition": {
+        "stative_perception": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 8,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "request": "r000001",
+      "item": "i007",
+      "pair": "predication",
+      "sentence": "The interns look tired.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    },
+    {
+      "request": "r000001",
+      "item": "i005",
+      "pair": "understanding",
+      "sentence": "The doctor understood the report.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    },
+    {
+      "request": "r000002",
+      "item": "i003",
+      "pair": "knowledge",
+      "sentence": "The librarian knows him.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000002",
+      "item": "i001",
+      "pair": "perception",
+      "sentence": "The printer sounds loud.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    }
+  ]
+}
