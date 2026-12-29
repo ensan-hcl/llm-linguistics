@@ -1,0 +1,351 @@
+{
+  "coverage": {
+    "requests": 2,
+    "expected_requests": 2,
+    "items": 16,
+    "expected_items": 16,
+    "judgments": 16,
+    "expected_judgments": 16
+  },
+  "items": {
+    "c0001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0002": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0003": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0005": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0006": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0007": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0008": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0009": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0010": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0011": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0012": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0013": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0014": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0015": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0016": {
+      "n": 1,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "exp3": {
+      "residual_bits": null,
+      "zero_probability_judgments": 6,
+      "items": 16,
+      "judgments": 16,
+      "accuracy": 0.625,
+      "brier": 0.375,
+      "by_condition": {
+        "テイルの文末縮約": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "受身とテイル縮約": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "否定のテイル縮約": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "否定の持続形と様態の縮約": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "縮約したテイルと様態そう": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "縮約した丁寧なテイル": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "縮約した過去形の連体修飾": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "縮約の連用語幹の範囲": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "exp4": {
+      "residual_bits": -0.0,
+      "zero_probability_judgments": 0,
+      "items": 16,
+      "judgments": 16,
+      "accuracy": 1,
+      "brier": 0.0,
+      "by_condition": {
+        "テイルの文末縮約": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "受身とテイル縮約": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "否定のテイル縮約": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "否定の持続形と様態の縮約": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "縮約したテイルと様態そう": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "縮約した丁寧なテイル": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "縮約した過去形の連体修飾": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "縮約の連用語幹の範囲": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "prior_exp4": {
+      "residual_bits": null,
+      "zero_probability_judgments": 6,
+      "items": 16,
+      "judgments": 16,
+      "accuracy": 0.625,
+      "brier": 0.375,
+      "by_condition": {
+        "テイルの文末縮約": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "受身とテイル縮約": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "否定のテイル縮約": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "否定の持続形と様態の縮約": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "縮約したテイルと様態そう": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "縮約した丁寧なテイル": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "縮約した過去形の連体修飾": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "縮約の連用語幹の範囲": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "challenge": {
+    "active": "exp4",
+    "theory_revision": "7a8ce626235eee3b8e4a0ae80c1b76f407dce5f1",
+    "pairs": 8,
+    "red_conjecture_disagreements": 0,
+    "counterexamples": 0,
+    "surface_covered_items": 14,
+    "surface_covered_counterexamples": 0,
+    "surface_gap_counterexamples": 0,
+    "by_source": {
+      "adversarial.json": {
+        "items": 8,
+        "pairs": 4,
+        "conjecture_disagreements": 0,
+        "theories": {
+          "exp3": {
+            "accuracy": 0.625,
+            "pair_accuracy": 0.25
+          },
+          "exp4": {
+            "accuracy": 1.0,
+            "pair_accuracy": 1.0
+          },
+          "prior_exp4": {
+            "accuracy": 0.625,
+            "pair_accuracy": 0.25
+          }
+        }
+      },
+      "transfer.json": {
+        "items": 8,
+        "pairs": 4,
+        "conjecture_disagreements": 0,
+        "theories": {
+          "exp3": {
+            "accuracy": 0.625,
+            "pair_accuracy": 0.25
+          },
+          "exp4": {
+            "accuracy": 1.0,
+            "pair_accuracy": 1.0
+          },
+          "prior_exp4": {
+            "accuracy": 0.625,
+            "pair_accuracy": 0.25
+          }
+        }
+      }
+    },
+    "errors": []
+  }
+}
