@@ -1,0 +1,1790 @@
+{
+  "revision": "04a34053b8b0eb9d2f9ae981277782792b3aa990",
+  "complexity": {
+    "exp3": {
+      "source": {
+        "rule_sites": 144,
+        "conditionals": 68,
+        "frames": 24,
+        "noun_lemmas": 221,
+        "verb_lemmas": 176,
+        "compound_lemmas": 7,
+        "noun_classes": 14,
+        "used_noun_classes": 14,
+        "special_verb_frame_assignments": 53
+      },
+      "expanded": {
+        "productions": 9003,
+        "nonterminals": 1189,
+        "lexical_categories": 562,
+        "distinct_surface_forms": 39207,
+        "argument_signatures": 66
+      }
+    },
+    "exp4": {
+      "source": {
+        "rule_sites": 142,
+        "conditionals": 58,
+        "frames": 19,
+        "noun_lemmas": 225,
+        "verb_lemmas": 176,
+        "compound_lemmas": 8,
+        "noun_classes": 15,
+        "used_noun_classes": 13,
+        "special_verb_frame_assignments": 53
+      },
+      "expanded": {
+        "productions": 6632,
+        "nonterminals": 735,
+        "lexical_categories": 446,
+        "distinct_surface_forms": 39262,
+        "argument_signatures": 54
+      }
+    }
+  },
+  "frozen_totals": {
+    "authored": {
+      "items": 1736,
+      "exp3_correct": 1172,
+      "exp4_correct": 1315,
+      "exp3_only": 37,
+      "exp4_only": 180
+    },
+    "authored_segmentable_at_freeze": {
+      "items": 1549,
+      "exp3_correct": 1084,
+      "exp4_correct": 1227,
+      "exp3_only": 37,
+      "exp4_only": 180
+    },
+    "jblimp": {
+      "items": 562,
+      "exp3_correct": 186,
+      "exp4_correct": 186,
+      "exp3_only": 0,
+      "exp4_only": 0
+    },
+    "jblimp_segmentable_at_freeze": {
+      "items": 16,
+      "exp3_correct": 13,
+      "exp4_correct": 13,
+      "exp3_only": 0,
+      "exp4_only": 0
+    }
+  },
+  "rounds": {
+    "round_001": {
+      "revision": "62410936b2ca3dfd5c502914b5dab20810d7ba86",
+      "by_source": {
+        "adversarial.json": {
+          "items": 16,
+          "exp3_correct": 10,
+          "exp4_correct": 10,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "transfer.json": {
+          "items": 8,
+          "exp3_correct": 8,
+          "exp4_correct": 8,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {}
+    },
+    "round_002": {
+      "revision": "da509ef0989e78c60ae2789eee8fb8e2430f9253",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 10,
+          "exp4_correct": 10,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 10,
+          "exp4_correct": 9,
+          "exp3_only": 1,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {}
+    },
+    "round_003": {
+      "revision": "7e028d949e23f7bf96862a5836f104e000da887a",
+      "by_source": {
+        "jblimp_covered.json": {
+          "items": 10,
+          "exp3_correct": 8,
+          "exp4_correct": 8,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "jblimp_stratified.json": {
+          "items": 22,
+          "exp3_correct": 7,
+          "exp4_correct": 7,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {}
+    },
+    "round_004": {
+      "revision": "28e25d2c28327ffa02e32e4e7502f1f2b199167d",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 8,
+          "exp4_correct": 9,
+          "exp3_only": 0,
+          "exp4_only": 1
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 9,
+          "exp4_correct": 11,
+          "exp3_only": 0,
+          "exp4_only": 2
+        }
+      },
+      "alternatives": {}
+    },
+    "round_005": {
+      "revision": "83cdbe580193a56de7e47626637edac22dc369ac",
+      "by_source": {
+        "jblimp_stratified.json": {
+          "items": 116,
+          "exp3_correct": 46,
+          "exp4_correct": 46,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {}
+    },
+    "round_006": {
+      "revision": "52c34a547d61354284a459e061fc6af7f3075bd1",
+      "by_source": {
+        "jblimp_stratified.json": {
+          "items": 76,
+          "exp3_correct": 22,
+          "exp4_correct": 22,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "nominal": 0.3815789473684211,
+        "morphology": 0.4868421052631579
+      }
+    },
+    "round_007": {
+      "revision": "c4bf7548f61a262b5784bb6b0596e4f6fa7a1325",
+      "by_source": {
+        "transfer.json": {
+          "items": 8,
+          "exp3_correct": 7,
+          "exp4_correct": 7,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "adversarial.json": {
+          "items": 16,
+          "exp3_correct": 11,
+          "exp4_correct": 11,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "general_quote": 0.6666666666666666,
+        "handover_place": 0.875,
+        "recipient_only": 0.6666666666666666
+      }
+    },
+    "round_008": {
+      "revision": "b1703ea966d9f4481af3728b3b32a77792c553de",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 5,
+          "exp4_correct": 7,
+          "exp3_only": 3,
+          "exp4_only": 5
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 6,
+          "exp4_correct": 8,
+          "exp3_only": 2,
+          "exp4_only": 4
+        }
+      },
+      "alternatives": {}
+    },
+    "round_009": {
+      "revision": "91fc3a305fc4f633c1027cd29093129c37e1a759",
+      "by_source": {
+        "quantity_templates.json": {
+          "items": 48,
+          "exp3_correct": 24,
+          "exp4_correct": 37,
+          "exp3_only": 4,
+          "exp4_only": 17
+        }
+      },
+      "alternatives": {
+        "prior_exp4": 0.6041666666666666
+      }
+    },
+    "round_010": {
+      "revision": "a6290cd4e9af7e1071a86e289958a4588682af76",
+      "by_source": {
+        "jblimp_stratified.json": {
+          "items": 58,
+          "exp3_correct": 20,
+          "exp4_correct": 20,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "nominal": 0.4482758620689655,
+        "morphology": 0.5517241379310345,
+        "valency": 0.5517241379310345
+      }
+    },
+    "round_011": {
+      "revision": "4a8d4394a65b43efa85e061036e4e659210aee46",
+      "by_source": {
+        "quantity_templates.json": {
+          "items": 48,
+          "exp3_correct": 24,
+          "exp4_correct": 36,
+          "exp3_only": 12,
+          "exp4_only": 24
+        }
+      },
+      "alternatives": {
+        "prior_exp4": 0.5
+      }
+    },
+    "round_012": {
+      "revision": "636e55278ea1c11a5a0509d23058cc0f49fa67e4",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 5,
+          "exp4_correct": 5,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 8,
+          "exp4_correct": 12,
+          "exp3_only": 0,
+          "exp4_only": 4
+        }
+      },
+      "alternatives": {
+        "transfer_quote": 0.8333333333333334,
+        "merged_transfer_quote": 0.8333333333333334,
+        "prior_exp4": 0.5833333333333334
+      }
+    },
+    "round_013": {
+      "revision": "470a5b18a414d12266d7b0d73c6ee9c7db36d8a9",
+      "by_source": {
+        "transfer.json": {
+          "items": 16,
+          "exp3_correct": 12,
+          "exp4_correct": 14,
+          "exp3_only": 1,
+          "exp4_only": 3
+        }
+      },
+      "alternatives": {
+        "prior_exp4": 0.75
+      }
+    },
+    "round_014": {
+      "revision": "b656d48168901d4ff05bceeb9d399516015f873d",
+      "by_source": {
+        "npi_templates.json": {
+          "items": 40,
+          "exp3_correct": 28,
+          "exp4_correct": 28,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "free_npi_order": 0.825
+      }
+    },
+    "round_015": {
+      "revision": "d694b4e341215726a5c5440658039d7a4ee574e4",
+      "by_source": {
+        "npi_templates.json": {
+          "items": 40,
+          "exp3_correct": 30,
+          "exp4_correct": 40,
+          "exp3_only": 0,
+          "exp4_only": 10
+        },
+        "topic_structure.json": {
+          "items": 8,
+          "exp3_correct": 6,
+          "exp4_correct": 8,
+          "exp3_only": 0,
+          "exp4_only": 2
+        }
+      },
+      "alternatives": {
+        "free_npi_order": 0.875,
+        "prior_exp4": 0.75
+      }
+    },
+    "round_016": {
+      "revision": "48aee0ebaacb3b5f08a194934b832bc040714a6d",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 5,
+          "exp4_correct": 10,
+          "exp3_only": 0,
+          "exp4_only": 5
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 6,
+          "exp4_correct": 12,
+          "exp3_only": 0,
+          "exp4_only": 6
+        }
+      },
+      "alternatives": {
+        "prior_exp4": 0.4583333333333333
+      }
+    },
+    "round_017": {
+      "revision": "5f81599bfe4a22f45fd886f810de1cbab7a8a371",
+      "by_source": {
+        "adversarial.json": {
+          "items": 8,
+          "exp3_correct": 3,
+          "exp4_correct": 7,
+          "exp3_only": 0,
+          "exp4_only": 4
+        },
+        "transfer.json": {
+          "items": 8,
+          "exp3_correct": 3,
+          "exp4_correct": 7,
+          "exp3_only": 0,
+          "exp4_only": 4
+        }
+      },
+      "alternatives": {
+        "prior_exp4": 0.5
+      }
+    },
+    "round_018": {
+      "revision": "3f65050ee20e81537a413feb39946aaffda02e6d",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 10,
+          "exp4_correct": 10,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "transfer.json": {
+          "items": 8,
+          "exp3_correct": 8,
+          "exp4_correct": 8,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "genitive_no_object": 0.9,
+        "genitive_object": 0.9
+      }
+    },
+    "round_019": {
+      "revision": "7a8ce626235eee3b8e4a0ae80c1b76f407dce5f1",
+      "by_source": {
+        "transfer.json": {
+          "items": 8,
+          "exp3_correct": 5,
+          "exp4_correct": 8,
+          "exp3_only": 0,
+          "exp4_only": 3
+        },
+        "adversarial.json": {
+          "items": 8,
+          "exp3_correct": 5,
+          "exp4_correct": 8,
+          "exp3_only": 0,
+          "exp4_only": 3
+        }
+      },
+      "alternatives": {
+        "prior_exp4": 0.625
+      }
+    },
+    "round_020": {
+      "revision": "70d0c0684446b7b3d9e41358ff904cb685a46abc",
+      "by_source": {
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 7,
+          "exp4_correct": 7,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 7,
+          "exp4_correct": 7,
+          "exp3_only": 1,
+          "exp4_only": 1
+        }
+      },
+      "alternatives": {
+        "light_verb_selection": 0.7083333333333334
+      }
+    },
+    "round_021": {
+      "revision": "1d1077bc39d59a8f05085072426a48de9d974540",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 10,
+          "exp4_correct": 12,
+          "exp3_only": 0,
+          "exp4_only": 2
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 10,
+          "exp4_correct": 10,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "temporal_boundary": 0.75
+      }
+    },
+    "round_022": {
+      "revision": "bc13bb0463e723532218dc917c3567d86bb2ee34",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 7,
+          "exp4_correct": 7,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 11,
+          "exp4_correct": 11,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "light_verb_selection": 0.8333333333333334,
+        "content_subject_selection": 0.7916666666666666
+      }
+    },
+    "round_023": {
+      "revision": "b50f8a4b9cef4d7a0ab9084c0f3e4368c528e39a",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 7,
+          "exp4_correct": 7,
+          "exp3_only": 1,
+          "exp4_only": 1
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 7,
+          "exp4_correct": 7,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "stative_cognitive": 0.5833333333333334,
+        "stative_perception": 0.5833333333333334,
+        "stative_ease": 0.5833333333333334,
+        "stative_general_adjective": 0.5833333333333334
+      }
+    },
+    "round_024": {
+      "revision": "087486c9bdf7070cf9051774802238163e958ac4",
+      "by_source": {
+        "jblimp_stratified.json": {
+          "items": 280,
+          "exp3_correct": 83,
+          "exp4_correct": 83,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "nominal": 0.4357142857142857,
+        "morphology": 0.5642857142857143,
+        "valency": 0.5714285714285714,
+        "unrestricted_dictionary": 0.5678571428571428
+      }
+    },
+    "round_025": {
+      "revision": "76ea513dde98862a5f145a20f9aa5ba9a7679a0a",
+      "by_source": {
+        "transfer.json": {
+          "items": 20,
+          "exp3_correct": 14,
+          "exp4_correct": 14,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "adversarial.json": {
+          "items": 20,
+          "exp3_correct": 17,
+          "exp4_correct": 15,
+          "exp3_only": 2,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "temporal_boundary": 0.725,
+        "double_subject": 0.725,
+        "motion_path": 0.7,
+        "stative_perception": 0.775,
+        "benefactive_object": 0.675,
+        "stative_motion": 0.75,
+        "intransitive_motion": 0.7,
+        "stative_intransitive": 0.75
+      }
+    },
+    "round_026": {
+      "revision": "fbaa17f84febe877137ed6cf82a113a8118b1e6e",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 10,
+          "exp4_correct": 10,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 7,
+          "exp4_correct": 7,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "shared_te_link": 0.7083333333333334,
+        "broader_dative": 0.625,
+        "merged_stative": 0.625
+      }
+    },
+    "round_027": {
+      "revision": "5f6cf366ffc23911ace312d56165208a66ee3718",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 6,
+          "exp4_correct": 6,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 7,
+          "exp4_correct": 8,
+          "exp3_only": 0,
+          "exp4_only": 1
+        }
+      },
+      "alternatives": {
+        "honorific_restricted": 0.8333333333333334,
+        "honorific_unrestricted": 0.875
+      }
+    },
+    "round_028": {
+      "revision": "271c8a99d7191025fcf95345323b9d135909d72d",
+      "by_source": {
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 10,
+          "exp4_correct": 12,
+          "exp3_only": 0,
+          "exp4_only": 2
+        },
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 9,
+          "exp4_correct": 9,
+          "exp3_only": 1,
+          "exp4_only": 1
+        }
+      },
+      "alternatives": {
+        "shared_te_link": 0.8333333333333334,
+        "post_link_nominative": 0.9166666666666666
+      }
+    },
+    "round_029": {
+      "revision": "2e29a6534838b3043384da260a1dd970705079f3",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 7,
+          "exp4_correct": 7,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 6,
+          "exp4_correct": 6,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "honorific_restricted": 0.7083333333333334,
+        "honorific_unrestricted": 0.7083333333333334
+      }
+    },
+    "round_030": {
+      "revision": "79528b3bc319d80b5533813c606d2b869acc88f7",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 6,
+          "exp4_correct": 6,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 7,
+          "exp4_correct": 7,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "nominal": 0.5416666666666666,
+        "morphology": 0.6666666666666666,
+        "valency": 0.6666666666666666,
+        "derived_verbs": 0.9166666666666666
+      }
+    },
+    "round_031": {
+      "revision": "6b0ff296690f760960b188c5fdd1bcf15194e101",
+      "by_source": {
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 10,
+          "exp4_correct": 10,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 8,
+          "exp4_correct": 10,
+          "exp3_only": 0,
+          "exp4_only": 2
+        }
+      },
+      "alternatives": {
+        "unrestricted_te_link": 0.75,
+        "prior_exp4": 0.8333333333333334
+      }
+    },
+    "round_032": {
+      "revision": "06e305865d1d2f36393c969fc2d419721dead994",
+      "by_source": {
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 7,
+          "exp4_correct": 8,
+          "exp3_only": 0,
+          "exp4_only": 1
+        },
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 6,
+          "exp4_correct": 6,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "nominal": 0.5833333333333334,
+        "morphology": 0.625,
+        "valency": 0.625,
+        "derived_verbs": 0.9166666666666666,
+        "derived_voice": 0.7083333333333334
+      }
+    },
+    "round_033": {
+      "revision": "a0610aad4d1dee1bd1ac04d8e8527d840acc047f",
+      "by_source": {
+        "adversarial.json": {
+          "items": 16,
+          "exp3_correct": 11,
+          "exp4_correct": 11,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "transfer.json": {
+          "items": 16,
+          "exp3_correct": 13,
+          "exp4_correct": 13,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "arrival_link": 0.78125,
+        "arrival_location": 0.71875,
+        "recipient_direction": 0.84375,
+        "general_datives": 0.65625,
+        "broader_motion": 0.875
+      }
+    },
+    "round_034": {
+      "revision": "8b1562f3287eb5e0d342028bb7792ef30bf8b276",
+      "by_source": {
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 8,
+          "exp4_correct": 8,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 7,
+          "exp4_correct": 7,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "recipient_direction": 0.8333333333333334,
+        "arrival_link": 0.6666666666666666,
+        "recipient_and_arrival_link": 0.875,
+        "broader_motion": 0.875
+      }
+    },
+    "round_035": {
+      "revision": "6eac18406b3356d7e1adcb7ff1c3f33c612146b5",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 6,
+          "exp4_correct": 6,
+          "exp3_only": 1,
+          "exp4_only": 1
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 5,
+          "exp4_correct": 8,
+          "exp3_only": 1,
+          "exp4_only": 4
+        }
+      },
+      "alternatives": {
+        "recipient_direction": 0.7083333333333334,
+        "unified_directional_goal": 0.8333333333333334
+      }
+    },
+    "round_036": {
+      "revision": "1919c7e5ab9c5f39a084bc18a458643ee88b4979",
+      "by_source": {
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 9,
+          "exp4_correct": 9,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 7,
+          "exp4_correct": 7,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "unified_goal": 0.75,
+        "single_directional_goal": 0.7916666666666666,
+        "single_directional_or_dative_goal": 0.6666666666666666
+      }
+    },
+    "round_037": {
+      "revision": "5e93126dd29d8e68647eaae44d441b5b6e9ab1fb",
+      "by_source": {
+        "transfer.json": {
+          "items": 8,
+          "exp3_correct": 5,
+          "exp4_correct": 8,
+          "exp3_only": 0,
+          "exp4_only": 3
+        },
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 6,
+          "exp4_correct": 9,
+          "exp3_only": 1,
+          "exp4_only": 4
+        }
+      },
+      "alternatives": {
+        "single_directional_goal": 0.8,
+        "prior_exp4": 0.55
+      }
+    },
+    "round_038": {
+      "revision": "7013627b3433bde5bd0948ff3819bc84e1e6238b",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 6,
+          "exp4_correct": 6,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 8,
+          "exp4_correct": 8,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "body_part_vocabulary": 0.75,
+        "body_part_subject": 0.8333333333333334,
+        "generalized_intransitive_subject": 0.8333333333333334,
+        "body_based_adjectives": 0.8333333333333334
+      }
+    },
+    "round_039": {
+      "revision": "03f5f9bddc79f2d94b7035b2ce490b60e75c6ee3",
+      "by_source": {
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 8,
+          "exp4_correct": 8,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 6,
+          "exp4_correct": 6,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "body_part_vocabulary": 0.7916666666666666,
+        "body_part_subject": 0.875,
+        "body_subject_with_adjuncts": 0.9583333333333334,
+        "generalized_intransitive_subject": 0.75,
+        "body_based_adjectives": 0.7916666666666666
+      }
+    },
+    "round_040": {
+      "revision": "c8af10b536709a62538278299cf1ae7db67cbee9",
+      "by_source": {
+        "adversarial.json": {
+          "items": 10,
+          "exp3_correct": 5,
+          "exp4_correct": 5,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "transfer.json": {
+          "items": 10,
+          "exp3_correct": 5,
+          "exp4_correct": 6,
+          "exp3_only": 0,
+          "exp4_only": 1
+        }
+      },
+      "alternatives": {
+        "body_part_vocabulary": 0.75,
+        "body_part_subject": 0.75,
+        "body_subject_with_adjuncts": 0.8,
+        "body_subject_shared_modifiers": 0.7,
+        "generalized_intransitive_subject": 0.6,
+        "body_based_adjectives": 0.7
+      }
+    },
+    "round_041": {
+      "revision": "d997875f9b6959cdc096e08c049c69331c99aba4",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 6,
+          "exp4_correct": 6,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 11,
+          "exp4_correct": 12,
+          "exp3_only": 0,
+          "exp4_only": 1
+        }
+      },
+      "alternatives": {
+        "vehicle_destination": 1,
+        "shared_path_and_disembarking": 1
+      }
+    },
+    "round_042": {
+      "revision": "6141ece1c627d23abc290cc958a2ecae4c54997e",
+      "by_source": {
+        "transfer.json": {
+          "items": 10,
+          "exp3_correct": 8,
+          "exp4_correct": 9,
+          "exp3_only": 0,
+          "exp4_only": 1
+        },
+        "adversarial.json": {
+          "items": 10,
+          "exp3_correct": 6,
+          "exp4_correct": 7,
+          "exp3_only": 2,
+          "exp4_only": 3
+        }
+      },
+      "alternatives": {
+        "shared_vehicle_goal": 0.9,
+        "single_directional_goal": 0.8,
+        "prior_exp4": 0.75
+      }
+    },
+    "round_043": {
+      "revision": "d7c178c47c19ec32906971d39a21be685c777c39",
+      "by_source": {
+        "transfer.json": {
+          "items": 8,
+          "exp3_correct": 7,
+          "exp4_correct": 7,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 6,
+          "exp4_correct": 6,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "cognitive_general_ni": 0.75,
+        "ease_general_ni": 0.8,
+        "shared_general_ni": 0.9
+      }
+    },
+    "round_044": {
+      "revision": "083f4be85ac9a9a213e8654ccacc4f9320a26f8e",
+      "by_source": {
+        "transfer.json": {
+          "items": 8,
+          "exp3_correct": 7,
+          "exp4_correct": 7,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 5,
+          "exp4_correct": 5,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "cognitive_general_ni": 0.7,
+        "ease_general_ni": 0.75,
+        "shared_general_ni": 0.85
+      }
+    },
+    "round_045": {
+      "revision": "5a64ca22dcbb5ece0b5a57e042001a98ef662305",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 6,
+          "exp4_correct": 6,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "transfer.json": {
+          "items": 8,
+          "exp3_correct": 5,
+          "exp4_correct": 5,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "transfer_general_ni": 0.85,
+        "general_transfer_and_arrival": 0.9
+      }
+    },
+    "round_046": {
+      "revision": "4b8242d602077ba5ac558ad7035b008445c71ea6",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 10,
+          "exp4_correct": 10,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "transfer.json": {
+          "items": 8,
+          "exp3_correct": 7,
+          "exp4_correct": 7,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "shared_general_ni": 0.75,
+        "shared_locative_ni": 0.9,
+        "shared_place_ni": 0.9
+      }
+    },
+    "round_047": {
+      "revision": "40c38f7d68bc02985441f1371c04f5b4896387f8",
+      "by_source": {
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 9,
+          "exp4_correct": 9,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 7,
+          "exp4_correct": 9,
+          "exp3_only": 0,
+          "exp4_only": 2
+        }
+      },
+      "alternatives": {
+        "transfer_general_ni": 0.7916666666666666,
+        "arrival_nonverbal_link": 0.75,
+        "general_transfer_and_arrival": 0.7916666666666666
+      }
+    },
+    "round_048": {
+      "revision": "8a975f668a898b2713e0c63719d67713b756494c",
+      "by_source": {
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 11,
+          "exp4_correct": 12,
+          "exp3_only": 0,
+          "exp4_only": 1
+        },
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 5,
+          "exp4_correct": 5,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "ease_perception_role": 0.75,
+        "ease_potential_role": 0.8333333333333334,
+        "ease_locative_ni": 0.75
+      }
+    },
+    "round_049": {
+      "revision": "656d8791ad325c5ff51e4bdf033ae4238b9634ee",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 6,
+          "exp4_correct": 6,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 10,
+          "exp4_correct": 10,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "base_predicate_ease": 0.875,
+        "potential_predicate_ease": 0.75,
+        "ease_locative_ni": 0.7916666666666666
+      }
+    },
+    "round_050": {
+      "revision": "809bba058385322d3f6d636554cf58341f9f9ad8",
+      "by_source": {
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 12,
+          "exp4_correct": 12,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 7,
+          "exp4_correct": 7,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "base_predicate_ease": 0.9583333333333334,
+        "potential_predicate_ease": 0.8333333333333334,
+        "ease_locative_ni": 0.8333333333333334
+      }
+    },
+    "round_051": {
+      "revision": "d6c574c6f84cbd12d8155a55c6945143b3c1512a",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 6,
+          "exp4_correct": 6,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 11,
+          "exp4_correct": 11,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "shared_place_vehicle": 0.875,
+        "all_nominal_goals": 0.9583333333333334
+      }
+    },
+    "round_052": {
+      "revision": "a28f920099192fc80f6751b2b12cc71e4622a4ab",
+      "by_source": {
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 11,
+          "exp4_correct": 11,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 8,
+          "exp4_correct": 8,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "cognitive_perception_role": 0.875,
+        "perception_cognitive_role": 0.6666666666666666,
+        "shared_cognitive_perception_locative": 0.7916666666666666
+      }
+    },
+    "round_053": {
+      "revision": "035c838648daa439786cc1de5c9cc0ca150ac00a",
+      "by_source": {
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 11,
+          "exp4_correct": 11,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 2,
+          "exp4_correct": 2,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "shared_place_vehicle": 0.5833333333333334,
+        "all_nominal_goals": 0.9583333333333334
+      }
+    },
+    "round_054": {
+      "revision": "c2e3229d3f95c5fd061390be88080a792d34c457",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 9,
+          "exp4_correct": 9,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 12,
+          "exp4_correct": 12,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "motion_and_transfer_goals": 0.8333333333333334,
+        "path_and_transitive_goals": 0.9166666666666666,
+        "all_motion_and_transitive_goals": 0.9166666666666666
+      }
+    },
+    "round_055": {
+      "revision": "ce958794f857cdddcba68db428690bc46c210726",
+      "by_source": {
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 8,
+          "exp4_correct": 9,
+          "exp3_only": 0,
+          "exp4_only": 1
+        },
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 7,
+          "exp4_correct": 8,
+          "exp3_only": 0,
+          "exp4_only": 1
+        }
+      },
+      "alternatives": {
+        "free_npi_order": 0.8333333333333334,
+        "general_npi_topic": 0.8333333333333334,
+        "object_frame_npi_topic": 0.875
+      }
+    },
+    "round_056": {
+      "revision": "55d5302dc27b3a8a503b3d36b29988b9726210d7",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 9,
+          "exp4_correct": 9,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 12,
+          "exp4_correct": 12,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "motion_transitive_and_intransitive": 0.8333333333333334,
+        "motion_and_transitive": 0.8333333333333334,
+        "retain_stative": 0.8333333333333334
+      }
+    },
+    "round_057": {
+      "revision": "e0c93d87efda66e2c254707d15b94d80ab2bb2a7",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 8,
+          "exp4_correct": 11,
+          "exp3_only": 0,
+          "exp4_only": 3
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 9,
+          "exp4_correct": 10,
+          "exp3_only": 0,
+          "exp4_only": 1
+        }
+      },
+      "alternatives": {
+        "free_npi_order": 0.9583333333333334,
+        "general_npi_topic": 0.9166666666666666,
+        "object_frame_npi_topic": 0.9166666666666666,
+        "no_special_npi_topic": 0.75
+      }
+    },
+    "round_058": {
+      "revision": "528e501cf27f4d6a2879f720d223e1366a1747c7",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 8,
+          "exp4_correct": 8,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 8,
+          "exp4_correct": 10,
+          "exp3_only": 0,
+          "exp4_only": 2
+        }
+      },
+      "alternatives": {
+        "free_npi_order": 0.7916666666666666,
+        "general_npi_topic": 0.7083333333333334,
+        "object_frame_npi_topic": 0.7083333333333334
+      }
+    },
+    "round_059": {
+      "revision": "6b37958ccd65eb28b6958b848cc522f52c5bd4b5",
+      "by_source": {
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 8,
+          "exp4_correct": 11,
+          "exp3_only": 0,
+          "exp4_only": 3
+        },
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 6,
+          "exp4_correct": 9,
+          "exp3_only": 0,
+          "exp4_only": 3
+        }
+      },
+      "alternatives": {
+        "flat_semantic_cases": 0.9166666666666666,
+        "single_local_goal": 0.875,
+        "single_local_goal_or_dative": 0.8333333333333334,
+        "prior_exp4": 0.625
+      }
+    },
+    "round_060": {
+      "revision": "d470a2355fbd528ec435625374e77e0de3af5ea2",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 6,
+          "exp4_correct": 7,
+          "exp3_only": 0,
+          "exp4_only": 1
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 9,
+          "exp4_correct": 12,
+          "exp3_only": 0,
+          "exp4_only": 3
+        }
+      },
+      "alternatives": {
+        "temporal_boundary": 0.7916666666666666,
+        "normalize_comma": 0.5833333333333334,
+        "direct_clause_join": 0.9583333333333334
+      }
+    },
+    "round_061": {
+      "revision": "d40a4fecdd81052ee03969faac76734fc3e6bdff",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 6,
+          "exp4_correct": 7,
+          "exp3_only": 0,
+          "exp4_only": 1
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 10,
+          "exp4_correct": 11,
+          "exp3_only": 1,
+          "exp4_only": 2
+        }
+      },
+      "alternatives": {
+        "ordinary_path_objects": 0.7916666666666666,
+        "ordinary_movement_subjects": 0.875,
+        "ordinary_movement_cases": 0.9166666666666666,
+        "flat_semantic_cases": 0.9166666666666666
+      }
+    },
+    "round_062": {
+      "revision": "83c7375c0f84ed8ebf36b69c777562bdf5aedc1f",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 6,
+          "exp4_correct": 6,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 11,
+          "exp4_correct": 11,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "temporal_boundary": 0.7083333333333334,
+        "normalize_comma": 0.5833333333333334,
+        "direct_clause_join": 1
+      }
+    },
+    "round_063": {
+      "revision": "3e772742ffaea4cf74811708124f8a50bfb29fa7",
+      "by_source": {
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 11,
+          "exp4_correct": 11,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 4,
+          "exp4_correct": 5,
+          "exp3_only": 0,
+          "exp4_only": 1
+        }
+      },
+      "alternatives": {
+        "ordinary_path_objects": 0.9166666666666666,
+        "ordinary_movement_subjects": 0.75,
+        "ordinary_movement_cases": 1,
+        "flat_semantic_cases": 1
+      }
+    },
+    "round_064": {
+      "revision": "eb945d4e842661e87bd643770b91ef450917aaaa",
+      "by_source": {
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 11,
+          "exp4_correct": 12,
+          "exp3_only": 0,
+          "exp4_only": 1
+        },
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 6,
+          "exp4_correct": 6,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "flat_semantic_cases": 0.75,
+        "single_local_goal": 0.875,
+        "single_local_goal_or_dative": 0.9166666666666666
+      }
+    },
+    "round_065": {
+      "revision": "1ff4db77971bf8af65e1f045c61f49f448464b8f",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 9,
+          "exp4_correct": 11,
+          "exp3_only": 0,
+          "exp4_only": 2
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 12,
+          "exp4_correct": 11,
+          "exp3_only": 1,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "benefactive_by_base": 0.875,
+        "shared_object_taking_benefactive": 0.875,
+        "shared_no_object_benefactive": 0.7083333333333334
+      }
+    },
+    "round_066": {
+      "revision": "65e3bc7a7fb3f34919385fe2799f1589e57c6ea3",
+      "by_source": {
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 10,
+          "exp4_correct": 11,
+          "exp3_only": 0,
+          "exp4_only": 1
+        },
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 11,
+          "exp4_correct": 11,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "adjectival_perception_roles": 0.8333333333333334,
+        "perception_adjectival_roles": 0.875,
+        "nominal_address": 0.9166666666666666
+      }
+    },
+    "round_067": {
+      "revision": "1636f44422c5399618b8875c4656eacde29f8947",
+      "by_source": {
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 11,
+          "exp4_correct": 12,
+          "exp3_only": 0,
+          "exp4_only": 1
+        },
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 11,
+          "exp4_correct": 11,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "potential_ordinary_transitive": 0.8333333333333334,
+        "potential_transfer_roles": 0.7916666666666666,
+        "ordinary_transitive_potential_roles": 0.875
+      }
+    },
+    "round_068": {
+      "revision": "3a43b010d4c869aeee3ae41a8039f28fb97fbba2",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 9,
+          "exp4_correct": 9,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 6,
+          "exp4_correct": 8,
+          "exp3_only": 0,
+          "exp4_only": 2
+        }
+      },
+      "alternatives": {
+        "temporal_boundary": 0.7083333333333334,
+        "direct_clause_join": 0.8333333333333334,
+        "topic_marked_clause_join": 0.7916666666666666,
+        "case_marked_clause_join": 0.8333333333333334
+      }
+    },
+    "round_069": {
+      "revision": "5bd0343d1edf1a0643ec5eb1bca6bb5f30b14835",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 12,
+          "exp4_correct": 11,
+          "exp3_only": 1,
+          "exp4_only": 0
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 11,
+          "exp4_correct": 11,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "shared_quotation_roles": 0.75,
+        "shared_ordinary_roles": 0.625,
+        "unrestricted_clause_quotations": 0.7083333333333334
+      }
+    },
+    "round_070": {
+      "revision": "f26c5a50f9c196091329564436596a01e2db948e",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 9,
+          "exp4_correct": 11,
+          "exp3_only": 1,
+          "exp4_only": 3
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 12,
+          "exp4_correct": 12,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "arrival_as_directional_motion": 0.9583333333333334,
+        "directional_motion_as_arrival": 0.9583333333333334,
+        "reciprocal_as_cognitive": 0.9166666666666666,
+        "cognitive_as_reciprocal": 0.9166666666666666,
+        "combined_merge": 0.9166666666666666
+      }
+    },
+    "round_071": {
+      "revision": "519809ec22bf61acc0aec957b0b65100c7a8daa8",
+      "by_source": {
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 11,
+          "exp4_correct": 12,
+          "exp3_only": 0,
+          "exp4_only": 1
+        },
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 7,
+          "exp4_correct": 8,
+          "exp3_only": 0,
+          "exp4_only": 1
+        }
+      },
+      "alternatives": {
+        "ordinary_resultative_datives": 1,
+        "place_resultative_datives": 0.75,
+        "flat_semantic_cases": 0.9583333333333334
+      }
+    },
+    "round_072": {
+      "revision": "bdaae7e0b833fc4f532e49d613ac0b713d0e34a8",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 5,
+          "exp4_correct": 10,
+          "exp3_only": 0,
+          "exp4_only": 5
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 9,
+          "exp4_correct": 12,
+          "exp3_only": 0,
+          "exp4_only": 3
+        }
+      },
+      "alternatives": {
+        "arrival_as_directional_motion": 0.9583333333333334,
+        "directional_motion_as_arrival": 0.7916666666666666
+      }
+    },
+    "round_073": {
+      "revision": "cf78a6ebda2f26465ad6947caf8aef0ccb80f8e2",
+      "by_source": {
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 8,
+          "exp4_correct": 11,
+          "exp3_only": 0,
+          "exp4_only": 3
+        },
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 7,
+          "exp4_correct": 7,
+          "exp3_only": 0,
+          "exp4_only": 0
+        }
+      },
+      "alternatives": {
+        "ordinary_resultative_datives": 0.9583333333333334,
+        "place_resultative_datives": 0.7083333333333334,
+        "flat_semantic_cases": 1
+      }
+    },
+    "round_074": {
+      "revision": "80f874193c126bfa0b7fc024c8fed883a63ad4df",
+      "by_source": {
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 6,
+          "exp4_correct": 6,
+          "exp3_only": 0,
+          "exp4_only": 0
+        },
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 10,
+          "exp4_correct": 12,
+          "exp3_only": 0,
+          "exp4_only": 2
+        }
+      },
+      "alternatives": {
+        "arrival_as_directional_motion": 0.75,
+        "ordinary_resultative_datives": 0.7916666666666666,
+        "arrival_and_resultative": 0.9166666666666666
+      }
+    },
+    "round_075": {
+      "revision": "ba862821e5b938e0f70a6ce5218322e26db2a4fb",
+      "by_source": {
+        "transfer.json": {
+          "items": 12,
+          "exp3_correct": 10,
+          "exp4_correct": 12,
+          "exp3_only": 0,
+          "exp4_only": 2
+        },
+        "adversarial.json": {
+          "items": 12,
+          "exp3_correct": 8,
+          "exp4_correct": 10,
+          "exp3_only": 0,
+          "exp4_only": 2
+        }
+      },
+      "alternatives": {
+        "ordinary_resultative_datives": 0.9583333333333334,
+        "place_resultative_datives": 0.8333333333333334,
+        "flat_semantic_cases": 0.9583333333333334
+      }
+    }
+  }
+}
