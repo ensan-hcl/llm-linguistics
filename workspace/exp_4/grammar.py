@@ -251,10 +251,8 @@ class Grammar(Reference):
         add("NP", "TEMPORAL_NP")
         for form, relation in (("nonpast", "@N_BEFORE"), ("past", "@N_AFTER")):
             add("NP_CORE_PATH", "NP_CORE_PLACE", "の", relation)
-            add("TEMPORAL_NP", f"CLAUSE_{form}", relation)
-            add("TEMPORAL_NP", relation)
-            add("TEMPORAL_NP", "NP", "の", relation)
-            add("TEMPORAL_NP", "@DET", relation)
+            for anchor in ((f"CLAUSE_{form}",), (), ("NP", "の"), ("@DET",)):
+                add("TEMPORAL_NP", *anchor, relation)
         add("CARDINAL", "@NUM")
         add("CARDINAL", "DECIMAL")
         add("DECIMAL", "@DIGIT")
@@ -435,6 +433,11 @@ class Grammar(Reference):
             "directive",
             "naide",
         )
+        appearance_copulas = {
+            "adnom": "NA_adnom",
+            **{form: f"COP_{form}" for form in ("plain", "polite", "cond", "nonpast", "past")},
+            "te_nonverbal": "COP_te",
+        }
         for frame in FRAMES:
             nominal_predicate = frame in ("A", "J")
             verbal_predicate = not nominal_predicate and frame != "E_EVENT"
@@ -450,13 +453,11 @@ class Grammar(Reference):
                 if verbal_predicate:
                     appearance = f"APPEARANCE_{frame}"
                     if polarity == "pos":
-                        add(appearance, stem, "そう")
-                        add(appearance, f"VERB_{frame}_te_pos", "そう")
+                        for source in (stem, f"VERB_{frame}_te_pos"):
+                            add(appearance, source, "そう")
                         add("ROOT", args, appearance)
-                    add("CLAUSE_adnom", args, appearance, f"@NA_adnom_{polarity}")
-                    for form in ("plain", "polite", "cond", "nonpast", "past"):
-                        add(f"CLAUSE_{form}", args, appearance, f"@COP_{form}_{polarity}")
-                    add("CLAUSE_te_nonverbal", args, appearance, f"@COP_te_{polarity}")
+                    for projection, copula in appearance_copulas.items():
+                        add(f"CLAUSE_{projection}", args, appearance, f"@{copula}_{polarity}")
                 for form in (*forms, "adnom") if nominal_predicate else forms:
                     if (form == "stem" and polarity == "neg") or (
                         form == "naide" and polarity == "pos"
@@ -526,15 +527,17 @@ class Grammar(Reference):
                         add(pred, f"@EXIST_EVENT_{form}_{polarity}")
                     if nominal_predicate and form not in ("stem", "directive", "naide"):
                         adjective = "A" if frame == "A" else "A_STAT"
-                        add(pred, f"@{adjective}_{form}_{polarity}")
                         if frame == "A":
                             add(pred, "NP", f"@COP_{form}_{polarity}")
                         cop = "NA" if form == "adnom" else "COP"
                         na = "@NA" if frame == "A" else "@NA_STAT"
-                        add(pred, na, f"@{cop}_{form}_{polarity}")
-                        if polarity == "pos":
-                            add(clause, args, "@SCALE_ADV", f"@{adjective}_{form}_{polarity}")
-                            add(clause, args, "@SCALE_ADV", na, f"@{cop}_{form}_{polarity}")
+                        for descriptor in (
+                            (f"@{adjective}_{form}_{polarity}",),
+                            (na, f"@{cop}_{form}_{polarity}"),
+                        ):
+                            add(pred, *descriptor)
+                            if polarity == "pos":
+                                add(clause, args, "@SCALE_ADV", *descriptor)
                 if nominal_predicate and polarity == "pos":
                     if frame == "A":
                         add("CLAUSE_bare", args, "NP")
