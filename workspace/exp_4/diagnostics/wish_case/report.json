@@ -1,0 +1,130 @@
+{
+  "coverage": {
+    "requests": 8,
+    "expected_requests": 8,
+    "items": 8,
+    "expected_items": 8,
+    "judgments": 32,
+    "expected_judgments": 32
+  },
+  "items": {
+    "w01a": {
+      "n": 4,
+      "grammaticality": 1
+    },
+    "w01g": {
+      "n": 4,
+      "grammaticality": 0
+    },
+    "w02a": {
+      "n": 4,
+      "grammaticality": 1
+    },
+    "w02g": {
+      "n": 4,
+      "grammaticality": 0
+    },
+    "w03a": {
+      "n": 4,
+      "grammaticality": 1
+    },
+    "w03g": {
+      "n": 4,
+      "grammaticality": 0
+    },
+    "w04a": {
+      "n": 4,
+      "grammaticality": 1
+    },
+    "w04g": {
+      "n": 4,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "exp3": {
+      "residual_bits": null,
+      "zero_probability_judgments": 16,
+      "items": 8,
+      "judgments": 32,
+      "accuracy": 0.5,
+      "brier": 0.5,
+      "by_condition": {
+        "father_brother_letter": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "father_child_newspaper": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "mother_child_vegetables": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "teacher_child_book": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "exp4": {
+      "residual_bits": -0.0,
+      "zero_probability_judgments": 0,
+      "items": 8,
+      "judgments": 32,
+      "accuracy": 1,
+      "brier": 0.0,
+      "by_condition": {
+        "father_brother_letter": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "father_child_newspaper": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "mother_child_vegetables": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "teacher_child_book": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  }
+}
