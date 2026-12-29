@@ -1,0 +1,126 @@
+{
+  "frozen_revision": "2c637d8317fbd1d787020d27e8d6b57f8c946551",
+  "evaluation_revision": "54433167326057b975c2589eb190fdea5d831fa6",
+  "frozen_complexity": {
+    "syntax_source_bytes": 10576,
+    "active_rule_families": 56,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1778,
+    "lexical_categories": 97,
+    "lexical_surfaces": 499
+  },
+  "current_complexity": {
+    "syntax_source_bytes": 10576,
+    "active_rule_families": 57,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1795,
+    "lexical_categories": 102,
+    "lexical_surfaces": 507
+  },
+  "coverage": {
+    "requests": 2,
+    "expected_requests": 2,
+    "items": 6,
+    "expected_items": 6,
+    "judgments": 6,
+    "expected_judgments": 6
+  },
+  "items": {
+    "i001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i006": {
+      "n": 1,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "frozen": {
+      "residual_bits": null,
+      "zero_probability_judgments": 3,
+      "items": 6,
+      "judgments": 6,
+      "accuracy": 0.5,
+      "brier": 0.5,
+      "by_condition": {
+        "verbal_gerunds": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "current": {
+      "residual_bits": -0.0,
+      "zero_probability_judgments": 0,
+      "items": 6,
+      "judgments": 6,
+      "accuracy": 1,
+      "brier": 0.0,
+      "by_condition": {
+        "verbal_gerunds": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "request": "r000001",
+      "item": "i005",
+      "pair": "finish",
+      "sentence": "The assistant has finished reviewing the letters.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000002",
+      "item": "i001",
+      "pair": "enjoy",
+      "sentence": "The editor enjoyed reading the report.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    },
+    {
+      "request": "r000002",
+      "item": "i003",
+      "pair": "avoid",
+      "sentence": "The nurse avoided opening the window.",
+      "observed": true,
+      "frozen": false,
+      "current": true,
+      "covered_at_freeze": false
+    }
+  ]
+}
