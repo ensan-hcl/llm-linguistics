@@ -55,6 +55,26 @@ class DerivedEase(Grammar):
         super().__init__()
 
 
+class DirectionalNominals(Grammar):
+    def __init__(self, scope: str) -> None:
+        self.targets = {
+            "place": dict.fromkeys(("NP_CORE_LOC", "NP_CORE_VEHICLE"), "NP_CORE_PLACE"),
+            "all": dict.fromkeys(
+                ("NP_CORE_LOC", "NP_CORE_VEHICLE", "NP_CORE_RECIPIENT"), "NP_CORE"
+            ),
+        }[scope]
+        super().__init__()
+
+    def _define_current(self) -> None:
+        super()._define_current()
+        self.rules["GOAL"] = list(
+            dict.fromkeys(
+                (self.targets.get(rhs[0], rhs[0]), *rhs[1:]) for rhs in self.rules["GOAL"]
+            )
+        )
+        self.rules.pop("NP_CORE_VEHICLE", None)
+
+
 class SingleDirectionalGoal(Grammar):
     def __init__(self, *, count_dative: bool = False, semantic_cases: bool = True) -> None:
         self.goal_roles = {"GOAL"}

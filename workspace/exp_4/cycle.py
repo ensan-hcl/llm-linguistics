@@ -272,6 +272,10 @@ def prepare(
                 from .probes.role_policy import DerivedEase
 
                 candidate = DerivedEase(config["ease_sources"])
+            elif "directional_nominals" in config:
+                from .probes.role_policy import DirectionalNominals
+
+                candidate = DirectionalNominals(config["directional_nominals"])
             elif "remove_restrictions" in config or "dative_overrides" in config:
                 from .probes.role_policy import ReducedRolePolicy
 
