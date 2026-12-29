@@ -79,6 +79,7 @@ PREPOSITIONS = [
     "between",
     "by",
     "from",
+    "to",
     "at",
 ]
 DETERMINERS = {
@@ -148,5 +149,6 @@ def entries() -> dict[str, set[str]]:
         SUBJ_pl={"you", "we", "they"},
         OBJ={"me", "you", "him", "her", "it", "us", "them"},
         MODAL={"can", "could", "will", "would", "may", "might", "should", "must"},
+        WH={"who", "what", "which"},
     )
     return dict(lexicon)

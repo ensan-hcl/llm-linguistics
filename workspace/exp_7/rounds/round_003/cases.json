@@ -1,0 +1,14 @@
+[
+  {"name":"object_question_auxiliary","condition":"object_wh","sentences":["Who did the teacher greet?","Who did the teacher greeted?"]},
+  {"name":"subject_question","condition":"subject_wh","sentences":["Who called the doctor?","Who did called the doctor?"]},
+  {"name":"filled_object_slot","condition":"object_wh","sentences":["What did the editor fix?","What did the editor fix the camera?"]},
+  {"name":"embedded_inversion","condition":"embedded_wh","sentences":["The editor knows which report the intern read.","The editor knows which report did the intern read."]},
+  {"name":"long_distance_gap","condition":"long_distance_wh","sentences":["Which article did the teacher say that the intern read?","Which article did the teacher say that the intern read it?"]},
+  {"name":"omitted_complementizer","condition":"long_distance_wh","sentences":["Which label did the reviewer say the intern checked?","Which label did the reviewer say the intern slept?"]},
+  {"name":"relative_island","condition":"island","sentences":["Which report did the teacher say that the editor reviewed?","Which report did the teacher read the letter that the editor reviewed?"]},
+  {"name":"subject_relative_transfer","condition":"transfer","sentences":["The librarians who review the books are ready.","The librarians who reviews the books are ready."]},
+  {"name":"object_relative_perfect","condition":"transfer","sentences":["The invoice that the editor has checked is ready.","The invoice that the editor has check is ready."]},
+  {"name":"stranded_preposition","condition":"object_wh","sentences":["Who did the intern speak to?","Who did the intern speak to the editor?"]},
+  {"name":"embedded_subject_question","condition":"embedded_wh","sentences":["The assistant knows who wrote the letter.","The assistant knows who did wrote the letter."]},
+  {"name":"embedded_negative_gap","condition":"long_distance_wh","sentences":["Which letter did the editor say that the intern did not read?","Which letter did the editor say that the intern did not read it?"]}
+]

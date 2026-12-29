@@ -1,0 +1,318 @@
+{
+  "frozen_revision": "423bef0518aeffa6cecb157325ac5ec622c5fcaf",
+  "evaluation_revision": "a62ef26aaace9d0b89fb9fe43c8262b029e6fe0b",
+  "frozen_complexity": {
+    "syntax_source_bytes": 4816,
+    "syntax_branches": 2,
+    "rule_declaration_sites": 39,
+    "productions": 165,
+    "lexical_categories": 27,
+    "lexical_surfaces": 373
+  },
+  "current_complexity": {
+    "syntax_source_bytes": 6994,
+    "syntax_branches": 9,
+    "rule_declaration_sites": 52,
+    "productions": 376,
+    "lexical_categories": 27,
+    "lexical_surfaces": 371
+  },
+  "coverage": {
+    "requests": 3,
+    "expected_requests": 3,
+    "items": 24,
+    "expected_items": 24,
+    "judgments": 24,
+    "expected_judgments": 24
+  },
+  "items": {
+    "i001": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i002": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i005": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i006": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i007": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i008": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i009": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i010": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i011": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i012": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i013": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i014": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i015": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i016": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i017": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i018": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i019": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i020": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i021": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i022": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i023": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i024": {
+      "n": 1,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "frozen": {
+      "residual_bits": null,
+      "zero_probability_judgments": 12,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.5,
+      "brier": 0.5,
+      "by_condition": {
+        "polarity": {
+          "residual_bits": null,
+          "zero_probability_judgments": 5,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "scope": {
+          "residual_bits": null,
+          "zero_probability_judgments": 4,
+          "items": 8,
+          "judgments": 8,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "transfer": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "current": {
+      "residual_bits": -0.0,
+      "zero_probability_judgments": 0,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 1,
+      "brier": 0.0,
+      "by_condition": {
+        "polarity": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 10,
+          "judgments": 10,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "scope": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 8,
+          "judgments": 8,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "transfer": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 6,
+          "judgments": 6,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "request": "r000001",
+      "item": "i004",
+      "pair": "question_any",
+      "sentence": "The reviewer read any letters.",
+      "observed": false,
+      "frozen": true,
+      "current": false,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000001",
+      "item": "i016",
+      "pair": "negative_perfect_ever",
+      "sentence": "The editor has ever reviewed the letter.",
+      "observed": false,
+      "frozen": true,
+      "current": false,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000001",
+      "item": "i001",
+      "pair": "episodic_any",
+      "sentence": "The editor checked any labels.",
+      "observed": false,
+      "frozen": true,
+      "current": false,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000002",
+      "item": "i014",
+      "pair": "matrix_negation",
+      "sentence": "The reviewer believes that the intern read any letters.",
+      "observed": false,
+      "frozen": true,
+      "current": false,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000002",
+      "item": "i020",
+      "pair": "modal_object_any",
+      "sentence": "The editor read any report.",
+      "observed": false,
+      "frozen": true,
+      "current": false,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000002",
+      "item": "i009",
+      "pair": "relative_scope",
+      "sentence": "The assistant who did not smile checked any labels.",
+      "observed": false,
+      "frozen": true,
+      "current": false,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000002",
+      "item": "i012",
+      "pair": "embedded_negation",
+      "sentence": "The reviewer said that the intern read any letters.",
+      "observed": false,
+      "frozen": true,
+      "current": false,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000003",
+      "item": "i024",
+      "pair": "question_ever",
+      "sentence": "The reviewer ever checked the labels.",
+      "observed": false,
+      "frozen": true,
+      "current": false,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000003",
+      "item": "i018",
+      "pair": "modal_subject_any",
+      "sentence": "Any editor read the letter.",
+      "observed": false,
+      "frozen": true,
+      "current": false,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000003",
+      "item": "i022",
+      "pair": "relative_internal_any",
+      "sentence": "The editor who read any letters arrived.",
+      "observed": false,
+      "frozen": true,
+      "current": false,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000003",
+      "item": "i008",
+      "pair": "negative_subject",
+      "sentence": "Every editor read any reports.",
+      "observed": false,
+      "frozen": true,
+      "current": false,
+      "covered_at_freeze": true
+    },
+    {
+      "request": "r000003",
+      "item": "i005",
+      "pair": "perfect_ever",
+      "sentence": "The intern has ever read the book.",
+      "observed": false,
+      "frozen": true,
+      "current": false,
+      "covered_at_freeze": true
+    }
+  ]
+}
