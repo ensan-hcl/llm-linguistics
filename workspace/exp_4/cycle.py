@@ -203,22 +203,18 @@ def prepare(
     if frame_probe or frame_profiles is not None:
         from .frame_ablation import PROBES, MergedArguments
 
-        profiles = (
-            {
-                name: {"aliases": aliases, "extra_quote": quote}
-                for name, (aliases, quote) in PROBES.items()
-            }
-            if frame_probe
-            else {}
-        )
+        profiles = dict(PROBES) if frame_probe else {}
         if frame_profiles is not None:
             source = frame_profiles.resolve().relative_to(REPO).as_posix()
-            profiles.update(tomllib.loads(git("show", f"HEAD:{source}")))
+            for name, config in tomllib.loads(git("show", f"HEAD:{source}")).items():
+                if name in profiles:
+                    raise ValueError(f"Duplicate frame profile: {name}")
+                profiles[name] = config["aliases"], tuple(config.get("extra_quote", ()))
         if grammars.keys() & profiles.keys():
             raise ValueError("Frame profiles require unique theory names.")
         candidates_by_frame = {
-            name: MergedArguments(config["aliases"], tuple(config.get("extra_quote", ())))
-            for name, config in profiles.items()
+            name: MergedArguments(aliases, extra_quote)
+            for name, (aliases, extra_quote) in profiles.items()
         }
         grammars.update(candidates_by_frame)
         frame_info = {
