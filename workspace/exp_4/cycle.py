@@ -160,6 +160,7 @@ def prepare(
     content_subject_probe: bool,
     temporal_boundary_probe: bool,
     honorific_probe: bool,
+    broad_subject_probe: bool,
     prior_revision: str | None,
     valency_path: Path | None,
 ) -> None:
@@ -206,6 +207,17 @@ def prepare(
 
         grammars["honorific_restricted"] = HonorificProjection(restrict_stem=True)
         grammars["honorific_unrestricted"] = HonorificProjection(restrict_stem=False)
+    if broad_subject_probe:
+        from .probes.broad_subject import (
+            BodyPartSubject,
+            BodyPartVocabulary,
+            GeneralizedIntransitiveSubject,
+        )
+
+        grammars["body_part_vocabulary"] = BodyPartVocabulary()
+        grammars["body_part_subject"] = BodyPartSubject()
+        grammars["generalized_intransitive_subject"] = GeneralizedIntransitiveSubject()
+        grammars["body_based_adjectives"] = BodyPartSubject(replace_adjective_double=True)
 
     def normalize(sentence: str) -> str:
         if temporal_boundary_probe:
@@ -367,6 +379,7 @@ def main() -> None:
     freeze.add_argument("--content-subject-probe", action="store_true")
     freeze.add_argument("--temporal-boundary-probe", action="store_true")
     freeze.add_argument("--honorific-probe", action="store_true")
+    freeze.add_argument("--broad-subject-probe", action="store_true")
     freeze.add_argument("--prior-revision")
     score = commands.add_parser("score")
     score.add_argument("round", choices=sorted(p.name for p in ROOT.glob("rounds/round_*")))
@@ -393,6 +406,7 @@ def main() -> None:
             content_subject_probe=args.content_subject_probe,
             temporal_boundary_probe=args.temporal_boundary_probe,
             honorific_probe=args.honorific_probe,
+            broad_subject_probe=args.broad_subject_probe,
             prior_revision=git("rev-parse", "--verify", f"{args.prior_revision}^{{commit}}")
             if args.prior_revision
             else None,

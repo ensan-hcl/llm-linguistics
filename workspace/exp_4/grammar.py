@@ -54,6 +54,7 @@ class Grammar:
     adjunct_exclusions = ADJUNCT_EXCLUSIONS
     dative_adjuncts = DATIVE_ADJUNCTS
     nominative_types = NOMINATIVE_TYPE
+    double_nominative = DOUBLE_NOMINATIVE
     ordered_npi = True
 
     def __init__(self, *, semantic_cases: bool = True) -> None:
@@ -126,7 +127,7 @@ class Grammar:
     def _arguments(self, frame: str, polarity: str, *, controlled: bool = False) -> str:
         """Finite local case inventory; frames also restrict semantic roles."""
         args = f"ARGS_{frame}_{polarity}" + ("_CONTROL" if controlled else "")
-        max_nom = 0 if controlled else 1 + int(frame in DOUBLE_NOMINATIVE)
+        max_nom = 0 if controlled else 1 + int(frame in self.double_nominative)
         acc = OBJECT_TYPE.get(frame)
         neg = polarity == "neg"
         locks_index = neg and self.ordered_npi and frame not in ("E", "E_EVENT")

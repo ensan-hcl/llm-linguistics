@@ -1,0 +1,1 @@
+[Doron and Heycock, 2003, Broad Subjects and Clitic Left Dislocation](https://www.jstage.jst.go.jp/article/gengo1939/2003/123/2003_123_95/_pdf/-char/ja) discusses broad subjects and multiple nominatives. The examples here are new. Restricting a particular analysis to body-part nouns is an experimental simplification, evaluated against vocabulary-matched controls.
