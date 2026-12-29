@@ -1,0 +1,71 @@
+{
+  "baseline_revision": "753a1128e42b578c6bbba9170bac8e8120e873d4",
+  "exp8_revision": "72de10975501c9ccb81dde1af8736200ffd3aa65",
+  "theory_source": {
+    "baseline": {
+      "bytes": 97295,
+      "lines": 3027
+    },
+    "exp8": {
+      "bytes": 74485,
+      "lines": 2312
+    },
+    "excluded": [
+      "shared chart recognizer",
+      "evaluation and collection code",
+      "tests",
+      "documents"
+    ]
+  },
+  "languages": {
+    "en": {
+      "baseline": "exp7",
+      "observation_corpus": "workspace/exp_7/rounds",
+      "corpus": {
+        "manifests": 87,
+        "distinct_sentences": 692,
+        "judgments": 716,
+        "matches": 703,
+        "lexically_covered_sentences": 687,
+        "sentences_sha256": "2dede6a287521e3f66d82f3dcf4724a22a7738ee0b3276b9ff22691dc1f5d23a",
+        "predictions_sha256": "0e3c58990157c04ad33a72c431ed3c64d2fdd99520574f5befcc0756acb9955e"
+      },
+      "acceptance_changes": 0,
+      "lexical_coverage_changes": 0,
+      "root_reachable_productions_equal": true,
+      "lexical_entries_equal": true,
+      "productions": {
+        "baseline": 2099,
+        "exp8": 2091
+      },
+      "removed_unreachable_heads": [
+        "AUX_TAIL_VP_base_plain",
+        "AUX_TAIL_VP_base_plain_gap",
+        "AUX_TAIL_VP_base_plain_subject_pl",
+        "AUX_TAIL_VP_base_plain_subject_sg"
+      ]
+    },
+    "ja": {
+      "baseline": "exp5",
+      "observation_corpus": "workspace/exp_4",
+      "corpus": {
+        "manifests": 102,
+        "distinct_sentences": 2579,
+        "judgments": 3503,
+        "matches": 2278,
+        "lexically_covered_sentences": 1655,
+        "sentences_sha256": "d6438b65b2ac873fcb254fc4538cadb8292e1e4685c5a0c42f62a8e5355c27ac",
+        "predictions_sha256": "060598e1e2e905291237367e628ad693bd6bb54a55f710a7adf74fda2d7ccf66"
+      },
+      "acceptance_changes": 0,
+      "lexical_coverage_changes": 0,
+      "root_reachable_productions_equal": true,
+      "lexical_entries_equal": true,
+      "productions": {
+        "baseline": 3963,
+        "exp8": 3963
+      },
+      "removed_unreachable_heads": []
+    }
+  }
+}
