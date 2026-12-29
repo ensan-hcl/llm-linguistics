@@ -1,0 +1,370 @@
+{
+  "coverage": {
+    "requests": 18,
+    "expected_requests": 18,
+    "items": 6,
+    "expected_items": 6,
+    "judgments": 18,
+    "expected_judgments": 18
+  },
+  "items": {
+    "c0005": {
+      "n": 3,
+      "grammaticality": 0,
+      "sentence": "この地図に大きな川が分かる。",
+      "original": 0,
+      "repetitions": [
+        false,
+        false,
+        false
+      ]
+    },
+    "c0012": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "古い写真に子供の意味が分かった。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0018": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "空に弟の名前が分かった。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0020": {
+      "n": 3,
+      "grammaticality": 0,
+      "sentence": "古い写真に小さな猫が分かった。",
+      "original": 1,
+      "repetitions": [
+        false,
+        false,
+        false
+      ]
+    },
+    "c0021": {
+      "n": 3,
+      "grammaticality": 0,
+      "sentence": "父は難しい質問の意味に分かった。",
+      "original": 0,
+      "repetitions": [
+        false,
+        false,
+        false
+      ]
+    },
+    "c0023": {
+      "n": 3,
+      "grammaticality": 0.6666666666666666,
+      "sentence": "小さな窓に弟の話が分かった。",
+      "original": 1,
+      "repetitions": [
+        false,
+        true,
+        true
+      ]
+    }
+  },
+  "theories": {
+    "exp3": {
+      "residual_bits": null,
+      "zero_probability_judgments": 8,
+      "items": 6,
+      "judgments": 18,
+      "accuracy": 0.5555555555555556,
+      "brier": 0.4444444444444444,
+      "by_condition": {
+        "光が見える場所と名前が分かる場所": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "写真で見える対象と語の理解": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "写真の内容と理解する人": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "地図で見つける場所と理解の対象": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "知覚の景色と認識の内容": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0.3333333333333333,
+          "brier": 0.6666666666666666
+        },
+        "話の理解と格を交替した質問": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "exp4": {
+      "residual_bits": null,
+      "zero_probability_judgments": 8,
+      "items": 6,
+      "judgments": 18,
+      "accuracy": 0.5555555555555556,
+      "brier": 0.4444444444444444,
+      "by_condition": {
+        "光が見える場所と名前が分かる場所": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "写真で見える対象と語の理解": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "写真の内容と理解する人": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "地図で見つける場所と理解の対象": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "知覚の景色と認識の内容": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0.3333333333333333,
+          "brier": 0.6666666666666666
+        },
+        "話の理解と格を交替した質問": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "cognitive_perception_role": {
+      "residual_bits": null,
+      "zero_probability_judgments": 10,
+      "items": 6,
+      "judgments": 18,
+      "accuracy": 0.4444444444444444,
+      "brier": 0.5555555555555556,
+      "by_condition": {
+        "光が見える場所と名前が分かる場所": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "写真で見える対象と語の理解": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "写真の内容と理解する人": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "地図で見つける場所と理解の対象": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "知覚の景色と認識の内容": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.3333333333333333
+        },
+        "話の理解と格を交替した質問": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        }
+      }
+    },
+    "perception_cognitive_role": {
+      "residual_bits": null,
+      "zero_probability_judgments": 8,
+      "items": 6,
+      "judgments": 18,
+      "accuracy": 0.5555555555555556,
+      "brier": 0.4444444444444444,
+      "by_condition": {
+        "光が見える場所と名前が分かる場所": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "写真で見える対象と語の理解": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "写真の内容と理解する人": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "地図で見つける場所と理解の対象": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "知覚の景色と認識の内容": {
+          "residual_bits": null,
+          "zero_probability_judgments": 2,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0.3333333333333333,
+          "brier": 0.6666666666666666
+        },
+        "話の理解と格を交替した質問": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "shared_cognitive_perception_locative": {
+      "residual_bits": null,
+      "zero_probability_judgments": 7,
+      "items": 6,
+      "judgments": 18,
+      "accuracy": 0.6111111111111112,
+      "brier": 0.3888888888888889,
+      "by_condition": {
+        "光が見える場所と名前が分かる場所": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "写真で見える対象と語の理解": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "写真の内容と理解する人": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "地図で見つける場所と理解の対象": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "知覚の景色と認識の内容": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.3333333333333333
+        },
+        "話の理解と格を交替した質問": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  }
+}

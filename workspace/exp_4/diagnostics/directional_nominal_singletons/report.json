@@ -1,0 +1,366 @@
+{
+  "coverage": {
+    "requests": 24,
+    "expected_requests": 24,
+    "items": 8,
+    "expected_items": 8,
+    "judgments": 24,
+    "expected_judgments": 24
+  },
+  "items": {
+    "c0003": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "母は駅や新聞へ荷物を運んだ。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0005": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "私は森やバスへも走った。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0006": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "父は先生や駅へ手紙を送った。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0008": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "父は病院や新幹線へ荷物を届けた。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0010": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "母は駅や電車へ荷物を運んだ。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0012": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "父は名前へ走った。",
+      "original": 0,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0013": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "先生は家や車へ戻った。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0022": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "母は学校や資料へ会社の本を送った。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "theories": {
+    "exp3": {
+      "residual_bits": null,
+      "zero_probability_judgments": 24,
+      "items": 8,
+      "judgments": 24,
+      "accuracy": 0,
+      "brier": 1.0,
+      "by_condition": {
+        "並列に続く方向の係助詞": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "場所と乗り物を並べた搬送の着点": {
+          "residual_bits": null,
+          "zero_probability_judgments": 6,
+          "items": 2,
+          "judgments": 6,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "戻る対象の場所と乗り物の並列": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "方向の標識と書類の名詞": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "方向句の人と施設の並列": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "普通の移動と抽象名詞の方向": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "病院と新幹線を並べた着点": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        }
+      }
+    },
+    "exp4": {
+      "residual_bits": null,
+      "zero_probability_judgments": 24,
+      "items": 8,
+      "judgments": 24,
+      "accuracy": 0,
+      "brier": 1.0,
+      "by_condition": {
+        "並列に続く方向の係助詞": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "場所と乗り物を並べた搬送の着点": {
+          "residual_bits": null,
+          "zero_probability_judgments": 6,
+          "items": 2,
+          "judgments": 6,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "戻る対象の場所と乗り物の並列": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "方向の標識と書類の名詞": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "方向句の人と施設の並列": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "普通の移動と抽象名詞の方向": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "病院と新幹線を並べた着点": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        }
+      }
+    },
+    "shared_place_vehicle": {
+      "residual_bits": null,
+      "zero_probability_judgments": 12,
+      "items": 8,
+      "judgments": 24,
+      "accuracy": 0.5,
+      "brier": 0.5,
+      "by_condition": {
+        "並列に続く方向の係助詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "場所と乗り物を並べた搬送の着点": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 2,
+          "judgments": 6,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "戻る対象の場所と乗り物の並列": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "方向の標識と書類の名詞": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "方向句の人と施設の並列": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "普通の移動と抽象名詞の方向": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "病院と新幹線を並べた着点": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "all_nominal_goals": {
+      "residual_bits": -0.0,
+      "zero_probability_judgments": 0,
+      "items": 8,
+      "judgments": 24,
+      "accuracy": 1,
+      "brier": 0.0,
+      "by_condition": {
+        "並列に続く方向の係助詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "場所と乗り物を並べた搬送の着点": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 6,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "戻る対象の場所と乗り物の並列": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "方向の標識と書類の名詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "方向句の人と施設の並列": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "普通の移動と抽象名詞の方向": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "病院と新幹線を並べた着点": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  }
+}

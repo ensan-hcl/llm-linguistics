@@ -1,0 +1,816 @@
+{
+  "revision": "a28f920099192fc80f6751b2b12cc71e4622a4ab",
+  "surface_filter": [
+    "へ"
+  ],
+  "complexity": {
+    "active": {
+      "source": {
+        "rule_sites": 142,
+        "conditionals": 58,
+        "frames": 20,
+        "noun_lemmas": 225,
+        "verb_lemmas": 176,
+        "compound_lemmas": 8,
+        "noun_classes": 15,
+        "used_noun_classes": 14,
+        "special_verb_frame_assignments": 53
+      },
+      "expanded": {
+        "productions": 6877,
+        "nonterminals": 753,
+        "lexical_categories": 463,
+        "distinct_surface_forms": 39262,
+        "argument_signatures": 54
+      }
+    },
+    "shared_place_vehicle": {
+      "source": {
+        "rule_sites": 47,
+        "conditionals": 22,
+        "frames": 20,
+        "noun_lemmas": 225,
+        "verb_lemmas": 176,
+        "compound_lemmas": 8,
+        "noun_classes": 15,
+        "used_noun_classes": 13,
+        "special_verb_frame_assignments": 53
+      },
+      "expanded": {
+        "productions": 6867,
+        "nonterminals": 752,
+        "lexical_categories": 462,
+        "distinct_surface_forms": 39262,
+        "argument_signatures": 54
+      }
+    },
+    "all_nominal_goals": {
+      "source": {
+        "rule_sites": 47,
+        "conditionals": 22,
+        "frames": 20,
+        "noun_lemmas": 225,
+        "verb_lemmas": 176,
+        "compound_lemmas": 8,
+        "noun_classes": 15,
+        "used_noun_classes": 13,
+        "special_verb_frame_assignments": 53
+      },
+      "expanded": {
+        "productions": 6864,
+        "nonterminals": 752,
+        "lexical_categories": 462,
+        "distinct_surface_forms": 39262,
+        "argument_signatures": 54
+      }
+    }
+  },
+  "data": {
+    "active": {
+      "total": {
+        "judgments": 247,
+        "correct": 180,
+        "wins": 0,
+        "losses": 0
+      },
+      "by_run": {
+        "workspace/exp_2/runs/terra_200": {
+          "judgments": 4,
+          "correct": 4,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_3/rounds/round_002": {
+          "judgments": 3,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_3/rounds/round_003": {
+          "judgments": 3,
+          "correct": 3,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_3/rounds/round_004": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_3/rounds/round_005": {
+          "judgments": 4,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_001": {
+          "judgments": 2,
+          "correct": 1,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_002": {
+          "judgments": 4,
+          "correct": 3,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_005": {
+          "judgments": 4,
+          "correct": 1,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_006": {
+          "judgments": 2,
+          "correct": 0,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_008": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_010": {
+          "judgments": 3,
+          "correct": 1,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_020": {
+          "judgments": 4,
+          "correct": 3,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_023": {
+          "judgments": 1,
+          "correct": 0,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_024": {
+          "judgments": 36,
+          "correct": 14,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_027": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_033": {
+          "judgments": 9,
+          "correct": 7,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_034": {
+          "judgments": 13,
+          "correct": 12,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_035": {
+          "judgments": 19,
+          "correct": 17,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_036": {
+          "judgments": 22,
+          "correct": 16,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_037": {
+          "judgments": 20,
+          "correct": 17,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_040": {
+          "judgments": 6,
+          "correct": 5,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_041": {
+          "judgments": 17,
+          "correct": 17,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_042": {
+          "judgments": 18,
+          "correct": 16,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_043": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_045": {
+          "judgments": 1,
+          "correct": 1,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_046": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_047": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_048": {
+          "judgments": 8,
+          "correct": 5,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_049": {
+          "judgments": 2,
+          "correct": 1,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_050": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_051": {
+          "judgments": 22,
+          "correct": 15,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/external/jcola_diagnostic": {
+          "judgments": 6,
+          "correct": 3,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "prediction_changes": []
+    },
+    "shared_place_vehicle": {
+      "total": {
+        "judgments": 247,
+        "correct": 184,
+        "wins": 4,
+        "losses": 0
+      },
+      "by_run": {
+        "workspace/exp_2/runs/terra_200": {
+          "judgments": 4,
+          "correct": 4,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_3/rounds/round_002": {
+          "judgments": 3,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_3/rounds/round_003": {
+          "judgments": 3,
+          "correct": 3,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_3/rounds/round_004": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_3/rounds/round_005": {
+          "judgments": 4,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_001": {
+          "judgments": 2,
+          "correct": 1,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_002": {
+          "judgments": 4,
+          "correct": 3,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_005": {
+          "judgments": 4,
+          "correct": 1,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_006": {
+          "judgments": 2,
+          "correct": 0,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_008": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_010": {
+          "judgments": 3,
+          "correct": 1,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_020": {
+          "judgments": 4,
+          "correct": 3,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_023": {
+          "judgments": 1,
+          "correct": 0,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_024": {
+          "judgments": 36,
+          "correct": 14,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_027": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_033": {
+          "judgments": 9,
+          "correct": 7,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_034": {
+          "judgments": 13,
+          "correct": 12,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_035": {
+          "judgments": 19,
+          "correct": 17,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_036": {
+          "judgments": 22,
+          "correct": 16,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_037": {
+          "judgments": 20,
+          "correct": 17,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_040": {
+          "judgments": 6,
+          "correct": 5,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_041": {
+          "judgments": 17,
+          "correct": 17,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_042": {
+          "judgments": 18,
+          "correct": 16,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_043": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_045": {
+          "judgments": 1,
+          "correct": 1,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_046": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_047": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_048": {
+          "judgments": 8,
+          "correct": 5,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_049": {
+          "judgments": 2,
+          "correct": 1,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_050": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_051": {
+          "judgments": 22,
+          "correct": 19,
+          "wins": 4,
+          "losses": 0
+        },
+        "workspace/exp_4/external/jcola_diagnostic": {
+          "judgments": 6,
+          "correct": 3,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "prediction_changes": [
+        {
+          "run": "workspace/exp_4/rounds/round_051",
+          "sentence": "私は森やバスへも走った。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_051",
+          "sentence": "母は駅や電車へ荷物を運んだ。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_051",
+          "sentence": "父は病院や新幹線へ荷物を届けた。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_051",
+          "sentence": "先生は家や車へ戻った。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        }
+      ]
+    },
+    "all_nominal_goals": {
+      "total": {
+        "judgments": 247,
+        "correct": 187,
+        "wins": 9,
+        "losses": 2
+      },
+      "by_run": {
+        "workspace/exp_2/runs/terra_200": {
+          "judgments": 4,
+          "correct": 4,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_3/rounds/round_002": {
+          "judgments": 3,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_3/rounds/round_003": {
+          "judgments": 3,
+          "correct": 3,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_3/rounds/round_004": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_3/rounds/round_005": {
+          "judgments": 4,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_001": {
+          "judgments": 2,
+          "correct": 1,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_002": {
+          "judgments": 4,
+          "correct": 3,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_005": {
+          "judgments": 4,
+          "correct": 1,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_006": {
+          "judgments": 2,
+          "correct": 0,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_008": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_010": {
+          "judgments": 3,
+          "correct": 1,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_020": {
+          "judgments": 4,
+          "correct": 3,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_023": {
+          "judgments": 1,
+          "correct": 0,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_024": {
+          "judgments": 36,
+          "correct": 14,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_027": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_033": {
+          "judgments": 9,
+          "correct": 7,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_034": {
+          "judgments": 13,
+          "correct": 12,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_035": {
+          "judgments": 19,
+          "correct": 17,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_036": {
+          "judgments": 22,
+          "correct": 17,
+          "wins": 1,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_037": {
+          "judgments": 20,
+          "correct": 16,
+          "wins": 0,
+          "losses": 1
+        },
+        "workspace/exp_4/rounds/round_040": {
+          "judgments": 6,
+          "correct": 5,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_041": {
+          "judgments": 17,
+          "correct": 17,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_042": {
+          "judgments": 18,
+          "correct": 16,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_043": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_045": {
+          "judgments": 1,
+          "correct": 1,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_046": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_047": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_048": {
+          "judgments": 8,
+          "correct": 6,
+          "wins": 1,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_049": {
+          "judgments": 2,
+          "correct": 1,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_050": {
+          "judgments": 2,
+          "correct": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        "workspace/exp_4/rounds/round_051": {
+          "judgments": 22,
+          "correct": 21,
+          "wins": 7,
+          "losses": 1
+        },
+        "workspace/exp_4/external/jcola_diagnostic": {
+          "judgments": 6,
+          "correct": 3,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "prediction_changes": [
+        {
+          "run": "workspace/exp_4/rounds/round_036",
+          "sentence": "母は朝へ新しい店へ歩いて行った。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_037",
+          "sentence": "私は朝へ学校の先生へ走って行きました。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_048",
+          "sentence": "弟はこの箱へ机の下を運びやすい。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_051",
+          "sentence": "私は森やバスへも走った。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_051",
+          "sentence": "母は学校や資料へ会社の本を送った。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_051",
+          "sentence": "母は駅や新聞へ荷物を運んだ。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_051",
+          "sentence": "母は駅や電車へ荷物を運んだ。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_051",
+          "sentence": "父は病院や新幹線へ荷物を届けた。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_051",
+          "sentence": "父は名前へ走った。",
+          "observed": [
+            false
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_051",
+          "sentence": "父は先生や駅へ手紙を送った。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        },
+        {
+          "run": "workspace/exp_4/rounds/round_051",
+          "sentence": "先生は家や車へ戻った。",
+          "observed": [
+            true
+          ],
+          "active": false,
+          "candidate": true
+        }
+      ]
+    }
+  }
+}
