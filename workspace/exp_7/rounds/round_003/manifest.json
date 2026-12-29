@@ -1,0 +1,180 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "agent",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70203,
+  "repeats": 1,
+  "batch_size": 8,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "Who did the teacher greet?",
+      "condition": "object_wh"
+    },
+    {
+      "id": "i002",
+      "sentence": "Who did the teacher greeted?",
+      "condition": "object_wh"
+    },
+    {
+      "id": "i003",
+      "sentence": "Who called the doctor?",
+      "condition": "subject_wh"
+    },
+    {
+      "id": "i004",
+      "sentence": "Who did called the doctor?",
+      "condition": "subject_wh"
+    },
+    {
+      "id": "i005",
+      "sentence": "What did the editor fix?",
+      "condition": "object_wh"
+    },
+    {
+      "id": "i006",
+      "sentence": "What did the editor fix the camera?",
+      "condition": "object_wh"
+    },
+    {
+      "id": "i007",
+      "sentence": "The editor knows which report the intern read.",
+      "condition": "embedded_wh"
+    },
+    {
+      "id": "i008",
+      "sentence": "The editor knows which report did the intern read.",
+      "condition": "embedded_wh"
+    },
+    {
+      "id": "i009",
+      "sentence": "Which article did the teacher say that the intern read?",
+      "condition": "long_distance_wh"
+    },
+    {
+      "id": "i010",
+      "sentence": "Which article did the teacher say that the intern read it?",
+      "condition": "long_distance_wh"
+    },
+    {
+      "id": "i011",
+      "sentence": "Which label did the reviewer say the intern checked?",
+      "condition": "long_distance_wh"
+    },
+    {
+      "id": "i012",
+      "sentence": "Which label did the reviewer say the intern slept?",
+      "condition": "long_distance_wh"
+    },
+    {
+      "id": "i013",
+      "sentence": "Which report did the teacher say that the editor reviewed?",
+      "condition": "island"
+    },
+    {
+      "id": "i014",
+      "sentence": "Which report did the teacher read the letter that the editor reviewed?",
+      "condition": "island"
+    },
+    {
+      "id": "i015",
+      "sentence": "The librarians who review the books are ready.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i016",
+      "sentence": "The librarians who reviews the books are ready.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i017",
+      "sentence": "The invoice that the editor has checked is ready.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i018",
+      "sentence": "The invoice that the editor has check is ready.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i019",
+      "sentence": "Who did the intern speak to?",
+      "condition": "object_wh"
+    },
+    {
+      "id": "i020",
+      "sentence": "Who did the intern speak to the editor?",
+      "condition": "object_wh"
+    },
+    {
+      "id": "i021",
+      "sentence": "The assistant knows who wrote the letter.",
+      "condition": "embedded_wh"
+    },
+    {
+      "id": "i022",
+      "sentence": "The assistant knows who did wrote the letter.",
+      "condition": "embedded_wh"
+    },
+    {
+      "id": "i023",
+      "sentence": "Which letter did the editor say that the intern did not read?",
+      "condition": "long_distance_wh"
+    },
+    {
+      "id": "i024",
+      "sentence": "Which letter did the editor say that the intern did not read it?",
+      "condition": "long_distance_wh"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i003",
+        "i020",
+        "i011",
+        "i001",
+        "i018",
+        "i022",
+        "i024",
+        "i009"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i003\": \"Who called the doctor?\", \"i020\": \"Who did the intern speak to the editor?\", \"i011\": \"Which label did the reviewer say the intern checked?\", \"i001\": \"Who did the teacher greet?\", \"i018\": \"The invoice that the editor has check is ready.\", \"i022\": \"The assistant knows who did wrote the letter.\", \"i024\": \"Which letter did the editor say that the intern did not read it?\", \"i009\": \"Which article did the teacher say that the intern read?\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i015",
+        "i008",
+        "i005",
+        "i023",
+        "i017",
+        "i002",
+        "i019",
+        "i014"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i015\": \"The librarians who review the books are ready.\", \"i008\": \"The editor knows which report did the intern read.\", \"i005\": \"What did the editor fix?\", \"i023\": \"Which letter did the editor say that the intern did not read?\", \"i017\": \"The invoice that the editor has checked is ready.\", \"i002\": \"Who did the teacher greeted?\", \"i019\": \"Who did the intern speak to?\", \"i014\": \"Which report did the teacher read the letter that the editor reviewed?\"}"
+    },
+    {
+      "id": "r000003",
+      "trial": 0,
+      "item_ids": [
+        "i013",
+        "i012",
+        "i006",
+        "i007",
+        "i016",
+        "i010",
+        "i004",
+        "i021"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i013\": \"Which report did the teacher say that the editor reviewed?\", \"i012\": \"Which label did the reviewer say the intern slept?\", \"i006\": \"What did the editor fix the camera?\", \"i007\": \"The editor knows which report the intern read.\", \"i016\": \"The librarians who reviews the books are ready.\", \"i010\": \"Which article did the teacher say that the intern read it?\", \"i004\": \"Who did called the doctor?\", \"i021\": \"The assistant knows who wrote the letter.\"}"
+    }
+  ]
+}
