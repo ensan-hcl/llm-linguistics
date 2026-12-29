@@ -1,0 +1,1 @@
+[国際交流基金「受身文」](https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/201407.html) and [東京外国語大学言語モジュール「受動態」](https://coelang.tufs.ac.jp/modules/grammar/gmod/contents/card/038.html) describe passive constructions. The pairs use new sentences. The dictionary variants compare identical observed vocabulary with or without the grammar's existing verb projections.
