@@ -134,6 +134,7 @@ def prepare(
     npi_probe: bool,
     genitive_probe: bool,
     light_verb_probe: bool,
+    temporal_boundary_probe: bool,
     prior_revision: str | None,
     valency_path: Path | None,
 ) -> None:
@@ -171,6 +172,16 @@ def prepare(
         from .light_verb_probe import LightVerbSelection
 
         grammars["light_verb_selection"] = LightVerbSelection()
+    if temporal_boundary_probe:
+        from .temporal_probe import TemporalBoundary
+
+        grammars["temporal_boundary"] = TemporalBoundary()
+
+    def normalize(sentence: str) -> str:
+        if temporal_boundary_probe:
+            return "、".join(grammar.normalize(part) for part in sentence.split("、"))
+        return grammar.normalize(sentence)
+
     dictionary_info = None
     if dictionary_probe:
         from .lexical_coverage import candidates
@@ -212,7 +223,7 @@ def prepare(
         active="exp4",
         revision=git("rev-parse", "HEAD"),
         coverage=grammar.segmentable,
-        normalize=grammar.normalize,
+        normalize=normalize,
         previous=(item.sentence for path in run_paths() for item in Run.load(path).items),
         seed=seed,
         batch_size=batch_size,
@@ -284,6 +295,7 @@ def main() -> None:
     freeze.add_argument("--npi-probe", action="store_true")
     freeze.add_argument("--genitive-probe", action="store_true")
     freeze.add_argument("--light-verb-probe", action="store_true")
+    freeze.add_argument("--temporal-boundary-probe", action="store_true")
     freeze.add_argument("--prior-revision")
     score = commands.add_parser("score")
     score.add_argument("round", choices=sorted(p.name for p in ROOT.glob("rounds/round_*")))
@@ -301,6 +313,7 @@ def main() -> None:
             npi_probe=args.npi_probe,
             genitive_probe=args.genitive_probe,
             light_verb_probe=args.light_verb_probe,
+            temporal_boundary_probe=args.temporal_boundary_probe,
             prior_revision=git("rev-parse", "--verify", f"{args.prior_revision}^{{commit}}")
             if args.prior_revision
             else None,

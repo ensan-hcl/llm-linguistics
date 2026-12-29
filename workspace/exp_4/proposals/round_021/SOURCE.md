@@ -1,0 +1,1 @@
+[国際交流基金「『～てから』と『～あとで』の違い」](https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/201606.html) describes the two temporal constructions. These pairs use new sentences and add a comma-placement contrast.
