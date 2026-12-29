@@ -1,3 +1,4 @@
+import re
 from collections import defaultdict
 from collections.abc import Callable, Collection
 from functools import cache
@@ -7,7 +8,10 @@ from llm_linguistics.chart import Rule, first_characters, index_lexicon, recogni
 from llm_linguistics.data import read_json
 
 from .experiments.extensions import EXTENSIONS, Rules
+from .experiments.nominal_proposals import NOMINAL_PROPOSALS
 from .lexicon import entries
+
+HYPOTHESES = EXTENSIONS | NOMINAL_PROPOSALS
 
 Add = Callable[..., None]
 FORMS = ("base", "sg", "past", "part", "ing")
@@ -192,9 +196,9 @@ class Grammar:
     def __init__(self, extensions: Collection[str] | None = None) -> None:
         if extensions is None:
             extensions = read_json(Path(__file__).with_name("active.json"))
-        if unknown := set(extensions) - EXTENSIONS.keys():
+        if unknown := set(extensions) - HYPOTHESES.keys():
             raise ValueError(f"Unknown English extensions: {sorted(unknown)}")
-        self.extensions = tuple(name for name in EXTENSIONS if name in extensions)
+        self.extensions = tuple(name for name in HYPOTHESES if name in extensions)
         rules: dict[str, list[Rule]] = defaultdict(list)
 
         def add(head: str, *rhs: str) -> None:
@@ -208,7 +212,7 @@ class Grammar:
         lexicon = {name: words.copy() for name, words in entries().items()}
         program = Rules(rules, lexicon)
         for extension in self.extensions:
-            EXTENSIONS[extension](program)
+            HYPOTHESES[extension](program)
         self.rules = {
             lhs: [
                 tuple(part if part in rules or part.startswith("@") else part + " " for part in rhs)
@@ -230,7 +234,9 @@ class Grammar:
 
     @staticmethod
     def tokens(sentence: str) -> list[str]:
-        return sentence.strip().lower().replace("’", "'").replace(",", " , ").rstrip(".?!").split()
+        text = sentence.strip().lower().replace("’", "'").replace(",", " , ").rstrip(".?!")
+        text = re.sub(r"(?<=[a-z])('s|(?<=s)')(?= |$)", r" \1", text)
+        return text.split()
 
     def segmentable(self, sentence: str) -> bool:
         return all(word in self.words for word in self.tokens(sentence))

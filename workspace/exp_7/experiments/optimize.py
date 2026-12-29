@@ -75,10 +75,12 @@ def optimize(round_name: str, proposal: str) -> None:
     candidate = active | {proposal}
     candidate_result = summarize(candidate)
     start_result = summarize(active)
-    accepted = (
-        candidate_result["prior_matches_lost"] == 0
-        and candidate_result["new_matches"] > start_result["new_matches"]
+    gain = candidate_result["new_matches"] - start_result["new_matches"]
+    compact = (
+        candidate_result["complexity"]["productions"] < start_result["complexity"]["productions"]
+        and results(candidate) == prior
     )
+    accepted = candidate_result["prior_matches_lost"] == 0 and (gain > 0 or compact)
     selected = candidate if accepted else active
     ablations = []
     # Try removing each independent extension while preserving all observed predictions.

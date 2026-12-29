@@ -16,6 +16,7 @@ THEORY_FILES = (
     HERE / "lexicon.py",
     HERE / "active.json",
     HERE / "experiments" / "extensions.py",
+    HERE / "experiments" / "nominal_proposals.py",
 )
 
 
@@ -44,9 +45,12 @@ def complexity(grammar: Grammar) -> dict[str, int]:
     }
 
 
-def freeze(directory: Path, seed: int, batch_size: int, repeats: int) -> None:
+def freeze(
+    directory: Path, seed: int, batch_size: int, repeats: int, backend: str = "agent"
+) -> None:
     cases = directory / "cases.json"
-    paths = (*THEORY_FILES, cases)
+    hypothesis = directory / "hypothesis.json"
+    paths = (*THEORY_FILES, cases, *((hypothesis,) if hypothesis.exists() else ()))
     if git("status", "--porcelain", "--", *(str(path.relative_to(REPO)) for path in paths)):
         raise ValueError("Commit the grammar, lexicon and case pairs before freezing predictions.")
     frozen = directory / "freeze.json"
@@ -67,7 +71,14 @@ def freeze(directory: Path, seed: int, batch_size: int, repeats: int) -> None:
     if len({item.sentence for item in items}) != len(items):
         raise ValueError("The sentences in a panel must be distinct.")
     grammar = Grammar()
-    run = prepare(items, seed=seed, batch_size=batch_size, repeats=repeats, separate_groups=groups)
+    run = prepare(
+        items,
+        seed=seed,
+        batch_size=batch_size,
+        repeats=repeats,
+        backend=backend,
+        separate_groups=groups,
+    )
     run.save(directory)
     write_json(
         frozen,
@@ -147,6 +158,7 @@ def main() -> None:
     prepare_run.add_argument("--seed", type=int, required=True)
     prepare_run.add_argument("--batch-size", type=int, default=8)
     prepare_run.add_argument("--repeats", type=int, default=1)
+    prepare_run.add_argument("--backend", choices=("agent", "codex"), default="agent")
     score_run = subcommands.add_parser("score")
     score_run.add_argument("round")
     score_run.add_argument("--output", type=Path)
@@ -155,7 +167,7 @@ def main() -> None:
     subcommands.add_parser("stats")
     args = parser.parse_args()
     if args.action == "prepare":
-        freeze(HERE / "rounds" / args.round, args.seed, args.batch_size, args.repeats)
+        freeze(HERE / "rounds" / args.round, args.seed, args.batch_size, args.repeats, args.backend)
     elif args.action == "score":
         directory = HERE / "rounds" / args.round
         write_json(args.output or directory / "score.json", score(directory, Grammar()))
