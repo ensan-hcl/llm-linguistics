@@ -282,6 +282,10 @@ def prepare(
                 from .probes.npi_probe import BroadNPITopic
 
                 candidate = BroadNPITopic(config["npi_topic"])
+            elif "direct_clause_join" in config:
+                from .probes.temporal_probe import SinglePassPunctuation
+
+                candidate = SinglePassPunctuation(allow_direct_clauses=config["direct_clause_join"])
             elif {"remove_restrictions", "dative_overrides", "directional_frames"} & config.keys():
                 from .probes.role_policy import ReducedRolePolicy
 

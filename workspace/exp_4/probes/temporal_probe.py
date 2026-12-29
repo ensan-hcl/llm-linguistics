@@ -1,3 +1,5 @@
+from llm_linguistics.chart import recognize
+
 from ..grammar import Grammar
 
 
@@ -29,3 +31,26 @@ class TemporalBoundary(Grammar):
                     add(base, *rhs)
             add(base, *new)
             add(lhs, *new)
+
+
+class SinglePassPunctuation(Grammar):
+    def __init__(self, *, allow_direct_clauses: bool) -> None:
+        self.allow_direct_clauses = allow_direct_clauses
+        super().__init__()
+
+    def _define_current(self) -> None:
+        super()._define_current()
+        comma_rules = [rhs for rhs in self.rules["ROOT"] if rhs[-2:] == ("、", "ROOT")]
+        self.rules["ROOT"] = [rhs for rhs in self.rules["ROOT"] if rhs not in comma_rules]
+        if self.allow_direct_clauses:
+            for lhs, _, following in comma_rules:
+                self.add("ROOT", lhs, following)
+
+    def accepts(self, sentence: str) -> bool:
+        return recognize(
+            self.normalize(sentence),
+            self.rules,
+            self.lexicon,
+            first=self.first,
+            lexical_index=self.lexical_index,
+        )
