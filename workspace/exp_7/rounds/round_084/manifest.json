@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70384,
+  "repeats": 1,
+  "batch_size": 4,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "Before the editor read the report, the assistant checked the labels.",
+      "condition": "temporal_linkage"
+    },
+    {
+      "id": "i002",
+      "sentence": "Before did the editor read the report, the assistant checked the labels.",
+      "condition": "temporal_linkage"
+    },
+    {
+      "id": "i003",
+      "sentence": "The nurse opened the window after the doctor arrived.",
+      "condition": "temporal_linkage"
+    },
+    {
+      "id": "i004",
+      "sentence": "The nurse opened the window after did the doctor arrive.",
+      "condition": "temporal_linkage"
+    },
+    {
+      "id": "i005",
+      "sentence": "The intern reviewed the letters while waiting near the door.",
+      "condition": "temporal_linkage"
+    },
+    {
+      "id": "i006",
+      "sentence": "The intern reviewed the letters while waited near the door.",
+      "condition": "temporal_linkage"
+    },
+    {
+      "id": "i007",
+      "sentence": "Before the teacher had ever reviewed the book, the editor left.",
+      "condition": "temporal_linkage"
+    },
+    {
+      "id": "i008",
+      "sentence": "After the teacher had ever reviewed the book, the editor left.",
+      "condition": "temporal_linkage"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i006",
+        "i001",
+        "i003",
+        "i007"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i006\": \"The intern reviewed the letters while waited near the door.\", \"i001\": \"Before the editor read the report, the assistant checked the labels.\", \"i003\": \"The nurse opened the window after the doctor arrived.\", \"i007\": \"Before the teacher had ever reviewed the book, the editor left.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i005",
+        "i002",
+        "i004",
+        "i008"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i005\": \"The intern reviewed the letters while waiting near the door.\", \"i002\": \"Before did the editor read the report, the assistant checked the labels.\", \"i004\": \"The nurse opened the window after did the doctor arrive.\", \"i008\": \"After the teacher had ever reviewed the book, the editor left.\"}"
+    }
+  ]
+}
