@@ -1,0 +1,780 @@
+{
+  "coverage": {
+    "requests": 3,
+    "expected_requests": 3,
+    "items": 24,
+    "expected_items": 24,
+    "judgments": 24,
+    "expected_judgments": 24
+  },
+  "items": {
+    "c0001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0002": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0003": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0006": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0007": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0008": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0009": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0010": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0011": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0012": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0013": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0014": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0015": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0016": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0017": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0018": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0019": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0020": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0021": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0022": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "c0023": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "c0024": {
+      "n": 1,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "exp3": {
+      "residual_bits": null,
+      "zero_probability_judgments": 8,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.6666666666666666,
+      "brier": 0.3333333333333333,
+      "by_condition": {
+        "人数付き到着と服に書かれた文字": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "到着と置かれた物の通常格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着のにと新聞のにの両立": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "動物の到着数と本の記載": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "来ることと記載面の通常のに": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "結果のない記載と着点": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "結果状態を含む連体節": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "荷物に残る記載と助数詞の型": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "複数の主体での移動手段": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "非動詞節と人数付き到着の接続": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "面を扱う結果状態と用具": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "駅での到着数と文書の記載面": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "exp4": {
+      "residual_bits": null,
+      "zero_probability_judgments": 6,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.75,
+      "brier": 0.25,
+      "by_condition": {
+        "人数付き到着と服に書かれた文字": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "到着と置かれた物の通常格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着のにと新聞のにの両立": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "動物の到着数と本の記載": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "来ることと記載面の通常のに": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "結果のない記載と着点": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "結果状態を含む連体節": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "荷物に残る記載と助数詞の型": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "複数の主体での移動手段": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "非動詞節と人数付き到着の接続": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "面を扱う結果状態と用具": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "駅での到着数と文書の記載面": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "arrival_as_directional_motion": {
+      "residual_bits": null,
+      "zero_probability_judgments": 6,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.75,
+      "brier": 0.25,
+      "by_condition": {
+        "人数付き到着と服に書かれた文字": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "到着と置かれた物の通常格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着のにと新聞のにの両立": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "動物の到着数と本の記載": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "来ることと記載面の通常のに": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "結果のない記載と着点": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "結果状態を含む連体節": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "荷物に残る記載と助数詞の型": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "複数の主体での移動手段": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "非動詞節と人数付き到着の接続": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "面を扱う結果状態と用具": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "駅での到着数と文書の記載面": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "ordinary_resultative_datives": {
+      "residual_bits": null,
+      "zero_probability_judgments": 5,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.7916666666666666,
+      "brier": 0.20833333333333334,
+      "by_condition": {
+        "人数付き到着と服に書かれた文字": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "到着と置かれた物の通常格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着のにと新聞のにの両立": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "動物の到着数と本の記載": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "来ることと記載面の通常のに": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "結果のない記載と着点": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "結果状態を含む連体節": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "荷物に残る記載と助数詞の型": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "複数の主体での移動手段": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "非動詞節と人数付き到着の接続": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "面を扱う結果状態と用具": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "駅での到着数と文書の記載面": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        }
+      }
+    },
+    "arrival_and_resultative": {
+      "residual_bits": null,
+      "zero_probability_judgments": 2,
+      "items": 24,
+      "judgments": 24,
+      "accuracy": 0.9166666666666666,
+      "brier": 0.08333333333333333,
+      "by_condition": {
+        "人数付き到着と服に書かれた文字": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着と置かれた物の通常格": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着のにと新聞のにの両立": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "動物の到着数と本の記載": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "来ることと記載面の通常のに": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "結果のない記載と着点": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "結果状態を含む連体節": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "荷物に残る記載と助数詞の型": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "複数の主体での移動手段": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "非動詞節と人数付き到着の接続": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 0.5,
+          "brier": 0.5
+        },
+        "面を扱う結果状態と用具": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "駅での到着数と文書の記載面": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 2,
+          "judgments": 2,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    }
+  },
+  "challenge": {
+    "active": "exp4",
+    "theory_revision": "80f874193c126bfa0b7fc024c8fed883a63ad4df",
+    "pairs": 12,
+    "red_conjecture_disagreements": 0,
+    "counterexamples": 6,
+    "surface_covered_items": 24,
+    "surface_covered_counterexamples": 6,
+    "surface_gap_counterexamples": 0,
+    "by_source": {
+      "adversarial.json": {
+        "items": 12,
+        "pairs": 6,
+        "conjecture_disagreements": 0,
+        "theories": {
+          "exp3": {
+            "accuracy": 0.5,
+            "pair_accuracy": 0.0
+          },
+          "exp4": {
+            "accuracy": 0.5,
+            "pair_accuracy": 0.0
+          },
+          "arrival_as_directional_motion": {
+            "accuracy": 0.5,
+            "pair_accuracy": 0.0
+          },
+          "ordinary_resultative_datives": {
+            "accuracy": 0.5833333333333334,
+            "pair_accuracy": 0.16666666666666666
+          },
+          "arrival_and_resultative": {
+            "accuracy": 0.8333333333333334,
+            "pair_accuracy": 0.6666666666666666
+          }
+        }
+      },
+      "transfer.json": {
+        "items": 12,
+        "pairs": 6,
+        "conjecture_disagreements": 0,
+        "theories": {
+          "exp3": {
+            "accuracy": 0.8333333333333334,
+            "pair_accuracy": 0.6666666666666666
+          },
+          "exp4": {
+            "accuracy": 1.0,
+            "pair_accuracy": 1.0
+          },
+          "arrival_as_directional_motion": {
+            "accuracy": 1.0,
+            "pair_accuracy": 1.0
+          },
+          "ordinary_resultative_datives": {
+            "accuracy": 1.0,
+            "pair_accuracy": 1.0
+          },
+          "arrival_and_resultative": {
+            "accuracy": 1.0,
+            "pair_accuracy": 1.0
+          }
+        }
+      }
+    },
+    "errors": [
+      {
+        "id": "c0023",
+        "sentence": "店で子供が三人着いて、古いかばんに名前が書いてある。",
+        "condition": "荷物に残る記載と助数詞の型",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p006",
+        "source": "adversarial.json",
+        "rationale": "着点の格を広げても、人と鳥の助数詞の区別が残るかを見る。",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0013",
+        "sentence": "学生が病院で二人着き、新しい服に文字が書いてある。",
+        "condition": "人数付き到着と服に書かれた文字",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p002",
+        "source": "adversarial.json",
+        "rationale": "着点以外での場所と、語彙の面に含まれない記載対象が共起する場合を試す。",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0006",
+        "sentence": "駅で学生が三人到着し、長い手紙に名前が書いてある。",
+        "condition": "駅での到着数と文書の記載面",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p001",
+        "source": "adversarial.json",
+        "rationale": "到着の場所と人数、記載のにの二つの候補を同時に使う。",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0017",
+        "sentence": "先生が窓口に着き、古い新聞に夜の天気が書いてある。",
+        "condition": "到着のにと新聞のにの両立",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p004",
+        "source": "adversarial.json",
+        "rationale": "従来の目的地のにと新しい結果状態のにを同時に使えるか調べる。",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0001",
+        "sentence": "朝の道は静かで友達が駅で二人到着した。",
+        "condition": "非動詞節と人数付き到着の接続",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p005",
+        "source": "adversarial.json",
+        "rationale": "非動詞節に続く到着場面の数量詞を検証する。",
+        "conjecture": true,
+        "surface_coverage": true
+      },
+      {
+        "id": "c0012",
+        "sentence": "学校で犬が三匹到着し、新しい本に予定が書いてある。",
+        "condition": "動物の到着数と本の記載",
+        "observed": true,
+        "prediction": 0.0,
+        "pair": "p003",
+        "source": "adversarial.json",
+        "rationale": "動物の数量詞と文書への記載の格を組み合わせる。",
+        "conjecture": true,
+        "surface_coverage": true
+      }
+    ]
+  }
+}

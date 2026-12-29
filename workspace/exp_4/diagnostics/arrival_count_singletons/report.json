@@ -1,0 +1,312 @@
+{
+  "coverage": {
+    "requests": 18,
+    "expected_requests": 18,
+    "items": 6,
+    "expected_items": 6,
+    "judgments": 18,
+    "expected_judgments": 18
+  },
+  "items": {
+    "c0013": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "午後に友達が公園で二人到着した。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0017": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "犬が公園で三匹戻った。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0018": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "駅で学生が三人到着した。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0019": {
+      "n": 3,
+      "grammaticality": 1,
+      "sentence": "友達は学校で二人乗った。",
+      "original": 1,
+      "repetitions": [
+        true,
+        true,
+        true
+      ]
+    },
+    "c0021": {
+      "n": 3,
+      "grammaticality": 0,
+      "sentence": "公園で友達が二人来た。",
+      "original": 1,
+      "repetitions": [
+        false,
+        false,
+        false
+      ]
+    },
+    "c0023": {
+      "n": 3,
+      "grammaticality": 0,
+      "sentence": "学生が学校で三人着いた。",
+      "original": 0,
+      "repetitions": [
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  "theories": {
+    "exp3": {
+      "residual_bits": null,
+      "zero_probability_judgments": 9,
+      "items": 6,
+      "judgments": 18,
+      "accuracy": 0.5,
+      "brier": 0.5,
+      "by_condition": {
+        "乗車の場所と人の数量詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着で数量詞の前に来る場所": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "動物が戻る場所と浮遊数量詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "文頭の到着地点と後続する数量詞": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "文頭の場所と来る人の数": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "時間と人数の間の到着場所": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        }
+      }
+    },
+    "exp4": {
+      "residual_bits": null,
+      "zero_probability_judgments": 9,
+      "items": 6,
+      "judgments": 18,
+      "accuracy": 0.5,
+      "brier": 0.5,
+      "by_condition": {
+        "乗車の場所と人の数量詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着で数量詞の前に来る場所": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "動物が戻る場所と浮遊数量詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "文頭の到着地点と後続する数量詞": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "文頭の場所と来る人の数": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "時間と人数の間の到着場所": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        }
+      }
+    },
+    "arrival_as_directional_motion": {
+      "residual_bits": null,
+      "zero_probability_judgments": 6,
+      "items": 6,
+      "judgments": 18,
+      "accuracy": 0.6666666666666666,
+      "brier": 0.3333333333333333,
+      "by_condition": {
+        "乗車の場所と人の数量詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "到着で数量詞の前に来る場所": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "動物が戻る場所と浮遊数量詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "文頭の到着地点と後続する数量詞": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "文頭の場所と来る人の数": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "時間と人数の間の到着場所": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        }
+      }
+    },
+    "directional_motion_as_arrival": {
+      "residual_bits": null,
+      "zero_probability_judgments": 12,
+      "items": 6,
+      "judgments": 18,
+      "accuracy": 0.3333333333333333,
+      "brier": 0.6666666666666666,
+      "by_condition": {
+        "乗車の場所と人の数量詞": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "到着で数量詞の前に来る場所": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "動物が戻る場所と浮遊数量詞": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "文頭の到着地点と後続する数量詞": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        },
+        "文頭の場所と来る人の数": {
+          "residual_bits": -0.0,
+          "zero_probability_judgments": 0,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 1,
+          "brier": 0.0
+        },
+        "時間と人数の間の到着場所": {
+          "residual_bits": null,
+          "zero_probability_judgments": 3,
+          "items": 1,
+          "judgments": 3,
+          "accuracy": 0,
+          "brier": 1.0
+        }
+      }
+    }
+  }
+}
