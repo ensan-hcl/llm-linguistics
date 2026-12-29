@@ -1,0 +1,125 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70376,
+  "repeats": 1,
+  "batch_size": 8,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "The editors' equipment was near the windows.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i002",
+      "sentence": "The editors' equipment were near the windows.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i003",
+      "sentence": "Haven't there been any letters near the printer?",
+      "condition": "transfer"
+    },
+    {
+      "id": "i004",
+      "sentence": "Hasn't there been any letters near the printer?",
+      "condition": "transfer"
+    },
+    {
+      "id": "i005",
+      "sentence": "Which article did the intern expect the doctor to try to read?",
+      "condition": "transfer"
+    },
+    {
+      "id": "i006",
+      "sentence": "Which article did the intern expect the doctor to try to read it?",
+      "condition": "transfer"
+    },
+    {
+      "id": "i007",
+      "sentence": "The lawyer waited without ever reading any invoices.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i008",
+      "sentence": "The lawyer waited without ever read any invoices.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i009",
+      "sentence": "They called themselves after reading the report.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i010",
+      "sentence": "They called herself after reading the report.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i011",
+      "sentence": "The interns have been reviewing the letters, haven't they?",
+      "condition": "transfer"
+    },
+    {
+      "id": "i012",
+      "sentence": "The interns have been reviewing the letters, hasn't they?",
+      "condition": "transfer"
+    },
+    {
+      "id": "i013",
+      "sentence": "Never have the reports been reviewed by the doctor.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i014",
+      "sentence": "Never has the reports been reviewed by the doctor.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i015",
+      "sentence": "The information is difficult to read.",
+      "condition": "transfer"
+    },
+    {
+      "id": "i016",
+      "sentence": "The information is difficult to read it.",
+      "condition": "transfer"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i012",
+        "i010",
+        "i005",
+        "i001",
+        "i004",
+        "i014",
+        "i008",
+        "i015"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i012\": \"The interns have been reviewing the letters, hasn't they?\", \"i010\": \"They called herself after reading the report.\", \"i005\": \"Which article did the intern expect the doctor to try to read?\", \"i001\": \"The editors' equipment was near the windows.\", \"i004\": \"Hasn't there been any letters near the printer?\", \"i014\": \"Never has the reports been reviewed by the doctor.\", \"i008\": \"The lawyer waited without ever read any invoices.\", \"i015\": \"The information is difficult to read.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i007",
+        "i016",
+        "i013",
+        "i006",
+        "i009",
+        "i003",
+        "i011",
+        "i002"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i007\": \"The lawyer waited without ever reading any invoices.\", \"i016\": \"The information is difficult to read it.\", \"i013\": \"Never have the reports been reviewed by the doctor.\", \"i006\": \"Which article did the intern expect the doctor to try to read it?\", \"i009\": \"They called themselves after reading the report.\", \"i003\": \"Haven't there been any letters near the printer?\", \"i011\": \"The interns have been reviewing the letters, haven't they?\", \"i002\": \"The editors' equipment were near the windows.\"}"
+    }
+  ]
+}
