@@ -274,6 +274,10 @@ def prepare(
                 from .probes.role_policy import OrdinaryMovementCases
 
                 candidate = OrdinaryMovementCases(config["case_projection"])
+            elif config.get("benefactive_by_base"):
+                from .probes.benefactive_probe import BenefactiveByBase
+
+                candidate = BenefactiveByBase()
             elif "ease_sources" in config:
                 from .probes.role_policy import DerivedEase
 
