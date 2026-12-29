@@ -82,7 +82,7 @@ PREPOSITIONS = [
     "at",
 ]
 DETERMINERS = {
-    "DET_COMMON": {"the", "some", "any", "no", "all", "my", "her", "their"},
+    "DET_COMMON": {"the", "some", "all", "my", "her", "their"},
     "DET_sg": {"a", "an", "this", "that", "each", "every"},
     "DET_pl": {"these", "those", "both"},
 }

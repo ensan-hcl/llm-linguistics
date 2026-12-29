@@ -1,5 +1,6 @@
 from collections import defaultdict
 from collections.abc import Callable
+from functools import cache
 
 from llm_linguistics.chart import Rule, first_characters, index_lexicon, recognize
 
@@ -16,55 +17,83 @@ AGREEMENT = {
 }
 
 
+SCOPES = ("plain", "choice", "npi")
+
+
 def nominals(add: Add) -> None:
-    add("PP", "@PREP", "OBJECT")
     for marker in ("that", "who"):
         add("REL_MARKER", marker)
     for person in AGREEMENT:
-        add("OBJECT_RELATIVE", f"SUBJECT_{person}", f"PREDICATE_{person}_gap")
+        add("OBJECT_RELATIVE", f"SUBJECT_{person}", f"PREDICATE_{person}_plain_gap")
     for number in ("sg", "pl"):
         nominal = f"NBAR_{number}"
         noun_phrase = f"NP_{number}"
         add(nominal, f"@N_{number}")
         add(nominal, "@ADJ", nominal)
-        add(nominal, nominal, "PP")
+        add(nominal, nominal, "PP_plain")
         add(nominal, nominal, f"REL_{number}")
         add(noun_phrase, "@DET_COMMON", nominal)
         add(noun_phrase, f"@DET_{number}", nominal)
+        for quantifier, function in (("no", "NEGATIVE"), ("any", "POLAR")):
+            quantified = f"{function}_NP_{number}"
+            add(quantified, quantifier, nominal)
+            add(f"SUBJECT_{number}_{function}", quantified)
         add("OBJECT", noun_phrase)
+        add("OBJECT", f"NEGATIVE_NP_{number}")
         add(f"SUBJECT_{number}", noun_phrase)
         add(f"SUBJECT_{number}", f"@SUBJ_{number}")
-        add(f"REL_{number}", "REL_MARKER", f"PREDICATE_{number}")
+        add(f"REL_{number}", "REL_MARKER", f"PREDICATE_{number}_plain")
         add(f"REL_{number}", "REL_MARKER", "OBJECT_RELATIVE")
     add("NP_sg", "@NAME")
     add("NP_pl", "NBAR_pl")
     add("SUBJECT_first", "i")
     add("SUBJECT_pl", "NP_sg", "and", "NP_sg")
     add("OBJECT", "@OBJ")
+    for scope in SCOPES:
+        add(f"OBJECT_{scope}", "OBJECT")
+        if scope != "plain":
+            for number in ("sg", "pl"):
+                add(f"OBJECT_{scope}", f"POLAR_NP_{number}")
+        add(f"PP_{scope}", "@PREP", f"OBJECT_{scope}")
 
 
-def predicates(add: Add) -> None:
-    add("COMPLEMENT", "CLAUSE")
-    add("COMPLEMENT", "that", "CLAUSE")
-    for complement in ("@ADJ", "OBJECT", "PP", "VP_ing", "PASSIVE"):
-        add("BE_COMPLEMENT", complement)
-    add("BE_COMPLEMENT_gap", "VP_ing_gap")
+def verbs(add: Add) -> None:
     add("PASSIVE", "@VT_part")
     add("PASSIVE", "PASSIVE", "by", "OBJECT")
-    add("NEGATION")
-    add("NEGATION", "not")
-    for form in FORMS:
-        vp = f"VP_{form}"
-        add(vp, f"@VI_{form}")
-        add(vp, f"@VT_{form}", "OBJECT")
-        add(vp, f"@VC_{form}", "COMPLEMENT")
-        add(f"{vp}_gap", f"@VT_{form}")
-        for suffix in ("", "_gap"):
-            add(vp + suffix, vp + suffix, "PP")
-            add(vp + suffix, "ever", vp + suffix)
+    for scope in SCOPES:
+        # Free choice is local. NPI licensing can reach a verb's clausal complement.
+        embedded = "plain" if scope == "choice" else scope
+        complement = f"COMPLEMENT_{scope}"
+        add(complement, f"CLAUSE_{embedded}")
+        add(complement, "that", f"CLAUSE_{embedded}")
+        for predicate in ("@ADJ", f"OBJECT_{scope}", f"PP_{scope}", f"VP_ing_{scope}", "PASSIVE"):
+            add(f"BE_COMPLEMENT_{scope}", predicate)
+        add(f"BE_COMPLEMENT_{scope}_gap", f"VP_ing_{scope}_gap")
+        for form in FORMS:
+            vp = f"VP_{form}_{scope}"
+            add(vp, f"@VI_{form}")
+            add(vp, f"@VT_{form}", f"OBJECT_{scope}")
+            add(vp, f"@VC_{form}", complement)
+            add(f"{vp}_gap", f"@VT_{form}")
+            for suffix in ("", "_gap"):
+                add(vp + suffix, vp + suffix, f"PP_{scope}")
+                if scope == "npi":
+                    add(vp + suffix, "ever", vp + suffix)
+
+
+def clauses(add: Add) -> None:
+    @cache
+    def tail(complement: str, scope: str, suffix: str = "") -> str:
+        name = f"AUX_TAIL_{complement}_{scope}{suffix}"
+        add(name, f"{complement}_{scope}{suffix}")
+        add(name, "not", f"{complement}_npi{suffix}")
+        return name
+
     for person, (present, do, have, be, past_be) in AGREEMENT.items():
         subject = f"SUBJECT_{person}"
-        add("CLAUSE", subject, f"PREDICATE_{person}")
+        if person != "first":
+            add("CLAUSE_plain", f"{subject}_POLAR", f"MODAL_PREDICATE_{person}_plain")
+            add("CLAUSE_npi", f"{subject}_POLAR", f"PREDICATE_{person}_npi")
         auxiliaries = (
             (do, "VP_base"),
             ("did", "VP_base"),
@@ -72,16 +101,28 @@ def predicates(add: Add) -> None:
             ("had", "VP_part"),
             (be, "BE_COMPLEMENT"),
             (past_be, "BE_COMPLEMENT"),
-            ("@MODAL", "VP_base"),
         )
-        for suffix in ("", "_gap"):
-            predicate = f"PREDICATE_{person}{suffix}"
-            for form in (present, "past"):
-                add(predicate, f"VP_{form}{suffix}")
-            for auxiliary, complement in auxiliaries:
-                add(predicate, auxiliary, "NEGATION", complement + suffix)
-        for auxiliary, complement in auxiliaries:
-            add("QUESTION", auxiliary, subject, "NEGATION", complement)
+        for scope in ("plain", "npi"):
+            predicate = f"PREDICATE_{person}_{scope}"
+            modal_scope = "choice" if scope == "plain" else scope
+            add(f"CLAUSE_{scope}", subject, predicate)
+            if person != "first":
+                add(f"CLAUSE_{scope}", f"{subject}_NEGATIVE", f"PREDICATE_{person}_npi")
+            for suffix in ("", "_gap"):
+                modal_predicate = f"MODAL_PREDICATE_{person}_{scope}{suffix}"
+                add(predicate + suffix, modal_predicate)
+                add(modal_predicate, "@MODAL", tail("VP_base", modal_scope, suffix))
+                for form in (present, "past"):
+                    add(predicate + suffix, f"VP_{form}_{scope}{suffix}")
+                for auxiliary, complement in auxiliaries:
+                    add(predicate + suffix, auxiliary, tail(complement, scope, suffix))
+        question_subject = f"QUESTION_SUBJECT_{person}"
+        add(question_subject, subject)
+        if person != "first":
+            add(question_subject, f"{subject}_NEGATIVE")
+            add(question_subject, f"{subject}_POLAR")
+        for auxiliary, complement in (*auxiliaries, ("@MODAL", "VP_base")):
+            add("QUESTION", auxiliary, question_subject, tail(complement, "npi"))
 
 
 class Grammar:
@@ -91,10 +132,11 @@ class Grammar:
         def add(head: str, *rhs: str) -> None:
             rules[head].append(rhs)
 
-        add("ROOT", "CLAUSE")
+        add("ROOT", "CLAUSE_plain")
         add("ROOT", "QUESTION")
         nominals(add)
-        predicates(add)
+        verbs(add)
+        clauses(add)
         self.rules = {
             lhs: [
                 tuple(part if part in rules or part.startswith("@") else part + " " for part in rhs)
