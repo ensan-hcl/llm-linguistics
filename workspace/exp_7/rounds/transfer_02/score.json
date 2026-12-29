@@ -1,0 +1,146 @@
+{
+  "frozen_revision": "e9dfbfde806bb4f164e151c40064d6ea0fc6dbfe",
+  "evaluation_revision": "53cd10d5b593c242c316b0caf0cb760483f45e7a",
+  "frozen_complexity": {
+    "syntax_source_bytes": 10199,
+    "active_rule_families": 18,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1304,
+    "lexical_categories": 63,
+    "lexical_surfaces": 428
+  },
+  "current_complexity": {
+    "syntax_source_bytes": 10199,
+    "active_rule_families": 18,
+    "syntax_branches": 12,
+    "rule_declaration_sites": 79,
+    "productions": 1304,
+    "lexical_categories": 63,
+    "lexical_surfaces": 428
+  },
+  "coverage": {
+    "requests": 2,
+    "expected_requests": 2,
+    "items": 16,
+    "expected_items": 16,
+    "judgments": 16,
+    "expected_judgments": 16
+  },
+  "items": {
+    "i001": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i002": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i003": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i004": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i005": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i006": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i007": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i008": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i009": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i010": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i011": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i012": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i013": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i014": {
+      "n": 1,
+      "grammaticality": 0
+    },
+    "i015": {
+      "n": 1,
+      "grammaticality": 1
+    },
+    "i016": {
+      "n": 1,
+      "grammaticality": 0
+    }
+  },
+  "theories": {
+    "frozen": {
+      "residual_bits": null,
+      "zero_probability_judgments": 1,
+      "items": 16,
+      "judgments": 16,
+      "accuracy": 0.9375,
+      "brier": 0.0625,
+      "by_condition": {
+        "transfer": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 16,
+          "judgments": 16,
+          "accuracy": 0.9375,
+          "brier": 0.0625
+        }
+      }
+    },
+    "current": {
+      "residual_bits": null,
+      "zero_probability_judgments": 1,
+      "items": 16,
+      "judgments": 16,
+      "accuracy": 0.9375,
+      "brier": 0.0625,
+      "by_condition": {
+        "transfer": {
+          "residual_bits": null,
+          "zero_probability_judgments": 1,
+          "items": 16,
+          "judgments": 16,
+          "accuracy": 0.9375,
+          "brier": 0.0625
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "request": "r000001",
+      "item": "i005",
+      "pair": "contracted_existential",
+      "sentence": "There aren't any labels near the cameras.",
+      "observed": true,
+      "frozen": false,
+      "current": false,
+      "covered_at_freeze": true
+    }
+  ]
+}
