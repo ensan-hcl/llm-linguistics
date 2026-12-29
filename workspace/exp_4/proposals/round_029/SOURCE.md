@@ -1,0 +1,1 @@
+[東京外国語大学言語モジュール「敬語」](https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/092.html) describes the productive honorific form and the regular restrictions. These are new contrasts for the same two theories as round 027, including an explicit contrast with 出る.
