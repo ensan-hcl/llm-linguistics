@@ -2,10 +2,10 @@ from collections import defaultdict
 
 from llm_linguistics.chart import first_characters, index_lexicon, recognize
 
-from .theory.lexicon import PARTICLES, build_lexicon, inflect, verb_forms
+from .theory.lexicon import PARTICLES, build_lexicon, inflect, verb_forms, verbs
 
 TRANSITIVE = ("T", "X", "K", "Q", "S")
-MOTION = ("P", "D", "W", "G", "M")
+MOTION = ("P", "W", "G", "M")
 INTRANSITIVE = ("I", "C", "L", "R", "E", "M", "G")
 VERBAL_SOURCES = tuple(dict.fromkeys((*TRANSITIVE, *INTRANSITIVE, *MOTION)))
 COUNT_INTERRUPTERS = {"DAT_TIME", "DAT_RECIP", "DAT_PLACE", "DAT_OTHER", "LOC", "INST", "GOAL"}
@@ -20,7 +20,7 @@ NOMINATIVE_TYPE = {
     **dict.fromkeys(("B", "BI"), "NOM_RECIPIENT"),
 }
 OBJECT_TYPE = {
-    **dict.fromkeys(("P", "D", "W"), "ACC_PATH"),
+    **dict.fromkeys(("P", "W"), "ACC_PATH"),
     **dict.fromkeys((*TRANSITIVE, "B", "RES"), "ACC"),
 }
 NO_CLAUSE_LINK = {"E", "E_EVENT", "RES"}
@@ -41,6 +41,7 @@ DATIVE_ADJUNCTS: dict[str, tuple[str, ...]] = {
 
 
 class Grammar:
+    frames = FRAMES
     extra_nouns = {
         "買い物": (),
         "鉛筆": ("N_INSTRUMENT",),
@@ -58,7 +59,7 @@ class Grammar:
 
     def __init__(self, *, semantic_cases: bool = True) -> None:
         self.semantic_cases = semantic_cases
-        self.lexicon = build_lexicon()
+        self.lexicon = build_lexicon(verbs())
         self.lexicon["N_LOC"] = self.lexicon["N_PLACE"] - self.lexicon["N_VEHICLE"]
         self.rules = defaultdict(list)
         self._argument_table: dict[tuple, str] = {}
@@ -137,7 +138,7 @@ class Grammar:
             *(role for role, excluded in self.adjunct_exclusions.items() if frame not in excluded),
             *(("QUOTE",) if frame in self.quote_frames else ()),
             *(("RES_INST",) if frame == "RES" else ()),
-            *(("PURPOSE",) if frame in {"G", "P", "D", "M"} else ()),
+            *(("PURPOSE",) if frame in {"G", "P", "M"} else ()),
             *self.dative_adjuncts.get(frame, ("DAT_OTHER",)),
         ]
         if not self.semantic_cases:
@@ -462,7 +463,7 @@ class Grammar:
             **{form: f"COP_{form}" for form in ("plain", "polite", "cond", "nonpast", "past")},
             "te_nonverbal": "COP_te",
         }
-        for frame in FRAMES:
+        for frame in self.frames:
             nominal_predicate = frame in ("A", "J")
             verbal_predicate = not nominal_predicate and frame != "E_EVENT"
             stem = f"VERB_{frame}_stem_pos"

@@ -127,6 +127,7 @@ def complexity(grammar: Reference | Grammar) -> dict:
         "source": {
             "rule_sites": rule_sites,
             "conditionals": sum(isinstance(node, ast.If | ast.IfExp) for node in nodes),
+            "frames": len(grammar.frames),
             "noun_lemmas": len(lexicon.NOUNS) + len(getattr(grammar, "extra_nouns", {})),
             "verb_lemmas": len(lexicon.verbs()),
             "compound_lemmas": len(lexicon.COMPOUNDS)

@@ -1,8 +1,9 @@
 from collections import defaultdict
+from dataclasses import replace
 
 from llm_linguistics.chart import first_characters, recognize
 
-from .lexicon import PARTICLES, build_lexicon
+from .lexicon import PARTICLES, build_lexicon, verbs
 
 TRANSITIVE = ("T", "H", "X", "K", "Q", "QH", "S")
 MOTION = ("P", "D", "W", "G", "M")
@@ -11,9 +12,38 @@ VERBAL_SOURCES = tuple(dict.fromkeys((*TRANSITIVE, *INTRANSITIVE, *MOTION)))
 
 
 class Reference:
+    frames = (
+        "I",
+        "T",
+        "P",
+        "D",
+        "W",
+        "G",
+        "M",
+        "H",
+        "X",
+        "K",
+        "Q",
+        "QH",
+        "B",
+        "BI",
+        "F",
+        "RES",
+        "E",
+        "E_EVENT",
+        "R",
+        "C",
+        "L",
+        "S",
+        "A",
+        "J",
+    )
+
     def __init__(self, *, semantic_cases: bool = True):
         self.semantic_cases = semantic_cases
-        self.lexicon = build_lexicon()
+        self.lexicon = build_lexicon(
+            replace(entry, frame="D") if entry.lemma == "降りる" else entry for entry in verbs()
+        )
         self.lexicon["N_LOC"] = self.lexicon["N_PLACE"] - self.lexicon["N_VEHICLE"]
         self.rules = defaultdict(list)
         self._argument_table: dict[tuple, str] = {}
@@ -353,32 +383,7 @@ class Reference:
             "directive",
             "naide",
         )
-        for frame in (
-            "I",
-            "T",
-            "P",
-            "D",
-            "W",
-            "G",
-            "M",
-            "H",
-            "X",
-            "K",
-            "Q",
-            "QH",
-            "B",
-            "BI",
-            "F",
-            "RES",
-            "E",
-            "E_EVENT",
-            "R",
-            "C",
-            "L",
-            "S",
-            "A",
-            "J",
-        ):
+        for frame in self.frames:
             for polarity in ("pos", "neg"):
                 args = self._arguments(frame, polarity)
                 controlled_args = (

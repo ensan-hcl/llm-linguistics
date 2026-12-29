@@ -1,4 +1,5 @@
 from collections import defaultdict
+from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import Literal
 
@@ -486,10 +487,10 @@ PATH_VERBS = {
     "渡る",
     "登る",
     "飛ぶ",
+    "降りる",
 }
 SPECIAL_FRAMES = {
     "P": PATH_VERBS,
-    "D": {"降りる"},
     "G": {"着く", "到着する"},
     "M": {"来る", "入る", "乗る", "来日する", "戻る", "返る"},
     "W": {"通る", "散歩する"},
@@ -521,7 +522,6 @@ FRAME_DESCRIPTIONS = {
     "I": "intransitive",
     "T": "transitive",
     "P": "path motion",
-    "D": "disembarkation",
     "G": "arrival",
     "M": "directional motion",
     "W": "traversal and nondirectional motion",
@@ -749,7 +749,7 @@ def verb_projections(
     return entries
 
 
-def build_lexicon() -> dict[str, set[str]]:
+def build_lexicon(verb_inventory: Iterable[Verb]) -> dict[str, set[str]]:
     lex: dict[str, set[str]] = defaultdict(set)
     for key, values in {
         "N": ORDINARY_NOUNS,
@@ -795,7 +795,7 @@ def build_lexicon() -> dict[str, set[str]]:
         for category, words in forms.items():
             lex[f"{prefix}_{category}"].update(words)
 
-    for entry in verbs():
+    for entry in verb_inventory:
         forms = inflect(entry.lemma, entry.kind)
         for prefix, entries in verb_projections(entry.frame, forms):
             update(prefix, entries)
