@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "agent",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 70219,
+  "repeats": 1,
+  "batch_size": 4,
+  "items": [
+    {
+      "id": "i001",
+      "sentence": "Few editors have ever read the report.",
+      "condition": "few"
+    },
+    {
+      "id": "i002",
+      "sentence": "Many editors have ever read the report.",
+      "condition": "few"
+    },
+    {
+      "id": "i003",
+      "sentence": "A few interns reviewed the letters.",
+      "condition": "few"
+    },
+    {
+      "id": "i004",
+      "sentence": "A few interns reviewed any letters.",
+      "condition": "few"
+    },
+    {
+      "id": "i005",
+      "sentence": "Few students have read any books.",
+      "condition": "few"
+    },
+    {
+      "id": "i006",
+      "sentence": "Few student has read any books.",
+      "condition": "few"
+    },
+    {
+      "id": "i007",
+      "sentence": "Few doctors who read the report have ever smiled.",
+      "condition": "few"
+    },
+    {
+      "id": "i008",
+      "sentence": "The doctors who read the report have ever smiled.",
+      "condition": "few"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "i003",
+        "i002",
+        "i007",
+        "i005"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i003\": \"A few interns reviewed the letters.\", \"i002\": \"Many editors have ever read the report.\", \"i007\": \"Few doctors who read the report have ever smiled.\", \"i005\": \"Few students have read any books.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "i001",
+        "i008",
+        "i004",
+        "i006"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"i001\": \"Few editors have ever read the report.\", \"i008\": \"The doctors who read the report have ever smiled.\", \"i004\": \"A few interns reviewed any letters.\", \"i006\": \"Few student has read any books.\"}"
+    }
+  ]
+}
