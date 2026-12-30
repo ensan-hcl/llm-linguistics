@@ -1,0 +1,4062 @@
+{
+  "calibration_corpus": {
+    "runs": 201,
+    "responses": 1145,
+    "judgments": 5699,
+    "distinct_sentences": 4747,
+    "judgments_by_language": {
+      "en": 1240,
+      "ja": 4459
+    },
+    "judgments_by_experiment": {
+      "exp_1": 24,
+      "exp_2": 240,
+      "exp_3": 216,
+      "exp_4": 3503,
+      "exp_7": 716,
+      "exp_9": 1000
+    },
+    "example_slots_sha256": "9c94fd0ead2d335c50ebd15efedac1997c1dee31a59141f78b091bdbed1de5ca",
+    "judgments_sha256": "65f041db4585899a3ac7f9f26bb4ae8c2098f78cb6c3985b715d956aef394494"
+  },
+  "manifest_sha256": {
+    "en": "852e9f100e754dabe5c1953e46a9d5e12a2f99d688dbb7ebfd7520aa345478f5",
+    "ja": "47bed6ccb1a272bbae36e67384308d05d89ab090e4494168a43724f4c05a51ed"
+  },
+  "models": {
+    "first_expansion": {
+      "grammar_zip_sha256": "e3a3bb8a6152299c23b80068b2a62c54856853a2884035d50f81f077d4a2edec",
+      "by_language": {
+        "en": {
+          "calibration_errors": 206,
+          "calibration_judgments": 1240,
+          "predictions": {
+            "s001": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s002": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s003": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s004": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s005": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s006": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s007": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s008": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s009": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s010": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s011": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s012": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s013": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s014": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s015": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s016": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s017": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s018": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s019": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s020": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s021": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s022": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s023": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s024": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s025": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s026": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s027": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s028": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s029": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s030": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s031": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s032": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s033": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s034": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s035": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s036": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s037": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s038": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s039": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s040": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s041": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s042": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s043": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s044": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s045": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s046": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s047": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s048": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s049": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s050": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s051": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s052": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s053": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s054": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s055": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s056": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s057": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s058": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s059": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s060": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s061": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s062": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s063": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s064": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s065": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s066": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s067": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s068": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s069": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s070": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s071": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s072": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s073": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s074": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s075": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s076": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s077": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s078": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s079": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s080": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s081": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s082": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s083": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s084": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s085": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s086": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s087": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s088": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s089": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s090": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s091": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s092": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s093": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s094": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s095": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s096": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s097": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s098": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s099": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s100": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s101": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s102": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s103": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s104": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s105": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s106": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s107": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s108": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s109": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s110": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s111": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s112": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s113": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s114": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s115": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s116": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s117": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s118": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s119": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s120": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s121": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s122": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s123": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s124": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s125": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s126": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s127": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s128": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s129": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s130": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s131": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s132": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s133": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s134": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s135": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s136": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s137": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s138": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s139": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s140": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s141": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s142": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s143": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s144": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s145": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s146": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s147": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s148": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s149": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s150": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s151": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s152": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s153": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s154": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s155": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s156": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s157": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s158": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s159": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s160": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s161": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s162": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s163": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s164": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s165": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s166": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s167": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s168": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s169": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s170": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s171": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s172": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s173": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s174": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s175": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s176": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s177": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s178": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s179": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s180": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s181": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s182": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s183": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s184": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s185": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s186": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s187": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s188": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s189": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s190": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s191": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s192": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s193": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s194": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s195": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s196": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s197": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s198": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s199": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s200": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s201": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s202": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s203": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s204": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s205": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s206": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s207": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s208": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s209": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s210": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s211": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s212": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s213": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s214": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s215": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s216": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s217": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s218": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s219": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s220": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s221": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s222": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s223": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s224": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s225": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s226": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s227": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s228": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s229": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s230": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s231": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s232": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s233": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s234": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s235": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s236": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s237": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s238": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s239": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s240": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s241": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s242": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s243": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s244": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s245": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s246": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s247": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s248": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s249": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s250": {
+              "accepts": false,
+              "segmentable": false
+            }
+          }
+        },
+        "ja": {
+          "calibration_errors": 1440,
+          "calibration_judgments": 4459,
+          "predictions": {
+            "s001": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s002": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s003": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s004": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s005": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s006": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s007": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s008": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s009": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s010": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s011": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s012": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s013": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s014": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s015": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s016": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s017": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s018": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s019": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s020": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s021": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s022": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s023": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s024": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s025": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s026": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s027": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s028": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s029": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s030": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s031": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s032": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s033": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s034": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s035": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s036": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s037": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s038": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s039": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s040": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s041": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s042": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s043": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s044": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s045": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s046": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s047": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s048": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s049": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s050": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s051": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s052": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s053": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s054": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s055": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s056": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s057": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s058": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s059": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s060": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s061": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s062": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s063": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s064": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s065": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s066": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s067": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s068": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s069": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s070": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s071": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s072": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s073": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s074": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s075": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s076": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s077": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s078": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s079": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s080": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s081": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s082": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s083": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s084": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s085": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s086": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s087": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s088": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s089": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s090": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s091": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s092": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s093": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s094": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s095": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s096": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s097": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s098": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s099": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s100": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s101": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s102": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s103": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s104": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s105": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s106": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s107": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s108": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s109": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s110": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s111": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s112": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s113": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s114": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s115": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s116": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s117": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s118": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s119": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s120": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s121": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s122": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s123": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s124": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s125": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s126": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s127": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s128": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s129": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s130": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s131": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s132": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s133": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s134": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s135": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s136": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s137": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s138": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s139": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s140": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s141": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s142": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s143": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s144": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s145": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s146": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s147": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s148": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s149": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s150": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s151": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s152": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s153": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s154": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s155": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s156": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s157": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s158": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s159": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s160": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s161": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s162": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s163": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s164": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s165": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s166": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s167": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s168": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s169": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s170": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s171": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s172": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s173": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s174": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s175": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s176": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s177": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s178": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s179": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s180": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s181": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s182": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s183": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s184": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s185": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s186": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s187": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s188": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s189": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s190": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s191": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s192": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s193": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s194": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s195": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s196": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s197": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s198": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s199": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s200": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s201": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s202": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s203": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s204": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s205": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s206": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s207": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s208": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s209": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s210": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s211": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s212": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s213": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s214": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s215": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s216": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s217": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s218": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s219": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s220": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s221": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s222": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s223": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s224": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s225": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s226": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s227": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s228": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s229": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s230": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s231": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s232": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s233": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s234": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s235": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s236": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s237": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s238": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s239": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s240": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s241": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s242": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s243": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s244": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s245": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s246": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s247": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s248": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s249": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s250": {
+              "accepts": false,
+              "segmentable": false
+            }
+          }
+        }
+      }
+    },
+    "second_expansion": {
+      "grammar_zip_sha256": "8a574457654a2714fe8963472f2eabfd61f100db20244f6d204d52eab6dc5d70",
+      "by_language": {
+        "en": {
+          "calibration_errors": 164,
+          "calibration_judgments": 1240,
+          "predictions": {
+            "s001": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s002": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s003": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s004": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s005": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s006": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s007": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s008": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s009": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s010": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s011": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s012": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s013": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s014": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s015": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s016": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s017": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s018": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s019": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s020": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s021": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s022": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s023": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s024": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s025": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s026": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s027": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s028": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s029": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s030": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s031": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s032": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s033": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s034": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s035": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s036": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s037": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s038": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s039": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s040": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s041": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s042": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s043": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s044": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s045": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s046": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s047": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s048": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s049": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s050": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s051": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s052": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s053": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s054": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s055": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s056": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s057": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s058": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s059": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s060": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s061": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s062": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s063": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s064": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s065": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s066": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s067": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s068": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s069": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s070": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s071": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s072": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s073": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s074": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s075": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s076": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s077": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s078": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s079": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s080": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s081": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s082": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s083": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s084": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s085": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s086": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s087": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s088": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s089": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s090": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s091": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s092": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s093": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s094": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s095": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s096": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s097": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s098": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s099": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s100": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s101": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s102": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s103": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s104": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s105": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s106": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s107": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s108": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s109": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s110": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s111": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s112": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s113": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s114": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s115": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s116": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s117": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s118": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s119": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s120": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s121": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s122": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s123": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s124": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s125": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s126": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s127": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s128": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s129": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s130": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s131": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s132": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s133": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s134": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s135": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s136": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s137": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s138": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s139": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s140": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s141": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s142": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s143": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s144": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s145": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s146": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s147": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s148": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s149": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s150": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s151": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s152": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s153": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s154": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s155": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s156": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s157": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s158": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s159": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s160": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s161": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s162": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s163": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s164": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s165": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s166": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s167": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s168": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s169": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s170": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s171": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s172": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s173": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s174": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s175": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s176": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s177": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s178": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s179": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s180": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s181": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s182": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s183": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s184": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s185": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s186": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s187": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s188": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s189": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s190": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s191": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s192": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s193": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s194": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s195": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s196": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s197": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s198": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s199": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s200": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s201": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s202": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s203": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s204": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s205": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s206": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s207": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s208": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s209": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s210": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s211": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s212": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s213": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s214": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s215": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s216": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s217": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s218": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s219": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s220": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s221": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s222": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s223": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s224": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s225": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s226": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s227": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s228": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s229": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s230": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s231": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s232": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s233": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s234": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s235": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s236": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s237": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s238": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s239": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s240": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s241": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s242": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s243": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s244": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s245": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s246": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s247": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s248": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s249": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s250": {
+              "accepts": false,
+              "segmentable": false
+            }
+          }
+        },
+        "ja": {
+          "calibration_errors": 1294,
+          "calibration_judgments": 4459,
+          "predictions": {
+            "s001": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s002": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s003": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s004": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s005": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s006": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s007": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s008": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s009": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s010": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s011": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s012": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s013": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s014": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s015": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s016": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s017": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s018": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s019": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s020": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s021": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s022": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s023": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s024": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s025": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s026": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s027": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s028": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s029": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s030": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s031": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s032": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s033": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s034": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s035": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s036": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s037": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s038": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s039": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s040": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s041": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s042": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s043": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s044": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s045": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s046": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s047": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s048": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s049": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s050": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s051": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s052": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s053": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s054": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s055": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s056": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s057": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s058": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s059": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s060": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s061": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s062": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s063": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s064": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s065": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s066": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s067": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s068": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s069": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s070": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s071": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s072": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s073": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s074": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s075": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s076": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s077": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s078": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s079": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s080": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s081": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s082": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s083": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s084": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s085": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s086": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s087": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s088": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s089": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s090": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s091": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s092": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s093": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s094": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s095": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s096": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s097": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s098": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s099": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s100": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s101": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s102": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s103": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s104": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s105": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s106": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s107": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s108": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s109": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s110": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s111": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s112": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s113": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s114": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s115": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s116": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s117": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s118": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s119": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s120": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s121": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s122": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s123": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s124": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s125": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s126": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s127": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s128": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s129": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s130": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s131": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s132": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s133": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s134": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s135": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s136": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s137": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s138": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s139": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s140": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s141": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s142": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s143": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s144": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s145": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s146": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s147": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s148": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s149": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s150": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s151": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s152": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s153": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s154": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s155": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s156": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s157": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s158": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s159": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s160": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s161": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s162": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s163": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s164": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s165": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s166": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s167": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s168": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s169": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s170": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s171": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s172": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s173": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s174": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s175": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s176": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s177": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s178": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s179": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s180": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s181": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s182": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s183": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s184": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s185": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s186": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s187": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s188": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s189": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s190": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s191": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s192": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s193": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s194": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s195": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s196": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s197": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s198": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s199": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s200": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s201": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s202": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s203": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s204": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s205": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s206": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s207": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s208": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s209": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s210": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s211": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s212": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s213": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s214": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s215": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s216": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s217": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s218": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s219": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s220": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s221": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s222": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s223": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s224": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s225": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s226": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s227": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s228": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s229": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s230": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s231": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s232": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s233": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s234": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s235": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s236": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s237": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s238": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s239": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s240": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s241": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s242": {
+              "accepts": false,
+              "segmentable": true
+            },
+            "s243": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s244": {
+              "accepts": true,
+              "segmentable": true
+            },
+            "s245": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s246": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s247": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s248": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s249": {
+              "accepts": false,
+              "segmentable": false
+            },
+            "s250": {
+              "accepts": false,
+              "segmentable": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

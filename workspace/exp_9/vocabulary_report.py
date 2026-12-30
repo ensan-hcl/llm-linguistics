@@ -15,9 +15,11 @@ from workspace.compare_mdl import ROOT, Theory, corpus
 
 from .grammar import Grammar
 from .report import EXP9, HERE, LANGUAGES, grammar_probabilities, noise_code, score_model
+from .sample import PANEL_DIRECTORIES
 
 CLOSED_REVISION = "5e67f2c1229df8ed5f69411f529d3e8a78709a29"
 FIRST_EXPANSION_REVISION = "ee926ae16768e5256f20f7322470d8697a59f98d"
+SECOND_EXPANSION_REVISION = "b9248bca33bf998527bfac40b6c1286a3496a69d"
 SHARDS = 4
 
 
@@ -45,13 +47,17 @@ def archived_bundle(root: Path, revision: str, theory: Theory) -> bytes:
         return theory.bundle(Path(directory))
 
 
-def predict_bundles(bundles: dict[str, bytes], examples: list[Example]) -> dict[str, list[bool]]:
+def predict_bundles(
+    bundles: dict[str, bytes], examples: list[Example], *, segmentability: bool = False
+) -> dict[str, list[bool]]:
     unique = list(dict.fromkeys(examples))
     partitions = [unique[offset::SHARDS] for offset in range(SHARDS)]
 
     def score_shard(job: tuple[str, list[Example]]) -> tuple[str, dict[Example, bool]]:
         name, shard = job
-        return name, dict(zip(shard, predict(bundles[name], shard), strict=True))
+        return name, dict(
+            zip(shard, predict(bundles[name], shard, segmentability=segmentability), strict=True)
+        )
 
     jobs = [(name, shard) for name in bundles for shard in partitions]
     by_example: dict[str, dict[Example, bool]] = {name: {} for name in bundles}
@@ -65,9 +71,9 @@ def predict_bundles(bundles: dict[str, bytes], examples: list[Example]) -> dict[
 
 
 def report(root: Path) -> dict:
-    examples, observed, summary = corpus(
-        root, read_judgments=True, through=9, exclude=(root / HERE.relative_to(ROOT) / "heldout",)
-    )
+    here = root / HERE.relative_to(ROOT)
+    exclusions = tuple(here / directory for directory in PANEL_DIRECTORIES[1:])
+    examples, observed, summary = corpus(root, read_judgments=True, through=9, exclude=exclusions)
     legacy_examples, _, _ = corpus(root, read_judgments=False, through=8)
     if examples[: len(legacy_examples)] != legacy_examples:
         raise ValueError("The earlier examples must form the prefix of the comparison corpus.")
@@ -134,29 +140,43 @@ def report(root: Path) -> dict:
     }
 
 
-def second_expansion_report(root: Path) -> dict:
+def expansion_report(root: Path, panel_number: int) -> dict:
     here = root / HERE.relative_to(ROOT)
-    panel = here / "heldout"
-    examples, observed, summary = corpus(root, read_judgments=True, through=9)
-    original, _, _ = corpus(root, read_judgments=False, through=9, exclude=(panel,))
+    panel = here / PANEL_DIRECTORIES[panel_number - 1]
+    later_panels = tuple(here / directory for directory in PANEL_DIRECTORIES[panel_number:])
+    examples, observed, summary = corpus(root, read_judgments=True, through=9, exclude=later_panels)
+    original, _, _ = corpus(root, read_judgments=False, through=9, exclude=(panel, *later_panels))
     original_slots = set(original)
     calibration = [i for i, example in enumerate(examples) if example in original_slots]
     added = [i for i, example in enumerate(examples) if example not in original_slots]
     frozen = read_json(panel / "results.json")
-    previous = read_json(here / "vocabulary_results.json")["models"]["expanded"]
+    second = archived_bundle(root, SECOND_EXPANSION_REVISION, EXP9)
+    if panel_number == 2:
+        revision = FIRST_EXPANSION_REVISION
+        previous_name, current_name = "first_expansion", "second_expansion"
+        frozen_name = "expanded"
+        panel_key = "second_panel"
+        previous = read_json(here / "vocabulary_results.json")["models"]["expanded"]
+        bundles = {previous_name: archived_bundle(root, revision, EXP9), current_name: second}
+    else:
+        revision = SECOND_EXPANSION_REVISION
+        previous_name, current_name = "second_expansion", "third_expansion"
+        frozen_name = previous_name
+        panel_key = "third_panel"
+        previous = read_json(here / "second_expansion_results.json")["models"][previous_name]
+        bundles = {previous_name: second, current_name: EXP9.bundle(root)}
     if len(calibration) != frozen["calibration_judgments"] or len(added) != 500:
         raise ValueError("Expected the original observations and the independent 500 judgments.")
 
-    bundles = {
-        "first_expansion": archived_bundle(root, FIRST_EXPANSION_REVISION, EXP9),
-        "second_expansion": EXP9.bundle(root),
-    }
     bundle_hashes = {name: sha256(bundle).hexdigest() for name, bundle in bundles.items()}
-    if bundle_hashes["first_expansion"] != previous["grammar_zip_sha256"]:
-        raise ValueError("The archived first expansion differs from its recorded bundle.")
+    if bundle_hashes[previous_name] != previous["grammar_zip_sha256"]:
+        raise ValueError("The archived expansion differs from its recorded bundle.")
 
     predictions = predict_bundles(bundles, examples)
-    grammars = {language: Grammar(language) for language in LANGUAGES}
+    current_coverage = predict_bundles(
+        {current_name: bundles[current_name]}, [examples[i] for i in added], segmentability=True
+    )[current_name]
+    covered_indices = {i for i, covered in zip(added, current_coverage, strict=True) if covered}
     models = {}
     for name, predicted in predictions.items():
         calibrated_noise = noise_code(
@@ -172,16 +192,16 @@ def second_expansion_report(root: Path) -> dict:
                 0, [calibrated_probabilities[i] for i in indices], [observed[i] for i in indices]
             )
             matches = sum(predicted[i] == observed[i] for i in indices)
-            if name == "first_expansion":
-                recorded = frozen["models"]["expanded"]["by_language"][language]
+            if name == previous_name:
+                recorded = frozen["models"][frozen_name]["by_language"][language]
                 if (
                     answer["answer_bits"] != recorded["answer_bits"]
                     or matches != recorded["matches"]
                 ):
-                    raise ValueError(f"The first expansion must reproduce its {language} score.")
+                    raise ValueError(f"The archived expansion must reproduce its {language} score.")
                 covered = recorded["segmentable"]
             else:
-                covered = sum(grammars[language].segmentable(examples[i][1]) for i in indices)
+                covered = sum(i in covered_indices for i in indices)
             by_language[language] = {
                 "judgments": len(indices),
                 "matches": matches,
@@ -203,7 +223,7 @@ def second_expansion_report(root: Path) -> dict:
                 grammar_probabilities(noise, examples, predicted),
                 observed,
             ),
-            "second_panel": {
+            panel_key: {
                 "judgments": len(added),
                 "matches": sum(row["matches"] for row in by_language.values()),
                 "segmentable": sum(row["segmentable"] for row in by_language.values()),
@@ -213,7 +233,7 @@ def second_expansion_report(root: Path) -> dict:
             },
         }
     return {
-        "first_expansion_revision": FIRST_EXPANSION_REVISION,
+        f"{previous_name}_revision": revision,
         "calibration_judgments": len(calibration),
         "corpus": {**summary, "judgments_sha256": sha256(bytes(observed)).hexdigest()},
         "models": models,
@@ -222,7 +242,10 @@ def second_expansion_report(root: Path) -> dict:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Compare exp9 vocabulary profiles.")
-    parser.add_argument("--second-expansion", action="store_true")
+    expansions = parser.add_mutually_exclusive_group()
+    expansions.add_argument("--second-expansion", action="store_true")
+    expansions.add_argument("--third-expansion", action="store_true")
     args = parser.parse_args()
-    result = second_expansion_report(ROOT) if args.second_expansion else report(ROOT)
+    panel_number = 3 if args.third_expansion else 2 if args.second_expansion else None
+    result = expansion_report(ROOT, panel_number) if panel_number is not None else report(ROOT)
     print(json.dumps(result, ensure_ascii=False, indent=2))

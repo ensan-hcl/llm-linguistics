@@ -29,19 +29,31 @@ def pack_theory(root: Path, paths: Iterable[str], entrypoints: Entrypoints) -> b
     return output.getvalue()
 
 
-def predict(theory: bytes, examples: Sequence[Example]) -> list[bool]:
+def predict(
+    theory: bytes, examples: Sequence[Example], *, segmentability: bool = False
+) -> list[bool]:
     """Run only the archived theory, with the shared runtime and the example text."""
     unique = list(dict.fromkeys(examples))
     shared_source = Path(__file__).resolve().parents[1]
     worker = (
-        "import sys; sys.path[:0] = sys.argv[1:]; "
-        "from llm_linguistics.mdl import _prediction_worker; _prediction_worker()"
+        "import sys; sys.path[:0] = sys.argv[1:3]; "
+        "from llm_linguistics.mdl import _prediction_worker; _prediction_worker(sys.argv[3] == '1')"
     )
     with TemporaryDirectory(prefix="llm-linguistics-mdl-") as directory:
         with ZipFile(BytesIO(theory)) as archive:
             archive.extractall(directory)
         completed = subprocess.run(
-            [sys.executable, "-I", "-S", "-B", "-c", worker, str(shared_source), directory],
+            [
+                sys.executable,
+                "-I",
+                "-S",
+                "-B",
+                "-c",
+                worker,
+                str(shared_source),
+                directory,
+                str(int(segmentability)),
+            ],
             cwd=directory,
             input=json.dumps(unique, ensure_ascii=False),
             encoding="utf-8",
@@ -52,14 +64,13 @@ def predict(theory: bytes, examples: Sequence[Example]) -> list[bool]:
     return [by_example[example] for example in examples]
 
 
-def _prediction_worker() -> None:
+def _prediction_worker(segmentability: bool) -> None:
     entrypoints = json.loads(Path(ENTRYPOINTS_FILE).read_bytes())
     models = {}
     for language, (module, factory, *args) in entrypoints.items():
-        models[language] = getattr(import_module(module), factory)(*args)
-    predictions = [
-        models[language].accepts(sentence) for language, sentence in json.load(sys.stdin)
-    ]
+        model = getattr(import_module(module), factory)(*args)
+        models[language] = model.segmentable if segmentability else model.accepts
+    predictions = [models[language](sentence) for language, sentence in json.load(sys.stdin)]
     json.dump(predictions, sys.stdout)
 
 

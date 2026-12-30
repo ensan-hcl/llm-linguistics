@@ -48,8 +48,8 @@ original exp9 snapshot at commit `5e67f2c`.
 
 ## Expanded vocabulary
 
-The first expansion used the original 500 panel sentences. The current
-grammar adds vocabulary from the second 500 sentences as well.
+Each vocabulary expansion uses the sentence texts from one additional
+500-sentence panel.
 The builder reads the manifests and lexical sources.
 It uses WordNet for English lexical categories and verb frames, UniMorph
 for English inflections, SudachiDict for Japanese segmentation and
@@ -58,20 +58,21 @@ include attested English proper names and Japanese derived nouns and verbs.
 The grammar ZIP includes both tables and the loader. The closed profile remains available through
 `Grammar(language, "closed")`.
 
-The second-expansion report compares the current grammar with the archived
-first expansion. Its second-panel scores use error rates from the preceding
-5,199 judgments. Both expansions are also scored on all 5,699 observations.
+The expansion reports compare adjacent versions. Panel scores use error
+rates from the preceding observations. The full-corpus scores include the
+grammar, lexicon, and judgment coding costs.
 
 ```sh
-PYTHONPATH=src uv run --no-sync python -m workspace.exp_9.vocabulary_report --second-expansion
+PYTHONPATH=src uv run --no-sync python -m workspace.exp_9.vocabulary_report --third-expansion
 
 PYTHONPATH=src uv run --with sudachipy==0.7.0 --with sudachidict-small==20261015 \
   python -m workspace.exp_9.build_vocabulary WORDNET_DICT UNIMORPH_ENG JMDICT_GZIP \
-  --include-heldout --output /tmp/exp9-vocabulary-rebuilt
+  --include-third-panel --output /tmp/exp9-vocabulary-rebuilt
 ```
 
 [First expansion results](vocabulary_results.json) ·
 [Second expansion results](second_expansion_results.json) ·
+[Third expansion results](third_expansion_results.json) ·
 [Lexical sources and licenses](../../docs/third-party.md)
 
 ## Independent vocabulary evaluation
@@ -87,3 +88,14 @@ PYTHONPATH=src uv run --no-sync python -m workspace.exp_9.heldout_report
 
 [Frozen predictions](heldout/predictions.json) ·
 [Independent panel results](heldout/results.json)
+
+The third panel compared the first and second expansions, frozen before
+collection and calibrated on the preceding 5,699 judgments. Its sentence
+texts then entered the third vocabulary expansion.
+
+```sh
+PYTHONPATH=src uv run --no-sync python -m workspace.exp_9.heldout_report --panel 3
+```
+
+[Frozen third-panel predictions](heldout_3/predictions.json) ·
+[Third-panel results](heldout_3/results.json)

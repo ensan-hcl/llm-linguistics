@@ -13,6 +13,7 @@ from llm_linguistics.data import Item, Run, write_json
 HERE = Path(__file__).resolve().parent
 PER_LANGUAGE = 250
 SEED = 90719
+PANEL_DIRECTORIES = ("rounds", "heldout", "heldout_3")
 SOURCES = {
     "en": {
         "url": "https://github.com/alexwarstadt/blimp/tree/3e56b06fcabca9b30822fc66435fca6b1aa40bb1",
@@ -67,18 +68,21 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Freeze the random bilingual panel for exp9.")
     parser.add_argument("blimp_zip", type=Path)
     parser.add_argument("jcola_train_json", type=Path)
-    parser.add_argument("--held-out", action="store_true")
+    panels = parser.add_mutually_exclusive_group()
+    panels.add_argument("--held-out", action="store_true")
+    panels.add_argument("--third-panel", action="store_true")
     args = parser.parse_args()
-    output = HERE / ("heldout" if args.held_out else "rounds")
+    panel = 2 if args.third_panel else int(args.held_out)
+    output = HERE / PANEL_DIRECTORIES[panel]
     if any((output / language / "manifest.json").exists() for language in SOURCES):
         raise ValueError(f"A panel already exists in {output}")
     known: dict[str, set[str]] = {"en": set(), "ja": set()}
     for manifest in sorted(HERE.parent.glob("exp_*/**/manifest.json")):
-        if args.held_out or not manifest.is_relative_to(HERE):
+        if panel or not manifest.is_relative_to(HERE):
             run = Run.load(manifest.parent)
             known[run.language].update(sentence_key(item.sentence) for item in run.items)
 
-    first_seed = SEED + 2 if args.held_out else SEED
+    first_seed = SEED + 2 * panel
     for language, path, read, variety, seed in (
         ("en", args.blimp_zip, blimp, "standard contemporary English", first_seed),
         ("ja", args.jcola_train_json, jcola, "現代標準日本語", first_seed + 1),

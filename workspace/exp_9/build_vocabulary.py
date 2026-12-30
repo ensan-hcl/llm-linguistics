@@ -5,6 +5,7 @@ import xml.etree.ElementTree as ET
 from collections import defaultdict
 from collections.abc import Iterable
 from importlib import import_module
+from itertools import pairwise
 from pathlib import Path
 
 from llm_linguistics.data import Run, write_json
@@ -13,6 +14,7 @@ from .english.lexicon import inflect_plural, verb_forms
 from .grammar import Grammar, english_tokens
 from .japanese import inventory
 from .japanese.morphology import GODAN
+from .sample import PANEL_DIRECTORIES
 from .vocabulary import DIRECTORY
 
 HERE = Path(__file__).resolve().parent
@@ -77,6 +79,14 @@ SECOND_PANEL_NAMES = [
     "sharon",
     "sonia",
 ]
+THIRD_PANEL_NAMES = [
+    "deborah",
+    "debra",
+    "gina",
+    "laura",
+    "marla",
+    "sara",
+]
 PREPOSITIONS = {
     "about",
     "above",
@@ -140,8 +150,11 @@ def wordnet_frames(path: Path) -> dict[str, set[int]]:
     return dict(frames)
 
 
-def wordnet_person_names(path: Path) -> set[str]:
+def wordnet_person_names(path: Path, *, include_full_names: bool) -> set[str]:
     names = set()
+    name_pattern = re.compile(
+        "[A-Z][a-z]+(?:_[A-Z][a-z]+)?" if include_full_names else "[A-Z][a-z]+"
+    )
     with path.open(encoding="utf-8") as lines:
         for line in lines:
             if line[0].isspace():
@@ -152,13 +165,17 @@ def wordnet_person_names(path: Path) -> set[str]:
             end = 4 + 2 * int(fields[3], 16)
             pointer_count = int(fields[end])
             if "@i" in fields[end + 1 : end + 1 + 4 * pointer_count : 4]:
-                names.update(word for word in fields[4:end:2] if re.fullmatch("[A-Z][a-z]+", word))
+                names.update(word for word in fields[4:end:2] if name_pattern.fullmatch(word))
     return names
 
 
-def english_entries(wordnet: Path, unimorph: Path, *, include_heldout: bool) -> dict:
+def english_entries(wordnet: Path, unimorph: Path, *, panel_count: int) -> dict:
     original = panel_texts("en", "rounds")
-    added = panel_texts("en", "heldout") if include_heldout else []
+    added = [
+        sentence
+        for directory in PANEL_DIRECTORIES[1:panel_count]
+        for sentence in panel_texts("en", directory)
+    ]
     base = Grammar("en", "closed")
     words = {word for sentence in original + added for word in english_tokens(sentence)}
     unknown = {word for word in words if not base.segmentable(word)}
@@ -230,7 +247,7 @@ def english_entries(wordnet: Path, unimorph: Path, *, include_heldout: bool) -> 
         for row in exceptions:
             plural, *_ = row.split()
             add("N_pl", plural)
-            if include_heldout:
+            if panel_count > 1:
                 add("N_pl", "ex-" + plural)
 
     for category, members in DETERMINERS.items():
@@ -246,14 +263,21 @@ def english_entries(wordnet: Path, unimorph: Path, *, include_heldout: bool) -> 
         for token in re.findall(r"[A-Za-z]+", sentence)[1:]:
             if token.istitle():
                 add("NAME", token.lower())
-    if include_heldout:
+    if panel_count > 1:
         for name in SECOND_PANEL_NAMES:
             add("NAME", name)
-        names = wordnet_person_names(wordnet / "data.noun")
+        if panel_count > 2:
+            for name in THIRD_PANEL_NAMES:
+                add("NAME", name)
+        names = wordnet_person_names(wordnet / "data.noun", include_full_names=panel_count > 2)
         for sentence in original + added:
-            for token in re.findall(r"[A-Za-z]+", sentence):
+            tokens = re.findall(r"[A-Za-z]+", sentence)
+            for token in tokens:
                 if token in names and token.lower() + " " not in base.lexicon["NAME"]:
                     surfaces["NAME"].add(token.lower())
+            for first, last in pairwise(tokens):
+                if f"{first}_{last}" in names:
+                    surfaces["NAME"].add(f"{first} {last}".lower())
         for sentence in added:
             tokens = re.findall(r"[A-Za-z]+", sentence)
             for i, token in enumerate(tokens[1:], start=1):
@@ -304,7 +328,7 @@ def kind_for(lemma: str, paradigm: str) -> str | None:
     return None
 
 
-def japanese_entries(jmdict: Path, *, include_heldout: bool) -> dict:
+def japanese_entries(jmdict: Path, *, panel_count: int) -> dict:
     dictionary = import_module("sudachipy.dictionary")
     tokenizer = dictionary.Dictionary(dict="small").tokenizer()
     base = Grammar("ja", "closed")
@@ -315,9 +339,12 @@ def japanese_entries(jmdict: Path, *, include_heldout: bool) -> dict:
     known_adjectives = set(inventory.WORD_GROUPS["ADJ"]) | set(inventory.WORD_GROUPS["ADJ_STAT"])
     nominal_prefixes = {"お", "ご", "御"}
     nominal_suffixes = {"さん", "氏", "君", "様", "たち", "達", "ら"}
-    if include_heldout:
+    if panel_count > 1:
         nominal_prefixes.update({"不", "非", "無", "未"})
         nominal_suffixes.update({"物", "長", "団", "省", "隊", "室"})
+    if panel_count > 2:
+        nominal_prefixes.update({"大", "新"})
+        nominal_suffixes.update({"製", "院", "生"})
 
     def add(categories: Iterable[str], *words: str) -> None:
         for category in categories:
@@ -325,9 +352,11 @@ def japanese_entries(jmdict: Path, *, include_heldout: bool) -> dict:
                 word for word in words if word and word not in base.lexicon.get(category, ())
             )
 
-    sentences = panel_texts("ja", "rounds")
-    if include_heldout:
-        sentences.extend(panel_texts("ja", "heldout"))
+    sentences = [
+        sentence
+        for directory in PANEL_DIRECTORIES[:panel_count]
+        for sentence in panel_texts("ja", directory)
+    ]
     for sentence in sentences:
         tokens = tokenizer.tokenize(sentence)
         for i, token in enumerate(tokens):
@@ -371,7 +400,7 @@ def japanese_entries(jmdict: Path, *, include_heldout: bool) -> dict:
             elif group == "形容詞" and lemma.endswith("い"):
                 if lemma not in known_adjectives:
                     adjectives.add(lemma)
-                if include_heldout and i + 1 < len(tokens):
+                if panel_count > 1 and i + 1 < len(tokens):
                     suffix = tokens[i + 1]
                     if suffix.part_of_speech()[0] == "接尾辞":
                         if suffix.dictionary_form() == "さ":
@@ -379,10 +408,10 @@ def japanese_entries(jmdict: Path, *, include_heldout: bool) -> dict:
                         elif suffix.dictionary_form() == "がる":
                             verbs.add((lemma[:-1] + "がる", "godan"))
             elif group == "動詞":
-                if include_heldout and paradigm == "サ行変格" and lemma.endswith("ずる"):
+                if panel_count > 1 and paradigm == "サ行変格" and lemma.endswith("ずる"):
                     lemma = lemma[:-2] + "じる"
                     paradigm = "上一段"
-                elif include_heldout and lemma == "いる" and paradigm.startswith("五段"):
+                elif panel_count > 1 and lemma == "いる" and paradigm.startswith("五段"):
                     verbs.add((lemma, "godan"))
                 if lemma not in known_verbs and (inflection := kind_for(lemma, paradigm)):
                     verbs.add((lemma, inflection))
@@ -409,13 +438,14 @@ def main() -> None:
     parser.add_argument("wordnet_dict", type=Path)
     parser.add_argument("unimorph_english", type=Path)
     parser.add_argument("jmdict_gzip", type=Path)
-    parser.add_argument("--include-heldout", action="store_true")
+    panels = parser.add_mutually_exclusive_group()
+    panels.add_argument("--include-heldout", action="store_true")
+    panels.add_argument("--include-third-panel", action="store_true")
     parser.add_argument("--output", type=Path, default=DIRECTORY)
     args = parser.parse_args()
-    english = english_entries(
-        args.wordnet_dict, args.unimorph_english, include_heldout=args.include_heldout
-    )
-    japanese = japanese_entries(args.jmdict_gzip, include_heldout=args.include_heldout)
+    panel_count = 3 if args.include_third_panel else 1 + int(args.include_heldout)
+    english = english_entries(args.wordnet_dict, args.unimorph_english, panel_count=panel_count)
+    japanese = japanese_entries(args.jmdict_gzip, panel_count=panel_count)
     write_json(args.output / "en.json", english)
     write_json(args.output / "ja.json", japanese)
 

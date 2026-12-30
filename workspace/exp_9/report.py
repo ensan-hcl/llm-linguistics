@@ -20,6 +20,8 @@ from llm_linguistics.mdl import (
 )
 from workspace.compare_mdl import ROOT, THEORIES, Theory, corpus, direct_baseline
 
+from .sample import PANEL_DIRECTORIES
+
 HERE = Path(__file__).resolve().parent
 LANGUAGES = ("en", "ja")
 COUNTS = Struct(">4I")
@@ -160,7 +162,10 @@ def random_panel() -> dict:
 
 def report() -> dict:
     examples, observed, summary = corpus(
-        ROOT, read_judgments=True, through=9, exclude=(HERE / "heldout",)
+        ROOT,
+        read_judgments=True,
+        through=9,
+        exclude=tuple(HERE / name for name in PANEL_DIRECTORIES[1:]),
     )
     old_examples, old_observed, _ = corpus(ROOT, read_judgments=True, through=8)
     old_count = len(old_observed)

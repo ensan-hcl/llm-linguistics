@@ -1,0 +1,94 @@
+{
+  "second_expansion_revision": "b9248bca33bf998527bfac40b6c1286a3496a69d",
+  "calibration_judgments": 5699,
+  "corpus": {
+    "runs": 203,
+    "responses": 1195,
+    "judgments": 6199,
+    "distinct_sentences": 5247,
+    "judgments_by_language": {
+      "en": 1490,
+      "ja": 4709
+    },
+    "judgments_by_experiment": {
+      "exp_1": 24,
+      "exp_2": 240,
+      "exp_3": 216,
+      "exp_4": 3503,
+      "exp_7": 716,
+      "exp_9": 1500
+    },
+    "example_slots_sha256": "946568e42622cb4f2c0a797f6a2abacbc3179ccea40a8499e2c7452beb0c56de",
+    "judgments_sha256": "4ba83e53c7a4782df874977119bcfc94e6c981d437c189a68fb54845b020ba53"
+  },
+  "models": {
+    "second_expansion": {
+      "grammar_zip_sha256": "8a574457654a2714fe8963472f2eabfd61f100db20244f6d204d52eab6dc5d70",
+      "grammar_zip_bytes": 34274,
+      "all_matches": 4493,
+      "all_observations": {
+        "model_bytes": 34290,
+        "answer_bits": 5201.108987,
+        "total_bits": 279521.108987,
+        "verified_answer_stream_bytes": 651
+      },
+      "third_panel": {
+        "judgments": 500,
+        "matches": 252,
+        "segmentable": 238,
+        "answer_bits": 653.927653,
+        "answer_bits_per_judgment": 1.307855,
+        "by_language": {
+          "en": {
+            "judgments": 250,
+            "matches": 138,
+            "segmentable": 105,
+            "answer_bits": 354.829848,
+            "answer_bits_per_judgment": 1.419319
+          },
+          "ja": {
+            "judgments": 250,
+            "matches": 114,
+            "segmentable": 133,
+            "answer_bits": 299.097805,
+            "answer_bits_per_judgment": 1.196391
+          }
+        }
+      }
+    },
+    "third_expansion": {
+      "grammar_zip_sha256": "03e488bb13f0fa4d7d8b547bf442bb0c99c56131821b762aec61f33331989989",
+      "grammar_zip_bytes": 36497,
+      "all_matches": 4590,
+      "all_observations": {
+        "model_bytes": 36513,
+        "answer_bits": 5045.208845,
+        "total_bits": 297149.208845,
+        "verified_answer_stream_bytes": 631
+      },
+      "third_panel": {
+        "judgments": 500,
+        "matches": 337,
+        "segmentable": 483,
+        "answer_bits": 496.665761,
+        "answer_bits_per_judgment": 0.993332,
+        "by_language": {
+          "en": {
+            "judgments": 250,
+            "matches": 172,
+            "segmentable": 245,
+            "answer_bits": 263.139187,
+            "answer_bits_per_judgment": 1.052557
+          },
+          "ja": {
+            "judgments": 250,
+            "matches": 165,
+            "segmentable": 238,
+            "answer_bits": 233.526574,
+            "answer_bits_per_judgment": 0.934106
+          }
+        }
+      }
+    }
+  }
+}
