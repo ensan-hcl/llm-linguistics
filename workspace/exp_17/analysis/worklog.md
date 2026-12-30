@@ -712,3 +712,39 @@ all verb entries retained 21, including `calibrated`, `reconciles`,
 and `embroidered`. The probes diagnose changes in lexical access
 outside the observation set. They have no Terra judgments. The
 checked-in grammar still uses the complete repertoire.
+
+### Projection tables and observed contrasts
+
+One table specifies the ordinary and gapped hypotheses for each
+nonfinite English form. The nominal projections likewise share
+a head template. This refactor preserved the multiset of 1,901
+expanded alternatives across 260 nonterminals and the complete
+observation decisions. Matched MDL fell by 29 B.
+
+`coverage --contrasts` finds observed opposite judgments after a
+single token or character edit. At the refactored checkpoint,
+the structural grammar solved 399 of 921 Japanese contrasts,
+compared with 199 for exp16. It solved 268 of 396 English
+contrasts, compared with 195 for exp16. For Japanese, contrasts
+with `が` in the accepted text and `を` in the rejected text went
+from 1 to 22 solved out of 53. The reverse edit remained unsolved
+in all 29 pairs. These counts describe the fitted observation set.
+
+### Raising and tough complements
+
+English raising adjectives supply an ordinary infinitive, while
+tough adjectives and nominal predicates such as `a challenge`
+require a gap. The same object-capacity check now controls direct
+gaps for active and extracted predicates. This accounts for
+`a challenge to read` and blocks an object interpretation of
+`sigh`. Structural entries for `about` and `soon` replace two
+accepted surface patterns.
+
+The resulting model removes 24 English repairs and adds four,
+leaving 1,800 total. Matched MDL is 73,796.694 B and the separate
+archive measures 80,201.694 B. A broadly productive Japanese
+inference of local case roles removed 108 repairs but introduced
+404. Many new errors came from treating aspectual `いる` as an
+independent existential or attaching the arguments of a motion
+purpose clause to the motion verb. Further trials isolate those
+projections before assigning case.

@@ -141,7 +141,14 @@ def closed_classes() -> dict[str, set[str]]:
     return dict(words)
 
 
-EXISTENTIAL_WORDS = {
+CONSTRUCTION_WORDS = {
+    "TOUGH_NOMINAL_HEAD": "challenge breeze nightmare pleasure delight pain nuisance",
+    "TOUGH_WORK": "work",
+    "TOUGH_ADJ": (
+        "annoying enjoyable tricky challenging frustrating tiring painful "
+        "uncomfortable convenient awkward satisfying demanding"
+    ),
+    "RAISING_ADJ": "sure ready prepared eager soon about",
     "WEAK_SG": "a an another one some any no",
     "WEAK_PL": "many few several two three four five six seven eight nine ten some any no",
     "WEAK_MASS": "some any no",
@@ -153,12 +160,12 @@ EXISTENTIAL_WORDS = {
     "QUANTIFIER": "lots plenty",
     "OF": "of",
     "TURN_OUT": "out",
-    "EXIST_RAISING_ADJ": "likely unlikely certain bound apt supposed",
+    "EXIST_RAISING_ADJ": "likely unlikely certain bound apt supposed soon about",
 }
-EXISTENTIAL_BY_WORD: dict[str, set[str]] = defaultdict(set)
-for label, forms in EXISTENTIAL_WORDS.items():
+CONSTRUCTION_BY_WORD: dict[str, set[str]] = defaultdict(set)
+for label, forms in CONSTRUCTION_WORDS.items():
     for word in forms.split():
-        EXISTENTIAL_BY_WORD[word].add(label)
+        CONSTRUCTION_BY_WORD[word].add(label)
 
 EXIST_RAISING = frozenset(
     ["appear", "seem", "happen", "prove", "turn", "manage", "tend", "continue", "remain", "fail"]

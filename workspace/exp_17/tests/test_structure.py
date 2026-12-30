@@ -194,3 +194,11 @@ def test_objectless_predicates_allow_adjuncts_without_an_object(grammar: Grammar
     assert grammar.parse("The nurse arrived yesterday.")
     assert grammar.parse("The nurse smiled at Alice.")
     assert not grammar.parse("The nurse smiled Alice.")
+
+
+def test_tough_predicates_bind_an_argument_in_the_infinitive(grammar: Grammar) -> None:
+    assert grammar.parse("The report is a challenge to read.")
+    assert grammar.parse("The editor is easy to talk to.")
+    assert not grammar.parse("The editor is easy to sigh.")
+    assert grammar.parse("The editor is ready to leave.")
+    assert grammar.parse("The editors are about to meet.")

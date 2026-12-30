@@ -431,19 +431,17 @@ def extraction_categories(word: str, tags: set[str]) -> set[str]:
     if not verb_forms:
         return set()
     roots = set(inflection_stems(word))
+    frame = EN_PREDICATES.get(lemma(word), DEFAULT)
     allows_direct_gap = (
         word not in CLEAR_INTRANSITIVE_FORMS | IRREGULAR_NO_DIRECT_GAP
         and not roots & (CLEAR_INTRANSITIVES | OBLIQUE_ONLY_GAPS)
+        and (frame.licenses([Role.OBJECT]) or "swim" in roots)
     )
     labels = set()
     if allows_direct_gap:
         constrained = roots & MOTION_WITH_OBJECT or word in {"ran", "fled"}
         prefix = "MOTION_GAP" if constrained else "OPEN"
         labels.update(f"{prefix}_{form}" for form in verb_forms)
-    if (
-        "ING" in verb_forms
-        and not (roots & ADJUNCT_OBJECT_REQUIRED)
-        and EN_PREDICATES.get(lemma(word), DEFAULT).licenses([])
-    ):
+    if "ING" in verb_forms and not (roots & ADJUNCT_OBJECT_REQUIRED) and frame.licenses([]):
         labels.add("COMPLETE_PROGRESSIVE")
     return labels
