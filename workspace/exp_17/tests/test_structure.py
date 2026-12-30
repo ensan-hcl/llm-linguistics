@@ -43,3 +43,13 @@ def test_passive_can_promote_a_selected_prepositional_argument(grammar: Grammar)
 def test_quantifier_ellipsis_uses_the_other_conjunct(grammar: Grammar) -> None:
     assert grammar.parse("The teacher selected three books and her colleague selected two.")
     assert not grammar.parse("The teacher selected three books and her colleague selected two bad.")
+
+
+def test_reconstructed_reflexive_uses_the_embedded_subject(grammar: Grammar) -> None:
+    assert grammar.parse("It's herself that her sister talked about.")
+    assert not grammar.parse("It's himself that her sister talked about.")
+
+
+def test_inverted_negation_preserves_the_contraction(grammar: Grammar) -> None:
+    assert grammar.parse("Who couldn't the doctor see?")
+    assert not grammar.parse("Who could not the doctor see?")

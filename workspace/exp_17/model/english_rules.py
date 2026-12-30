@@ -14,7 +14,7 @@ def build_rules() -> dict[str, list[Rule]]:
     def add(head: str, *alternatives: str) -> None:
         rules[head].extend(tuple(alt.split()) for alt in alternatives)
 
-    add("ROOT", "CLAUSE", "QUESTION", "COMMAND", "@CLAUSE_ADVERB ROOT")
+    add("ROOT", "CLAUSE", "QUESTION", "COMMAND", "CLEFT", "@CLAUSE_ADVERB ROOT")
     add("CLAUSE", "SIMPLE", "CLAUSE @COORD SIMPLE", "PP @COMMA SIMPLE")
     add_existentials(add)
     add(
@@ -25,17 +25,6 @@ def build_rules() -> dict[str, list[Rule]]:
         "@WHDET PLURAL INV_GAP",
     )
     add("INV_GAP", "INV_GAP @COORD GAP_CLAUSE")
-    for feature in AGREEMENT:
-        subject = f"SUBJ_{feature}"
-        add(
-            "INV_GAP",
-            f"@DO_{feature} {subject} GAP_BARE",
-            f"@BE_{feature} {subject} GAP_PROGRESSIVE",
-            f"@HAVE_{feature} {subject} GAP_PART",
-            f"@MODAL {subject} GAP_BARE",
-            f"@DO_{feature} {subject} @NEG GAP_BARE",
-            f"@HAVE_{feature} {subject} @NEG GAP_PART",
-        )
     add(
         "QUESTION",
         "@WH_SUBJECT PRED_third",
@@ -69,7 +58,14 @@ def build_rules() -> dict[str, list[Rule]]:
         "NP_PL PP",
     )
     add("SUBJ_first", "@SUBJ_first")
-    add("SUBJ_third", "@SUBJ_third", "NP_SG")
+    add("SUBJ_third", "@SUBJ_third", "NP_SG", "NOMINAL_CLAUSE")
+    add(
+        "NOMINAL_CLAUSE",
+        "@GENITIVE PROGRESSIVE",
+        "@DET_ANY @GENITIVE PROGRESSIVE",
+        "@DET_SG @GENITIVE PROGRESSIVE",
+        "@DET_PL @GENITIVE PROGRESSIVE",
+    )
     add("SUBJ_plural", "@SUBJ_plural", "NP_PL", "CONJ_NP @COORD CONJ_NP")
     add("CONJ_NP", "NP_SG", "NP_PL", "@SUBJ_first", "@SUBJ_third", "@SUBJ_plural")
     add("OBJECT", "NP_SG", "NP_PL", "@OBJ", "OBJECT PP", "OBJECT @COORD OBJECT")
@@ -102,10 +98,9 @@ def build_rules() -> dict[str, list[Rule]]:
     add("CLOSED_ADJUNCT", "@ADJUNCT_C ADJUNCT_PROGRESSIVE", "@ADJUNCT_C CLAUSE")
     add("ADJUNCT_PROGRESSIVE", "@COMPLETE_PROGRESSIVE TAIL", "@V_ING OBJECT TAIL", "@V_ING PP TAIL")
     add("STRANDED", "@PREP", "PP STRANDED", "@PREP CLOSED_ADJUNCT")
-    for head, form in (("GAP_BARE", "BASE"), ("GAP_PART", "PART"), ("GAP_PROGRESSIVE", "ING")):
-        add(head, f"@OPEN_{form} GAP_TAIL", f"@V_{form} STRANDED")
     add("GAP_CONTENT", "GAP_CLAUSE", "@DECLARATIVE_C GAP_CLAUSE")
     for head, form in (("GAP_BARE", "BASE"), ("GAP_PART", "PART"), ("GAP_PROGRESSIVE", "ING")):
+        add(head, f"@OPEN_{form} GAP_TAIL", f"@V_{form} STRANDED")
         add(head, f"@BRIDGE_{form} GAP_CONTENT", f"@BRIDGE_OUT_{form} @OUT GAP_CONTENT")
     for group in AGREEMENT:
         predicate = f"GAP_PRED_{group}"
@@ -122,14 +117,6 @@ def build_rules() -> dict[str, list[Rule]]:
             f"@BRIDGE_OUT_{suffix} @OUT GAP_CONTENT",
             "@BRIDGE_PAST GAP_CONTENT",
             "@BRIDGE_OUT_PAST @OUT GAP_CONTENT",
-            f"@DO_{group} GAP_BARE",
-            f"@DO_{group} @NEG GAP_BARE",
-            f"@BE_{group} GAP_PROGRESSIVE",
-            f"@BE_{group} @NEG GAP_PROGRESSIVE",
-            f"@HAVE_{group} GAP_PART",
-            f"@HAVE_{group} @NEG GAP_PART",
-            "@MODAL GAP_BARE",
-            "@MODAL @NEG GAP_BARE",
             f"@PREVERBAL {predicate}",
         )
     for group in AGREEMENT:
@@ -148,24 +135,10 @@ def build_rules() -> dict[str, list[Rule]]:
             "@LINK_PAST BCOMP",
             f"@PREVERBAL {head}",
             f"@ADVERB {head}",
-            f"@BE_{group} BCOMP",
-            f"@BE_{group} @NEG BCOMP",
-            f"@HAVE_{group} PERFECT",
-            f"@HAVE_{group} @NEG PERFECT",
-            f"@DO_{group} BARE",
-            f"@DO_{group} @NEG BARE",
-            "@MODAL BARE",
-            "@MODAL @NEG BARE",
             f"{head} @COORD {head}",
         )
-        add(
-            "QUESTION",
-            f"@BE_{group} {subject} BCOMP",
-            f"@BE_{group} {subject}",
-            f"@HAVE_{group} {subject} PERFECT",
-            f"@DO_{group} {subject} BARE",
-            f"@MODAL {subject} BARE",
-        )
+        add("QUESTION", f"@BE_{group} {subject}")
+        add_auxiliary_patterns(add, group)
     for noun, agreement in (("NP_SG", "third"), ("NP_PL", "plural")):
         add(noun, f"{noun} @REL_SUBJECT PRED_{agreement}", f"{noun} @REL_OBJECT GAP_CLAUSE")
     add("NP_SG", "@GENITIVE SINGULAR", "@ECHO SINGULAR", "@ECHO MASS")
@@ -175,6 +148,11 @@ def build_rules() -> dict[str, list[Rule]]:
     add("NP_PL", "@ELLIPTIC_PL")
     add("OBJECT", "PROGRESSIVE")
     add("TAIL", "@ADVERB OBJECT TAIL")
+    add("CLEFT_COPULA", "@IT @BE_third", "@IT_IS")
+    for binder in TYPED_BINDERS:
+        agreement = binder.split("_", 1)[0]
+        for reflexive in reflexive_forms(binder):
+            add("CLEFT", f"CLEFT_COPULA {reflexive} @REL_OBJECT SUBJ_{binder} GAP_PRED_{agreement}")
     typed_subjects(rules)
     bind_reflexives(rules)
     return dict(rules)
@@ -185,6 +163,44 @@ REFLEXIVE_KINDS = {
     "herself": Nominal.FEMALE | Nominal.ANIMAL,
     "itself": NONPERSON,
 }
+
+
+TYPED_BINDERS = ("first", "plural", *(f"third_{kind}" for kind in REFERENT_KINDS))
+AUXILIARY_PREDICATES = {
+    "BE": ("BCOMP", "GAP_PROGRESSIVE"),
+    "DO": ("BARE", "GAP_BARE"),
+    "HAVE": ("PERFECT", "GAP_PART"),
+    "MODAL": ("BARE", "GAP_BARE"),
+}
+
+
+def reflexive_forms(binder: str) -> tuple[str, ...]:
+    if not binder.startswith("third_"):
+        return (f"@REFLEXIVE_{binder}",)
+    kind = REFERENT_KINDS[binder.removeprefix("third_")]
+    return tuple(
+        f"@REFLEXIVE_{word}" for word, need in REFLEXIVE_KINDS.items() if overlaps(kind, need)
+    )
+
+
+def add_auxiliary_patterns(add: Callable[..., None], agreement: str) -> None:
+    subject = f"SUBJ_{agreement}"
+    for verb, (phrase, gapped) in AUXILIARY_PREDICATES.items():
+        auxiliary = "@MODAL" if verb == "MODAL" else f"@{verb}_{agreement}"
+        add(f"PRED_{agreement}", f"{auxiliary} {phrase}", f"{auxiliary} @NEG {phrase}")
+        add(f"GAP_PRED_{agreement}", f"{auxiliary} {gapped}", f"{auxiliary} @NEG {gapped}")
+        add(
+            "QUESTION",
+            f"{auxiliary} {subject} {phrase}",
+            f"{auxiliary} @CONTRACTED_NEG {subject} {phrase}",
+        )
+        add(
+            "INV_GAP",
+            f"{auxiliary} {subject} {gapped}",
+            f"{auxiliary} @CONTRACTED_NEG {subject} {gapped}",
+        )
+        if verb in {"DO", "HAVE"}:
+            add("INV_GAP", f"{auxiliary} {subject} @NEG {gapped}")
 
 
 def typed_subjects(rules: dict[str, list[Rule]]) -> None:
@@ -205,6 +221,7 @@ def typed_subjects(rules: dict[str, list[Rule]]) -> None:
             (nominal_symbols["@SUBJ_third"],),
             (nominal_symbols["NP_SG"],),
         ]
+    rules["SUBJ_third_unknown"].append(("NOMINAL_CLAUSE",))
     for head in ("SIMPLE", "QUESTION"):
         rules[head] = [
             tuple(
@@ -231,22 +248,13 @@ def bind_reflexives(rules: dict[str, list[Rule]]) -> None:
         "PARTICIPLE",
         "PERFECT",
     )
-    binders = ("first", "third", "plural", *(f"third_{nominal}" for nominal in REFERENT_KINDS))
-    for group in binders:
+    for group in ("third", *TYPED_BINDERS):
         renamed = {head: f"{head}_BOUND_{group}" for head in inherited}
         for head, new_head in renamed.items():
             rules[new_head] = [
                 tuple(renamed.get(symbol, symbol) for symbol in rhs) for rhs in rules[head]
             ]
-        if group.startswith("third_"):
-            kind = REFERENT_KINDS[group.removeprefix("third_")]
-            rules[renamed["OBJECT"]].extend(
-                (f"@REFLEXIVE_{reflexive}",)
-                for reflexive, required in REFLEXIVE_KINDS.items()
-                if overlaps(kind, required)
-            )
-        else:
-            rules[renamed["OBJECT"]].append((f"@REFLEXIVE_{group}",))
+        rules[renamed["OBJECT"]].extend((reflexive,) for reflexive in reflexive_forms(group))
         predicate = f"PRED_{group}"
         rules[predicate] = [
             tuple(renamed.get(symbol, symbol) for symbol in rhs) for rhs in rules[predicate]

@@ -268,3 +268,46 @@ cost roughly 3.5 kB in the separate archive. Treating all locative
 heads alike blocked paths such as `浜辺を歩く`; treating every
 double nominative alike blocked affected-possessor constructions
 such as `母が足が止まった`. That chart remains a trial.
+
+### Clausal subjects, clefts, and lexical attributes
+
+English auxiliary projection now uses one table for the complement
+selected by each auxiliary. The same specifications generate
+ordinary, interrogative, and gapped predicate forms. Inversion with
+a prefixed negator requires a contracted auxiliary; ordinary
+post-subject negation can still use the full form. The separate
+inversion trial recovered 32 observations and introduced two
+errors before exact repairs.
+
+A genitive can provide the understood subject of a nominalized
+progressive clause. Such a clause takes the singular subject slot
+in an English root, while its own arguments remain inside it.
+The same referent compatibility used for local reflexives now
+checks reflexives reconstructed at a gap in a cleft. The isolated
+cleft trial recovered 28 observations and introduced four errors.
+
+Japanese perception and reciprocal predicates do not license a
+direct accusative in the tested local frame. Ordinary event
+predicates license one local nominative, with affected body-part
+and possessor readings kept open. A body-part expression in a
+result construction does not supply a directional goal. These
+local checks recovered 22 observations with no new unanimous
+errors in their combined trial.
+
+Attested English names and their referent features use the same
+packed lexical entries as other syntactic categories. The merged
+representation reproduces the separate dictionaries exactly.
+The Japanese property rules replace the old ending check and its
+unused list of exceptional adjective stems. These changes also
+remove two standalone model files.
+
+| Comparison | Exp16 MDL (B) | Exp17 MDL (B) |
+| --- | ---: | ---: |
+| Separate archive members | 85,833.621 | 82,313.819 |
+| Bundled with matched encodings | 75,471.621 | 77,376.819 |
+
+The checkpoint needs 2,270 exact repairs, 847 fewer than exp16.
+Before literal repairs, 1,040 old errors disappear and 193 appear.
+All unanimous judgments reproduce after fitting. The binary
+prediction changes on one text with mixed observations and the
+mixed-judgment charge increases by 1.585 bits.

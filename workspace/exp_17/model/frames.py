@@ -187,9 +187,63 @@ def lemma(word: str) -> str:
     return next((stem for stem in inflection_stems(word) if stem in EN_PREDICATES), "")
 
 
+JA_ACCUSATIVE = re.compile(r"[一-龯ァ-ヿー]を(?:[一-龯ァ-ヿー]{1,9}(?:で|に|から))?$")
+JA_NOMINATIVE_PAIR = re.compile(
+    r"[一-龯ァ-ヿー]{1,14}が(?:[一-龯ァ-ヿー]{1,10}(?:で|に|から))?"
+    r"(?P<head>[一-龯ァ-ヿー]{1,12})が$"
+)
+JA_AFFECTED_HEADS = re.compile(r"(?:顔|目|眼|耳|足|腰|口|首|歯|手|髪|腕|背中|喉|財産)$")
+JA_EVENT_READINGS = (
+    r"(?:咲[くい]|積も[るっ]|見つか[るっ]|止ま[るっ]|届[くい]"
+    r"|壊れ|死[ぬん]|眠[るっ]|起き|寝|会[ういっ]|結婚し)"
+)
+JA_PERCEPTION_READINGS = r"(?:見え|聞こえ|似(?:る|た|て))"
+JA_ACTIVE_ENDINGS = (
+    r"(?:る|た|ている|ていた|[たで]いた|ます|ました|ません|ない|なかった)?(?:[よねか]|[。！？])?$"
+)
+JA_OBJECTLESS_HEAD = re.compile(
+    r"(?<![一-龯ァ-ヿー])(?:"
+    + JA_EVENT_READINGS
+    + "|"
+    + JA_PERCEPTION_READINGS
+    + ")"
+    + JA_ACTIVE_ENDINGS
+)
+JA_SINGLE_SUBJECT = Frame(capacities=((Role.SUBJECT, 1),))
+
+
+JA_RESULT_TARGET = re.compile(
+    r"(?:手|耳|目|胸|心|身|頭|気)へ(?:する|した|入れ[るた]|留め[るた]|な[るっ]|掛け[るた]|かけ[るた])"
+)
+JA_TO_ADJECTIVAL_RESULT = re.compile(
+    r"を(?:赤|青|白|黒|暗|明る|細|太|長|短|広|狭|熱|冷た|大き|小さ)くな(?:る|った|って)"
+)
+
+
+def licenses_japanese_governor(clause: str) -> bool:
+    if JA_RESULT_TARGET.search(clause) or JA_TO_ADJECTIVAL_RESULT.search(clause):
+        return False
+    predicate = JA_OBJECTLESS_HEAD.search(clause)
+    if not predicate:
+        return True
+    preceding = clause[: predicate.start()]
+    if JA_ACCUSATIVE.search(preceding):
+        return INTRANSITIVE.licenses([Role.OBJECT])
+    subjects = JA_NOMINATIVE_PAIR.search(preceding)
+    if (
+        subjects
+        and not JA_AFFECTED_HEADS.search(subjects["head"])
+        and re.match(JA_EVENT_READINGS, predicate[0])
+    ):
+        return JA_SINGLE_SUBJECT.licenses([Role.SUBJECT, Role.SUBJECT])
+    return True
+
+
 def japanese_frames(text: str) -> bool:
     clauses = JA_CASE_BOUNDARY.split(text)
     for clause in clauses:
+        if not licenses_japanese_governor(clause):
+            return False
         for hit in JA_OBJECTS.finditer(clause):
             left = JA_NOMINAL.search(clause[: hit.start()])
             if not left:

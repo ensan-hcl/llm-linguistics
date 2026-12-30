@@ -88,7 +88,8 @@ def closed_classes() -> dict[str, set[str]]:
         "DO_third": "does did",
         "DO_plural": "do did",
         "MODAL": "can could may might will would shall should must",
-        "NEG": "not",
+        "NEG": "not n't",
+        "CONTRACTED_NEG": "n't",
         "FOCUS": "only even",
         "TOUGH_ADJ": (
             "easy hard difficult impossible pleasant unpleasant interesting "
@@ -100,6 +101,8 @@ def closed_classes() -> dict[str, set[str]]:
         "BARE_PLACE": "school home work church bed hospital college university town prison",
         "TRANSPORT": "bus train plane car taxi boat bicycle foot",
         "THERE": "there",
+        "IT": "it",
+        "IT_IS": "it's",
         "TIME": "last next this every",
         "TIME_UNIT": "day week month year morning afternoon evening night",
         "COMMA": ",",

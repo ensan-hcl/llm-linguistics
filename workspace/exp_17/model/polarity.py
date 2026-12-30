@@ -1,6 +1,5 @@
 import re
 from enum import IntFlag
-from typing import NamedTuple
 
 from .english import tokens_for
 from .frames import JA_CASE_BOUNDARY
@@ -12,11 +11,6 @@ class License(IntFlag):
     QUESTION = 2
     RESTRICTIVE = 4
     IRREALIS = 8
-
-
-class Domain(NamedTuple):
-    tokens: list[str]
-    environment: License
 
 
 STRONG = License.NEGATIVE | License.QUESTION | License.RESTRICTIVE
@@ -68,11 +62,11 @@ JA_NEG = re.compile(
 JA_LOWER_SUBJECT = re.compile(r"^(?:[一-龯ァ-ヿー]{1,12}|[ぁ-ん]{1,10})が")
 
 
-def is_licensed(requirements: list[tuple[License, Domain]]) -> bool:
-    return all(required & domain.environment for required, domain in requirements)
+def is_licensed(requirements: list[tuple[License, License]]) -> bool:
+    return all(required & offered for required, offered in requirements)
 
 
-def english_requirements(text: str) -> list[tuple[License, Domain]]:
+def english_requirements(text: str) -> list[tuple[License, License]]:
     words = [token.lower() for token in tokens_for(text)]
     question = License.QUESTION if text.rstrip().endswith("?") else License(0)
     requirements = []
@@ -97,7 +91,7 @@ def english_requirements(text: str) -> list[tuple[License, Domain]]:
                 environment |= License.NEGATIVE
             if RESTRICTORS.intersection(prefix[:4]):
                 environment |= License.RESTRICTIVE
-            requirements.append((STRONG, Domain(prefix, environment)))
+            requirements.append((STRONG, environment))
         else:
             if NEGATORS.intersection(scope):
                 environment |= License.NEGATIVE
@@ -105,11 +99,11 @@ def english_requirements(text: str) -> list[tuple[License, Domain]]:
                 environment |= License.RESTRICTIVE
             if IRREALIS.intersection([*scope, *words[index + 1 : index + 9]]):
                 environment |= License.IRREALIS
-            requirements.append((WEAK, Domain(scope, environment)))
+            requirements.append((WEAK, environment))
     return requirements
 
 
-def japanese_requirements(text: str) -> list[tuple[License, Domain]]:
+def japanese_requirements(text: str) -> list[tuple[License, License]]:
     requirements = []
     for pattern, required in ((JA_WH, STRONG), (JA_STRONG, License.NEGATIVE)):
         for match in pattern.finditer(text):
@@ -124,7 +118,7 @@ def japanese_requirements(text: str) -> list[tuple[License, Domain]]:
                 environment |= License.NEGATIVE
             if ("ものか" in local or ("も" in local and "なさい" in local)) and pattern is JA_WH:
                 environment |= License.QUESTION
-            requirements.append((required, Domain([local], environment)))
+            requirements.append((required, environment))
     return requirements
 
 

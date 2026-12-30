@@ -153,7 +153,7 @@ BAD_PROPERTY_FORM = re.compile(
     + rf"|(?:い|く)な{PROPERTY_MODIFIER_HEAD}|(?:い|かった)の{PROPERTY_MODIFIER_HEAD})"
     + "|"
     + NA_STEM
-    + rf"(?:(?:だ|の|なに){PROPERTY_MODIFIER_HEAD}|(?:い|くない){PROPERTY_BOUNDARY}))"
+    + rf"(?:(?:だ|の|なに){PROPERTY_MODIFIER_HEAD}|(?:い|くない)(?:です)?{PROPERTY_BOUNDARY}))"
 )
 PROPERTY_PREDICATE = re.compile(
     BEFORE_PROPERTY + I_STEM + r"(?:い|かった|くない|くなかった)(?:です|でしょう|だろう)?[よねか]?$"
@@ -184,7 +184,6 @@ POLITE_COLLISION = re.compile(
 ADJECTIVE_COLLISION = re.compile(r"ないか(?:った|ろ)|いく(?:な[るっり]|す[るりっ]|した)")
 PREDICATE_CASE = re.compile(r"の[はが][^、。]+[がを](?:だ|だった|です|でした)(?:よ|ね)?$")
 ASSERTION_END = re.compile(r"[いうくぐすつぬぶむるたんだれえかねよわぞさなろ]$")
-NA_ENDING = re.compile(r"い(?:です|だ|だった|でした)?$")
 
 
 CLAUSE_CONSTRAINTS = (
@@ -201,23 +200,8 @@ REDUNDANT_NOMINALIZER = re.compile(r"[るうくぐすつぬぶむ]のことが�
 
 
 class Japanese:
-    def __init__(self, na_adjectives: list[str], i_adjectives: list[str]) -> None:
-        self.na_adjectives = frozenset(na_adjectives)
-        self.i_adjectives = frozenset(i_adjectives)
+    def __init__(self, na_adjectives: list[str]) -> None:
         self.na_endings = tuple(na_adjectives)
-        self.max_stem = max(map(len, self.na_adjectives | self.i_adjectives), default=0)
-
-    def licenses_adjective_ending(self, text: str) -> bool:
-        ending = NA_ENDING.search(text)
-        if ending:
-            boundary = ending.start()
-            for length in range(min(self.max_stem, boundary), 0, -1):
-                stem = text[boundary - length : boundary]
-                if stem in self.i_adjectives:
-                    return True
-                if stem in self.na_adjectives:
-                    return False
-        return True
 
     def accepts(self, sentence: str) -> bool:
         text = "".join(sentence.split()).rstrip("。！？?!」")
@@ -229,5 +213,4 @@ class Japanese:
             and not REDUNDANT_NOMINALIZER.search(text)
             and (NOMINAL_FRAGMENT.search(text) or ASSERTION_END.search(text)) is not None
             and not any(rule.search(text) for rule in CLAUSE_CONSTRAINTS)
-            and self.licenses_adjective_ending(text)
         )

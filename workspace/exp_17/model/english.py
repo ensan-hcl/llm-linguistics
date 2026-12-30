@@ -1,7 +1,5 @@
-import json
 from collections import defaultdict
 from itertools import pairwise
-from pathlib import Path
 
 from llm_linguistics.chart import recognize
 
@@ -17,7 +15,6 @@ from .english_lexicon import (
 from .english_rules import build_rules
 from .frames import extraction_categories
 from .nominal import INANIMATE, OPEN, PERSON, REFERENT_KINDS, Nominal
-from .storage import read_groups
 from .text import ENGLISH_TOKEN
 
 EN_REFERENTS = {
@@ -108,7 +105,7 @@ NEGATIVE_AUXILIARIES = {"ca": "can", "wo": "will", "sha": "shall"}
 DEMONSTRATIVE_NUMBER = {"this": "N_SG", "that": "N_SG", "these": "N_PL", "those": "N_PL"}
 
 
-def tokens_for(sentence: str) -> list[str]:
+def tokens_for(sentence: str, *, keep_contraction: bool = False) -> list[str]:
     normalized = sentence.strip().rstrip(".?!").replace("’", "'")
     tokens = []
     for token in ENGLISH_TOKEN.findall(normalized):
@@ -118,7 +115,8 @@ def tokens_for(sentence: str) -> list[str]:
             continue
         if word.endswith("n't"):
             stem = word[:-3]
-            tokens.extend((NEGATIVE_AUXILIARIES.get(stem, stem), "not"))
+            negation = "n't" if keep_contraction else "not"
+            tokens.extend((NEGATIVE_AUXILIARIES.get(stem, stem), negation))
         else:
             tokens.append(token)
     return tokens
@@ -137,16 +135,22 @@ class English:
     tokens = staticmethod(tokens_for)
 
     def __init__(self, lexicon: dict[str, list[str]]) -> None:
-        self.open_words = lexicon
-        (names,), _ = read_groups(Path(__file__).with_name("names.bin"))
+        name_kinds = {"MASCULINE_NAME": Nominal.MALE, "FEMININE_NAME": Nominal.FEMALE}
+        name_attributes = {*name_kinds, "ATTESTED_NAME"}
+        self.open_words = {}
+        self.name_genders = {}
+        names = set()
+        for word, tags in lexicon.items():
+            if "ATTESTED_NAME" in tags:
+                names.add(word)
+                for label, kind in name_kinds.items():
+                    if label in tags:
+                        self.name_genders[word] = kind
+            ordinary = set(tags) - name_attributes
+            if ordinary:
+                self.open_words[word] = ordinary
         self.names = frozenset(names)
         self.personal_names = self.names - NONPERSON_NAMES
-        with Path(__file__).with_name("name_gender.json").open() as stream:
-            self.name_genders = {
-                word: Nominal.MALE if inflection == "himself" else Nominal.FEMALE
-                for word, inflection in json.load(stream).items()
-                if word in self.names
-            }
         self.closed_words = closed_classes()
         self.rules = build_rules()
 
@@ -269,7 +273,7 @@ class English:
             labels[index] = tags | {name}
 
     def accepts(self, sentence: str) -> bool:
-        tokens = tokens_for(sentence)
+        tokens = tokens_for(sentence, keep_contraction=True)
         labels = [self.categories(token, index) for index, token in enumerate(tokens)]
         if not (self.demonstratives_agree(tokens, labels) and articles_agree(tokens)):
             return False
