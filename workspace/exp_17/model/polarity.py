@@ -57,7 +57,9 @@ IRREALIS = {
     "doubted",
 }
 FREE_CHOICE = {"any", "anybody", "anyone", "anything", "anywhere"}
-JA_WH = re.compile(r"(?:誰|だれ|何|なに|どこ|何処)(?:に|を|へ|で|と|から)?も(?!が|の)")
+JA_WH = re.compile(
+    r"(?:(?:誰|だれ|何|なに)(?:に|を|へ|と|から)?|(?:どこ|何処)(?:に|へ|から))も(?![がの])"
+)
 JA_STRONG = re.compile(
     r"(?<![かし])しか(?![けっしりな])|二度と|決して|ちっとも|少しも|[一1１](?:度|回|言|人|つ|個|円|歩|滴|文|枚|本|冊)も(?![がの])"
 )
@@ -67,6 +69,7 @@ JA_NEG = re.compile(
 JA_LOWER_SUBJECT = re.compile(r"^(?:[一-龯ァ-ヿー]{1,12}|[ぁ-ん]{1,10})が")
 
 
+JA_NEGATIVE_REPORT = re.compile(r"と(?:思わ|考え|言わ)(?:ない|なかっ|なけれ)")
 JA_NEGATED_EVENT = re.compile(r"ことが(?:ない|なかっ|無い|ありません|できな)")
 
 
@@ -131,7 +134,13 @@ def japanese_requirements(text: str) -> list[tuple[License, License]]:
             if (
                 JA_NEG.search(local)
                 or JA_NEGATED_EVENT.search(enclosing)
-                or (pattern is JA_WH and JA_LOWER_SUBJECT.match(local) and JA_NEG.search(enclosing))
+                or (
+                    pattern is JA_WH
+                    and (
+                        JA_NEGATIVE_REPORT.search(enclosing)
+                        or (JA_LOWER_SUBJECT.match(local) and JA_NEG.search(enclosing))
+                    )
+                )
             ):
                 environment |= License.NEGATIVE
             if ("ものか" in local or ("も" in local and "なさい" in local)) and pattern is JA_WH:

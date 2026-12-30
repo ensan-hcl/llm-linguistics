@@ -65,3 +65,17 @@ def test_negative_licensing_stays_in_its_clause(grammar: Grammar) -> None:
 def test_japanese_auxiliary_selects_a_converb(grammar: Grammar) -> None:
     assert grammar.parse("水を飲んでから映画を見た。")
     assert not grammar.parse("水を飲むてから映画を見た。")
+
+
+def test_have_has_distinct_auxiliary_and_lexical_complements(grammar: Grammar) -> None:
+    assert grammar.parse("The interns have the labels.")
+    assert grammar.parse("The interns have read the labels.")
+    assert not grammar.parse("The interns have has the labels.")
+
+
+def test_polarity_distinguishes_japanese_free_choice_and_negative_reporting(
+    grammar: Grammar,
+) -> None:
+    assert grammar.parse("今日は誰でも参加できる。")
+    assert grammar.parse("今日は誰も来ると思わない。")
+    assert not grammar.parse("今日は誰も来ると思う。")

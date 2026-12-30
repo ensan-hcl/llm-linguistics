@@ -164,7 +164,13 @@ class English:
             construction |= {"PREP"}
         if word in self.closed_words:
             tags = self.closed_words[word] | construction
-            if word in {"have", "has", "had", "do", "does", "did", "like"}:
+            if word in {"have", "has", "had", "do", "does", "did"}:
+                return tags | {
+                    tag
+                    for tag in self.open_words.get(word, ())
+                    if tag.startswith(("V_", "CONTROL_"))
+                }
+            if word == "like":
                 return tags | set(self.open_words.get(word, ()))
             return tags | ({"N_SG"} if {"TIME_UNIT", "BARE_PLACE", "TRANSPORT"} & tags else set())
         if token.isdecimal():

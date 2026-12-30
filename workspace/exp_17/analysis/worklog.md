@@ -381,3 +381,18 @@ The inspector can display one admitted English derivation or the
 Japanese clause segmentation. Its output is outside the archive.
 The model-side interface for derivation inspection adds 70 B to
 the separately compressed model and leaves its judgments unchanged.
+
+### Lexical categories and reported negation
+
+The parse witness exposed spurious noun readings on English
+`have` and `do` forms. The auxiliary forms now retain their
+ordinary lexical verb readings and cannot fill a noun slot.
+Japanese free-choice `誰でも` and distributive `どこも` no longer
+require negative licensing. A negative reporting predicate can
+license an embedded wh-expression such as `誰も` in an overtly
+quoted complement. The affirmative counterpart still fails.
+
+The separately evaluated changes removed five English and three
+Japanese exact repairs. The combined candidate removed 14 and
+introduced none. It scores 82,079.819 B in the separate archive and
+76,922.819 B under matched encodings, with 2,193 exact repairs.
