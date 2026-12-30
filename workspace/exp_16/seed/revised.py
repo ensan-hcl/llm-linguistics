@@ -5,7 +5,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from .english import English
-from .japanese import Japanese
+from .japanese import NA_ENDING, Japanese
 from .learned import Grammar as SeedGrammar
 from .storage import adverb_form, past_form, plural, progressive_form
 
@@ -20,6 +20,7 @@ class RevisedEnglish(English):
         self.open = seed.open
         self.closed = seed.closed
         self.rules = {head: rules.copy() for head, rules in seed.rules.items()}
+        self.productive_paradigms = ("en_resource", "paradigms") in operations
         self.forms = defaultdict(set)
         self.extra = defaultdict(set)
         self.blocked = defaultdict(set)
@@ -43,6 +44,13 @@ class RevisedEnglish(English):
     def categories(self, token: str, position: int) -> set[str]:
         word = token.lower()
         accepted = super().categories(token, position)
+        if (
+            self.productive_paradigms
+            and word in self.forms
+            and word not in self.open
+            and word not in self.closed
+        ):
+            accepted = {"NAME"} if position and token[0].isupper() else set()
         return (accepted | self.forms.get(word, set()) | self.extra.get(word, set())) - (
             self.blocked.get(word, set())
         )
@@ -51,6 +59,7 @@ class RevisedEnglish(English):
 class RevisedJapanese(Japanese):
     def __init__(self, seed: Japanese, operations: Sequence[Operation]) -> None:
         na, i = seed.na.copy(), seed.i.copy()
+        self.productive_stems = any(op[0] == "ja_resource" for op in operations)
         self.syntax = []
         self.morphology = []
         for operation, *args in operations:
@@ -69,11 +78,21 @@ class RevisedJapanese(Japanese):
 
     def accepts(self, sentence: str) -> bool:
         text = "".join(sentence.split()).rstrip("。！？?!」")
-        return (
-            not any(pattern.search(text) for pattern in self.syntax)
-            and not any(pattern.search(text) for pattern in self.morphology)
-            and super().accepts(sentence)
-        )
+        if (
+            any(pattern.search(text) for pattern in self.syntax)
+            or any(pattern.search(text) for pattern in self.morphology)
+            or not super().accepts(sentence)
+        ):
+            return False
+        if self.productive_stems and (ending := NA_ENDING.search(text)):
+            boundary = ending.start()
+            for length in range(min(self.max_stem, boundary), 0, -1):
+                stem = text[boundary - length : boundary]
+                if stem in self.i:
+                    return True
+                if stem in self.na:
+                    return False
+        return True
 
 
 class Grammar(SeedGrammar):

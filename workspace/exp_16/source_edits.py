@@ -53,6 +53,14 @@ def english_source(path: Path, operations: tuple[Operation, ...]) -> str:
             "        self.rules = build_rules()",
             "\n".join(["        self.rules = build_rules()", *initialization]),
         )
+        if ("en_resource", "paradigms") in operations:
+            filters.extend(
+                (
+                    "        if word in self.forms and word not in self.open"
+                    " and word not in self.closed:",
+                    '            tags = {"NAME"} if position and token[0].isupper() else set()',
+                )
+            )
         filters.append("        tags = tags | self.forms.get(word, set())")
     if add_tags:
         additions = {word: tuple(sorted(labels)) for word, labels in sorted(add_tags.items())}
@@ -97,6 +105,10 @@ def japanese_source(path: Path, operations: tuple[Operation, ...]) -> str:
             ]
         elif op in ("ja_syntax", "ja_morphology"):
             guards.append(value)
+        elif op == "ja_resource":
+            source = source.replace(
+                "min(self.max_stem, boundary), 1, -1", "min(self.max_stem, boundary), 0, -1"
+            )
     if initialization:
         source = source.replace(
             "        self.max_stem", "\n".join([*initialization, "        self.max_stem"])

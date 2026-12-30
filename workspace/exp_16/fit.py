@@ -1,7 +1,7 @@
 import json
 from collections import Counter, defaultdict
 from copy import copy
-from functools import lru_cache
+from functools import cache, lru_cache
 from hashlib import sha256
 from io import BytesIO
 from math import fsum, log2
@@ -14,9 +14,12 @@ from llm_linguistics.mdl import ENTRYPOINTS_FILE, pack_theory, predict
 
 from .compression import encode_groups
 from .proposals import FAMILIES, GRAMMATICAL, Edit, language, lexical_edits, operation_language
+from .resource_options import FIRST_RESOURCE_CYCLE, mode, path_for, programs
+from .seed.english import English
+from .seed.japanese import Japanese
 from .seed.learned import Grammar
 from .seed.revised import Operation, RevisedEnglish, RevisedJapanese
-from .seed.storage import read_groups
+from .seed.storage import read_english, read_groups
 from .source_edits import english_source, japanese_source
 
 HERE = Path(__file__).resolve().parent
@@ -67,6 +70,31 @@ def seed_bundle() -> bytes:
     return bundle
 
 
+@cache
+def resource(language: str, name: str) -> bytes:
+    path = path_for(language, name)
+    expected = json.loads((path.parent / "design.json").read_bytes())["members"][path.name][
+        "sha256"
+    ]
+    raw = path.read_bytes()
+    if digest(raw) != expected:
+        raise ValueError(f"The lexical resource changed: {path.name}.")
+    return raw
+
+
+@cache
+def english_resource(name: str) -> English:
+    resource("en", name)
+    return English(read_english(path_for("en", name)))
+
+
+@cache
+def japanese_resource(name: str) -> Japanese:
+    resource("ja", name)
+    (na, i), _ = read_groups(path_for("ja", name))
+    return Japanese(na, i)
+
+
 def bundle(program: Program, flips: set[str]) -> bytes:
     with TemporaryDirectory(prefix="exp16-theory-") as directory:
         root = Path(directory)
@@ -81,6 +109,10 @@ def bundle(program: Program, flips: set[str]) -> bytes:
         if not program:
             return pack_theory(root, files, ENTRY)
         operations = entries(program)
+        for language in ("en", "ja"):
+            selected = mode(operations, language)
+            if selected != "seed":
+                (source / f"{language}.bin").write_bytes(resource(language, selected))
         parametric_paths = ["revisions.json", "revised.py"]
         (source / "revisions.json").write_bytes(serialized(operations))
         (source / "revised.py").write_bytes((HERE / "seed" / "revised.py").read_bytes())
@@ -127,9 +159,13 @@ class Evaluator:
         english = tuple(op for op in operations if operation_language(op) == "en")
         japanese = tuple(op for op in operations if operation_language(op) == "ja")
         if english:
-            model.english = RevisedEnglish(self.seed.english, english)
+            en_mode = mode(english, "en")
+            seed = self.seed.english if en_mode == "seed" else english_resource(en_mode)
+            model.english = RevisedEnglish(seed, english)
         if japanese:
-            model.japanese = RevisedJapanese(self.seed.japanese, japanese)
+            ja_mode = mode(japanese, "ja")
+            seed_ja = self.seed.japanese if ja_mode == "seed" else japanese_resource(ja_mode)
+            model.japanese = RevisedJapanese(seed_ja, japanese)
         return model
 
     def _raw(self, operations: tuple[Operation, ...], text: str) -> bool:
@@ -299,11 +335,17 @@ def fit(
     bundles = {"literal": model}
     candidates = {"literal": literal}
     tested, analysis = propose(evaluator, current, counts, feedback, cycle, baseline)
+    if cycle >= FIRST_RESOURCE_CYCLE:
+        retained = programs(current, entries(current), cycle)
+        tested.update(retained)
+        analysis["resource_candidates"] = list(retained)
     for family, program in tested.items():
         raw = evaluator.predict(program, list(counts))
         archive, corrected, result = fit_candidate(program, raw, counts)
         verify(archive, counts, raw, corrected)
-        result["family"] = family.removesuffix("_alternate")
+        result["family"] = (
+            "resources" if family.startswith("resources_") else family.removesuffix("_alternate")
+        )
         result["removed_literal_keys"] = len(control_flips - corrected)
         result["introduced_literal_keys"] = len(corrected - control_flips)
         result["removed_keys"] = sorted(control_flips - corrected)

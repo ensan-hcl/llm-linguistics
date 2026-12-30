@@ -7,6 +7,14 @@ first cycle uses the final exp15 batch for feedback. From cycle 8,
 screening also samples earlier structural errors by language and
 judgment and can retain a second candidate in each family.
 
+Cycle 17 compares a factorial design for lexical storage. English
+can infer default lexical categories or store verb stems with
+productive inflection and irregular entries. Japanese can replace
+the full adjective list with productive suffix classes and common
+stems, optionally retaining stems that fired in the exp15 corpus.
+Later cycles rotate competing layouts and continue rule revisions
+from the selected version. [Lexical resources](resources/design.json)
+
 Each shortlisted revision and the unchanged grammar receives the exact
 sentence repairs it still needs for all observations available at that
 point. The comparison counts the compressed executable grammar,
