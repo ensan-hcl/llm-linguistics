@@ -44,62 +44,42 @@ JA_CASE_BOUNDARY = re.compile(
 JA_NOMINAL = re.compile(r"[一-龯ァ-ヿー]{1,11}(?:[いきぎしりみ]{1,2})?$")
 JA_BODY_PART = re.compile(r"(?:指|目|髪|腕|足|頭|歯|手|背中|耳|肩|首)$")
 JA_PERSON_COUNT = re.compile(r"を(?:約|およそ)?[0-9０-９一二三四五六七八九十百千数]+(?:人|名)")
-EN_ADJUNCTS = {
-    "carefully",
-    "quietly",
-    "suddenly",
-    "quickly",
-    "slowly",
-    "really",
-    "clearly",
-    "often",
-    "again",
-    "already",
-    "today",
-    "yesterday",
-    "tomorrow",
-}
-EN_BE = {"am", "is", "are", "was", "were", "be", "been", "being"}
-EN_WH = {"who", "whom", "whose", "which", "what", "where", "why", "how", "that"}
-EN_EMBEDDED = {"when", "while", "although", "before", "after", "because", "whether", "if", "that"}
-EN_SUBJECT_NP = {"the", "these", "those", "some", "every", "all", "many", "a", "an", "no"}
-EN_PREPS = {
-    "about",
-    "at",
-    "from",
-    "to",
-    "by",
-    "in",
-    "of",
-    "with",
-    "for",
-    "through",
-    "on",
-    "like",
-    "without",
-}
 EN_PREDICATES = {
     **dict.fromkeys(
         (
+            "admire",
+            "appreciate",
+            "approach",
+            "ascertain",
+            "astonish",
+            "boycott",
+            "conceal",
+            "describe",
+            "desert",
+            "devour",
+            "diagnose",
+            "discover",
+            "discuss",
+            "disgust",
+            "distract",
+            "embarrass",
+            "find",
+            "greet",
+            "haunt",
+            "impress",
+            "inspect",
+            "insult",
+            "involve",
+            "mention",
+            "notice",
+            "recognize",
+            "reference",
+            "research",
             "resemble",
             "respect",
-            "admire",
-            "astonish",
-            "disgust",
-            "conceal",
-            "greet",
-            "impress",
-            "embarrass",
             "reveal",
-            "inspect",
-            "approach",
-            "appreciate",
-            "recognize",
-            "mention",
-            "devour",
-            "desert",
-            "discover",
-            "ascertain",
+            "stun",
+            "tell",
         ),
         TRANSITIVE,
     ),
@@ -171,6 +151,8 @@ NO_PASSIVE_SUBJECT = frozenset(
     }
 )
 IRREGULAR = {
+    "found": "find",
+    "told": "tell",
     "died": "die",
     "wept": "weep",
     "swam": "swim",
@@ -274,71 +256,34 @@ def lexical_argument_projection(word: str, categories: set[str]) -> set[str]:
     frame = EN_PREDICATES.get(lemma(word), DEFAULT)
     if not frame.licenses([Role.OBJECT]) or word in CLEAR_INTRANSITIVE_FORMS:
         return {f"OBJECTLESS_{form}" for form in forms}
-    if any(category.startswith("TRANSITIVE_") for category in categories):
-        return set()
+    if Role.OBJECT in frame.required:
+        return {f"TRANSITIVE_{form}" for form in forms}
     return {f"ACTIVE_{form}" for form in forms}
 
 
-def has_passive_argument(word: str, tail: list[str]) -> bool:
+PASSIVE_MARKERS = frozenset(marker for markers in PASSIVE_OBLIQUES.values() for marker in markers)
+
+
+def passive_projection(word: str, categories: set[str]) -> set[str]:
+    if word in PASSIVE_MARKERS:
+        return {f"PASSIVE_MARKER_{word}"}
+    if "V_PART" not in categories:
+        return set()
     roots = set(inflection_stems(word))
-    prepositional = roots & PASSIVE_OBLIQUES.keys()
-    if prepositional:
-        return bool(tail) and any(tail[0] in PASSIVE_OBLIQUES[root] for root in prepositional)
-    return not roots & NO_PASSIVE_SUBJECT
+    blocked = roots & NO_PASSIVE_SUBJECT
+    markers = {
+        marker for root in roots & PASSIVE_OBLIQUES.keys() for marker in PASSIVE_OBLIQUES[root]
+    }
+    roles = {f"PASSIVE_PART_{marker}" for marker in markers}
+    if not blocked and not markers:
+        frame = EN_PREDICATES.get(lemma(word), DEFAULT)
+        if frame.licenses([Role.OBJECT]):
+            roles.add("PASSIVE_PART")
+    return roles
 
 
-def english_frames(words: list[str], labels: list[set[str]], question: bool) -> bool:
-    if question or EN_WH.intersection(words) or EN_EMBEDDED.intersection(words):
-        return True
-    if not words:
-        return True
-    for index in range(1, len(words)):
-        word = words[index]
-        root = lemma(word)
-        if not labels[index] & {"V_BASE", "V_SG", "V_PAST", "V_ING", "V_PART"}:
-            continue
-        if words[index - 1] in EN_SUBJECT_NP | {"to"}:
-            continue
-        tail = [item for item in words[index + 1 :] if item not in EN_ADJUNCTS]
-        if any(item in {"and", "or", ",", ";"} for item in tail):
-            continue
-        passive = (
-            not word.endswith("ing")
-            and "V_PART" in labels[index]
-            and bool(EN_BE.intersection(words[max(0, index - 3) : index]))
-        )
-        if passive and not has_passive_argument(word, tail):
-            return False
-        if not root:
-            continue
-        frame = EN_PREDICATES[root]
-        if passive:
-            if frame == INTRANSITIVE and tail[:1] == ["by"]:
-                return False
-            continue
-        if not tail:
-            if words[0] == "there" and word.endswith("ing"):
-                continue
-            if not frame.licenses([]):
-                return False
-            continue
-        if tail[0] in EN_PREPS:
-            if len(tail) == 1 and frame == PREPOSITIONAL:
-                return False
-            continue
-        if (
-            tail[0] in EN_SUBJECT_NP or tail[0] in {"me", "him", "her", "them", "us", "it"}
-        ) and not frame.licenses([Role.OBJECT]):
-            return False
-    return True
-
-
-def licenses_frames(text: str, english) -> bool:
-    if is_japanese(text):
-        return japanese_frames(text)
-    tokens = english.tokens(text)
-    labels = [english.categories(word, i) for i, word in enumerate(tokens)]
-    return english_frames([word.lower() for word in tokens], labels, text.rstrip().endswith("?"))
+def licenses_frames(text: str) -> bool:
+    return not is_japanese(text) or japanese_frames(text)
 
 
 CLEAR_INTRANSITIVES = frozenset(

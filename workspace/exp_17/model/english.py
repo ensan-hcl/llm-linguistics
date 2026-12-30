@@ -17,7 +17,7 @@ from .english_lexicon import (
     vowel_onset,
 )
 from .english_rules import build_rules
-from .frames import extraction_categories, lexical_argument_projection
+from .frames import extraction_categories, lexical_argument_projection, passive_projection
 from .nominal import INANIMATE, OPEN, PERSON, REFERENT_KINDS, Nominal
 from .storage import adverb_form
 from .text import ENGLISH_TOKEN
@@ -397,6 +397,7 @@ class English:
                 | extraction_categories(token.lower(), categories)
             )
             categories |= lexical_argument_projection(token.lower(), categories)
+            categories |= passive_projection(token.lower(), categories)
             if {"ADJ", "V_PAST"} <= categories and "V_PART" not in categories:
                 categories = (categories - {"ADJ"}) | {"STATE_ADJ"}
             if {"N_SG", "N_MASS"} & categories:

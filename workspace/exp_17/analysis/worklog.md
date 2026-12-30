@@ -776,3 +776,41 @@ same case capacities into a Japanese chart grammar. Adding
 independent purpose clauses and attributive path nouns improved
 its own score, but still introduced more repairs than it removed.
 The checkpoint keeps the narrower Japanese grammar.
+
+### Arguments licensed inside predicate projections
+
+English finite, progressive, perfect, and passive projections
+now read object requirements from one lexical frame inventory.
+Passives have their own projection. It consumes the promoted
+argument and can leave one object in a ditransitive construction.
+A stranded preposition is licensed by the verb's oblique entries,
+so `laughed at` and `laughed` have different passive projections.
+A separate dummy-subject construction licenses `It was reported
+that the assistants had left`. These changes replace the global
+English sentence scan for frame violations.
+
+Japanese stative predicates project the theme as nominative
+under desire and perception. A causative such as `分からせる`
+has its own argument structure and permits an accusative theme.
+The analysis replaces three broad surface overrides. For
+example, `メアリーがジョンに英語を分からせる` no longer
+needs a repair caused by the `を分` override.
+
+The model removes 33 repairs and adds two, for 1,727 total.
+It scores 79,687.694 B in the separate archive and 73,407.694 B
+under matched packing. All unanimous executable predictions
+still match the observations.
+
+| Structural errors | English | Japanese |
+| --- | ---: | ---: |
+| All constraints | 745 | 1,097 |
+| Polarity check removed | 1,011 | 1,178 |
+| Object capacity relaxed or case check removed | 825 | 1,160 |
+
+`coverage --ablation` reproduces this comparison. For English,
+the last row relaxes direct-object requirements and restrictions
+inside the chart. For Japanese it removes the case check while
+retaining the morphological grammar. These deltas report
+separate interventions and are not additive. The exp16 replay at
+the preceding checkpoint reproduced all 50 rounds and 5,000
+judgments.

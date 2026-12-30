@@ -415,35 +415,6 @@ SMALL_PREDICATION_GOVERNORS = frozenset(
 SMALL_PREDICATION_IRREGULAR = {"felt", "found", "heard", "kept", "left", "saw", "seen"}
 
 
-REQUIRED_OBJECT_ROOTS = {
-    "ascertain",
-    "astonish",
-    "boycott",
-    "conceal",
-    "describe",
-    "diagnose",
-    "discover",
-    "discuss",
-    "disgust",
-    "distract",
-    "embarrass",
-    "find",
-    "haunt",
-    "impress",
-    "inspect",
-    "insult",
-    "involve",
-    "mention",
-    "notice",
-    "recognize",
-    "reference",
-    "research",
-    "respect",
-    "stun",
-}
-REQUIRED_OBJECT_IRREGULAR = {"found", "told"}
-
-
 def object_projection_categories(word: str, tags: set[str]) -> set[str]:
     forms = {tag[2:] for tag in tags if tag.startswith("V_")}
     if not forms:
@@ -454,8 +425,6 @@ def object_projection_categories(word: str, tags: set[str]) -> set[str]:
         categories.update(f"DOUBLE_{form}" for form in forms)
     if word in SMALL_PREDICATION_IRREGULAR or SMALL_PREDICATION_GOVERNORS.intersection(stems):
         categories.update(f"PERCEIVE_{form}" for form in forms)
-    if word in REQUIRED_OBJECT_IRREGULAR or REQUIRED_OBJECT_ROOTS.intersection(stems):
-        categories.update(f"TRANSITIVE_{form}" for form in forms)
     return categories
 
 

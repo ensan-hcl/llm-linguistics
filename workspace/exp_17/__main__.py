@@ -3,6 +3,7 @@ import json
 import sys
 from pathlib import Path
 
+from .analysis.ablation import shared_constraint_coverage
 from .analysis.contrasts import compare_contrasts
 from .analysis.coverage import compare_coverage, english_rule_coverage
 from .analysis.errors import inspect_sentence
@@ -30,6 +31,7 @@ def main() -> None:
     coverage_mode.add_argument("--structural", action="store_true")
     coverage_mode.add_argument("--rules", action="store_true")
     coverage_mode.add_argument("--contrasts", action="store_true")
+    coverage_mode.add_argument("--ablation", action="store_true")
     packing = commands.add_parser("packing")
     packing.add_argument("--repertoire", choices=list(Repertoire), type=Repertoire)
     compare = commands.add_parser("compare")
@@ -62,6 +64,8 @@ def main() -> None:
             result = english_rule_coverage()
         elif args.contrasts:
             result = compare_contrasts()
+        elif args.ablation:
+            result = shared_constraint_coverage()
         else:
             result = compare_coverage(structural=args.structural)
     elif args.command == "packing":

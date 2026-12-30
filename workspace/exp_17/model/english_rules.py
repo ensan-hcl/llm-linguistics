@@ -3,6 +3,7 @@ from collections.abc import Callable
 
 from llm_linguistics.chart import Rule
 
+from .frames import PASSIVE_MARKERS
 from .nominal import INANIMATE, NONPERSON, OPEN, REFERENT_KINDS, Nominal, overlaps
 
 AGREEMENT = ("first", "third", "plural")
@@ -152,14 +153,30 @@ def build_rules() -> dict[str, list[Rule]]:
     add("TAIL", "OBJECT AFTER_OBJECT", "@ADVERB OBJECT AFTER_OBJECT")
     add("BCOMP", "@ADJ", "@STATE_ADJ", "OBJECT", "LOC_PP", "PROGRESSIVE", "PASSIVE_STATE")
     add("BCOMP", "@CLAUSAL_PROPERTY @DECLARATIVE_C CLAUSE")
-    add("PASSIVE_STATE", "PARTICIPLE", "@TRANSITIVE_PART AFTER_OBJECT")
+    add("SIMPLE", "@IT @BE_third PASSIVE_CONTENT", "@IT @BE_third @NEG PASSIVE_CONTENT")
+    add("QUESTION", "@BE_third @IT PASSIVE_CONTENT")
+    add(
+        "PASSIVE_CONTENT",
+        "@CONTENT_PART @DECLARATIVE_C CLAUSE",
+        "@POLAR_PART EMBED",
+        "@POLAR_PART @POLAR_C CLAUSE",
+    )
+    add(
+        "PASSIVE_STATE",
+        "@PASSIVE_PART AFTER_OBJECT",
+        "@DOUBLE_PART OBJECT AFTER_OBJECT",
+        "@PASSIVE_PART @ADJ AFTER_OBJECT",
+    )
     add("BCOMP", "PREPOSITIONAL_PASSIVE", "@THERE", "@THERE PROGRESSIVE")
     add("BCOMP", "@TOUGH_ADJ @TO GAP_BARE", "@RAISING_ADJ INFINITIVE")
     add("BCOMP", "TOUGH_NOMINAL @TO GAP_BARE")
     add("TOUGH_NOMINAL", "@DET_SG @TOUGH_NOMINAL_HEAD", "@TOUGH_ADJ @TOUGH_WORK")
     add("GAP_BARE", "@POSSESS_BASE GAP_TAIL")
     add("GAP_PART", "@POSSESS_PART GAP_TAIL")
-    add("PREPOSITIONAL_PASSIVE", "@V_PART @PREP", "@V_PART @PREP @BY OBJECT")
+    add("PREPOSITIONAL_PASSIVE", "@PASSIVE_PART @PREP", "@PASSIVE_PART @PREP @BY OBJECT")
+    for marker in sorted(PASSIVE_MARKERS):
+        phrase = f"@PASSIVE_PART_{marker} @PASSIVE_MARKER_{marker}"
+        add("PREPOSITIONAL_PASSIVE", phrase, f"{phrase} @BY OBJECT")
     add("BCOMP", "@ADVERB BCOMP", "BCOMP PP", "BCOMP @ADVERB")
     add("BARE", "@ADVERB BARE", "@BE_BASE BCOMP")
     add("BARE", "@HAVE_BASE PERFECT")

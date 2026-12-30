@@ -46,7 +46,7 @@ def describe_errors(errors: list[Counterexample]) -> dict:
 
 def inspect_sentence(grammar: Grammar, text: str) -> dict:
     polarity = licenses_polarity(text)
-    frame = licenses_frames(text, grammar.english)
+    frame = licenses_frames(text)
     parsed = grammar._parse(text)
     active_features = surface_features(text)
     features = grammar.base(text)

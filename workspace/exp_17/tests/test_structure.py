@@ -220,3 +220,15 @@ def test_classifier_recovery_preserves_an_unexpressed_object(grammar: Grammar) -
     assert grammar.parse("学生は図書館で三冊読んだ。")
     assert grammar.parse("鳥が庭で二羽歩いた。")
     assert not grammar.parse("学生は図書館で本を三羽読んだ。")
+
+
+def test_passive_uses_a_local_argument_slot(grammar: Grammar) -> None:
+    assert grammar.parse("The assistant was given a letter.")
+    assert grammar.parse("It was reported that the assistants had left.")
+    assert not grammar.parse("The assistant was given the editor a letter.")
+
+
+def test_stative_theme_case_differs_from_causative_object_case(grammar: Grammar) -> None:
+    assert grammar.parse("妹は赤い鉛筆がほしい。")
+    assert not grammar.parse("妹は赤い鉛筆をほしい。")
+    assert grammar.parse("メアリーがジョンに英語を分からせる。")

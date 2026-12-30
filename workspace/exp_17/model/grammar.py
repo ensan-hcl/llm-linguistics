@@ -29,7 +29,7 @@ class Grammar:
         return grammar.accepts(text)
 
     def licenses(self, text: str) -> bool:
-        return licenses_polarity(text) and licenses_frames(text, self.english)
+        return licenses_polarity(text) and licenses_frames(text)
 
     def parse(self, text: str) -> bool:
         return self.licenses(text) and self._parse(text)

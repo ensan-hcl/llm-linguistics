@@ -29,6 +29,7 @@ the matching lexicon and repair encodings.
 judged English text admitted by the structural grammar.
 `coverage --contrasts` checks observed pairs separated by one English
 token or Japanese character edit before surface patterns and repairs.
+`coverage --ablation` measures the contribution of polarity and argument constraints.
 
 Use `cycle BLiMP.zip in_domain_train-v1.0.json --output RUN --prepare-only`
 to freeze the first pending round. Additional models can be compared
