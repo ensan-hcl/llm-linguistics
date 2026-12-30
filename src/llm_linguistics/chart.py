@@ -21,6 +21,14 @@ class State:
         return State(self.lhs, self.rhs, self.dot + 1, self.origin)
 
 
+@dataclass(frozen=True, slots=True)
+class Derivation:
+    symbol: str
+    start: int
+    end: int
+    children: tuple["Derivation", ...] = ()
+
+
 def first_characters(
     rules: Mapping[str, Sequence[Rule]], lexicon: Mapping[str, Collection[str]]
 ) -> dict[Rule, frozenset[str]]:
@@ -74,22 +82,61 @@ def recognize(
     lexical_index: LexicalIndex | None = None,
 ) -> bool:
     """Earley recognition over characters with latent segmentation."""
+    return _recognize(text, rules, lexicon, root, first, lexical_index)
+
+
+def derive(
+    text: str,
+    rules: Mapping[str, Sequence[Rule]],
+    lexicon: Mapping[str, Collection[str]],
+    root: str = "ROOT",
+) -> Derivation | None:
+    """Return one licensed derivation with character offsets."""
+    completed: list[Derivation] = []
+    _recognize(text, rules, lexicon, root, None, None, completed)
+    return completed[0] if completed else None
+
+
+def _recognize(
+    text: str,
+    rules: Mapping[str, Sequence[Rule]],
+    lexicon: Mapping[str, Collection[str]],
+    root: str,
+    first: Mapping[Rule, frozenset[str]] | None,
+    lexical_index: LexicalIndex | None,
+    completed: list[Derivation] | None = None,
+) -> bool:
     n = len(text)
     chart: list[set[State]] = [set() for _ in range(n + 1)]
     agenda: list[deque[State]] = [deque() for _ in range(n + 1)]
     waiting: list[dict[str, list[State]]] = [defaultdict(list) for _ in range(n + 1)]
-    nullable: list[set[str]] = [set() for _ in range(n + 1)]
+    nullable: list[dict[str, State]] = [{} for _ in range(n + 1)]
+    traces: list[dict[State, tuple[Derivation, ...]]] | None = (
+        [{} for _ in range(n + 1)] if completed is not None else None
+    )
 
-    def insert(position: int, state: State) -> None:
+    def insert(position: int, state: State, children: tuple[Derivation, ...] = ()) -> None:
         if state in chart[position]:
             return
         chart[position].add(state)
         agenda[position].append(state)
+        if traces is not None:
+            traces[position][state] = children
         symbol = state.next()
         if symbol is not None and symbol in rules:
             waiting[position][symbol].append(state)
         elif symbol is None and state.origin == position:
-            nullable[position].add(state.lhs)
+            nullable[position].setdefault(state.lhs, state)
+
+    def advance(
+        start: int, parent: State, end: int, label: str, child: State | None = None
+    ) -> None:
+        if traces is None:
+            insert(end, parent.advance())
+            return
+        nested = traces[end][child] if child is not None else ()
+        trace = Derivation(label, start, end, nested)
+        insert(end, parent.advance(), (*traces[start][parent], trace))
 
     @cache
     def ends(symbol: str, position: int) -> tuple[int, ...]:
@@ -105,15 +152,15 @@ def recognize(
                 words = starts.get("", ())
         return tuple(position + len(word) for word in words if text.startswith(word, position))
 
-    start = State("$", (root,))
-    insert(0, start)
+    initial = State("$", (root,))
+    insert(0, initial)
     for position in range(n + 1):
         while agenda[position]:
             state = agenda[position].popleft()
             symbol = state.next()
             if symbol is None:
                 for parent in tuple(waiting[state.origin].get(state.lhs, ())):
-                    insert(position, parent.advance())
+                    advance(state.origin, parent, position, state.lhs, state)
             elif symbol in rules:
                 for rhs in rules[symbol]:
                     if (
@@ -122,9 +169,13 @@ def recognize(
                         or text[position : position + 1] in first[rhs]
                     ):
                         insert(position, State(symbol, rhs, origin=position))
-                if symbol in nullable[position]:
-                    insert(position, state.advance())
+                if nullable_child := nullable[position].get(symbol):
+                    advance(position, state, position, symbol, nullable_child)
             else:
                 for end in ends(symbol, position):
-                    insert(end, state.advance())
-    return start.advance() in chart[n]
+                    advance(position, state, end, symbol)
+    final = initial.advance()
+    success = final in chart[n]
+    if success and traces is not None and completed is not None:
+        completed.extend(traces[n][final])
+    return success

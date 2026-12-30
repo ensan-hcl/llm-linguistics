@@ -1,4 +1,13 @@
-from llm_linguistics.chart import first_characters, index_lexicon, recognize
+from llm_linguistics.chart import Derivation, derive, first_characters, index_lexicon, recognize
+
+
+def test_derivation_records_a_segmented_word_and_an_empty_constituent() -> None:
+    rules = {"ROOT": [("EMPTY", "@WORD")], "EMPTY": [()]}
+    lexicon = {"WORD": {"a", "ab"}}
+    assert derive("ab", rules, lexicon) == Derivation(
+        "ROOT", 0, 2, (Derivation("EMPTY", 0, 0), Derivation("@WORD", 0, 2))
+    )
+    assert derive("abc", rules, lexicon) is None
 
 
 def test_nullable_and_recursive_rules_with_ambiguous_segmentation() -> None:
