@@ -31,25 +31,49 @@ JA_NOMINAL_KINDS = {
         "魚",
         "馬",
         "牛",
-        "鳥",
         "鹿",
         "虫",
         "蝶",
         "ペット",
     ],
+    Nominal.ANIMAL | Nominal.FEATHER_COUNTER: [
+        "鳥",
+        "ニワトリ",
+        "鶏",
+        "雀",
+        "スズメ",
+        "カラス",
+        "燕",
+        "ツバメ",
+        "鳩",
+        "ハト",
+        "鴨",
+        "カモ",
+        "鶴",
+        "ウサギ",
+        "兎",
+    ],
     Nominal.VOLUME: ["本", "書籍", "文庫", "雑誌", "漫画", "マンガ", "小説", "教科書", "ノート"],
 }
-JA_COUNTERS = {"人": PERSON, "名": PERSON, "匹": Nominal.ANIMAL, "冊": Nominal.VOLUME}
+JA_COUNTERS = {
+    "人": PERSON,
+    "名": PERSON,
+    "匹": Nominal.ANIMAL,
+    "冊": Nominal.VOLUME,
+    "羽": Nominal.FEATHER_COUNTER,
+}
 JA_HEADS = {noun: kind for kind, nouns in JA_NOMINAL_KINDS.items() for noun in nouns}
+JA_COUNTER = "".join(JA_COUNTERS)
 JA_NUMBER = r"[0-9０-９一二三四五六七八九十百千数]+"
 JA_NOUN = "|".join(sorted(JA_HEADS, key=lambda noun: (-len(noun), noun)))
 JA_COUNTER_PHRASE = re.compile(
-    rf"{JA_NUMBER}(?P<counter>[人名匹冊])の(?P<head>{JA_NOUN})(?=[がはをにへとでのも、。！？]|$)"
+    rf"{JA_NUMBER}(?P<counter>[{JA_COUNTER}])の(?P<head>{JA_NOUN})(?=[がはをにへとでのも、。！？]|$)"
 )
-JA_CASE_HEAD = re.compile(rf"(?P<head>{JA_NOUN})(?=[がを])")
+JA_CASE_HEAD = re.compile(rf"(?P<head>{JA_NOUN})(?=[がをは])")
+JA_COUNTED_OBJECT = re.compile(r"読|借|買|返|売|眺|見|写|撮|飼|捕|数|重ね|積")
 JA_FLOATING_COUNTER = re.compile(
-    rf"(?P<head>{JA_NOUN})[がを](?:[一-龯ァ-ヿー]{{1,8}}(?:で|に|から))?"
-    rf"(?P<number>{JA_NUMBER})(?P<counter>[人名匹冊])(?=[一-龯ァ-ヿ]|[、。！？]|$)"
+    rf"(?P<head>{JA_NOUN})(?P<case>[がをは])(?:[一-龯ァ-ヿー]{{1,8}}(?:で|に|へ|から))?"
+    rf"(?P<number>{JA_NUMBER})(?P<counter>[{JA_COUNTER}])(?=[一-龯ァ-ヿ]|[、。！？]|$)"
 )
 
 
@@ -62,6 +86,8 @@ def licenses_classifier(text: str) -> bool:
         for match in JA_FLOATING_COUNTER.finditer(clause):
             counter = JA_COUNTERS[match["counter"]]
             possible_heads = JA_CASE_HEAD.finditer(clause[: match.start("number")])
+            if match["case"] != "を" and JA_COUNTED_OBJECT.match(clause[match.end() :]):
+                continue
             if not any(overlaps(JA_HEADS[head["head"]], counter) for head in possible_heads):
                 return False
     return True

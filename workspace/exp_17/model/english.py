@@ -117,6 +117,19 @@ VERB_ONLY_ROOTS = {
     "disagree",
 }
 
+INVARIANT_NUMBER = {
+    "aircraft",
+    "bison",
+    "deer",
+    "elk",
+    "fish",
+    "moose",
+    "offspring",
+    "series",
+    "sheep",
+    "species",
+}
+
 NEGATIVE_AUXILIARIES = {"ca": "can", "wo": "will", "sha": "shall"}
 NOMINAL_MEASURES = (
     ("at", "least", "as", "many"),
@@ -248,10 +261,11 @@ class English:
             "people",
             "oxen",
             "police",
-            "offspring",
         }:
             tags.discard("N_SG")
             tags.add("N_PL")
+        if word in INVARIANT_NUMBER:
+            tags.update(("N_SG", "N_PL"))
         return (
             tags | construction | existential_categories(word, tags) | bridge_categories(word, tags)
         )

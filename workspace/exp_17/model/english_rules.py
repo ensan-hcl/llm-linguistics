@@ -129,6 +129,16 @@ def build_rules() -> dict[str, list[Rule]]:
     )
     add("SUBJ_plural", "@SUBJ_plural", "NP_PL", "CONJ_NP @COORD CONJ_NP")
     add("CONJ_NP", "NP_SG", "NP_PL", "@SUBJ_first", "@SUBJ_third", "@SUBJ_plural")
+    add(
+        "CORRELATIVE",
+        "@NEG @CORRELATIVE_FOCUS CONJ_NP @CORRELATIVE_END @FOCUS_ADD",
+        "@EITHER CONJ_NP @COORD_OR",
+        "@NEITHER CONJ_NP @COORD_NOR",
+    )
+    add("SUBJ_plural", "@BOTH CONJ_NP @COORD_AND CONJ_NP")
+    for group in AGREEMENT:
+        subject = f"SUBJ_{group}"
+        add(subject, f"CORRELATIVE {subject}")
     add("OBJECT", "NP_SG", "NP_PL", "@OBJ", "OBJECT PP", "OBJECT @COORD OBJECT")
     add("PP", "@PREP OBJECT", "@PREP @BARE_PLACE", "@BY @TRANSPORT")
     add("LOC_PP", "@LOC OBJECT", "@LOC @BARE_PLACE")
@@ -296,6 +306,7 @@ def typed_subjects(rules: dict[str, list[Rule]]) -> None:
         rules[f"SUBJ_third_{nominal}"] = [
             (nominal_symbols["@SUBJ_third"],),
             (nominal_symbols["NP_SG"],),
+            ("CORRELATIVE", f"SUBJ_third_{nominal}"),
         ]
     rules["SUBJ_third_unknown"].append(("NOMINAL_CLAUSE",))
     for head in ("SIMPLE", "QUESTION"):

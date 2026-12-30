@@ -202,3 +202,21 @@ def test_tough_predicates_bind_an_argument_in_the_infinitive(grammar: Grammar) -
     assert not grammar.parse("The editor is easy to sigh.")
     assert grammar.parse("The editor is ready to leave.")
     assert grammar.parse("The editors are about to meet.")
+
+
+def test_correlative_agreement_uses_the_nearest_disjunct(grammar: Grammar) -> None:
+    assert grammar.parse("Either the nurse or the doctors are ready.")
+    assert not grammar.parse("Either the nurse or the doctors is ready.")
+    assert grammar.parse("Both the doctor and the interns were ready.")
+    assert grammar.parse("Not only the nurse but also the editor was ready.")
+
+
+def test_invariant_nouns_allow_both_agreement_values(grammar: Grammar) -> None:
+    assert grammar.parse("The sheep is walking.")
+    assert grammar.parse("The sheep are walking.")
+
+
+def test_classifier_recovery_preserves_an_unexpressed_object(grammar: Grammar) -> None:
+    assert grammar.parse("学生は図書館で三冊読んだ。")
+    assert grammar.parse("鳥が庭で二羽歩いた。")
+    assert not grammar.parse("学生は図書館で本を三羽読んだ。")

@@ -748,3 +748,31 @@ inference of local case roles removed 108 repairs but introduced
 independent existential or attaching the arguments of a motion
 purpose clause to the motion verb. Further trials isolate those
 projections before assigning case.
+
+### Number selection across coordinated subjects and counters
+
+Correlative coordination lets the nearer conjunct determine
+agreement for `either/or`, `neither/nor`, and `not only/but also`.
+`Both/and` projects plural agreement. Nouns such as `offspring`,
+`fish`, and `sheep` can head either a singular or a plural phrase.
+This replaces the `only the` override and explains several
+previously repaired clauses with `find out`.
+
+The Japanese classifier `羽` now selects the class of nouns that
+it can count, and the topic can serve as another possible head
+for a floating counter. A verbal object can also remain
+unexpressed, as in `学生は図書館で三冊読んだ`. An overt object
+marked by `を` still has to match the counter.
+
+This checkpoint has 1,758 exact repairs and scores 73,736.694 B
+under matched packing, or 80,233.694 B in its separate archive.
+It removes 46 repairs and introduces four relative to the
+previous checkpoint. Seven surface patterns were removed.
+
+A productive Japanese case trial with preserved clause
+boundaries moved from 108 repairs removed and 404 introduced
+to 53 removed and 53 introduced. A second trial compiled the
+same case capacities into a Japanese chart grammar. Adding
+independent purpose clauses and attributive path nouns improved
+its own score, but still introduced more repairs than it removed.
+The checkpoint keeps the narrower Japanese grammar.

@@ -3,6 +3,7 @@ from collections.abc import Iterator
 
 MASS = {
     "air",
+    "art",
     "bread",
     "cheese",
     "coffee",
@@ -60,6 +61,15 @@ def closed_classes() -> dict[str, set[str]]:
         "DEM_PL": "these those",
         "DET_ANY": "the some any no my your his her its our their",
         "COORD": "and or but",
+        "CORRELATIVE_FOCUS": "only",
+        "CORRELATIVE_END": "but",
+        "FOCUS_ADD": "also",
+        "EITHER": "either",
+        "NEITHER": "neither",
+        "COORD_OR": "or",
+        "COORD_NOR": "nor",
+        "BOTH": "both",
+        "COORD_AND": "and",
         "PREP": (
             "in on at by with without to from into onto under above "
             "for of beside near about before after like"

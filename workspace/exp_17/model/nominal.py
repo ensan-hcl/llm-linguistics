@@ -7,6 +7,7 @@ class Nominal(IntFlag):
     ANIMAL = 4
     VOLUME = 8
     OTHER = 16
+    FEATHER_COUNTER = 32
 
 
 PERSON = Nominal.MALE | Nominal.FEMALE
