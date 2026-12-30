@@ -4,6 +4,10 @@ from dataclasses import asdict, dataclass
 
 from ..experiment.observations import Batch
 from ..model import Grammar
+from ..model.frames import licenses_frames
+from ..model.patterns import surface_features
+from ..model.polarity import licenses_polarity
+from ..model.text import is_japanese
 
 
 @dataclass(frozen=True)
@@ -41,12 +45,24 @@ def describe_errors(errors: list[Counterexample]) -> dict:
 
 
 def inspect_sentence(grammar: Grammar, text: str) -> dict:
-    structural = grammar.parse(text)
+    polarity = licenses_polarity(text)
+    frame = licenses_frames(text, grammar.english)
+    parsed = grammar._parse(text)
+    active_features = surface_features(text)
     features = grammar.base(text)
     literal = text in grammar.literal_repairs
     return {
         "text": text,
-        "structural": structural,
+        "language": "ja" if is_japanese(text) else "en",
+        "raw_parse": parsed,
+        "polarity_licensed": polarity,
+        "frame_licensed": frame,
+        "structural": polarity and frame and parsed,
+        "matching_surface_patterns": [
+            {"feature": pattern, "answer": answer}
+            for pattern, answer in grammar.patterns
+            if pattern in active_features
+        ],
         "with_surface_patterns": features,
         "literal_repair": literal,
         "prediction": features ^ literal,

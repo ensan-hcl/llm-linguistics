@@ -20,7 +20,8 @@ PYTHONPATH=src uv run python -m workspace.exp_17 pack exp17.zip
 exp17, including a comparison with matching lexicon and repair encodings.
 `pack --bundle exp17.zip` writes the bundled form.
 `compare NAME=MODEL_DIRECTORY` refits the exact repairs for a candidate
-and scores it on the full saved corpus.
+and scores it on the full saved corpus. Add `--normalized` to include
+the matching lexicon and repair encodings.
 
 Use `cycle BLiMP.zip in_domain_train-v1.0.json --output RUN --prepare-only`
 to freeze the first pending round. Additional models can be compared

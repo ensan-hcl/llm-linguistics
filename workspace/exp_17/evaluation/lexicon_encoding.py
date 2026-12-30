@@ -1,8 +1,10 @@
 import bz2
 from collections import Counter
+from io import BytesIO
+from zipfile import ZipFile
 
 from ..model.storage import HEADER, decode_groups, derived_forms, inflections, regular_forms
-from .archive import compact_json, front_code
+from .archive import compact_json, encode_repairs, front_code, replace_member
 
 
 def paradigm_encoding(payload: bytes) -> bytes:
@@ -57,3 +59,13 @@ def paradigm_encoding(payload: bytes) -> bytes:
     spellings = "\0".join(front_code(retained)).encode()
     categories = b"".join(mask_indexes[raw[word]].to_bytes(size, "little") for word in retained)
     return HEADER.pack(len(header)) + header + bz2.compress(spellings + categories)
+
+
+def normalize_packing(archive: bytes, package: str) -> bytes:
+    lexicon = f"{package}/en.bin"
+    flips = f"{package}/flips.bin"
+    with ZipFile(BytesIO(archive)) as source:
+        encoded = paradigm_encoding(source.read(lexicon))
+        (keys,), _ = decode_groups(source.read(flips))
+    archive = replace_member(archive, lexicon, encoded)
+    return replace_member(archive, flips, encode_repairs(keys))

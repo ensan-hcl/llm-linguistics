@@ -26,6 +26,7 @@ def main() -> None:
     compare = commands.add_parser("compare")
     compare.add_argument("candidates", nargs="+", metavar="NAME=MODEL_DIRECTORY")
     compare.add_argument("--output", type=Path)
+    compare.add_argument("--normalized", action="store_true")
     pack = commands.add_parser("pack")
     pack.add_argument("output", type=Path)
     pack.add_argument("--source", type=Path)
@@ -45,7 +46,9 @@ def main() -> None:
     elif args.command == "packing":
         result = compare_packing()
     elif args.command == "compare":
-        result = compare_candidates(parse_candidates(args.candidates), args.output)
+        result = compare_candidates(
+            parse_candidates(args.candidates), args.output, normalized=args.normalized
+        )
     elif args.command == "pack":
         archive = pack_model(args.source) if args.source else pack_model()
         if args.bundle:

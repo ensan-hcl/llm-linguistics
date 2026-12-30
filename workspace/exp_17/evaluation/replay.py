@@ -14,7 +14,6 @@ from ..experiment.observations import (
     through_exp15,
     through_exp16,
 )
-from ..model.storage import decode_groups
 from .archive import (
     PACKAGE,
     bundle_package,
@@ -24,7 +23,7 @@ from .archive import (
     repair_keys,
     replace_member,
 )
-from .lexicon_encoding import paradigm_encoding
+from .lexicon_encoding import normalize_packing
 from .scoring import examples_for, score_batch, score_training, training_cost
 
 REFERENCE = WORKSPACE / "exp_16"
@@ -133,16 +132,6 @@ def compare_packing() -> dict:
             sizes[scheme] = training_cost(len(repacked), history.counts, outputs).mdl_bytes
         results[name] = sizes
     return results
-
-
-def normalize_packing(archive: bytes, package: str) -> bytes:
-    lexicon = f"{package}/en.bin"
-    flips = f"{package}/flips.bin"
-    with ZipFile(BytesIO(archive)) as source:
-        encoded = paradigm_encoding(source.read(lexicon))
-        (keys,), _ = decode_groups(source.read(flips))
-    archive = replace_member(archive, lexicon, encoded)
-    return replace_member(archive, flips, encode_repairs(keys))
 
 
 def consensus_errors(
