@@ -103,3 +103,17 @@ def test_lexical_have_requires_a_complement(grammar: Grammar) -> None:
     assert grammar.parse("Most pupils should have left.")
     assert grammar.parse("Most pupils should have to leave.")
     assert not grammar.parse("Most pupils should have.")
+
+
+def test_predicate_shape_controls_which_noun_phrases_can_follow(grammar: Grammar) -> None:
+    assert grammar.parse("The assistant put the label on the box.")
+    assert grammar.parse("The nurse sent the editor a letter.")
+    assert grammar.parse("The editor saw the intern reading the book.")
+    assert not grammar.parse("The assistant put the label the box.")
+
+
+def test_japanese_utterance_endings_license_questions_and_imperatives(grammar: Grammar) -> None:
+    assert grammar.parse("この人は大学の先生なの？")
+    assert grammar.parse("ここで待て。")
+    assert grammar.parse("私が音楽を聴くこと。")
+    assert not grammar.parse("この人は大学の先生だの？")

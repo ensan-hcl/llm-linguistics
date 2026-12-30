@@ -427,3 +427,36 @@ removes nine net repairs relative to its immediate parent, at an
 added matched cost of 215 B. The candidate that assigns Japanese
 case through adjacent phrase runs removes no net repairs. These
 three candidates remain separate from the checkpoint.
+
+### Predicate complements and utterance endings
+
+Ordinary English predicates admit one direct nominal argument.
+Lexical frame classes license a second argument, a small predication,
+or a finite complement. The same inflection table projects each
+frame. This blocks strings such as `The assistant put the label
+the box` while licensing `sent the editor a letter` and `saw the
+intern reading the book`. Participles can modify noun heads.
+Regular verb forms can be available for noun conversion. Both
+changes reduce repeated lexical category information.
+
+Japanese explanatory and nominalized endings, questions, and
+imperatives now have separate forms. An embedded interrogative
+can delimit negative scope. The general utterance rules let us
+remove the literal `たの` override. This reduces Japanese exact
+repairs by 21. The revised English grammar and lexicon reduce
+English exact repairs by 24.
+
+| Model | Separate archive MDL (B) | Matched MDL (B) | Exact repairs |
+| --- | ---: | ---: | ---: |
+| Exp16 | 85,833.621 | 75,471.621 | 3,117 |
+| Compact candidate, 5e646e57 | 77,551.496 | 73,227.496 | 2,271 |
+| High-coverage candidate | 81,186.694 | 75,470.694 | 2,018 |
+
+Both candidates reproduce all unanimous judgments after fitting.
+The compact candidate differs from exp16 on one mixed-text
+decision. The high-coverage candidate differs on two.
+The stricter English interrogative/declarative split introduced
+99 repairs while removing 85. An additional experiment with
+separate binders for progressive small clauses and infinitival
+object control changed none of the exact repair keys. Those
+versions added model bytes and were not adopted.

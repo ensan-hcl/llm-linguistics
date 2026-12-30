@@ -191,6 +191,20 @@ POLITE_COLLISION = re.compile(
 )
 ADJECTIVE_COLLISION = re.compile(r"ないか(?:った|ろ)|いく(?:な[るっり]|す[るりっ]|した)")
 PREDICATE_CASE = re.compile(r"の[はが][^、。]+[がを](?:だ|だった|です|でした)(?:よ|ね)?$")
+
+BAD_ADJECTIVAL_NOMINALIZATION = re.compile(rf"{I_STEM}(?:くの|いまで)(?=$|[、。！？])")
+CLAUSAL_MOOD = re.compile(
+    r"(?:[るうくぐすつぬぶむた]|ない|なかった|[んな]|[一-龯ァ-ヿ]い)"
+    r"(?:の(?:かな|かしら)?|こと|もの|わけ|はず|なあ|なぁ)$"
+)
+IMPERATIVE_END = re.compile(
+    r"(?:[一-龯][ぁ-ん]{0,3}[えけげせてねべめれろ]|"
+    r"(?:[いきぎしちにびみりっん]て|[いん]で)|なさい|ください|下さい)$"
+)
+QUESTION_CUE = re.compile(r"(?:誰|だれ|何|なに|どこ|どう|どの|いつ|なぜ|どうして|いくら)")
+NOMINAL_END = re.compile(r"(?:[一-龯ァ-ヿ][一-龯ァ-ヿー]+|な[一-龯ァ-ヿー]+)$")
+NOMINAL_DEPENDENT = re.compile(r"(?:の|[るた]|ない|な)[一-龯ァ-ヿー]+$")
+
 ASSERTION_END = re.compile(r"[いうくぐすつぬぶむるたんだれえかねよわぞさなろ]$")
 
 
@@ -208,18 +222,38 @@ NOMINAL_FRAGMENT = re.compile(r"(?:[るうくぐすつぬぶむた]|ない)[一-
 REDUNDANT_NOMINALIZER = re.compile(r"[るうくぐすつぬぶむ]のことができ")
 
 
+def licenses_utterance(text: str, interrogative: bool) -> bool:
+    return bool(
+        ASSERTION_END.search(text)
+        or (
+            CLAUSAL_MOOD.search(text)
+            and not text.endswith(("のの", "がの", "ての", "での", "そうの"))
+        )
+        or IMPERATIVE_END.search(text)
+        or NOMINAL_FRAGMENT.search(text)
+        or (
+            interrogative
+            and QUESTION_CUE.search(text)
+            and not text.endswith(tuple("がをへにでとの"))
+        )
+    )
+
+
 class Japanese:
     def __init__(self, na_adjectives: list[str]) -> None:
         self.na_endings = tuple(na_adjectives)
 
     def accepts(self, sentence: str) -> bool:
         text = "".join(sentence.split()).rstrip("。！？?!」")
+        interrogative = sentence.rstrip().endswith(("?", "？"))
+        if BAD_ADJECTIVAL_NOMINALIZATION.search(text):
+            return False
         if text.endswith("な") and text[:-1].endswith(self.na_endings):
             return False
         return (
             licenses_property(text)
             and licenses_classifier(text)
             and not REDUNDANT_NOMINALIZER.search(text)
-            and (NOMINAL_FRAGMENT.search(text) or ASSERTION_END.search(text)) is not None
+            and licenses_utterance(text, interrogative)
             and not any(rule.search(text) for rule in CLAUSE_CONSTRAINTS)
         )

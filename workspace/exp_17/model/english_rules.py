@@ -8,6 +8,24 @@ from .nominal import INANIMATE, NONPERSON, OPEN, REFERENT_KINDS, Nominal, overla
 AGREEMENT = ("first", "third", "plural")
 
 
+LEXICAL_COMPLEMENTS = {
+    "V": "TAIL",
+    "POSSESS": "POSSESS_TAIL",
+    "DOUBLE": "DOUBLE_TAIL",
+    "PERCEIVE": "SCENE",
+    "CONTENT": "CONTENT",
+    "POLAR": "POLAR_CONTENT",
+}
+
+
+def lexical_projections(forms: tuple[str, ...]) -> tuple[str, ...]:
+    return tuple(
+        f"@{lexical_kind}_{form} {complement}"
+        for form in forms
+        for lexical_kind, complement in LEXICAL_COMPLEMENTS.items()
+    )
+
+
 def build_rules() -> dict[str, list[Rule]]:
     rules: dict[str, list[Rule]] = defaultdict(list)
 
@@ -42,8 +60,11 @@ def build_rules() -> dict[str, list[Rule]]:
     )
     add("COMMAND", "BARE", "@DO_plural @NEG BARE")
     add("SINGULAR", "@N_SG", "@ADJ SINGULAR", "@MOST @ADJ SINGULAR")
+    add("SINGULAR", "@V_ING SINGULAR", "@V_PART SINGULAR")
     add("PLURAL", "@N_PL", "@ADJ PLURAL", "@MOST @ADJ PLURAL")
+    add("PLURAL", "@V_ING PLURAL", "@V_PART PLURAL")
     add("MASS", "@N_MASS", "@ADJ MASS")
+    add("MASS", "@V_ING MASS", "@V_PART MASS")
     add(
         "NP_SG",
         "@DET_SG SINGULAR",
@@ -85,23 +106,31 @@ def build_rules() -> dict[str, list[Rule]]:
     add("PP", "@PREP OBJECT", "@PREP @BARE_PLACE", "@BY @TRANSPORT")
     add("LOC_PP", "@LOC OBJECT", "@LOC @BARE_PLACE")
     add("END_ADVERBS", "@ADVERB", "@ADVERB END_ADVERBS")
-    add("TAIL", "", "OBJECT TAIL", "PP TAIL", "END_ADVERBS", "@TIME @TIME_UNIT TAIL")
-    add("TAIL", "@SUBORD CLAUSE", "CLAUSE", "EMBED", "INFINITIVE")
+    for tail in ("TAIL", "AFTER_OBJECT"):
+        add(tail, "", f"PP {tail}", "END_ADVERBS", f"@TIME @TIME_UNIT {tail}")
+        add(tail, "@ADJUNCTION_C CLAUSE", "INFINITIVE")
+    add("CONTENT", "CLAUSE", "@COMPLEMENT_C CLAUSE", "EMBED", "OBJECT CONTENT")
+    add("POLAR_CONTENT", "EMBED", "@POLAR_C CLAUSE", "OBJECT POLAR_CONTENT")
+    add("TAIL", "OBJECT AFTER_OBJECT", "@ADVERB OBJECT AFTER_OBJECT")
     add("BCOMP", "@ADJ", "@STATE_ADJ", "OBJECT", "LOC_PP", "PROGRESSIVE", "PARTICIPLE")
+    add("BCOMP", "@CLAUSAL_PROPERTY @COMPLEMENT_C CLAUSE")
     add("BCOMP", "PREPOSITIONAL_PASSIVE", "@THERE", "@THERE PROGRESSIVE")
     add("BCOMP", "@TOUGH_ADJ @TO GAP_BARE", "@RAISING_ADJ INFINITIVE")
     add("GAP_BARE", "@POSSESS_BASE GAP_TAIL")
     add("GAP_PART", "@POSSESS_PART GAP_TAIL")
     add("PREPOSITIONAL_PASSIVE", "@V_PART @PREP", "@V_PART @PREP @BY OBJECT")
     add("BCOMP", "@ADVERB BCOMP", "BCOMP PP", "BCOMP @ADVERB")
-    add("BARE", "@V_BASE TAIL", "@CONTROL_BASE OBJECT BARE", "@ADVERB BARE", "@BE_BASE BCOMP")
+    add("BARE", "@CONTROL_BASE OBJECT BARE", "@ADVERB BARE", "@BE_BASE BCOMP")
     add("BARE", "@HAVE_BASE PERFECT")
-    add("BARE", "@POSSESS_BASE POSSESS_TAIL")
-    add("PARTICIPLE", "@POSSESS_PART POSSESS_TAIL")
-    add("POSSESS_TAIL", "OBJECT TAIL", "@ADVERB POSSESS_TAIL", "INFINITIVE")
+    add("POSSESS_TAIL", "OBJECT AFTER_OBJECT", "@ADVERB POSSESS_TAIL", "INFINITIVE")
     add("INFINITIVE", "@TO BARE")
-    add("PROGRESSIVE", "@V_ING TAIL", "@BE_ING BCOMP")
-    add("PARTICIPLE", "@V_PART TAIL", "@BE_PART BCOMP")
+    add("PROGRESSIVE", "@BE_ING BCOMP")
+    add("PARTICIPLE", "@BE_PART BCOMP")
+    add("SCENE", "OBJECT PROGRESSIVE")
+    add("DOUBLE_TAIL", "OBJECT OBJECT AFTER_OBJECT", "OBJECT @ADJ AFTER_OBJECT")
+    for predicate, form in (("BARE", "BASE"), ("PARTICIPLE", "PART"), ("PROGRESSIVE", "ING")):
+        add(predicate, *lexical_projections((form,)))
+        add(predicate, f"@BRIDGE_OUT_{form} @OUT CONTENT", f"@BRIDGE_OUT_{form} @OUT POLAR_CONTENT")
     add("PERFECT", "PARTICIPLE", "@ADVERB PERFECT")
     add("EMBED", "@WH_GAP GAP_CLAUSE", "@WH_ADJUNCT SIMPLE")
     add(
@@ -147,10 +176,11 @@ def build_rules() -> dict[str, list[Rule]]:
         add("EMBED", f"@WH {subject} @BE_{group}")
         add(
             head,
-            f"@V_{suffix} TAIL",
-            "@V_PAST TAIL",
-            f"@POSSESS_{suffix} POSSESS_TAIL",
-            "@POSSESS_PAST POSSESS_TAIL",
+            *lexical_projections((suffix, "PAST")),
+            f"@BRIDGE_OUT_{suffix} @OUT CONTENT",
+            "@BRIDGE_OUT_PAST @OUT CONTENT",
+            f"@BRIDGE_OUT_{suffix} @OUT POLAR_CONTENT",
+            "@BRIDGE_OUT_PAST @OUT POLAR_CONTENT",
             f"@CONTROL_{suffix} OBJECT BARE",
             "@CONTROL_PAST OBJECT BARE",
             f"@LINK_{suffix} BCOMP",
@@ -171,7 +201,6 @@ def build_rules() -> dict[str, list[Rule]]:
     add("NP_SG", "@ELLIPTIC_SG")
     add("NP_PL", "@ELLIPTIC_PL")
     add("OBJECT", "PROGRESSIVE")
-    add("TAIL", "@ADVERB OBJECT TAIL")
     add("CLEFT_COPULA", "@IT @BE_third", "@IT_IS")
     for binder in TYPED_BINDERS:
         agreement = binder.split("_", 1)[0]
@@ -265,6 +294,11 @@ def bind_reflexives(rules: dict[str, list[Rule]]) -> None:
         "PP",
         "LOC_PP",
         "TAIL",
+        "AFTER_OBJECT",
+        "DOUBLE_TAIL",
+        "SCENE",
+        "CONTENT",
+        "POLAR_CONTENT",
         "POSSESS_TAIL",
         "BCOMP",
         "BARE",

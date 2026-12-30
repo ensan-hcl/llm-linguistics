@@ -10,7 +10,9 @@ from .english_lexicon import (
     MASS,
     bridge_categories,
     closed_classes,
+    content_categories,
     existential_categories,
+    object_projection_categories,
     vowel_onset,
 )
 from .english_rules import build_rules
@@ -213,6 +215,10 @@ class English:
         if not word[0].isalpha():
             return set()
         tags = set(self.open_words.get(word, ()))
+        if "V_BASE" in tags:
+            tags.add("N_SG")
+        if "V_SG" in tags:
+            tags.add("N_PL")
         if word in MASS:
             tags.add("N_MASS")
         if token[0].isupper() and (position or not tags or word in self.names):
@@ -263,7 +269,16 @@ class English:
             if not number:
                 continue
             head = index + 1
-            while head < len(labels) and "ADJ" in labels[head]:
+            while head < len(labels) and labels[head] & {"ADJ", "V_PART", "V_ING"}:
+                if (
+                    number in labels[head]
+                    and head + 1 < len(labels)
+                    and any(
+                        tag.startswith(("V_", "BE_", "DO_", "HAVE_")) or tag == "MODAL"
+                        for tag in labels[head + 1]
+                    )
+                ):
+                    break
                 head += 1
             if (
                 index + 1 < head < len(labels)
@@ -354,6 +369,10 @@ class English:
         for symbol, token, categories in zip(symbols, tokens, labels, strict=True):
             categories = (
                 categories
+                | object_projection_categories(token.lower(), categories)
+                | content_categories(
+                    token.lower(), categories | bridge_categories(token.lower(), categories)
+                )
                 | self.nominal_categories(token, categories)
                 | extraction_categories(token.lower(), categories)
             )

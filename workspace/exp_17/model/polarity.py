@@ -69,6 +69,9 @@ JA_NEG = re.compile(
 JA_LOWER_SUBJECT = re.compile(r"^(?:[一-龯ァ-ヿー]{1,12}|[ぁ-ん]{1,10})が")
 
 
+JA_EMBEDDED_WH = re.compile(
+    r"^(?:なぜ|いつ|どう)[^、。！？]*?か(?=知|分か|わか|聞|確かめ|覚え|調べ|思|考|言)"
+)
 JA_NEGATIVE_REPORT = re.compile(r"と(?:思わ|考え|言わ)(?:ない|なかっ|なけれ)")
 JA_NEGATED_EVENT = re.compile(r"ことが(?:ない|なかっ|無い|ありません|できな)")
 
@@ -136,6 +139,8 @@ def japanese_requirements(text: str) -> list[tuple[License, License]]:
             tail = text[match.end() :]
             local = JA_CASE_BOUNDARY.split(tail.replace("、", ""), maxsplit=1)[0]
             environment = License(0)
+            if pattern is JA_WH and (question := JA_EMBEDDED_WH.match(local)):
+                local = local[question.end() :]
             # An overt embedded subject leaves room for the item to be a matrix argument.
             enclosing = re.split(r"[。！？「」]", tail, maxsplit=1)[0]
             if (

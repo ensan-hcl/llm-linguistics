@@ -72,6 +72,13 @@ def closed_classes() -> dict[str, set[str]]:
             "today yesterday tomorrow sometimes unfortunately fortunately perhaps please"
         ),
         "SUBORD": "that if whether because although",
+        "ADJUNCTION_C": "if unless because although after before since when while",
+        "POLAR_C": "if whether",
+        "COMPLEMENT_C": "that",
+        "CLAUSAL_PROPERTY": (
+            "obvious clear apparent true false odd strange unusual surprising astonishing "
+            "interesting sad disappointing worrying regrettable possible unlikely certain"
+        ),
         "DECLARATIVE_C": "that",
         "WH": "who whom what which where when why how",
         "WH_SUBJECT": "who what which",
@@ -259,3 +266,225 @@ BRIDGE_PARTICLES = {
 }
 
 DIRECTIONAL_PREPOSITIONS = {"through", "around", "against", "across", "along", "over", "under"}
+
+DOUBLE_OBJECT_GOVERNORS = frozenset(
+    [
+        "award",
+        "ask",
+        "bake",
+        "bring",
+        "build",
+        "buy",
+        "call",
+        "cause",
+        "charge",
+        "choose",
+        "cook",
+        "cost",
+        "cut",
+        "deal",
+        "declare",
+        "elect",
+        "email",
+        "envy",
+        "feed",
+        "fetch",
+        "find",
+        "fine",
+        "forge",
+        "get",
+        "give",
+        "grant",
+        "hand",
+        "lend",
+        "leave",
+        "make",
+        "name",
+        "offer",
+        "owe",
+        "paint",
+        "pass",
+        "pay",
+        "promise",
+        "teach",
+        "read",
+        "refuse",
+        "remit",
+        "save",
+        "send",
+        "serve",
+        "show",
+        "sing",
+        "spare",
+        "tell",
+        "throw",
+        "tip",
+        "trade",
+        "vote",
+        "wish",
+        "write",
+        "allot",
+        "assign",
+        "permit",
+        "allow",
+        "entitle",
+        "advance",
+        "collect",
+        "deliver",
+        "draw",
+        "earn",
+        "forgive",
+        "impose",
+        "mail",
+        "order",
+        "reserve",
+        "take",
+        "wear",
+        "win",
+    ]
+)
+DOUBLE_OBJECT_IRREGULAR = frozenset(
+    [
+        "bought",
+        "brought",
+        "built",
+        "dealt",
+        "fed",
+        "found",
+        "gave",
+        "got",
+        "gotten",
+        "left",
+        "lent",
+        "made",
+        "read",
+        "sent",
+        "shown",
+        "showed",
+        "sung",
+        "taught",
+        "threw",
+        "thrown",
+        "told",
+        "wrote",
+        "written",
+        "given",
+        "paid",
+    ]
+)
+
+
+SMALL_PREDICATION_GOVERNORS = frozenset(
+    [
+        "anticipate",
+        "catch",
+        "depict",
+        "envisage",
+        "feel",
+        "find",
+        "hear",
+        "imagine",
+        "keep",
+        "leave",
+        "notice",
+        "observe",
+        "picture",
+        "remember",
+        "see",
+        "smell",
+        "spot",
+        "watch",
+    ]
+)
+SMALL_PREDICATION_IRREGULAR = {"felt", "found", "heard", "kept", "left", "saw", "seen"}
+
+
+def object_projection_categories(word: str, tags: set[str]) -> set[str]:
+    forms = {tag[2:] for tag in tags if tag.startswith("V_")}
+    if not forms:
+        return set()
+    stems = set(inflection_stems(word))
+    categories = set()
+    if word in DOUBLE_OBJECT_IRREGULAR or DOUBLE_OBJECT_GOVERNORS.intersection(stems):
+        categories.update(f"DOUBLE_{form}" for form in forms)
+    if word in SMALL_PREDICATION_IRREGULAR or SMALL_PREDICATION_GOVERNORS.intersection(stems):
+        categories.update(f"PERCEIVE_{form}" for form in forms)
+    return categories
+
+
+CONTENT_EXTRA = frozenset(
+    [
+        "admit",
+        "agree",
+        "announce",
+        "appreciate",
+        "ascertain",
+        "assert",
+        "assume",
+        "ask",
+        "boast",
+        "claim",
+        "complain",
+        "conceal",
+        "confess",
+        "deny",
+        "doubt",
+        "fear",
+        "feel",
+        "find",
+        "hope",
+        "indicate",
+        "infer",
+        "investigate",
+        "judge",
+        "know",
+        "observe",
+        "predict",
+        "promise",
+        "recognize",
+        "regret",
+        "request",
+        "require",
+        "show",
+        "state",
+        "suggest",
+        "suspect",
+        "teach",
+        "wish",
+        "wonder",
+        "worry",
+    ]
+)
+CONTENT_IRREGULAR = {
+    "asked",
+    "felt",
+    "found",
+    "heard",
+    "knew",
+    "known",
+    "said",
+    "taught",
+    "thought",
+    "told",
+}
+POLAR_ONLY = {"ask", "investigate", "wonder"}
+POLAR_PREDICATES = POLAR_ONLY | {"ascertain", "doubt", "inquire"}
+
+
+def content_categories(word: str, tags: set[str]) -> set[str]:
+    forms = {tag[2:] for tag in tags if tag.startswith("V_")}
+    if not forms:
+        return set()
+    stems = set(inflection_stems(word))
+    optional = stems & CONTENT_EXTRA or word in CONTENT_IRREGULAR
+    bridge = {
+        tag[7:] for tag in tags if tag.startswith("BRIDGE_") and not tag.startswith("BRIDGE_OUT_")
+    }
+    if not optional and not bridge:
+        return set()
+    labels = set()
+    if not stems & POLAR_ONLY:
+        labels.update(f"CONTENT_{form}" for form in forms)
+    if stems & POLAR_PREDICATES:
+        labels.update(f"POLAR_{form}" for form in forms)
+    return labels
