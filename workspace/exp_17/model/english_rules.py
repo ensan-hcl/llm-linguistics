@@ -9,7 +9,9 @@ AGREEMENT = ("first", "third", "plural")
 
 
 LEXICAL_COMPLEMENTS = {
-    "V": "TAIL",
+    "ACTIVE": "TAIL",
+    "CONTROL": "OBJECT BARE",
+    "TRANSITIVE": "OBJECT_TAIL",
     "POSSESS": "POSSESS_TAIL",
     "DOUBLE": "DOUBLE_TAIL",
     "PERCEIVE": "SCENE",
@@ -114,16 +116,18 @@ def build_rules() -> dict[str, list[Rule]]:
         add(tail, "@ADJUNCTION_C CLAUSE", "INFINITIVE")
     add("CONTENT", "CLAUSE", "@DECLARATIVE_C CLAUSE", "EMBED", "OBJECT CONTENT")
     add("POLAR_CONTENT", "EMBED", "@POLAR_C CLAUSE", "OBJECT POLAR_CONTENT")
+    add("OBJECT_TAIL", "OBJECT AFTER_OBJECT", "@ADVERB OBJECT_TAIL")
     add("TAIL", "OBJECT AFTER_OBJECT", "@ADVERB OBJECT AFTER_OBJECT")
-    add("BCOMP", "@ADJ", "@STATE_ADJ", "OBJECT", "LOC_PP", "PROGRESSIVE", "PARTICIPLE")
+    add("BCOMP", "@ADJ", "@STATE_ADJ", "OBJECT", "LOC_PP", "PROGRESSIVE", "PASSIVE_STATE")
     add("BCOMP", "@CLAUSAL_PROPERTY @DECLARATIVE_C CLAUSE")
+    add("PASSIVE_STATE", "PARTICIPLE", "@TRANSITIVE_PART AFTER_OBJECT")
     add("BCOMP", "PREPOSITIONAL_PASSIVE", "@THERE", "@THERE PROGRESSIVE")
     add("BCOMP", "@TOUGH_ADJ @TO GAP_BARE", "@RAISING_ADJ INFINITIVE")
     add("GAP_BARE", "@POSSESS_BASE GAP_TAIL")
     add("GAP_PART", "@POSSESS_PART GAP_TAIL")
     add("PREPOSITIONAL_PASSIVE", "@V_PART @PREP", "@V_PART @PREP @BY OBJECT")
     add("BCOMP", "@ADVERB BCOMP", "BCOMP PP", "BCOMP @ADVERB")
-    add("BARE", "@CONTROL_BASE OBJECT BARE", "@ADVERB BARE", "@BE_BASE BCOMP")
+    add("BARE", "@ADVERB BARE", "@BE_BASE BCOMP")
     add("BARE", "@HAVE_BASE PERFECT")
     add("POSSESS_TAIL", "OBJECT AFTER_OBJECT", "@ADVERB POSSESS_TAIL", "INFINITIVE")
     add("INFINITIVE", "@TO BARE")
@@ -194,8 +198,6 @@ def build_rules() -> dict[str, list[Rule]]:
             "@BRIDGE_OUT_PAST @OUT CONTENT",
             f"@BRIDGE_OUT_{suffix} @OUT POLAR_CONTENT",
             "@BRIDGE_OUT_PAST @OUT POLAR_CONTENT",
-            f"@CONTROL_{suffix} OBJECT BARE",
-            "@CONTROL_PAST OBJECT BARE",
             f"@LINK_{suffix} BCOMP",
             "@LINK_PAST BCOMP",
             f"@PREVERBAL {head}",
@@ -308,6 +310,8 @@ def bind_reflexives(rules: dict[str, list[Rule]]) -> None:
         "LOC_PP",
         "TAIL",
         "AFTER_OBJECT",
+        "OBJECT_TAIL",
+        "PASSIVE_STATE",
         "DOUBLE_TAIL",
         "SCENE",
         "CONTENT",
@@ -339,7 +343,7 @@ def bind_reflexives(rules: dict[str, list[Rule]]) -> None:
 
 
 def add_existentials(add: Callable[..., None]) -> None:
-    add("EXIST_STATE", "", "PROGRESSIVE", "PARTICIPLE", "LOC_PP", "@ADJ", "INFINITIVE")
+    add("EXIST_STATE", "", "PROGRESSIVE", "PASSIVE_STATE", "LOC_PP", "@ADJ", "INFINITIVE")
     add("EXIST_HEAD_SG", "@WEAK_SG SINGULAR", "MASS", "@WEAK_MASS MASS")
     add("EXIST_HEAD_PL", "PLURAL", "@WEAK_PL PLURAL", "MEASURE PLURAL")
     add(

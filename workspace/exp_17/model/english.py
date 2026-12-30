@@ -210,7 +210,9 @@ class English:
                 }
             if word == "like":
                 return tags | set(self.open_words.get(word, ()))
-            return tags | ({"N_SG"} if {"TIME_UNIT", "BARE_PLACE", "TRANSPORT"} & tags else set())
+            if tags & {"TIME_UNIT", "BARE_PLACE", "TRANSPORT"}:
+                return tags | set(self.open_words.get(word, ())) | {"N_SG"}
+            return tags
         if token.isdecimal():
             return {"DET_SG"} if int(token) == 1 else {"DET_PL", "CARD_PL"}
         if not word[0].isalpha():
@@ -380,6 +382,12 @@ class English:
                 | self.nominal_categories(token, categories)
                 | extraction_categories(token.lower(), categories)
             )
+            if not any(category.startswith("TRANSITIVE_") for category in categories):
+                categories |= {
+                    "ACTIVE_" + category.removeprefix("V_")
+                    for category in categories
+                    if category.startswith("V_")
+                }
             if {"ADJ", "V_PAST"} <= categories and "V_PART" not in categories:
                 categories = (categories - {"ADJ"}) | {"STATE_ADJ"}
             if {"N_SG", "N_MASS"} & categories:

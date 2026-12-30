@@ -163,3 +163,16 @@ def test_extraction_tracks_direct_and_prepositional_arguments(grammar: Grammar) 
     assert grammar.parse("What did the intern put on the table?")
     assert not grammar.parse("Who did the reviewer disagree with the editor?")
     assert grammar.parse("What did the editor run?")
+
+
+def test_lexical_base_coexists_with_location_reading(grammar: Grammar) -> None:
+    assert grammar.parse("The interns work in the office.")
+    assert grammar.parse("The interns went to work.")
+    assert grammar.parse("Who did the interns work with?")
+
+
+def test_required_object_and_passive_share_a_lexical_predicate(grammar: Grammar) -> None:
+    assert grammar.parse("The clerk found the letter.")
+    assert grammar.parse("The letter was found.")
+    assert grammar.parse("The teacher has made the clerk read.")
+    assert not grammar.parse("The clerk found.")

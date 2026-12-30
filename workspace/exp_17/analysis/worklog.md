@@ -598,3 +598,27 @@ A shorter trial disabled all direct readings for the affected
 motion verbs. It had the same repairs on the observation corpus.
 The adopted account keeps independently motivated readings such
 as `What did the editor run?`.
+
+### Required arguments and reconstructed base forms
+
+English lexical classes distinguish predicates with an obligatory
+object from those that can stand alone. The passive projection can
+leave the active object unrealized. The table for object control
+now also applies to progressive and participial forms, including
+`has made the clerk read`. Fourteen existing inflection families
+supply uniquely supported base forms. The construction `to work`
+continues to take a bare-place reading, while `work` is available as
+an ordinary verb.
+
+| Model | Separate archive MDL (B) | Matched MDL (B) | Exact repairs |
+| --- | ---: | ---: | ---: |
+| Exp16 | 85,833.621 | 75,471.621 | 3,117 |
+| Compact candidate, 9b631072 | 76,580.496 | 72,058.496 | 2,184 |
+| High-coverage candidate | 80,472.694 | 74,158.694 | 1,857 |
+
+Relative to the previous high-coverage model, the combined
+revision removes 45 repairs and adds 17. Japanese decisions
+are unchanged. Inducing roots independently from each inflected
+word produced spurious stems when multiple spellings led to the
+same output. Requiring unique support preserved the coverage gain
+and shortened the lexicon instead of expanding it.
