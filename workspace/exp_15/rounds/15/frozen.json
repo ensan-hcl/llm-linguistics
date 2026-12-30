@@ -1,0 +1,52 @@
+{
+  "training_texts": 6767,
+  "training_judgments": 7959,
+  "training_sha256": "09b163f5b2176cd0132e35783123c6c59b0542dd036895b853f484fb7c84e57a",
+  "models": {
+    "exp14_literal": {
+      "theory_bytes": 101521,
+      "mixed_bits": 51.385323,
+      "training_mdl_bytes": 101527.423165,
+      "archive_sha256": "e3d3b71018c237453b8cae0ffe4a696f9fba0866b1f441013d31555a5ac3e421"
+    },
+    "exp11_indexed": {
+      "theory_bytes": 1670,
+      "mixed_bits": 49.385323,
+      "training_mdl_bytes": 1676.173165,
+      "archive_sha256": "ed0fc6dabb4219e08d9f8b7ab34be7de2289ba9736a2da6c523751d7562d74be"
+    },
+    "exp12_classifier": {
+      "theory_bytes": 6499,
+      "mixed_bits": 43.630436,
+      "training_mdl_bytes": 6504.453804,
+      "archive_sha256": "0ae5cf0afc8becd37c6da1f86a62a33e8939f18bde1625f3dd6fa6368883d839"
+    },
+    "exp15": {
+      "theory_bytes": 98473,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 98479.621286,
+      "general_rules": 64,
+      "structural_candidates": [
+        {
+          "general_rules": 0,
+          "theory_bytes": 101521,
+          "mixed_bits": 51.385323,
+          "training_mdl_bytes": 101527.423165
+        },
+        {
+          "general_rules": 32,
+          "theory_bytes": 99732,
+          "mixed_bits": 52.970286,
+          "training_mdl_bytes": 99738.621286
+        },
+        {
+          "general_rules": 64,
+          "theory_bytes": 98473,
+          "mixed_bits": 52.970286,
+          "training_mdl_bytes": 98479.621286
+        }
+      ],
+      "archive_sha256": "f278dd9f42b88a0edb805e8e39c0e6c8e220f00d5f293cd445c954d8a427eb8f"
+    }
+  }
+}

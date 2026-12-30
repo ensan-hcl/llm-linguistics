@@ -1,0 +1,76 @@
+{
+  "completed_cycles": 50,
+  "new_judgments": 5000,
+  "training_texts_after_last_cycle": 10367,
+  "training_judgments_after_last_cycle": 11559,
+  "models": {
+    "exp14_literal": {
+      "correct": 3629,
+      "cumulative_test_repair_bytes": 68007,
+      "mean_round_mdl_bytes": 106425.723165,
+      "first_round": {
+        "correct": 79,
+        "test_repair_bytes": 1196,
+        "mdl_bytes": 97231.423165,
+        "patched_sha256": "399a238b383272629db569eb5c4ec92cfadc7645c7661fd0b5336a04b1a1406e"
+      },
+      "last_round": {
+        "correct": 72,
+        "test_repair_bytes": 1385,
+        "mdl_bytes": 114721.423165,
+        "patched_sha256": "625267bc1630680c4935cf14a4d87cd5e09e69b86ef13fa8b7aa949d9dd493ea"
+      }
+    },
+    "exp11_indexed": {
+      "correct": 2489,
+      "cumulative_test_repair_bytes": 96920,
+      "mean_round_mdl_bytes": 3745.733165,
+      "first_round": {
+        "correct": 62,
+        "test_repair_bytes": 1776,
+        "mdl_bytes": 3277.173165,
+        "patched_sha256": "f1450c1105c7371e28956558c65eb10bcc38f2466d046683e838619a72d31957"
+      },
+      "last_round": {
+        "correct": 47,
+        "test_repair_bytes": 1976,
+        "mdl_bytes": 4089.173165,
+        "patched_sha256": "593671dd4a7b5ad8ceb229ba4771230d3786a8b637f3798a55c963b88e3e33d9"
+      }
+    },
+    "exp12_classifier": {
+      "correct": 3655,
+      "cumulative_test_repair_bytes": 66558,
+      "mean_round_mdl_bytes": 8971.19858,
+      "first_round": {
+        "correct": 65,
+        "test_repair_bytes": 1621,
+        "mdl_bytes": 7114.960363,
+        "patched_sha256": "132891571fcfab6888ab3235c0a4fdecb4406228248f8655d976f60ae7ec965e"
+      },
+      "last_round": {
+        "correct": 78,
+        "test_repair_bytes": 1203,
+        "mdl_bytes": 8858.078804,
+        "patched_sha256": "0e8a9c9256caf97ae36d0145365599aca7c2c8b2edabbe5eb45fa377ef02fb70"
+      }
+    },
+    "exp15": {
+      "correct": 3786,
+      "cumulative_test_repair_bytes": 63378,
+      "mean_round_mdl_bytes": 102808.381286,
+      "first_round": {
+        "correct": 80,
+        "test_repair_bytes": 1187,
+        "mdl_bytes": 95192.621286,
+        "patched_sha256": "33ac67103377e3bfced23fc6bd1284ae7862a23aadf82b5df8e8054d2ba004f1"
+      },
+      "last_round": {
+        "correct": 77,
+        "test_repair_bytes": 1225,
+        "mdl_bytes": 109914.621286,
+        "patched_sha256": "493c75d68ec1f10654646ca733e3d9792dc74b077b89d356c20198a6d27a3a88"
+      }
+    }
+  }
+}

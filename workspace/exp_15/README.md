@@ -16,7 +16,8 @@ MDL includes the ZIP and the existing mixed-observation cost. Test
 corrections only affect their exact sentence keys. The judgments enter
 training after scoring.
 
-[Protocol](protocol.json) · [Results](results.json) · [Rounds](rounds/)
+[Protocol](protocol.json) · [Results](results.json) · [Rounds](rounds/) ·
+[Final training fit](final/frozen.json)
 
 ```sh
 PYTHONPATH=src uv run --no-sync python -m workspace.exp_15.cycle BLiMP.zip in_domain_train-v1.0.json

@@ -1,4 +1,5 @@
 import argparse
+import json
 import subprocess
 from collections import Counter, deque
 from concurrent.futures import ThreadPoolExecutor
@@ -255,7 +256,7 @@ def summarize(out: Path, reports: list[dict], counts: Counts) -> None:
     }
     path = out / "results.json"
     draft = path.with_suffix(".tmp")
-    draft.write_bytes(serialized(final) + b"\n")
+    draft.write_text(json.dumps(final, indent=2) + "\n", encoding="utf-8")
     draft.replace(path)
 
 
