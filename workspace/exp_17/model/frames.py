@@ -248,6 +248,8 @@ def lexical_argument_projection(word: str, categories: set[str]) -> set[str]:
     forms = {tag[2:] for tag in categories if tag.startswith("V_")}
     if not forms:
         return set()
+    if any(f"DO_ACTION_{form}" in categories for form in forms):
+        return set()
     frame = EN_PREDICATES.get(lemma(word), DEFAULT)
     if not frame.licenses([Role.OBJECT]) or word in CLEAR_INTRANSITIVE_FORMS:
         projections = {f"OBJECTLESS_{form}" for form in forms}

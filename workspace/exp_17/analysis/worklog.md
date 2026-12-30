@@ -984,3 +984,29 @@ leaving 1,569. All ten added repairs concern observed
 acceptances of evaluative objects. The structural error
 count falls from 1,686 to 1,650. Matched MDL is
 73,155.173 B and separate archive MDL is 79,684.173 B.
+
+### Lexical `do` and gaps through controlled infinitives
+
+Lexical `do` selects an action nominal or proform in
+`do the work` and `do so`. Auxiliary `did` still selects
+a bare predicate. With this distinction, `did the nurse try`
+cannot be reanalyzed as lexical `did` with a compound noun
+object. The selected infinitive of `try` or `hope` can pass
+an object gap, so the grammar distinguishes `Which book did
+the nurse try to read?` from the same question with `it`
+occupying that slot. The English surface-pattern list is
+now empty. Ordinary questions such as `Did she read it?`
+use the chart.
+
+The trial also lets `know` carry a gap in a finite
+complement. Together these changes remove 11 repairs and
+add none. The model has 1,558 repairs and 1,638 structural
+errors. It scores 73,412.173 B under matched packing and
+80,062.173 B in the separate archive. The immediately
+preceding model is shorter under both encodings and needs
+more exact repairs.
+
+Before these two changes to English, both members of 295
+English minimal contrasts and 501 Japanese minimal
+contrasts were correct in the structural grammar. The
+exp16 counts are 195 and 199 on the same pairs.

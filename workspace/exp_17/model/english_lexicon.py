@@ -1,6 +1,8 @@
 from collections import defaultdict
 from collections.abc import Iterator
 
+from .storage import plural
+
 MASS = {
     "air",
     "art",
@@ -146,7 +148,50 @@ def closed_classes() -> dict[str, set[str]]:
     return dict(words)
 
 
+ACTION_OBJECTS = (
+    "work",
+    "homework",
+    "housework",
+    "paperwork",
+    "research",
+    "study",
+    "test",
+    "experiment",
+    "job",
+    "task",
+    "chore",
+    "laundry",
+    "dishes",
+    "reading",
+    "writing",
+    "training",
+    "exercise",
+    "practice",
+    "assignment",
+    "duty",
+    "service",
+    "errand",
+    "favor",
+    "favour",
+    "damage",
+    "shopping",
+    "cleaning",
+    "project",
+    "repair",
+    "review",
+    "analysis",
+    "revision",
+    "impression",
+    "business",
+    "tax",
+)
+
+
 CONSTRUCTION_WORDS = {
+    "ACTION_NOUN": " ".join(
+        sorted({form for word in ACTION_OBJECTS for form in (word, plural(word))})
+    ),
+    "ACTION_PRONOUN": "it so what this that which",
     "EVALUATIVE_ADJ": (
         "good bad nice normal important natural acceptable expected unsurprising noteworthy "
         "unfortunate lucky unlucky pleasant unpleasant boring weird funny cool odd probable"
@@ -233,6 +278,7 @@ BRIDGE_STEMS = {
     "guess",
     "hear",
     "imagine",
+    "know",
     "learn",
     "mention",
     "notice",
@@ -465,6 +511,11 @@ COMPLEMENT_GOVERNORS = {
     "RAISE": (EXIST_RAISING, frozenset()),
     "RAISE_OBJ": (EXIST_RAISING_OBJECT, frozenset()),
     "RAISE_OUT": ({"turn"}, frozenset()),
+    "CONTROL_INFINITIVE": (
+        {"try", "hope", "plan", "intend", "want", "need", "prefer", "choose", "promise"},
+        {"chose", "chosen"},
+    ),
+    "DO_ACTION": ({"do"}, {"did", "done", "doing", "does"}),
     "RAISE_IT": (
         EXIST_RAISING_OBJECT - {"encourage", "urge", "report"}
         | {"allow", "ascertain", "need", "prefer", "require"}

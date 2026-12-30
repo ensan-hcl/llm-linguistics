@@ -300,3 +300,10 @@ def test_evaluative_it_is_licensed_by_the_governing_predicate(grammar: Grammar) 
     assert grammar.parse("They found it to be surprising that the report was late.")
     assert not grammar.parse("They threatened it to be surprising that the report was late.")
     assert grammar.parse("It's not obvious that we can leave.")
+
+
+def test_auxiliary_do_preserves_the_gap_in_a_control_complement(grammar: Grammar) -> None:
+    assert grammar.base("Did she read it?")
+    assert grammar.parse("Which book did the nurse try to read?")
+    assert not grammar.parse("Which book did the nurse try to read it?")
+    assert grammar.parse("Did the nurse do so in the garden?")

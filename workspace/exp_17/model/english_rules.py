@@ -11,6 +11,7 @@ AGREEMENT = ("first", "third", "plural")
 
 LEXICAL_COMPLEMENTS = {
     "ACTIVE": "TAIL",
+    "DO_ACTION": "DO_TAIL",
     "OBJECTLESS": "AFTER_OBJECT",
     "CONTROL": "OBJECT BARE",
     "TRANSITIVE": "OBJECT_TAIL",
@@ -31,6 +32,7 @@ NONFINITE_FORMS = (
 )
 GAP_COMPLEMENTS = {
     "OPEN": "GAP_TAIL",
+    "CONTROL_INFINITIVE": "@TO GAP_BARE",
     "V": "STRANDED",
     "MOTION_GAP": "MOTION_GAP_TAIL",
     "BRIDGE": "GAP_CONTENT",
@@ -90,7 +92,12 @@ def build_rules() -> dict[str, list[Rule]]:
         "@WHDET SINGULAR PRED_third",
         "@WHDET PLURAL PRED_plural",
     )
-    add("COMMAND", "BARE", "@DO_plural @NEG BARE")
+    add("COMMAND", "BARE", "@DO_plural @NEG BARE", "@DO_plural BARE")
+    add("DO_TAIL", "DO_NP AFTER_OBJECT", "END_ADVERBS")
+    add("DO_NP", "ACTION_NOMINAL", "@ACTION_PRONOUN", "@INDEFINITE")
+    for determiner in ("@DET_ANY", "@DET_SG", "@DET_PL", "@DEFINITENESS_PL", "@GENITIVE"):
+        add("DO_NP", f"{determiner} ACTION_NOMINAL")
+    add("ACTION_NOMINAL", "@ACTION_NOUN", "@ADJ ACTION_NOMINAL")
     for nominal_head, lexical_head in (("SINGULAR", "SG"), ("PLURAL", "PL"), ("MASS", "MASS")):
         noun = f"@N_{lexical_head}"
         add(nominal_head, noun, f"@ADJ {nominal_head}")
