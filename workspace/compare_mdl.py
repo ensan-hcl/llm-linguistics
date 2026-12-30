@@ -137,6 +137,21 @@ def corpus(root: Path, *, read_judgments: bool) -> tuple[list[Example], list[boo
     )
 
 
+def direct_baseline(observed: list[bool], bundles: Path | None = None) -> dict:
+    zeroes = [False] * len(observed)
+    encoded = encode_corrections(zeroes, observed)
+    if apply_corrections(zeroes, encoded) != observed:
+        raise ValueError("Direct compression did not reconstruct the observations.")
+    if bundles is not None:
+        (bundles / "direct.judgments.zlib").write_bytes(encoded)
+    return {
+        "theory_bytes": 0,
+        "judgments_bytes": len(encoded),
+        "total_bits": 8 * len(encoded),
+        "compressed_judgments_sha256": sha256(encoded).hexdigest(),
+    }
+
+
 def compare(root: Path, bundles: Path | None = None) -> dict:
     examples, observed, summary = corpus(root, read_judgments=True)
 
@@ -178,6 +193,7 @@ def compare(root: Path, bundles: Path | None = None) -> dict:
             "zlib_version": zlib.ZLIB_RUNTIME_VERSION,
         },
         "corpus": {**summary, "judgments_sha256": sha256(bytes(observed)).hexdigest()},
+        "direct_baseline": direct_baseline(observed, bundles),
         "theories": {name: result for name, result, _ in results},
         "prediction_disagreements": sum(
             left != right for left, right in zip(results[0][2], results[1][2], strict=True)

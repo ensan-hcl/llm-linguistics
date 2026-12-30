@@ -58,7 +58,9 @@ Each set bit in the mask flips one grammar prediction. The mask is packed
 into bytes and compressed with zlib at level 9. Slots follow manifest path,
 request and item order, including repeated judgments. The comparison runs
 each theory from its extracted ZIP and verifies that applying the mask
-recovers every saved Boolean judgment. [Results](mdl_comparison.json).
+recovers every saved Boolean judgment. The direct baseline packs and compresses
+the judgments themselves with the same codec and has a zero-byte theory cost.
+[Results](mdl_comparison.json).
 
 ```sh
 PYTHONPATH=src uv run --no-sync python -m workspace.compare_mdl --bundles /tmp/mdl-bundles
