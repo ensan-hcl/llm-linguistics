@@ -4,6 +4,8 @@ import re
 from pathlib import Path
 
 CASE_COLLISION = re.compile(r"[がをへ][をへ]|[をへにで]が|[にで]を|[をへ]に")
+CASE_BOUNDARY_COLLISION = re.compile(r"(?:がに|をで)(?=[一-龯ァ-ヿ、]|ください|$)")
+DOUBLE_OBJECT = re.compile(r"のを[一-龯ァ-ヿー]+を[^てで、。]*$")
 CONVERB_CASE = re.compile(r"[いきぎしちにびみりっん]て[がをへ]")
 POLITE_COLLISION = re.compile(
     r"(?:ました|ください)(?:た|ます)|(?:ます|です)た"
@@ -31,6 +33,8 @@ class Japanese:
             pattern.search(text)
             for pattern in (
                 CASE_COLLISION,
+                CASE_BOUNDARY_COLLISION,
+                DOUBLE_OBJECT,
                 CONVERB_CASE,
                 POLITE_COLLISION,
                 ADJECTIVE_COLLISION,

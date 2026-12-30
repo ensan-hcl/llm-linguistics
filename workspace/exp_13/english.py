@@ -62,7 +62,13 @@ def build_rules() -> dict[str, list[Rule]]:
     add("CLAUSE", "SIMPLE", "CLAUSE @COORD SIMPLE", "PP @COMMA SIMPLE")
     add("SIMPLE", "@THERE @BE_third NP_SG", "@THERE @BE_plural NP_PL")
     add("QUESTION", "@WH QUESTION", "@WHDET SINGULAR QUESTION", "@WHDET PLURAL QUESTION")
-    add("QUESTION", "@WH PRED_third", "@WH PRED_plural")
+    add(
+        "QUESTION",
+        "@WH_SUBJECT PRED_third",
+        "@WH_SUBJECT PRED_plural",
+        "@WHDET SINGULAR PRED_third",
+        "@WHDET PLURAL PRED_plural",
+    )
     add("COMMAND", "BARE", "@DO_plural @NEG BARE")
     add("SINGULAR", "@N_SG", "@ADJ SINGULAR")
     add("PLURAL", "@N_PL", "@ADJ PLURAL")
@@ -76,7 +82,16 @@ def build_rules() -> dict[str, list[Rule]]:
         "@DET_ANY MASS",
         "NP_SG PP",
     )
-    add("NP_PL", "PLURAL", "@DET_PL PLURAL", "@DET_ANY PLURAL", "NP_PL PP")
+    add(
+        "NP_PL",
+        "PLURAL",
+        "@DET_PL PLURAL",
+        "@CARD_PL PLURAL",
+        "@DET_ANY PLURAL",
+        "@DET_ANY @CARD_PL PLURAL",
+        "@DEM_PL @CARD_PL PLURAL",
+        "NP_PL PP",
+    )
     add("SUBJ_first", "@SUBJ_first")
     add("SUBJ_third", "@SUBJ_third", "NP_SG")
     add("SUBJ_plural", "@SUBJ_plural", "NP_PL", "CONJ_NP @COORD CONJ_NP")
@@ -142,6 +157,8 @@ def closed_classes() -> dict[str, set[str]]:
         ),
         "DET_SG": "a an this that each every either neither another one",
         "DET_PL": "these those many few several both two three four five six seven eight nine ten",
+        "CARD_PL": "two three four five six seven eight nine ten eleven twelve",
+        "DEM_PL": "these those",
         "DET_ANY": "the some any no my your his her its our their",
         "COORD": "and or but",
         "PREP": (
@@ -157,6 +174,7 @@ def closed_classes() -> dict[str, set[str]]:
         ),
         "SUBORD": "that if whether because although",
         "WH": "who whom what which where when why how",
+        "WH_SUBJECT": "who what which",
         "WHDET": "what which whose",
         "BE_first": "am was",
         "BE_third": "is was",
@@ -206,7 +224,7 @@ class English:
                 return tags | set(self.open.get(word, ()))
             return tags | ({"N_SG"} if {"TIME_UNIT", "BARE_PLACE", "TRANSPORT"} & tags else set())
         if token.isdecimal():
-            return {"DET_SG"} if token == "1" else {"DET_PL"}
+            return {"DET_SG"} if int(token) == 1 else {"DET_PL", "CARD_PL"}
         if not word[0].isalpha():
             return set()
         tags = set(self.open.get(word, ()))

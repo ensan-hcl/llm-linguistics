@@ -34,6 +34,8 @@ def japanese() -> Japanese:
         ("The carpenters went to work.", "The carpenters goes to work."),
         ("The farmer planted seeds yesterday.", "The farmer planted yesterday the the seeds."),
         ("There are two paintings in the hall.", "There are two of in paintings the hall."),
+        ("The three windows are open.", "The three window is open."),
+        ("Where did she leave the keys?", "Where did leave she the keys?"),
     ],
 )
 def test_english_contrasts(english: English, valid: str, invalid: str) -> None:
@@ -51,6 +53,10 @@ def test_english_contrasts(english: English, valid: str, invalid: str) -> None:
         ("この作業は意外に簡単です。", "この作業は意外に簡単いです。"),
         ("新しい橋を渡ってください。", "新しい橋を渡ってがください。"),
         ("彼は夜の八時までに帰る。", "彼は夜の八時までにを帰る。"),
+        ("先生がにっこり笑った。", "先生がに廊下で笑った。"),
+        ("箱をでこぼこにしてください。", "その箱をでください。"),
+        ("赤いのを棚に戻した。", "赤いのを棚を戻した。"),
+        ("重いのを国道を通って運んだ。", "重いのを荷物を運んだ。"),
     ],
 )
 def test_japanese_contrasts(japanese: Japanese, valid: str, invalid: str) -> None:
