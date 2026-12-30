@@ -336,3 +336,35 @@ The compact candidate clears both limits even when exp16 receives
 the same encodings. The high-coverage candidate accounts for 271
 more unanimous cases before exact repair. Full replay also
 reproduced all 50 historical exp16 cycles and 5,000 judgments.
+
+### Auxiliary scope and case boundaries
+
+The English polarity analysis now stops at an outer finite
+`have` and separates a relative phrase's restrictive operator
+from the main clause. The syntactic negative-inversion production
+also uses the same ordinary question projection. Japanese
+minimizers can be licensed by the negative of an experiential
+nominalized clause. This retains `一度も海外へ行ったことがない。`
+while excluding the corresponding affirmative form.
+
+Two inherited `ever` overrides were eliminated. Path expressions
+gain the ordinary preposition reading without losing their
+lexical categories. The Japanese particle check distinguishes
+repeated `で` from the compositional boundary `までで`.
+The unrestricted `とを` filter was rejected because it also
+matches the end of `ことを`; only quotative or visibly finite
+contexts use the new restriction.
+
+| Model | Separate archive MDL (B) | Matched MDL (B) | Exact repairs |
+| --- | ---: | ---: | ---: |
+| Exp16 | 85,833.621 | 75,471.621 | 3,117 |
+| Compact candidate, 01ba4bbf | 78,583.621 | 74,857.621 | 2,478 |
+| High-coverage candidate | 82,172.819 | 77,081.819 | 2,224 |
+
+The high-coverage candidate removes 1,082 old pre-repair errors
+and introduces 189. The compact candidate removes 829 and
+introduces 190. Both restore all unanimous observations after
+exact repairs. Compiling canonical Python source before
+bundling was also checked on the preceding checkpoints. It
+preserves the predictions and leaves the ordering of the two
+candidates and exp16 unchanged.

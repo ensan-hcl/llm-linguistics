@@ -5,6 +5,7 @@ from llm_linguistics.chart import recognize
 
 from .english_lexicon import (
     BRIDGE_PARTICLES,
+    DIRECTIONAL_PREPOSITIONS,
     EXISTENTIAL_BY_WORD,
     MASS,
     bridge_categories,
@@ -159,6 +160,8 @@ class English:
         if word.endswith(("'s", "s'")) and word[:-2] not in {"it", "he", "she", "that", "what"}:
             return {"GENITIVE"}
         construction = EXISTENTIAL_BY_WORD.get(word, set()) | BRIDGE_PARTICLES.get(word, set())
+        if word in DIRECTIONAL_PREPOSITIONS:
+            construction |= {"PREP"}
         if word in self.closed_words:
             tags = self.closed_words[word] | construction
             if word in {"have", "has", "had", "do", "does", "did", "like"}:

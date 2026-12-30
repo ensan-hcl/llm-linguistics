@@ -24,6 +24,9 @@ FINITE = {
     "do",
     "does",
     "did",
+    "has",
+    "have",
+    "had",
     "can",
     "could",
     "will",
@@ -33,7 +36,7 @@ FINITE = {
     "might",
     "must",
 }
-NEGATORS = {"not", "never", "hardly", "scarcely", "fail", "failed", "fails"}
+NEGATORS = {"not", "never", "hardly", "scarcely", "rarely", "seldom", "fail", "failed", "fails"}
 RESTRICTORS = {"no", "nobody", "nothing", "neither", "only", "few"}
 IRREALIS = {
     "can",
@@ -55,11 +58,16 @@ IRREALIS = {
 }
 FREE_CHOICE = {"any", "anybody", "anyone", "anything", "anywhere"}
 JA_WH = re.compile(r"(?:誰|だれ|何|なに|どこ|何処)(?:に|を|へ|で|と|から)?も(?!が|の)")
-JA_STRONG = re.compile(r"(?<![かし])しか(?![けっしりな])|二度と|決して|ちっとも|少しも")
+JA_STRONG = re.compile(
+    r"(?<![かし])しか(?![けっしりな])|二度と|決して|ちっとも|少しも|[一1１](?:度|回|言|人|つ|個|円|歩|滴|文|枚|本|冊)も(?![がの])"
+)
 JA_NEG = re.compile(
     r"ない|なかっ|なく|ません|ぬ(?:$|[。！？、])|ず(?:$|[。！？、])|まい|無い|ダメ|駄目|禁止|るな(?:と|[。！、]|$)"
 )
 JA_LOWER_SUBJECT = re.compile(r"^(?:[一-龯ァ-ヿー]{1,12}|[ぁ-ん]{1,10})が")
+
+
+JA_NEGATED_EVENT = re.compile(r"ことが(?:ない|なかっ|無い|ありません|できな)")
 
 
 def is_licensed(requirements: list[tuple[License, License]]) -> bool:
@@ -89,7 +97,15 @@ def english_requirements(text: str) -> list[tuple[License, License]]:
             finite = max((i for i, token in enumerate(prefix) if token in FINITE), default=0)
             if NEGATORS.intersection(prefix[finite:]):
                 environment |= License.NEGATIVE
-            if RESTRICTORS.intersection(prefix[:4]):
+            boundary = next(
+                (
+                    i
+                    for i, token in enumerate(prefix[1:], 1)
+                    if token in {"that", "who", "which", "whom", "of"}
+                ),
+                len(prefix),
+            )
+            if RESTRICTORS.intersection(prefix[: min(4, boundary)]):
                 environment |= License.RESTRICTIVE
             requirements.append((STRONG, environment))
         else:
@@ -112,8 +128,10 @@ def japanese_requirements(text: str) -> list[tuple[License, License]]:
             environment = License(0)
             # An overt embedded subject leaves room for the item to be a matrix argument.
             enclosing = re.split(r"[。！？「」]", tail, maxsplit=1)[0]
-            if JA_NEG.search(local) or (
-                pattern is JA_WH and JA_LOWER_SUBJECT.match(local) and JA_NEG.search(enclosing)
+            if (
+                JA_NEG.search(local)
+                or JA_NEGATED_EVENT.search(enclosing)
+                or (pattern is JA_WH and JA_LOWER_SUBJECT.match(local) and JA_NEG.search(enclosing))
             ):
                 environment |= License.NEGATIVE
             if ("ものか" in local or ("も" in local and "なさい" in local)) and pattern is JA_WH:

@@ -53,3 +53,10 @@ def test_reconstructed_reflexive_uses_the_embedded_subject(grammar: Grammar) -> 
 def test_inverted_negation_preserves_the_contraction(grammar: Grammar) -> None:
     assert grammar.parse("Who couldn't the doctor see?")
     assert not grammar.parse("Who could not the doctor see?")
+
+
+def test_negative_licensing_stays_in_its_clause(grammar: Grammar) -> None:
+    assert not grammar.parse("The reporters who have not checked the labels have ever complained.")
+    assert grammar.parse("The reporters who checked the labels have not ever complained.")
+    assert grammar.parse("一度も海外へ行ったことがない。")
+    assert not grammar.parse("一度も海外へ行ったことがある。")

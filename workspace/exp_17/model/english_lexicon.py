@@ -88,6 +88,9 @@ def closed_classes() -> dict[str, set[str]]:
         "DO_third": "does did",
         "DO_plural": "do did",
         "MODAL": "can could may might will would shall should must",
+        "NO": "no",
+        "ONE": "one",
+        "FRONT_NEG": "never seldom rarely hardly scarcely",
         "NEG": "not n't",
         "CONTRACTED_NEG": "n't",
         "FOCUS": "only even",
@@ -112,8 +115,8 @@ def closed_classes() -> dict[str, set[str]]:
     for label, forms in groups.items():
         for form in forms.split():
             words[form].add(label)
-            if label == "PREVERBAL":
-                words[form].add("ADVERB")
+            if label in {"PREVERBAL", "FRONT_NEG"}:
+                words[form].update(("ADVERB", "PREVERBAL"))
     reflexives = {
         "first": "myself",
         "third": "herself himself itself",
@@ -248,3 +251,5 @@ BRIDGE_PARTICLES = {
         ("without", "after", "before", "while", "by", "since", "although", "when"), {"ADJUNCT_C"}
     ),
 }
+
+DIRECTIONAL_PREPOSITIONS = {"through", "around", "against", "across", "along", "over", "under"}

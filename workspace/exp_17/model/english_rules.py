@@ -14,7 +14,15 @@ def build_rules() -> dict[str, list[Rule]]:
     def add(head: str, *alternatives: str) -> None:
         rules[head].extend(tuple(alt.split()) for alt in alternatives)
 
-    add("ROOT", "CLAUSE", "QUESTION", "COMMAND", "CLEFT", "@CLAUSE_ADVERB ROOT")
+    add(
+        "ROOT",
+        "CLAUSE",
+        "QUESTION",
+        "COMMAND",
+        "CLEFT",
+        "@CLAUSE_ADVERB ROOT",
+        "@FRONT_NEG QUESTION",
+    )
     add("CLAUSE", "SIMPLE", "CLAUSE @COORD SIMPLE", "PP @COMMA SIMPLE")
     add_existentials(add)
     add(
@@ -141,7 +149,7 @@ def build_rules() -> dict[str, list[Rule]]:
         add_auxiliary_patterns(add, group)
     for noun, agreement in (("NP_SG", "third"), ("NP_PL", "plural")):
         add(noun, f"{noun} @REL_SUBJECT PRED_{agreement}", f"{noun} @REL_OBJECT GAP_CLAUSE")
-    add("NP_SG", "@GENITIVE SINGULAR", "@ECHO SINGULAR", "@ECHO MASS")
+    add("NP_SG", "@GENITIVE SINGULAR", "@ECHO SINGULAR", "@ECHO MASS", "@NO @ONE")
     add("NP_PL", "@ECHO PLURAL")
     add("NP_PL", "@GENITIVE PLURAL", "@DET_ANY @PL_NAME")
     add("NP_SG", "@ELLIPTIC_SG")
