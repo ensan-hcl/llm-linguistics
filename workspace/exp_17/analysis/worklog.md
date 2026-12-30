@@ -688,3 +688,27 @@ It recovered the report extraction with `ask` but also licensed
 one unsupported gap. Its combined Japanese trial recovered ten
 `てほしい` case errors at a higher matched length. Neither trial
 replaced this checkpoint.
+
+### Matched lexical repertoire
+
+Of the 23,888 lexical word forms in the high-coverage candidate,
+1,741 occur in the English observations. `packing --repertoire`
+selects the same inventory policy for exp16 and exp17 and checks
+that each executable still answers every observed text identically.
+It folds supported inflections and derivations into retained roots,
+including the lexical exceptions that block a regular form.
+
+| Repertoire | Exp16 matched MDL (B) | Exp17 matched MDL (B) |
+| --- | ---: | ---: |
+| Complete inventories | 75,471.621 | 73,883.694 |
+| Observed types, related stems and known paradigms | 48,241.621 | 48,753.694 |
+| Observed types plus verb entries | 58,514.621 | 59,249.694 |
+| Observed types plus verb and noun entries | 63,888.621 | 63,473.694 |
+
+The high-coverage grammar needs 1,820 repairs in all four rows.
+In 28 constructed lexical probes accepted with the complete
+repertoire, the earlier observed-only trial retained 13. Keeping
+all verb entries retained 21, including `calibrated`, `reconciles`,
+and `embroidered`. The probes diagnose changes in lexical access
+outside the observation set. They have no Terra judgments. The
+checked-in grammar still uses the complete repertoire.
