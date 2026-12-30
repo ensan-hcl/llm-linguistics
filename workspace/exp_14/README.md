@@ -1,10 +1,11 @@
 # Reversible compression of exp13
 
-The English lexicon generates regular plurals and verb forms from stored
-stems. Lexical differences add or remove generated tags, recovering the
-original categories exactly. The Japanese suffix inventory keeps a stem
-when it changes the decision of its longest shorter suffix. Literal
-repair keys are preserved.
+The English lexicon generates regular plurals, verb forms, and attested
+adverbs and participial adjectives from stored stems. Lexical differences
+add or remove generated tags, recovering the original categories exactly.
+The search also compares storing category codes separately from ordered
+words. The Japanese suffix inventory keeps a stem when it changes the
+decision of its longest shorter suffix. Literal repair keys are preserved.
 
 The executable ZIP includes the decoder and compressed tables. Verification
 compares its answers with the archived exp13 on the original corpus and

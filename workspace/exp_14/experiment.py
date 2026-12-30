@@ -15,7 +15,14 @@ from llm_linguistics.mdl import Example, pack_theory, predict
 from workspace.compare_mdl import ROOT, corpus
 
 from .compression import encode_groups, english_groups, member_bytes, reduce_japanese
-from .storage import HEADER, read_english, read_groups
+from .storage import (
+    ADVERB_DERIVATION,
+    HEADER,
+    PAST_ADJECTIVE,
+    PROGRESSIVE_ADJECTIVE,
+    read_english,
+    read_groups,
+)
 
 HERE = Path(__file__).resolve().parent
 REFERENCE = "b6677cc"
@@ -52,29 +59,64 @@ def reference(root: Path) -> tuple[dict, dict, list[str], bytes, dict]:
 
 
 def fit_english(lexicon: dict[str, list[str]]) -> tuple[bytes, dict]:
-    coarse = {}
-    for families in range(16):
-        for individual in (False, True):
-            groups, metadata = english_groups(lexicon, families, individual_tags=individual)
-            data = encode_groups(groups, metadata, thorough=False)
-            coarse[families, individual] = member_bytes(data)
-    shortlist = set(sorted(coarse, key=lambda spec: (coarse[spec], spec))[:4])
-    shortlist.update({(0, False), (0, True)})
+    specs = [
+        (families, layout, "none", 0) for families in range(16) for layout in ("groups", "tags")
+    ]
+    specs.extend((families, "ordered", "none", 0) for families in (0, 7, 11, 13, 15))
+    specs.extend(
+        (families, layout, blocking, 0)
+        for families in (7, 11, 13, 15)
+        for layout in ("groups", "ordered")
+        for blocking in ("missing", "partial")
+    )
+
+    def encode(spec: tuple[int, str, str, int], *, thorough: bool) -> bytes:
+        families, layout, blocking, derivations = spec
+        groups, metadata, word_ids = english_groups(
+            lexicon, families, layout=layout, blocking=blocking, derivations=derivations
+        )
+        return encode_groups(groups, metadata, thorough=thorough, word_ids=word_ids)
+
+    coarse = {spec: member_bytes(encode(spec, thorough=False)) for spec in specs}
+    ranked = sorted(coarse, key=lambda spec: (coarse[spec], spec))
+    adjective_derivations = PAST_ADJECTIVE | PROGRESSIVE_ADJECTIVE
+    for families, layout, blocking, _ in ranked[:3]:
+        for mode in (
+            ADVERB_DERIVATION,
+            adjective_derivations,
+            ADVERB_DERIVATION | adjective_derivations,
+        ):
+            spec = families, layout, blocking, mode
+            coarse[spec] = member_bytes(encode(spec, thorough=False))
+    ranked = sorted(coarse, key=lambda spec: (coarse[spec], spec))
+    shortlist = set(ranked[:4])
+    shortlist.add((15, "ordered", "missing", 0))
+    shortlist.update(
+        next(spec for spec in ranked if spec[2] == mode) for mode in ("none", "missing", "partial")
+    )
+    shortlist.update(spec for spec in specs if spec[0] == 0)
     refined = {}
-    for families, individual in sorted(shortlist):
-        groups, metadata = english_groups(lexicon, families, individual_tags=individual)
-        refined[families, individual] = encode_groups(groups, metadata, thorough=True)
+    for spec in sorted(shortlist):
+        refined[spec] = encode(spec, thorough=True)
     choice = min(refined, key=lambda spec: member_bytes(refined[spec]))
     return refined[choice], {
         "family_mask": choice[0],
-        "one_group_per_tag": choice[1],
+        "layout": choice[1],
+        "root_blocks": choice[2],
+        "derivation_mask": choice[3],
+        "candidates_after_refinement": [
+            {
+                "family_mask": families,
+                "layout": layout,
+                "root_blocks": blocking,
+                "derivation_mask": derivations,
+                "bytes": member_bytes(data),
+            }
+            for (families, layout, blocking, derivations), data in refined.items()
+        ],
         "no_morphology_compressed_bytes": min(
-            member_bytes(data) for (families, _), data in refined.items() if not families
+            member_bytes(data) for (families, _, _, _), data in refined.items() if not families
         ),
-        "best_compressed_bytes_by_family_mask": {
-            str(families): min(coarse[families, False], coarse[families, True])
-            for families in range(16)
-        },
     }
 
 

@@ -2,15 +2,19 @@ import bz2
 import json
 import lzma
 from collections import defaultdict
+from collections.abc import Iterator
 from pathlib import Path
 from struct import Struct
 
 HEADER = Struct(">I")
-ENCODINGS = ("utf-8", "utf-16-le")
+ENCODINGS = ("utf-8", "utf-16-le", "gb18030", "shift_jis_2004")
 NOUN_PLURAL = 1
 VERB_AGREEMENT = 2
 VERB_PAST = 4
 VERB_PROGRESSIVE = 8
+ADVERB_DERIVATION = 16
+PAST_ADJECTIVE = 32
+PROGRESSIVE_ADJECTIVE = 64
 
 
 def lzma_filter(parameters: list[int]) -> dict[str, int]:
@@ -31,6 +35,10 @@ def read_groups(path: Path) -> tuple[list[list[str]], dict]:
         body = lzma.decompress(body)
     elif codec == "bz2":
         body = bz2.decompress(body)
+    if "word_masks" in info:
+        size = info["counts"][0] * info["index_width"]
+        body, indexes = body[:-size], body[-size:]
+        info["indexes"] = indexes
     records = body.decode(ENCODINGS[encoding]).split("\0") if body else []
     groups = []
     offset = 0
@@ -38,7 +46,15 @@ def read_groups(path: Path) -> tuple[list[list[str]], dict]:
         previous = ""
         group = []
         for entry in records[offset : offset + size]:
-            value = previous[: ord(entry[0]) - 1] + entry[1:] if flags & 2 else entry
+            if flags & 2:
+                prefix = ord(entry[0]) - 1
+                if flags & 4:
+                    suffix = ord(entry[1]) - 1
+                    value = previous[:prefix] + entry[2:] + previous[len(previous) - suffix :]
+                else:
+                    value = previous[:prefix] + entry[1:]
+            else:
+                value = entry
             group.append(value[::-1] if flags & 1 else value)
             previous = value
         groups.append(group)
@@ -56,9 +72,48 @@ def plural(word: str) -> str:
     return word + "s"
 
 
-def regular_forms(words: dict[str, int], tags: list[str], families: int) -> dict[str, int]:
+def past_form(word: str) -> str:
+    return word + ("d" if word.endswith("e") else "ed")
+
+
+def progressive_form(word: str) -> str:
+    stem = word if word.endswith("ee") else word.removesuffix("e")
+    return stem + "ing"
+
+
+def adverb_form(word: str) -> str:
+    if word.endswith("y"):
+        return word[:-1] + "ily"
+    if word.endswith("le"):
+        return word[:-2] + "ly"
+    return word + ("ally" if word.endswith("ic") else "ly")
+
+
+DERIVATIONS = (
+    (ADVERB_DERIVATION, "ADJ", "ADVERB", adverb_form),
+    (PAST_ADJECTIVE, "V_BASE", "ADJ", past_form),
+    (PROGRESSIVE_ADJECTIVE, "V_BASE", "ADJ", progressive_form),
+)
+
+
+def derived_forms(words: dict[str, int], tags: list[str]) -> dict[str, int]:
+    flags = {tag: 1 << i for i, tag in enumerate(tags)}
+    derived: dict[str, int] = defaultdict(int)
+    for word, mask in words.items():
+        marks = mask >> len(tags)
+        if marks < ADVERB_DERIVATION:
+            continue
+        for family, _, target, generate in DERIVATIONS:
+            if marks & family:
+                derived[generate(word)] |= flags[target]
+    return dict(derived)
+
+
+def inflections(
+    words: dict[str, int], tags: list[str], families: int
+) -> Iterator[tuple[int, str, str, int]]:
     if not families:
-        return {}
+        return
     flags = {tag: 1 << i for i, tag in enumerate(tags)}
     sources = [
         (
@@ -71,20 +126,28 @@ def regular_forms(words: dict[str, int], tags: list[str], families: int) -> dict
     ]
     noun = flags.get("N_SG", 0)
     noun_plural = flags.get("N_PL", 0)
-    generated: dict[str, int] = defaultdict(int)
     for word, mask in words.items():
         if families & NOUN_PLURAL and mask & noun:
-            generated[plural(word)] |= noun_plural
+            yield NOUN_PLURAL, word, plural(word), noun_plural
+        agreement_tags = past_tags = progressive_tags = 0
         for base, agreement, past, progressive in sources:
-            if not mask & base:
-                continue
-            if families & VERB_AGREEMENT and agreement:
-                generated[plural(word)] |= agreement
-            if families & VERB_PAST and past:
-                generated[word + ("d" if word.endswith("e") else "ed")] |= past
-            if families & VERB_PROGRESSIVE and progressive:
-                stem = word if word.endswith("ee") else word.removesuffix("e")
-                generated[stem + "ing"] |= progressive
+            if mask & base:
+                agreement_tags |= agreement
+                past_tags |= past
+                progressive_tags |= progressive
+        if families & VERB_AGREEMENT and agreement_tags:
+            yield VERB_AGREEMENT, word, plural(word), agreement_tags
+        if families & VERB_PAST and past_tags:
+            yield VERB_PAST, word, past_form(word), past_tags
+        if families & VERB_PROGRESSIVE and progressive_tags:
+            yield VERB_PROGRESSIVE, word, progressive_form(word), progressive_tags
+
+
+def regular_forms(words: dict[str, int], tags: list[str], families: int) -> dict[str, int]:
+    generated: dict[str, int] = defaultdict(int)
+    for family, root, word, mask in inflections(words, tags, families):
+        if not words[root] & (family << len(tags)):
+            generated[word] |= mask
     return dict(generated)
 
 
@@ -92,13 +155,21 @@ def read_english(path: Path) -> dict[str, list[str]]:
     groups, info = read_groups(path)
     tags = info["tags"]
     masks: dict[str, int] = defaultdict(int)
-    for mask, group in zip(info["masks"], groups, strict=True):
-        for word in group:
-            masks[word] |= mask
+    if "word_masks" in info:
+        width = info["index_width"]
+        for i, word in enumerate(groups[0]):
+            index = int.from_bytes(info["indexes"][i * width : (i + 1) * width], "little")
+            masks[word] = info["word_masks"][index]
+    else:
+        for mask, group in zip(info["masks"], groups, strict=True):
+            for word in group:
+                masks[word] |= mask
+    for word, mask in derived_forms(masks, tags).items():
+        masks[word] ^= mask
     for word, mask in regular_forms(masks, tags, info["morph"]).items():
         masks[word] ^= mask
     return {
         word: [tag for i, tag in enumerate(tags) if mask & (1 << i)]
         for word, mask in masks.items()
-        if mask
+        if mask & ((1 << len(tags)) - 1)
     }

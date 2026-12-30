@@ -37,59 +37,105 @@
     "en.bin": {
       "format": [
         "bz2",
-        0,
-        3
-      ],
-      "lzma": [],
-      "compressed_bytes": 46427
-    },
-    "ja.bin": {
-      "format": [
-        "bz2",
-        0,
+        1,
         2
       ],
       "lzma": [],
-      "compressed_bytes": 24875
+      "compressed_bytes": 44208
+    },
+    "ja.bin": {
+      "format": [
+        "raw",
+        2,
+        2
+      ],
+      "lzma": [
+        1,
+        1,
+        1
+      ],
+      "compressed_bytes": 23768
     },
     "flips.bin": {
       "format": [
         "bz2",
-        0,
-        3
+        3,
+        2
       ],
       "lzma": [],
-      "compressed_bytes": 18539
+      "compressed_bytes": 18311
     }
   },
   "search": {
     "family_mask": 15,
-    "one_group_per_tag": false,
-    "no_morphology_compressed_bytes": 70888,
-    "best_compressed_bytes_by_family_mask": {
-      "0": 70932,
-      "1": 63287,
-      "2": 68522,
-      "3": 60802,
-      "4": 67868,
-      "5": 60153,
-      "6": 64974,
-      "7": 55240,
-      "8": 67369,
-      "9": 59725,
-      "10": 65332,
-      "11": 55915,
-      "12": 63458,
-      "13": 55716,
-      "14": 60917,
-      "15": 49561
-    },
-    "japanese_before_suffix_reduction_bytes": 50443
+    "layout": "ordered",
+    "root_blocks": "none",
+    "derivation_mask": 112,
+    "candidates_after_refinement": [
+      {
+        "family_mask": 0,
+        "layout": "groups",
+        "root_blocks": "none",
+        "derivation_mask": 0,
+        "bytes": 76755
+      },
+      {
+        "family_mask": 0,
+        "layout": "ordered",
+        "root_blocks": "none",
+        "derivation_mask": 0,
+        "bytes": 57305
+      },
+      {
+        "family_mask": 0,
+        "layout": "tags",
+        "root_blocks": "none",
+        "derivation_mask": 0,
+        "bytes": 70888
+      },
+      {
+        "family_mask": 15,
+        "layout": "ordered",
+        "root_blocks": "missing",
+        "derivation_mask": 0,
+        "bytes": 44857
+      },
+      {
+        "family_mask": 15,
+        "layout": "ordered",
+        "root_blocks": "missing",
+        "derivation_mask": 16,
+        "bytes": 44340
+      },
+      {
+        "family_mask": 15,
+        "layout": "ordered",
+        "root_blocks": "missing",
+        "derivation_mask": 112,
+        "bytes": 44227
+      },
+      {
+        "family_mask": 15,
+        "layout": "ordered",
+        "root_blocks": "none",
+        "derivation_mask": 112,
+        "bytes": 44208
+      },
+      {
+        "family_mask": 15,
+        "layout": "ordered",
+        "root_blocks": "partial",
+        "derivation_mask": 112,
+        "bytes": 44227
+      }
+    ],
+    "no_morphology_compressed_bytes": 57305,
+    "japanese_before_suffix_reduction_bytes": 48048
   },
   "model": {
-    "theory_zip_bytes": 96742,
+    "theory_zip_bytes": 93799,
     "mixed_residual_bits": 51.385323,
-    "total_bytes_equivalent": 96748.423165,
-    "theory_zip_sha256": "68e5542bbfabc14698ef018d03979ffaf5c61de045da2917b41c1fb05cf44e87"
+    "total_bytes_equivalent": 93805.423165,
+    "theory_zip_sha256": "f7f2233fb122c0fb3d17ce0a5ba660ebfcbd1ef8aaf5d9d2437300e4465f8676"
   }
 }
