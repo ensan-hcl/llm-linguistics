@@ -9,7 +9,7 @@ from llm_linguistics.data import Run, read_json, write_json
 from llm_linguistics.mdl import predict
 
 from ..analysis.errors import compare_forecasts, describe_errors, errors_in
-from ..evaluation.archive import Archives, digest, pack_model
+from ..evaluation.archive import Archives, digest, pack_model, parse_candidates
 from ..evaluation.scoring import fit_repairs, score_batch
 from .collection import RequestPacer, collect
 from .observations import Batch, History, through_exp16
@@ -138,16 +138,6 @@ def save_summary(path: Path, reports: list[dict], history: History) -> None:
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     temporary.replace(path)
-
-
-def parse_candidates(values: list[str]) -> dict[str, bytes]:
-    candidates = {}
-    for value in values:
-        name, sep, path = value.partition("=")
-        if not sep or not path or not name or name == "literal" or name in candidates:
-            raise ValueError("Each candidate needs a distinct NAME=MODEL_DIRECTORY.")
-        candidates[name] = pack_model(Path(path))
-    return candidates
 
 
 def configure(parser: argparse.ArgumentParser) -> None:

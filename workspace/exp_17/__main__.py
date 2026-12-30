@@ -5,7 +5,8 @@ from pathlib import Path
 
 from .analysis.coverage import compare_coverage
 from .analysis.errors import inspect_sentence
-from .evaluation.archive import PACKAGE, bundle_package, pack_model
+from .evaluation.archive import PACKAGE, bundle_package, pack_model, parse_candidates
+from .evaluation.candidates import compare_candidates
 from .evaluation.replay import compare_packing, verify_model, verify_replay
 from .experiment import cycle
 from .model import Grammar
@@ -22,6 +23,9 @@ def main() -> None:
     coverage = commands.add_parser("coverage")
     coverage.add_argument("--structural", action="store_true")
     commands.add_parser("packing")
+    compare = commands.add_parser("compare")
+    compare.add_argument("candidates", nargs="+", metavar="NAME=MODEL_DIRECTORY")
+    compare.add_argument("--output", type=Path)
     pack = commands.add_parser("pack")
     pack.add_argument("output", type=Path)
     pack.add_argument("--source", type=Path)
@@ -40,6 +44,8 @@ def main() -> None:
         result = compare_coverage(structural=args.structural)
     elif args.command == "packing":
         result = compare_packing()
+    elif args.command == "compare":
+        result = compare_candidates(parse_candidates(args.candidates), args.output)
     elif args.command == "pack":
         archive = pack_model(args.source) if args.source else pack_model()
         if args.bundle:

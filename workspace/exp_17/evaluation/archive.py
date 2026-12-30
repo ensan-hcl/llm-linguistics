@@ -39,6 +39,16 @@ def pack_model(source: Path = MODEL) -> bytes:
         return pack_theory(root, members, {"text": (PACKAGE, "Grammar")})
 
 
+def parse_candidates(values: list[str]) -> dict[str, bytes]:
+    candidates = {}
+    for value in values:
+        name, sep, path = value.partition("=")
+        if not sep or not path or not name or name == "literal" or name in candidates:
+            raise ValueError("Each candidate needs a distinct NAME=MODEL_DIRECTORY.")
+        candidates[name] = pack_model(Path(path))
+    return candidates
+
+
 def bundle_package(archive: bytes, package: str) -> bytes:
     def bundle(root: Path, _entries: dict[str, tuple[str, ...]]) -> None:
         directory = root / package
