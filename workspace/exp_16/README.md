@@ -1,0 +1,29 @@
+# Revising the bilingual grammar
+
+Exp16 starts from the final exp15 grammar and its training observations.
+Each cycle uses errors on the preceding batch to screen changes to CFG
+productions, case constraints, inflection and lexical categories. The
+first cycle uses the final exp15 batch for feedback.
+
+Each shortlisted revision and the unchanged grammar receives the exact
+sentence repairs it still needs for all observations available at that
+point. The comparison counts the compressed executable grammar,
+lexicon, literal keys and mixed-judgment cost. From cycle 2, the packer
+also tries emitting changes directly into the grammar's source. The
+fixed program with the lowest training MDL supplies the adopted
+predictions. The best revision and literal-only control are scored on
+the same next 50 English and 50 Japanese sentences.
+
+GPT-6.1 Terra answers one sentence per fresh session at low effort. The
+final archive refits the last adopted program's exact repairs on all
+observations. Its prospective score is recorded in cycle 50 before
+that refit.
+
+[Protocol](protocol.json) · [Results](results.json) · [Rounds](rounds/) ·
+[Final training fit](final/frozen.json)
+
+```sh
+PYTHONPATH=src uv run --no-sync python -m workspace.exp_16.cycle BLiMP.zip in_domain_train-v1.0.json
+```
+
+The source snapshots are the same as for the [exp15 panels](../exp_15/README.md).
