@@ -3,7 +3,7 @@ import json
 import sys
 from pathlib import Path
 
-from .analysis.coverage import compare_coverage
+from .analysis.coverage import compare_coverage, english_rule_coverage
 from .analysis.errors import inspect_sentence
 from .analysis.trees import english_tree
 from .evaluation.archive import PACKAGE, bundle_package, pack_model, parse_candidates
@@ -24,7 +24,9 @@ def main() -> None:
     inspect.add_argument("text")
     inspect.add_argument("--tree", action="store_true")
     coverage = commands.add_parser("coverage")
-    coverage.add_argument("--structural", action="store_true")
+    coverage_mode = coverage.add_mutually_exclusive_group()
+    coverage_mode.add_argument("--structural", action="store_true")
+    coverage_mode.add_argument("--rules", action="store_true")
     commands.add_parser("packing")
     compare = commands.add_parser("compare")
     compare.add_argument("candidates", nargs="+", metavar="NAME=MODEL_DIRECTORY")
@@ -52,7 +54,10 @@ def main() -> None:
                 segment for segment in JA_CASE_BOUNDARY.split(args.text) if segment
             ]
     elif args.command == "coverage":
-        result = compare_coverage(structural=args.structural)
+        if args.rules:
+            result = english_rule_coverage()
+        else:
+            result = compare_coverage(structural=args.structural)
     elif args.command == "packing":
         result = compare_packing()
     elif args.command == "compare":

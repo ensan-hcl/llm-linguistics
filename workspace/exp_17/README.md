@@ -12,6 +12,7 @@ repairs.
 ```sh
 PYTHONPATH=src uv run python -m workspace.exp_17 verify
 PYTHONPATH=src uv run python -m workspace.exp_17 coverage
+PYTHONPATH=src uv run python -m workspace.exp_17 coverage --rules
 PYTHONPATH=src uv run python -m workspace.exp_17 inspect --tree 'The tea has cooled.'
 PYTHONPATH=src uv run python -m workspace.exp_17 pack exp17.zip
 ```
@@ -22,6 +23,9 @@ exp17, including a comparison with matching lexicon and repair encodings.
 `compare NAME=MODEL_DIRECTORY` refits the exact repairs for a candidate
 and scores it on the full saved corpus. Add `--normalized` to include
 the matching lexicon and repair encodings.
+
+`coverage --rules` profiles one derivation for each unanimously
+judged English text admitted by the structural grammar.
 
 Use `cycle BLiMP.zip in_domain_train-v1.0.json --output RUN --prepare-only`
 to freeze the first pending round. Additional models can be compared

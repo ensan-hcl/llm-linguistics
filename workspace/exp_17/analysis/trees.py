@@ -3,7 +3,7 @@ from llm_linguistics.chart import Derivation, derive
 from ..model.english import English
 
 
-def english_tree(grammar: English, text: str) -> dict | None:
+def english_derivation(grammar: English, text: str) -> tuple[Derivation, list[str]] | None:
     chart = grammar.chart_input(text)
     if chart is None:
         return None
@@ -11,6 +11,14 @@ def english_tree(grammar: English, text: str) -> dict | None:
     parsed = derive(encoded, grammar.rules, lexicon)
     if parsed is None:
         return None
+    return parsed, tokens
+
+
+def english_tree(grammar: English, text: str) -> dict | None:
+    derivation = english_derivation(grammar, text)
+    if derivation is None:
+        return None
+    parsed, tokens = derivation
 
     positions = {}
     offset = 0
