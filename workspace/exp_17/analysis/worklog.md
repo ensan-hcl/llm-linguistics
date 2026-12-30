@@ -891,3 +891,25 @@ contrasts were both correct structurally. Exp16 had 195 and
 polarity increases structural errors by 276 in English and
 81 in Japanese. Relaxing English object limits or dropping
 the Japanese case check increases them by 80 and 63.
+
+### Lexical alternations constrain overt and omitted objects
+
+The same English frame inventory now distinguishes verbs
+such as `fall`, `exist`, and `collaborate`, which lack an
+ordinary direct-object slot, from `examine`, `dislike`, and
+`like`, which select an object. The past of `fall` and the
+base form of `fell` have distinct projections even though
+both are written `fell`. The participles `fallen` and
+`felled` keep their respective frames.
+
+The model drops 36 repairs and introduces one, reaching
+1,616. The new repair is an observed objectless use of
+`examine`. Matched MDL is 72,612.694 B and separate archive
+MDL is 78,977.694 B. All unanimous executable judgments
+are reproduced.
+
+The initial particle variant projected the same frame for
+verbs such as `fall apart`, `drop by`, and `waste away`.
+It removed another nine repairs. The variant filters ordinary
+adverb readings broadly, so transitive particles such as
+`give away` need explicit consideration before adoption.

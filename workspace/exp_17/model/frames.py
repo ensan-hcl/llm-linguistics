@@ -61,8 +61,11 @@ EN_PREDICATES = {
             "discover",
             "discuss",
             "disgust",
+            "dislike",
             "distract",
             "embarrass",
+            "examine",
+            "fell",
             "find",
             "greet",
             "haunt",
@@ -70,6 +73,7 @@ EN_PREDICATES = {
             "inspect",
             "insult",
             "involve",
+            "like",
             "mention",
             "notice",
             "recognize",
@@ -101,6 +105,13 @@ EN_PREDICATES = {
             "blink",
             "yawn",
             "smile",
+            "fall",
+            "exist",
+            "cope",
+            "interact",
+            "collaborate",
+            "grin",
+            "chuckle",
             "shiver",
             "swim",
             "cough",
@@ -152,6 +163,8 @@ NO_PASSIVE_SUBJECT = frozenset(
 )
 IRREGULAR = {
     "found": "find",
+    "fell": "fall",
+    "fallen": "fall",
     "told": "tell",
     "died": "die",
     "wept": "weep",
@@ -255,7 +268,11 @@ def lexical_argument_projection(word: str, categories: set[str]) -> set[str]:
         return set()
     frame = EN_PREDICATES.get(lemma(word), DEFAULT)
     if not frame.licenses([Role.OBJECT]) or word in CLEAR_INTRANSITIVE_FORMS:
-        return {f"OBJECTLESS_{form}" for form in forms}
+        projections = {f"OBJECTLESS_{form}" for form in forms}
+        if word == "fell" and "BASE" in forms:
+            projections.remove("OBJECTLESS_BASE")
+            projections.add("TRANSITIVE_BASE")
+        return projections
     if Role.OBJECT in frame.required:
         return {f"TRANSITIVE_{form}" for form in forms}
     return {f"ACTIVE_{form}" for form in forms}

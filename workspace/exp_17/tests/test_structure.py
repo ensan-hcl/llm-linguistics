@@ -259,3 +259,12 @@ def test_english_ever_is_licensed_inside_its_subordinate_clause(grammar: Grammar
     assert not grammar.parse("If the nurse reads the manual, the nurse has ever smiled.")
     assert grammar.parse("The lawyer waited without ever reading any invoices.")
     assert not grammar.parse("The patient without any letters has ever left.")
+
+
+def test_fall_and_fell_have_distinct_argument_frames(grammar: Grammar) -> None:
+    assert grammar.parse("The trees fell.")
+    assert grammar.parse("The woodworkers fell the trees.")
+    assert grammar.parse("The trees have fallen.")
+    assert not grammar.parse("The trees have fallen the fence.")
+    assert grammar.parse("The woodworkers have felled the trees.")
+    assert not grammar.parse("The woodworkers have felled.")
