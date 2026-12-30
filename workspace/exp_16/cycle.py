@@ -12,6 +12,7 @@ from llm_linguistics.collection import DEFAULT_MODEL, load_responses, pending, p
 from llm_linguistics.data import Item, Request, Run, read_json, write_json
 from llm_linguistics.mdl import predict
 
+from .directions import draft_for
 from .fit import (
     SEED_HASH,
     Counts,
@@ -128,7 +129,8 @@ def freeze(
         if previous["training_sha256"] != training or previous["feedback_sha256"] != context:
             raise ValueError(f"The inputs changed for {round_dir}.")
         return previous
-    bundles, scores = fit(evaluator, current, counts, feedback, cycle)
+    direction = draft_for(out, cycle)
+    bundles, scores = fit(evaluator, current, counts, feedback, cycle, direction)
     for archive in bundles.values():
         save_archive(out, archive)
     result = {

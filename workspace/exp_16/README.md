@@ -15,6 +15,11 @@ stems, optionally retaining stems that fired in the exp15 corpus.
 Later cycles rotate competing layouts and continue rule revisions
 from the selected version. [Lexical resources](resources/design.json)
 
+From cycle 22, each preceding batch also receives an independently
+authored new hypothesis with the error evidence and executable source
+change recorded under [directions](directions/). A whole-program
+simplification remains an explicit alternative.
+
 Each shortlisted revision and the unchanged grammar receives the exact
 sentence repairs it still needs for all observations available at that
 point. The comparison counts the compressed executable grammar,

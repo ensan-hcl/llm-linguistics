@@ -22,6 +22,8 @@ def language(text: str) -> str:
 
 
 def operation_language(operation: Operation) -> str:
+    if operation[0] in {"source_edit", "patterns_subset"}:
+        return operation[1]
     return "ja" if operation[0].startswith("ja_") else "en"
 
 

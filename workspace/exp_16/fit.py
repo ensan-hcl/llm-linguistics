@@ -8,16 +8,19 @@ from math import fsum, log2
 from pathlib import Path
 from random import Random
 from tempfile import TemporaryDirectory
+from types import ModuleType
 from zipfile import ZipFile
 
 from llm_linguistics.mdl import ENTRYPOINTS_FILE, pack_theory, predict
 
 from .compression import encode_groups
+from .directions import IncompatibleRevision, edit_for, expand_source
 from .proposals import FAMILIES, GRAMMATICAL, Edit, language, lexical_edits, operation_language
 from .resource_options import FIRST_RESOURCE_CYCLE, mode, path_for, programs
 from .seed.english import English
 from .seed.japanese import Japanese
 from .seed.learned import Grammar
+from .seed.patterns import Feature
 from .seed.revised import Operation, RevisedEnglish, RevisedJapanese
 from .seed.storage import read_english, read_groups
 from .source_edits import english_source, japanese_source
@@ -95,6 +98,33 @@ def japanese_resource(name: str) -> Japanese:
     return Japanese(na, i)
 
 
+def subset(
+    rules: list[tuple[Feature, bool]], operations: tuple[Operation, ...]
+) -> list[tuple[Feature, bool]]:
+    selection = {
+        op[1]: {int(index) for index in op[2:]} for op in operations if op[0] == "patterns_subset"
+    }
+    return [
+        (feature, answer)
+        for index, (feature, answer) in enumerate(rules)
+        if feature[0] not in selection or index in selection[feature[0]]
+    ]
+
+
+def rendered_source(path: Path, lang: str, operations: tuple[Operation, ...]) -> str:
+    edits = tuple(op for op in operations if op[0] not in {"source_edit", "patterns_subset"})
+    source = english_source(path, edits) if lang == "en" else japanese_source(path, edits)
+    return expand_source(source, operations)
+
+
+def compiled_class(path: Path, lang: str, operations: tuple[Operation, ...]):
+    module = ModuleType(f"workspace.exp_16.seed._{'english' if lang == 'en' else 'japanese'}")
+    module.__package__ = "workspace.exp_16.seed"
+    source = rendered_source(path, lang, operations)
+    exec(compile(source, str(path), "exec"), module.__dict__)
+    return getattr(module, "English" if lang == "en" else "Japanese")
+
+
 def bundle(program: Program, flips: set[str]) -> bytes:
     with TemporaryDirectory(prefix="exp16-theory-") as directory:
         root = Path(directory)
@@ -123,11 +153,18 @@ def bundle(program: Program, flips: set[str]) -> bytes:
         english = tuple(op for op in operations if operation_language(op) == "en")
         japanese = tuple(op for op in operations if operation_language(op) == "ja")
         if english:
-            en_path.write_text(english_source(en_path, english), encoding="utf-8")
+            en_path.write_text(rendered_source(en_path, "en", english), encoding="utf-8")
         if japanese:
-            ja_path.write_text(japanese_source(ja_path, japanese), encoding="utf-8")
+            ja_path.write_text(rendered_source(ja_path, "ja", japanese), encoding="utf-8")
+        authored = any(op[0] in {"source_edit", "patterns_subset"} for op in operations)
+        if any(op[0] == "patterns_subset" for op in operations):
+            patterns = source / "patterns.json"
+            rules = [
+                (tuple(feature), answer) for feature, answer in json.loads(patterns.read_bytes())
+            ]
+            patterns.write_bytes(serialized(subset(rules, operations)))
         expanded = pack_theory(root, files, ENTRY)
-        return min((expanded, parametric), key=len)
+        return expanded if authored else min((expanded, parametric), key=len)
 
 
 def patched_bundle(theory: bytes, exceptions: list[str]) -> bytes:
@@ -161,11 +198,20 @@ class Evaluator:
         if english:
             en_mode = mode(english, "en")
             seed = self.seed.english if en_mode == "seed" else english_resource(en_mode)
-            model.english = RevisedEnglish(seed, english)
+            if any(op[0] == "source_edit" for op in english):
+                cls = compiled_class(HERE / "seed" / "english.py", "en", english)
+                model.english = cls(seed.open)
+            else:
+                model.english = RevisedEnglish(seed, english)
         if japanese:
             ja_mode = mode(japanese, "ja")
             seed_ja = self.seed.japanese if ja_mode == "seed" else japanese_resource(ja_mode)
-            model.japanese = RevisedJapanese(seed_ja, japanese)
+            if any(op[0] == "source_edit" for op in japanese):
+                cls = compiled_class(HERE / "seed" / "japanese.py", "ja", japanese)
+                model.japanese = cls(sorted(seed_ja.na), sorted(seed_ja.i))
+            else:
+                model.japanese = RevisedJapanese(seed_ja, japanese)
+        model.rules = subset(model.rules, operations)
         return model
 
     def _raw(self, operations: tuple[Operation, ...], text: str) -> bool:
@@ -286,7 +332,10 @@ def propose(
     ranked = defaultdict(list)
     metrics = []
     for family, name, candidate in options:
-        prediction = evaluator.predict(candidate, list(panel))
+        try:
+            prediction = evaluator.predict(candidate, list(panel))
+        except IncompatibleRevision:
+            continue
         fixed = [text for text in panel if prediction[text] == panel[text] != base[text]]
         broken = [text for text in panel if prediction[text] != panel[text] == base[text]]
         gain = sum(len(text.encode()) for text in fixed) - sum(
@@ -327,7 +376,12 @@ def propose(
 
 
 def fit(
-    evaluator: Evaluator, current: Program, counts: Counts, feedback: list[Row], cycle: int
+    evaluator: Evaluator,
+    current: Program,
+    counts: Counts,
+    feedback: list[Row],
+    cycle: int,
+    direction: dict | None = None,
 ) -> tuple[dict[str, bytes], dict]:
     baseline = evaluator.predict(current, list(counts))
     model, control_flips, literal = fit_candidate(current, baseline, counts)
@@ -339,13 +393,36 @@ def fit(
         retained = programs(current, entries(current), cycle)
         tested.update(retained)
         analysis["resource_candidates"] = list(retained)
+    if direction is not None:
+        new_edit = edit_for(direction)
+        patched = current
+        if any(op[0] == "patterns_subset" for op in new_edit.operations):
+            patched = tuple(
+                item
+                for item in current
+                if not any(op[0] == "patterns_subset" for op in item.operations)
+            )
+        tested["new_direction"] = (*patched, new_edit)
+        reset = tuple(edit for edit in current if edit.family == "resources")
+        if reset != current:
+            tested["simplify_to_resources"] = reset
+        analysis["new_direction"] = direction
     for family, program in tested.items():
-        raw = evaluator.predict(program, list(counts))
+        try:
+            raw = evaluator.predict(program, list(counts))
+        except IncompatibleRevision:
+            if family == "new_direction":
+                raise
+            analysis.setdefault("incompatible_revisions", []).append(family)
+            continue
         archive, corrected, result = fit_candidate(program, raw, counts)
         verify(archive, counts, raw, corrected)
         result["family"] = (
             "resources" if family.startswith("resources_") else family.removesuffix("_alternate")
         )
+        if family == "new_direction" and direction is not None:
+            result["family"] = direction["family"]
+            result["hypothesis"] = direction["name"]
         result["removed_literal_keys"] = len(control_flips - corrected)
         result["introduced_literal_keys"] = len(corrected - control_flips)
         result["removed_keys"] = sorted(control_flips - corrected)
