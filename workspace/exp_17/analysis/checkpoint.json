@@ -1,0 +1,34 @@
+{
+  "training_texts": 15367,
+  "training_judgments": 16559,
+  "extra_probes": 0,
+  "layers": {
+    "structural": {
+      "changed": 851,
+      "reference_errors": 3638,
+      "candidate_errors": 3183,
+      "fixed": 653,
+      "introduced": 198
+    },
+    "surface_patterns": {
+      "changed": 775,
+      "reference_errors": 3117,
+      "candidate_errors": 2700,
+      "fixed": 596,
+      "introduced": 179
+    },
+    "executable": {
+      "changed": 0,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "fixed": 0,
+      "introduced": 0
+    }
+  },
+  "reference_mdl_bytes": 85833.621286,
+  "refactored_mdl_bytes": 83753.621286,
+  "refactored_zip_bytes": 83747,
+  "reference_repair_keys": 3117,
+  "refactored_repair_keys": 2700,
+  "refactored_sha256": "f455e6544cbd3b8d90caffcd7478c538ada1e985e29e580de90d43f740cfe377"
+}

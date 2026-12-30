@@ -1,0 +1,128 @@
+import re
+from enum import IntFlag
+from typing import NamedTuple
+
+from .english import tokens_for
+from .text import is_japanese
+
+
+class License(IntFlag):
+    NEGATIVE = 1
+    QUESTION = 2
+    RESTRICTIVE = 4
+    IRREALIS = 8
+
+
+class Domain(NamedTuple):
+    tokens: list[str]
+    environment: License
+
+
+STRONG = License.NEGATIVE | License.QUESTION | License.RESTRICTIVE
+WEAK = STRONG | License.IRREALIS
+FINITE = {
+    "am",
+    "is",
+    "are",
+    "was",
+    "were",
+    "do",
+    "does",
+    "did",
+    "can",
+    "could",
+    "will",
+    "would",
+    "should",
+    "may",
+    "might",
+    "must",
+}
+NEGATORS = {"not", "never", "hardly", "scarcely", "fail", "failed", "fails"}
+RESTRICTORS = {"no", "nobody", "nothing", "neither", "only", "few"}
+IRREALIS = {
+    "can",
+    "could",
+    "may",
+    "might",
+    "should",
+    "must",
+    "if",
+    "whether",
+    "unless",
+    "before",
+    "without",
+    "want",
+    "wanted",
+    "wants",
+    "doubt",
+    "doubted",
+}
+FREE_CHOICE = {"any", "anybody", "anyone", "anything", "anywhere"}
+JA_WH = re.compile(r"(?:誰|だれ|何|なに|どこ|何処)(?:に|を|へ|で|と|から)?も(?!が|の)")
+JA_STRONG = re.compile(r"(?<![かし])しか(?![けっしりな])|二度と|決して|ちっとも|少しも")
+JA_NEG = re.compile(
+    r"ない|なかっ|なく|ません|ぬ(?:$|[。！？、])|ず(?:$|[。！？、])|まい|無い|ダメ|駄目|禁止|るな(?:と|[。！、]|$)"
+)
+JA_CLAUSE = re.compile(r"[。！？]|(?:た|る|ない)と(?=[言思話聞])")
+
+
+def is_licensed(requirements: list[tuple[License, Domain]]) -> bool:
+    return all(required & domain.environment for required, domain in requirements)
+
+
+def english_requirements(text: str) -> list[tuple[License, Domain]]:
+    words = [token.lower() for token in tokens_for(text)]
+    question = License.QUESTION if text.rstrip().endswith("?") else License(0)
+    requirements = []
+    for index, word in enumerate(words):
+        if word not in FREE_CHOICE and word != "ever":
+            continue
+        prefix = words[:index]
+        scope = prefix[
+            max(
+                (
+                    i
+                    for i, token in enumerate(prefix)
+                    if token in {";", "but", "although", "whereas"}
+                ),
+                default=0,
+            ) :
+        ]
+        environment = question
+        if word == "ever":
+            finite = max((i for i, token in enumerate(prefix) if token in FINITE), default=0)
+            if NEGATORS.intersection(prefix[finite:]):
+                environment |= License.NEGATIVE
+            if RESTRICTORS.intersection(prefix[:4]):
+                environment |= License.RESTRICTIVE
+            requirements.append((STRONG, Domain(prefix, environment)))
+        else:
+            if NEGATORS.intersection(scope):
+                environment |= License.NEGATIVE
+            if RESTRICTORS.intersection(scope):
+                environment |= License.RESTRICTIVE
+            if IRREALIS.intersection([*scope, *words[index + 1 : index + 9]]):
+                environment |= License.IRREALIS
+            requirements.append((WEAK, Domain(scope, environment)))
+    return requirements
+
+
+def japanese_requirements(text: str) -> list[tuple[License, Domain]]:
+    requirements = []
+    for pattern, required in ((JA_WH, STRONG), (JA_STRONG, License.NEGATIVE)):
+        for match in pattern.finditer(text):
+            tail = text[match.end() :]
+            local = JA_CLAUSE.split(tail, maxsplit=1)[0]
+            environment = License(0)
+            if JA_NEG.search(local):
+                environment |= License.NEGATIVE
+            if ("ものか" in local or ("も" in local and "なさい" in local)) and pattern is JA_WH:
+                environment |= License.QUESTION
+            requirements.append((required, Domain([local], environment)))
+    return requirements
+
+
+def licenses_polarity(text: str) -> bool:
+    requirements = japanese_requirements(text) if is_japanese(text) else english_requirements(text)
+    return is_licensed(requirements)

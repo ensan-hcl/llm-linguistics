@@ -87,6 +87,7 @@ def closed_classes() -> dict[str, set[str]]:
         "DO_plural": "do did",
         "MODAL": "can could may might will would shall should must",
         "NEG": "not",
+        "FOCUS": "only even",
         "TOUGH_ADJ": (
             "easy hard difficult impossible pleasant unpleasant interesting "
             "irritating fun dangerous safe"

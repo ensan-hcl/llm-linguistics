@@ -1,3 +1,4 @@
+import bz2
 import json
 import lzma
 import zlib
@@ -11,7 +12,7 @@ from zipfile import ZipFile
 
 from llm_linguistics.mdl import ENTRYPOINTS_FILE, pack_theory
 
-from ..model.storage import HEADER, decode_groups
+from ..model.storage import ENCODINGS, HEADER, decode_groups
 
 HERE = Path(__file__).resolve().parent
 MODEL = HERE.parent / "model"
@@ -61,14 +62,27 @@ def encode_repairs(keys: Iterable[str]) -> bytes:
     if any(not text or "\0" in text for text in texts):
         raise ValueError("Literal repairs require nonempty texts without NUL.")
     candidates = []
+    codecs = {"bz2": bz2.compress, "xz": lzma.compress}
     for reverse, front_coded in product((False, True), repeat=2):
         words = sorted(text[::-1] if reverse else text for text in texts)
-        stored = front_code(words) if front_coded else words
+        stored = "\0".join(front_code(words) if front_coded else words)
         flags = int(reverse) | (2 if front_coded else 0)
-        header = compact_json({"counts": [len(words)], "format": ["xz", 0, flags], "lzma": []})
-        candidates.append(
-            HEADER.pack(len(header)) + header + lzma.compress("\0".join(stored).encode())
-        )
+        for encoding_index, encoding in enumerate(ENCODINGS):
+            try:
+                raw = stored.encode(encoding)
+            except UnicodeEncodeError:
+                continue
+            if raw.decode(encoding) != stored:
+                continue
+            for format_name, compress in codecs.items():
+                header = compact_json(
+                    {
+                        "counts": [len(words)],
+                        "format": [format_name, encoding_index, flags],
+                        "lzma": [],
+                    }
+                )
+                candidates.append(HEADER.pack(len(header)) + header + compress(raw))
     return min(candidates, key=lambda payload: len(zlib.compress(payload, level=9)))
 
 

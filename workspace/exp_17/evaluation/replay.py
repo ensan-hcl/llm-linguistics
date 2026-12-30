@@ -6,8 +6,15 @@ from llm_linguistics.data import read_json
 from llm_linguistics.mdl import predict
 
 from ..analysis.errors import errors_in
-from ..experiment.observations import WORKSPACE, Batch, History, through_exp15, through_exp16
-from .archive import digest, encode_repairs, pack_model, replace_member
+from ..experiment.observations import (
+    WORKSPACE,
+    Batch,
+    Counts,
+    History,
+    through_exp15,
+    through_exp16,
+)
+from .archive import digest, encode_repairs, pack_model, repair_keys, replace_member
 from .scoring import examples_for, score_batch, score_training
 
 REFERENCE = WORKSPACE / "exp_16"
@@ -31,16 +38,13 @@ def structural_archive(archive: bytes) -> bytes:
 
 def without_repairs(previous: bytes, current: bytes) -> tuple[bytes, bytes]:
     empty = encode_repairs(())
-    with ZipFile(BytesIO(previous)) as old, ZipFile(BytesIO(current)) as new:
-        if old.read(OLD_FLIPS) != new.read(NEW_FLIPS):
-            raise ValueError("The copied literal repairs differ from exp16.")
     return (
         replace_member(previous, OLD_FLIPS, empty),
         replace_member(current, NEW_FLIPS, empty),
     )
 
 
-def verify_model(probes: list[str]) -> dict:
+def verify_model(probes: list[str], *, require_equivalence: bool = False) -> dict:
     history = through_exp16()
     final = read_json(REFERENCE / "final" / "frozen.json")
     if history.digest != final["training_sha256"]:
@@ -54,12 +58,26 @@ def verify_model(probes: list[str]) -> dict:
         "surface_patterns": (old_base, new_base),
         "executable": (previous, current),
     }
+    comparisons = {}
     for name, (left, right) in layers.items():
         old_answers = predict(left, corpus)
         new_answers = predict(right, corpus)
-        for (_, text), expected, actual in zip(corpus, old_answers, new_answers, strict=True):
-            if expected != actual:
-                raise ValueError(f"Changed {name} prediction for {text!r}: {expected} -> {actual}.")
+        changed = [
+            text
+            for (_, text), expected, actual in zip(corpus, old_answers, new_answers, strict=True)
+            if expected != actual
+        ]
+        if require_equivalence and changed:
+            raise ValueError(f"Changed {name} prediction for {changed[0]!r}.")
+        old_errors = consensus_errors(corpus, old_answers, history.counts)
+        new_errors = consensus_errors(corpus, new_answers, history.counts)
+        comparisons[name] = {
+            "changed": len(changed),
+            "reference_errors": len(old_errors),
+            "candidate_errors": len(new_errors),
+            "fixed": len(old_errors - new_errors),
+            "introduced": len(new_errors - old_errors),
+        }
     previous_cost = score_training(previous, history.counts)
     current_cost = score_training(current, history.counts)
     if previous_cost.mdl_bytes != final["model"]["training_mdl_bytes"]:
@@ -68,11 +86,23 @@ def verify_model(probes: list[str]) -> dict:
         "training_texts": history.size[0],
         "training_judgments": history.size[1],
         "extra_probes": len(corpus) - history.size[0],
-        "matching_layers": list(layers),
+        "layers": comparisons,
         "reference_mdl_bytes": previous_cost.mdl_bytes,
         "refactored_mdl_bytes": current_cost.mdl_bytes,
         "refactored_zip_bytes": current_cost.theory_bytes,
+        "reference_repair_keys": final["model"]["literal_keys"],
+        "refactored_repair_keys": len(repair_keys(current)),
         "refactored_sha256": digest(current),
+    }
+
+
+def consensus_errors(
+    corpus: list[tuple[str, str]], answers: list[bool], counts: Counts
+) -> set[str]:
+    return {
+        text
+        for (_, text), answer in zip(corpus, answers, strict=True)
+        if text in counts and len(counts[text]) == 1 and not counts[text][answer]
     }
 
 

@@ -15,6 +15,7 @@ def main() -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     verify = commands.add_parser("verify")
     verify.add_argument("--probes", type=Path, help="Additional texts, one per line.")
+    verify.add_argument("--require-equivalence", action="store_true")
     inspect = commands.add_parser("inspect")
     inspect.add_argument("text")
     pack = commands.add_parser("pack")
@@ -24,7 +25,10 @@ def main() -> None:
     args = parser.parse_args()
     if args.command == "verify":
         probes = args.probes.read_text(encoding="utf-8").splitlines() if args.probes else []
-        result = {"model": verify_model(probes), "historical_replay": verify_replay()}
+        result = {
+            "model": verify_model(probes, require_equivalence=args.require_equivalence),
+            "historical_replay": verify_replay(),
+        }
     elif args.command == "inspect":
         result = inspect_sentence(Grammar(), args.text)
     elif args.command == "pack":

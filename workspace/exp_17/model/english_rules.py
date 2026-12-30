@@ -15,6 +15,12 @@ def build_rules() -> dict[str, list[Rule]]:
     add("CLAUSE", "SIMPLE", "CLAUSE @COORD SIMPLE", "PP @COMMA SIMPLE")
     add("SIMPLE", "@THERE @BE_third NP_SG", "@THERE @BE_plural NP_PL")
     add(
+        "SIMPLE",
+        "@THERE @BE_third NP_SG EXISTENTIAL_STATE",
+        "@THERE @BE_plural NP_PL EXISTENTIAL_STATE",
+    )
+    add("EXISTENTIAL_STATE", "PROGRESSIVE", "PARTICIPLE", "LOC_PP", "@ADJ")
+    add(
         "QUESTION",
         "@WH_ADJUNCT QUESTION",
         "@WH_GAP INV_GAP",
@@ -112,7 +118,7 @@ def build_rules() -> dict[str, list[Rule]]:
         subject = f"SUBJ_{group}"
         head = f"PRED_{group}"
         suffix = "SG" if group == "third" else "BASE"
-        add("SIMPLE", f"{subject} {head}")
+        add("SIMPLE", f"{subject} {head}", f"@FOCUS {subject} {head}")
         add("EMBED", f"@WH {subject} @BE_{group}")
         add(
             head,
@@ -123,6 +129,7 @@ def build_rules() -> dict[str, list[Rule]]:
             f"@LINK_{suffix} BCOMP",
             "@LINK_PAST BCOMP",
             f"@PREVERBAL {head}",
+            f"@ADVERB {head}",
             f"@BE_{group} BCOMP",
             f"@BE_{group} @NEG BCOMP",
             f"@HAVE_{group} PERFECT",
@@ -143,6 +150,8 @@ def build_rules() -> dict[str, list[Rule]]:
         )
     for noun, agreement in (("NP_SG", "third"), ("NP_PL", "plural")):
         add(noun, f"{noun} @REL_SUBJECT PRED_{agreement}", f"{noun} @REL_OBJECT GAP_CLAUSE")
+    add("NP_SG", "@GENITIVE SINGULAR")
+    add("NP_PL", "@GENITIVE PLURAL", "@DET_ANY @PL_NAME")
     add("OBJECT", "PROGRESSIVE")
     add("TAIL", "@ADVERB OBJECT TAIL")
     bind_reflexives(rules)
