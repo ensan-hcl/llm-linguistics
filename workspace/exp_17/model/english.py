@@ -18,7 +18,7 @@ from .english_lexicon import (
 from .english_rules import build_rules
 from .frames import extraction_categories
 from .nominal import INANIMATE, OPEN, PERSON, REFERENT_KINDS, Nominal
-from .storage import adverb_form, plural
+from .storage import adverb_form
 from .text import ENGLISH_TOKEN
 
 EN_REFERENTS = {
@@ -104,22 +104,6 @@ NONPERSON_NAMES = frozenset(
         "university",
     ]
 )
-
-NOMINAL_COMPOUNDS = (
-    ("art", "gallery"),
-    ("college", "campus"),
-    ("grocery", "store"),
-    ("high", "school"),
-    ("movie", "theater"),
-    ("newspaper", "article"),
-    ("public", "park"),
-)
-COMPOUND_HEADS = {
-    **{phrase: "N_SG" for phrase in NOMINAL_COMPOUNDS},
-    **{(modifier, plural(head)): "N_PL" for modifier, head in NOMINAL_COMPOUNDS},
-    ("ice", "cream"): "N_MASS",
-}
-
 
 NEGATIVE_AUXILIARIES = {"ca": "can", "wo": "will", "sha": "shall"}
 NOMINAL_MEASURES = (
@@ -385,6 +369,8 @@ class English:
             )
             if {"ADJ", "V_PAST"} <= categories and "V_PART" not in categories:
                 categories = (categories - {"ADJ"}) | {"STATE_ADJ"}
+            if {"N_SG", "N_MASS"} & categories:
+                categories = categories | {"COMPOUND_MODIFIER"}
             for category in categories:
                 lexicon[category].add(symbol)
         for index in range(len(tokens) - 1):
@@ -405,14 +391,6 @@ class English:
                         lexicon[category].add(span)
         for (start, end), category in ellipses.items():
             lexicon[category].add("".join(symbols[start:end]))
-        words = [token.lower() for token in tokens]
-        for index, phrase in enumerate(pairwise(words)):
-            category = COMPOUND_HEADS.get(phrase)
-            if category is not None:
-                span = "".join(symbols[index : index + 2])
-                lexicon[category].add(span)
-                if category == "N_SG":
-                    lexicon["N_SG_inanimate"].add(span)
         return "".join(symbols), tokens, lexicon
 
     def accepts(self, sentence: str) -> bool:

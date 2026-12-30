@@ -60,10 +60,13 @@ def build_rules() -> dict[str, list[Rule]]:
     )
     add("COMMAND", "BARE", "@DO_plural @NEG BARE")
     add("SINGULAR", "@N_SG", "@ADJ SINGULAR", "@MOST @ADJ SINGULAR")
+    add("SINGULAR", "@COMPOUND_MODIFIER @N_SG")
     add("SINGULAR", "@V_ING SINGULAR", "@V_PART SINGULAR")
     add("PLURAL", "@N_PL", "@ADJ PLURAL", "@MOST @ADJ PLURAL")
+    add("PLURAL", "@COMPOUND_MODIFIER @N_PL")
     add("PLURAL", "@V_ING PLURAL", "@V_PART PLURAL")
     add("MASS", "@N_MASS", "@ADJ MASS")
+    add("MASS", "@COMPOUND_MODIFIER @N_MASS")
     add("MASS", "@V_ING MASS", "@V_PART MASS")
     add(
         "NP_SG",

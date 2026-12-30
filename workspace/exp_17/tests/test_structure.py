@@ -143,3 +143,16 @@ def test_japanese_case_stacking_respects_word_boundaries(grammar: Grammar) -> No
     assert grammar.parse("先生は教室においでになる。")
     assert not grammar.parse("弟はどこでに昨日の名前を書いた。")
     assert not grammar.parse("その話をは私も聞いた。")
+
+
+def test_noun_compound_agreement_uses_the_head(grammar: Grammar) -> None:
+    assert grammar.parse("This movie theater is quiet.")
+    assert grammar.parse("Those movie theaters are quiet.")
+    assert not grammar.parse("This movie theaters are quiet.")
+
+
+def test_japanese_purpose_linker_selects_the_correct_stem(grammar: Grammar) -> None:
+    assert grammar.parse("日本語を学ぶために来日した。")
+    assert grammar.parse("忘れないようにメモを取った。")
+    assert not grammar.parse("日本語を学びために来日した。")
+    assert not grammar.parse("忘れなくようにメモを取った。")

@@ -552,3 +552,23 @@ as many repairs as it introduced. English subject-gap threading
 helped two sentences and regressed two. Applying nominal-type
 constraints to Japanese existential associates also misclassified
 valid readings of `要る` and animate possessions with `ある`.
+
+### Nominal heads and subordinate forms
+
+English noun compounds now project number from the final head
+through the general grammar. A fixed list of seven compound
+phrases was removed. This saved model bytes and added six
+English repairs. Japanese purpose, temporal and conditional
+links now select a compatible verb form. This removed thirteen
+Japanese repairs without introducing any.
+
+The verified high-coverage archive scores 80,489.694 B in the
+separate archive and 74,438.694 B under matched encodings.
+It needs 1,921 exact repairs. The existing compact candidate
+remains at 72,247.496 B under matched encodings and 2,218 repairs.
+
+The refactored evaluator replayed the 50 original exp16 cycles
+and all 5,000 judgments. Derivation profiling then identified
+the ordinary prepositional tail of an extraction as a frequent
+source of English false accepts. One admitted derivation used
+that tail in 49 unanimous rejections and ten unanimous acceptances.

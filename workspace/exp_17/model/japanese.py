@@ -195,6 +195,22 @@ SUBORDINATE_ATTACHMENT = re.compile(
     r"|(?:(?:かっ|なく|眠く|暗く|静かに|暑く|寒く|狭く|広く)の(?=[一-龯ァ-ヿ]))"
 )
 
+PURPOSE_MORPHOLOGY = re.compile(
+    r"(?:[一-龯][ぁ-ん]{0,3}[いきぎしちにびみり]ために|なくように|"
+    r"(?<!こ)[一-龯][ぁ-ん]{0,3}[るうくぐすつぬぶむ]ため[がをへ])"
+)
+TEMPORAL_MORPHOLOGY = re.compile(
+    r"(?:[一-龯][ぁ-ん]{0,4}(?:[っいし]た|んだ|いだ)前に"
+    r"|[一-龯][ぁ-ん]{0,3}[るくぐすつぬぶむう]後(?:で|に)|"
+    r"(?:[一-龯][ぁ-ん]{0,3}[るくぐすつぬぶむう])ば(?=[、。]|[一-龯ァ-ヿ]))"
+)
+CONDITIONAL_MORPHOLOGY = re.compile(
+    r"(?:[一-龯][ぁ-ん]{0,2}[りきぎみびし]と、"
+    r"|(?:高|安|寒|暑|眠|細|太|白|深|早|遅|暗|明る|重|軽)いても"
+    r"|[一-龯][ぁ-ん]{0,5}(?:ている|でいる)ても)"
+)
+
+
 CASE_COLLISION = re.compile(
     r"[がをへ][をへ]|[をへにで]が|[にで]を|[をへ]に"
     r"|にへ|(?<!ま)でで(?=[一-龯ァ-ヿ])|(?:[るた]|ない|[」』])とを"
@@ -236,6 +252,9 @@ ASSERTION_END = re.compile(r"[いうくぐすつぬぶむるたんだれえか�
 
 
 CLAUSE_CONSTRAINTS = (
+    PURPOSE_MORPHOLOGY,
+    TEMPORAL_MORPHOLOGY,
+    CONDITIONAL_MORPHOLOGY,
     ADJACENT_CASES,
     BAD_NOMINAL_LINK,
     RELATIVE_GOVERNOR,
