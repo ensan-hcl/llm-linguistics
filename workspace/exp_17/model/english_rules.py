@@ -21,11 +21,25 @@ LEXICAL_COMPLEMENTS = {
 }
 
 
-def lexical_projections(forms: tuple[str, ...]) -> tuple[str, ...]:
+NONFINITE_FORMS = (
+    ("BARE", "GAP_BARE", "BASE"),
+    ("PARTICIPLE", "GAP_PART", "PART"),
+    ("PROGRESSIVE", "GAP_PROGRESSIVE", "ING"),
+)
+GAP_COMPLEMENTS = {
+    "OPEN": "GAP_TAIL",
+    "V": "STRANDED",
+    "MOTION_GAP": "MOTION_GAP_TAIL",
+    "BRIDGE": "GAP_CONTENT",
+    "BRIDGE_OUT": "@OUT GAP_CONTENT",
+}
+
+
+def lexical_projections(forms: tuple[str, ...], complements: dict[str, str]) -> tuple[str, ...]:
     return tuple(
         f"@{lexical_kind}_{form} {complement}"
         for form in forms
-        for lexical_kind, complement in LEXICAL_COMPLEMENTS.items()
+        for lexical_kind, complement in complements.items()
     )
 
 
@@ -54,7 +68,7 @@ def build_rules() -> dict[str, list[Rule]]:
         "@WHDET PLURAL INV_GAP",
     )
     add("INV_GAP", "INV_GAP @COORD GAP_CLAUSE")
-    for gapped in ("GAP_BARE", "GAP_PART", "GAP_PROGRESSIVE"):
+    for _, gapped, _ in NONFINITE_FORMS:
         inversion = f"INV_{gapped}"
         add("INV_GAP", inversion)
         for agreement in AGREEMENT:
@@ -67,15 +81,17 @@ def build_rules() -> dict[str, list[Rule]]:
         "@WHDET PLURAL PRED_plural",
     )
     add("COMMAND", "BARE", "@DO_plural @NEG BARE")
-    add("SINGULAR", "@N_SG", "@ADJ SINGULAR", "@MOST @ADJ SINGULAR")
-    add("SINGULAR", "@COMPOUND_MODIFIER @N_SG")
-    add("SINGULAR", "@V_ING SINGULAR", "@V_PART SINGULAR")
-    add("PLURAL", "@N_PL", "@ADJ PLURAL", "@MOST @ADJ PLURAL")
-    add("PLURAL", "@COMPOUND_MODIFIER @N_PL")
-    add("PLURAL", "@V_ING PLURAL", "@V_PART PLURAL")
-    add("MASS", "@N_MASS", "@ADJ MASS")
-    add("MASS", "@COMPOUND_MODIFIER @N_MASS")
-    add("MASS", "@V_ING MASS", "@V_PART MASS")
+    for nominal_head, lexical_head in (("SINGULAR", "SG"), ("PLURAL", "PL"), ("MASS", "MASS")):
+        noun = f"@N_{lexical_head}"
+        add(nominal_head, noun, f"@ADJ {nominal_head}")
+        if nominal_head != "MASS":
+            add(nominal_head, f"@MOST @ADJ {nominal_head}")
+        add(
+            nominal_head,
+            f"@COMPOUND_MODIFIER {noun}",
+            f"@V_ING {nominal_head}",
+            f"@V_PART {nominal_head}",
+        )
     add(
         "NP_SG",
         "@DET_SG SINGULAR",
@@ -141,9 +157,10 @@ def build_rules() -> dict[str, list[Rule]]:
     add("PARTICIPLE", "@BE_PART BCOMP")
     add("SCENE", "OBJECT PROGRESSIVE")
     add("DOUBLE_TAIL", "OBJECT OBJECT AFTER_OBJECT", "OBJECT @ADJ AFTER_OBJECT")
-    for predicate, form in (("BARE", "BASE"), ("PARTICIPLE", "PART"), ("PROGRESSIVE", "ING")):
-        add(predicate, *lexical_projections((form,)))
-        add(predicate, f"@BRIDGE_OUT_{form} @OUT CONTENT", f"@BRIDGE_OUT_{form} @OUT POLAR_CONTENT")
+    for predicate, _, form in NONFINITE_FORMS:
+        add(predicate, *lexical_projections((form,), LEXICAL_COMPLEMENTS))
+        for content in ("CONTENT", "POLAR_CONTENT"):
+            add(predicate, f"@BRIDGE_OUT_{form} @OUT {content}")
     add("PERFECT", "PARTICIPLE", "@ADVERB PERFECT")
     add("EMBED", "@WH_GAP GAP_CLAUSE", "@WH_ADJUNCT SIMPLE")
     for noun, agreement in (("SINGULAR", "third"), ("PLURAL", "plural")):
@@ -162,14 +179,8 @@ def build_rules() -> dict[str, list[Rule]]:
     add("STRANDED", "@PREP", "PP STRANDED", "@PREP CLOSED_ADJUNCT")
     add("MOTION_GAP_TAIL", "", "LOC_PP MOTION_GAP_TAIL", "END_ADVERBS", "CLOSED_ADJUNCT")
     add("GAP_CONTENT", "GAP_CLAUSE", "@DECLARATIVE_C GAP_CLAUSE")
-    for head, form in (("GAP_BARE", "BASE"), ("GAP_PART", "PART"), ("GAP_PROGRESSIVE", "ING")):
-        add(
-            head,
-            f"@OPEN_{form} GAP_TAIL",
-            f"@V_{form} STRANDED",
-            f"@MOTION_GAP_{form} MOTION_GAP_TAIL",
-        )
-        add(head, f"@BRIDGE_{form} GAP_CONTENT", f"@BRIDGE_OUT_{form} @OUT GAP_CONTENT")
+    for _, gapped, form in NONFINITE_FORMS:
+        add(gapped, *lexical_projections((form,), GAP_COMPLEMENTS))
     for group in AGREEMENT:
         predicate = f"GAP_PRED_{group}"
         suffix = "SG" if group == "third" else "BASE"
@@ -177,18 +188,7 @@ def build_rules() -> dict[str, list[Rule]]:
         add("EMBED", f"@WH_GAP {predicate}")
         add(
             predicate,
-            f"@OPEN_{suffix} GAP_TAIL",
-            f"@POSSESS_{suffix} GAP_TAIL",
-            "@POSSESS_PAST GAP_TAIL",
-            "@OPEN_PAST GAP_TAIL",
-            f"@MOTION_GAP_{suffix} MOTION_GAP_TAIL",
-            "@MOTION_GAP_PAST MOTION_GAP_TAIL",
-            f"@V_{suffix} STRANDED",
-            "@V_PAST STRANDED",
-            f"@BRIDGE_{suffix} GAP_CONTENT",
-            f"@BRIDGE_OUT_{suffix} @OUT GAP_CONTENT",
-            "@BRIDGE_PAST GAP_CONTENT",
-            "@BRIDGE_OUT_PAST @OUT GAP_CONTENT",
+            *lexical_projections((suffix, "PAST"), GAP_COMPLEMENTS | {"POSSESS": "GAP_TAIL"}),
             f"@PREVERBAL {predicate}",
         )
     for group in AGREEMENT:
@@ -199,13 +199,12 @@ def build_rules() -> dict[str, list[Rule]]:
         add("EMBED", f"@WH {subject} @BE_{group}")
         add(
             head,
-            *lexical_projections((suffix, "PAST")),
-            f"@BRIDGE_OUT_{suffix} @OUT CONTENT",
-            "@BRIDGE_OUT_PAST @OUT CONTENT",
-            f"@BRIDGE_OUT_{suffix} @OUT POLAR_CONTENT",
-            "@BRIDGE_OUT_PAST @OUT POLAR_CONTENT",
-            f"@LINK_{suffix} BCOMP",
-            "@LINK_PAST BCOMP",
+            *lexical_projections((suffix, "PAST"), LEXICAL_COMPLEMENTS | {"LINK": "BCOMP"}),
+            *(
+                f"@BRIDGE_OUT_{form} @OUT {content}"
+                for content in ("CONTENT", "POLAR_CONTENT")
+                for form in (suffix, "PAST")
+            ),
             f"@PREVERBAL {head}",
             f"@ADVERB {head}",
             f"{head} @COORD {head}",
