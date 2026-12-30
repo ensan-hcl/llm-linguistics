@@ -311,3 +311,28 @@ Before literal repairs, 1,040 old errors disappear and 193 appear.
 All unanimous judgments reproduce after fitting. The binary
 prediction changes on one text with mixed observations and the
 mixed-judgment charge increases by 1.585 bits.
+
+### Compact and high-coverage candidates
+
+Re-encoding the earlier checkpoints along the same axes showed why
+the stronger grammar does not yet have the lowest matched MDL.
+Bilingual polarity and argument frames plus echo questions reached
+75,807.621 B with 2,654 repairs. The later additions improve
+coverage, but the bundled source increase can exceed the saved
+repair bytes.
+
+The compact branch starts from those bilingual rules and retains
+contracted inversion, quantifier projection and ellipsis, lexical
+passive slots, and the refined Japanese licensing boundaries. It
+uses the same observation corpus and the same matched encodings.
+
+| Model | Original archive MDL (B) | Matched MDL (B) | Repairs |
+| --- | ---: | ---: | ---: |
+| Exp16 | 85,833.621 | 75,471.621 | 3,117 |
+| Compact exp17, c5368875 | 78,779.621 | 75,131.621 | 2,541 |
+| High-coverage exp17, 8e9001d2 | 82,313.819 | 77,376.819 | 2,270 |
+
+The compact candidate clears both limits even when exp16 receives
+the same encodings. The high-coverage candidate accounts for 271
+more unanimous cases before exact repair. Full replay also
+reproduced all 50 historical exp16 cycles and 5,000 judgments.
