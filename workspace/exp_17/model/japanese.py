@@ -461,7 +461,43 @@ OBLIQUE_STIMULUS = re.compile(
 )
 
 
+# Appearance takes a predicate stem; reportative そう follows a plain clause.
+NOMINAL_EVIDENTIAL_INPUT = stem_pattern((*JA_NOMINAL_KINDS[PERSON], "医者", "会社員"))
+HEARSAY_CLAUSE = (
+    rf"(?:[一-龯][ぁ-ん]{{0,5}}(?:[っいし]た|[んい]だ|[るくぐすつぬぶむう]|ない)|{I_STEM}い)"
+)
+EVIDENTIAL_SELECTION = re.compile(
+    r"(?:です|ます|でした|ました)そう"
+    r"|(?:だろう|でしょう|ですか)らし(?:い|かっ)"
+    rf"|{NOMINAL_EVIDENTIAL_INPUT}そう(?:だ|です|[。！？、]|$)"
+    r"|お[一-龯][ぁ-ん]{0,4}そう(?:だ|です|[。！？、]|$)"
+    r"|そう(?:な(?:だ|で|と(?=[言話思考])|[。！？、]|$)|にら|だ(?=[一-龯ァ-ヿー]))"
+    rf"|{BEFORE_PROPERTY}{HEARSAY_CLAUSE}そうな(?=[一-龯ァ-ヿー])"
+)
+
+NEGATIVE_INFINITIVE_EDGE = r"なくて(?:ください|来(?:た|る)|行(?:った|く)|留学し?(?:た|る))"
+NEGATIVE_MANNER = re.compile(
+    r"[一-龯][ぁ-ん]{0,7}(?<!く)"
+    + NEGATIVE_INFINITIVE_EDGE
+    + r"|(?:[赤青白黒]|寒|暑|眠|熱|短|長|重|軽|辛|甘)くないで[、。]"
+)
+SHARED_SUBJECT_CONVERB = re.compile(
+    r"[一-龯][ぁ-ん]{0,7}(?:[いきぎしちにびみり]|寝|見|食べ)ながら[、,]?"
+    r"(?:(?:父|母|姉|妹|弟|兄|私|僕|子ども|子供|[ァ-ヿー]{2,8})は|(?:太郎|花子)が)"
+    r"|[一-龯ァ-ヿー]だながら|が自分が[一-龯][ぁ-ん]{0,7}ながら"
+)
+
+TEMPORAL_ADJUNCT = re.compile(
+    r"[一-龯][ぁ-ん]{0,7}(?:(?:[っいし]た|[んい]だ)までに"
+    r"|[るうくぐすつぬぶむ]の前に)"
+)
+
+
 CLAUSE_CONSTRAINTS = (
+    EVIDENTIAL_SELECTION,
+    NEGATIVE_MANNER,
+    SHARED_SUBJECT_CONVERB,
+    TEMPORAL_ADJUNCT,
     OBSERVED_DESIRE_THEME,
     READABLE_THEME,
     OBLIQUE_STIMULUS,

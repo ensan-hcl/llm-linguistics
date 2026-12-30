@@ -359,3 +359,23 @@ def test_japanese_desire_and_ease_keep_their_selected_case(grammar: Grammar) -> 
     assert not grammar.parse("子どもは本が読みたがった。")
     assert grammar.parse("初心者にはこの本が読みやすい。")
     assert not grammar.parse("私はこの本に読みやすい。")
+
+
+def test_japanese_evidentials_distinguish_appearance_and_hearsay(grammar: Grammar) -> None:
+    assert grammar.parse("雨が降りそうな空だ。")
+    assert grammar.parse("明日雨が降るそうだ。")
+    assert not grammar.parse("明日雨が降るそうな空だ。")
+    assert not grammar.parse("母は朝食を食べますそうだ。")
+
+
+def test_japanese_converbs_select_their_shared_subject_and_purpose(grammar: Grammar) -> None:
+    assert grammar.parse("父は音楽を聞きながら料理した。")
+    assert not grammar.parse("父が寝ながら母は料理した。")
+    assert grammar.parse("太郎は食べないで行った。")
+    assert not grammar.parse("太郎は食べなくて行った。")
+
+
+def test_english_attributive_and_prepositional_like_have_complements(grammar: Grammar) -> None:
+    assert grammar.parse("The chairs look like these couches.")
+    assert grammar.parse("The teacher read the like report.")
+    assert not grammar.parse("The chairs look like.")

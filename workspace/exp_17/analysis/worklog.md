@@ -1112,3 +1112,37 @@ is 80,113.173 B. Moving broadly alternating predicates
 such as `cure` into the object-required class introduced
 several observed false rejections, so the narrower
 emotion-verb class is retained.
+
+### Independent sentence queries
+
+The archive at `be210b21` was tested on a shuffled corpus and on
+15,367 isolated queries. Each isolated query starts a fresh
+process, supplies one sentence in isolation, and compares its
+answer with the same sentence in the original batch. All
+answers match in both comparisons. The archive digest is
+`8bab87722a175e2ee404d2efdd32642248e7a358be0a5f44ece60b8039d66836`.
+
+### Form selection for evidentials and adjuncts
+
+Japanese appearance `そう` can modify a noun after a predicate
+stem, as in `降りそうな空`. The reportative use takes a plain
+clause, as in `降るそうだ`. Polite forms cannot fill that slot.
+The adjunct constraints distinguish negative manner
+`食べないで行く` from the finite conjunct use of `なくて` and
+constrain the shared subject of `ながら`.
+
+English attributive `like` can modify a noun.
+Prepositional `like` selects an object in `looks like these couches`.
+With both revisions, 35 repairs disappear and none are added.
+The result needs 1,422 repairs and scores 73,334.173 B under
+matched packing and 80,354.173 B in the separate archive.
+
+Treating any progressive as an optional temporal anchor before
+`前に` also rejected an observed spatial reading, so the adopted
+temporal constraint leaves that ambiguity open. Adding a lexical
+motion projection for English `go` and `come` removed four repairs
+after restoring the activity reading in `went fishing`. Adding
+`return` lost three accepted extractions. A separate Japanese
+goal and agent trial removed nine repairs. Each expanded the
+archive and remains a candidate. Productive English verbal
+prefixes and hyphenated heads changed no observed decisions.

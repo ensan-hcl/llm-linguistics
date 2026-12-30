@@ -255,7 +255,7 @@ class English:
                     if tag.startswith(("V_", "CONTROL_"))
                 }
             if word == "like":
-                return tags | set(self.open_words.get(word, ()))
+                return tags | (set(self.open_words.get(word, ())) - {"ADJ"}) | {"ATTRIBUTIVE"}
             if tags & {"TIME_UNIT", "BARE_PLACE", "TRANSPORT"}:
                 return tags | set(self.open_words.get(word, ())) | {"N_SG"}
             return tags

@@ -107,6 +107,7 @@ def build_rules() -> dict[str, list[Rule]]:
         add(
             nominal_head,
             f"@COMPOUND_MODIFIER {noun}",
+            f"@ATTRIBUTIVE {nominal_head}",
             f"@V_ING {nominal_head}",
             f"@V_PART {nominal_head}",
         )
