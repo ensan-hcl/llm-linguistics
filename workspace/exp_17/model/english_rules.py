@@ -10,6 +10,7 @@ AGREEMENT = ("first", "third", "plural")
 
 LEXICAL_COMPLEMENTS = {
     "ACTIVE": "TAIL",
+    "OBJECTLESS": "AFTER_OBJECT",
     "CONTROL": "OBJECT BARE",
     "TRANSITIVE": "OBJECT_TAIL",
     "POSSESS": "POSSESS_TAIL",

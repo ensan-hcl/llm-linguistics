@@ -267,6 +267,18 @@ def japanese_frames(text: str) -> bool:
     return True
 
 
+def lexical_argument_projection(word: str, categories: set[str]) -> set[str]:
+    forms = {tag[2:] for tag in categories if tag.startswith("V_")}
+    if not forms:
+        return set()
+    frame = EN_PREDICATES.get(lemma(word), DEFAULT)
+    if not frame.licenses([Role.OBJECT]) or word in CLEAR_INTRANSITIVE_FORMS:
+        return {f"OBJECTLESS_{form}" for form in forms}
+    if any(category.startswith("TRANSITIVE_") for category in categories):
+        return set()
+    return {f"ACTIVE_{form}" for form in forms}
+
+
 def has_passive_argument(word: str, tail: list[str]) -> bool:
     roots = set(inflection_stems(word))
     prepositional = roots & PASSIVE_OBLIQUES.keys()

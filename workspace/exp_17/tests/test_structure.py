@@ -188,3 +188,9 @@ def test_coordinated_questions_inherit_auxiliary_verb_form(grammar: Grammar) -> 
     assert grammar.parse("Which labels did the editor check and the assistant print?")
     assert grammar.parse("Which reports has the editor read and the assistant checked?")
     assert not grammar.parse("Which reports has the editor read and the assistant checking?")
+
+
+def test_objectless_predicates_allow_adjuncts_without_an_object(grammar: Grammar) -> None:
+    assert grammar.parse("The nurse arrived yesterday.")
+    assert grammar.parse("The nurse smiled at Alice.")
+    assert not grammar.parse("The nurse smiled Alice.")

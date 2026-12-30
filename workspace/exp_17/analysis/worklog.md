@@ -663,3 +663,28 @@ unfilled conjunct in `What should Laura bike to and Dawn?`. The
 selected grammar applies shared form selection to the inversion
 construction. It preserves all unanimous observations after fitting
 repairs.
+
+### Object capacity during projection
+
+English predicates already carried object capacity in the frame
+check. The chart now also uses that property to select the
+postverbal projection. Objectless verbs can take adjuncts, and
+the object slot stays closed even when the following noun phrase
+is a proper name. The existing required-object class and the
+objectless class are read from the same argument inventory used
+for case capacities in Japanese.
+
+The high-coverage model removes 16 English repairs and adds 2.
+It now has 1,820 exact repairs and scores 73,883.694 B under
+matched packing, or 80,229.694 B in the separate archive. A
+speech-specific nominal class removed 14 additional repairs but
+increased matched length by 106.000 B over the first projection
+trial. Removing the remaining frame check reopened required
+arguments and passives, so the model keeps that check.
+
+A separate object-control trial passed the lower controller to
+the infinitive and allowed extraction from the lower verb.
+It recovered the report extraction with `ask` but also licensed
+one unsupported gap. Its combined Japanese trial recovered ten
+`てほしい` case errors at a higher matched length. Neither trial
+replaced this checkpoint.
