@@ -275,11 +275,11 @@ class English:
             name = "ELLIPTIC_SG" if quantifier == "one" else "ELLIPTIC_PL"
             labels[index] = tags | {name}
 
-    def accepts(self, sentence: str) -> bool:
+    def chart_input(self, sentence: str) -> tuple[str, list[str], dict[str, set[str]]] | None:
         tokens = tokens_for(sentence, keep_contraction=True)
         labels = [self.categories(token, index) for index, token in enumerate(tokens)]
         if not (self.demonstratives_agree(tokens, labels) and articles_agree(tokens)):
-            return False
+            return None
         if sentence.rstrip().endswith("?"):
             for index, token in enumerate(tokens):
                 if token.lower() in {"what", "which", "whose"}:
@@ -297,4 +297,11 @@ class English:
                 categories = (categories - {"ADJ"}) | {"STATE_ADJ"}
             for category in categories:
                 lexicon[category].add(symbol)
-        return recognize("".join(symbols), self.rules, lexicon)
+        return "".join(symbols), tokens, lexicon
+
+    def accepts(self, sentence: str) -> bool:
+        chart_input = self.chart_input(sentence)
+        if chart_input is None:
+            return False
+        text, _, lexicon = chart_input
+        return recognize(text, self.rules, lexicon)

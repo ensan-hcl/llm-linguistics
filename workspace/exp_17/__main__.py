@@ -5,11 +5,13 @@ from pathlib import Path
 
 from .analysis.coverage import compare_coverage
 from .analysis.errors import inspect_sentence
+from .analysis.trees import english_tree
 from .evaluation.archive import PACKAGE, bundle_package, pack_model, parse_candidates
 from .evaluation.candidates import compare_candidates
 from .evaluation.replay import compare_packing, verify_model, verify_replay
 from .experiment import cycle
 from .model import Grammar
+from .model.frames import JA_CASE_BOUNDARY
 
 
 def main() -> None:
@@ -20,6 +22,7 @@ def main() -> None:
     verify.add_argument("--require-equivalence", action="store_true")
     inspect = commands.add_parser("inspect")
     inspect.add_argument("text")
+    inspect.add_argument("--tree", action="store_true")
     coverage = commands.add_parser("coverage")
     coverage.add_argument("--structural", action="store_true")
     commands.add_parser("packing")
@@ -40,7 +43,14 @@ def main() -> None:
             "historical_replay": verify_replay(),
         }
     elif args.command == "inspect":
-        result = inspect_sentence(Grammar(), args.text)
+        grammar = Grammar()
+        result = inspect_sentence(grammar, args.text)
+        if args.tree and result["language"] == "en":
+            result["tree"] = english_tree(grammar.english, args.text)
+        elif args.tree:
+            result["clause_segments"] = [
+                segment for segment in JA_CASE_BOUNDARY.split(args.text) if segment
+            ]
     elif args.command == "coverage":
         result = compare_coverage(structural=args.structural)
     elif args.command == "packing":

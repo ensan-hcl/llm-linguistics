@@ -179,6 +179,11 @@ CASE_COLLISION = re.compile(
 CASE_BOUNDARY_COLLISION = re.compile(r"(?:がに|をで)(?=[一-龯ァ-ヿ、]|ください|$)")
 DOUBLE_OBJECT = re.compile(r"のを[一-龯ァ-ヿー]+を[^てで、。]*$")
 CONVERB_CASE = re.compile(r"[いきぎしちにびみりっん]て[がをへ]")
+AUXILIARY_ATTACHMENT = re.compile(
+    r"(?:[一-龯][ぁ-ん]{0,3}[るぐつむぬぶうす]|[一-龯]く)"
+    r"(?:て(?=い[るた]|から|お[くい]|しま[うっ]|み[るた]|ください)|ながら|しまった|おいた|みた)"
+    r"|(?:られ|させ)たない|たい(?:ます|ました)"
+)
 POLITE_COLLISION = re.compile(
     r"(?:ました|ください)(?:た|ます)|(?:ます|です)た"
     r"|(?:です|ました|ます)を(?:か|だ|$)"
@@ -195,6 +200,7 @@ CLAUSE_CONSTRAINTS = (
     DOUBLE_OBJECT,
     CONVERB_CASE,
     POLITE_COLLISION,
+    AUXILIARY_ATTACHMENT,
     ADJECTIVE_COLLISION,
     PREDICATE_CASE,
 )

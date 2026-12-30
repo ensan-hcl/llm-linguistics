@@ -60,3 +60,8 @@ def test_negative_licensing_stays_in_its_clause(grammar: Grammar) -> None:
     assert grammar.parse("The reporters who checked the labels have not ever complained.")
     assert grammar.parse("一度も海外へ行ったことがない。")
     assert not grammar.parse("一度も海外へ行ったことがある。")
+
+
+def test_japanese_auxiliary_selects_a_converb(grammar: Grammar) -> None:
+    assert grammar.parse("水を飲んでから映画を見た。")
+    assert not grammar.parse("水を飲むてから映画を見た。")

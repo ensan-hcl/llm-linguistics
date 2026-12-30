@@ -68,7 +68,7 @@ included in every size. The measurements are on the fitting corpus.
 
 Re-scoring the inherited overrides against the new grammar removed five
 English rules. Some granted blanket acceptance to phrases ending in
-`about` or `people`; the grammar now handles enough of those contexts to
+`about` or `people`. The grammar handles enough of those contexts to
 outperform the override. Removing all five made 23 exact repairs
 unnecessary and introduced 11. The fitted archive scores 83,543.621 B
 with 2,688 exact repairs. Its structural predictions are unchanged.
@@ -83,8 +83,8 @@ the full corpus this change makes 34 exact repairs unnecessary and
 creates none. The checked-in checkpoint is 83,345.621 B with 2,654
 repairs.
 
-Independent alternatives, starting from the 83,543.621 B checkpoint
-before echo questions:
+These alternatives start from the 83,543.621 B checkpoint
+before echo questions.
 
 | Trial | MDL (B) | Repairs |
 | --- | ---: | ---: |
@@ -115,7 +115,7 @@ same clause, even across a different overt argument. For instance,
 `本を学生が2冊買った。` can attach the volume counter to `本`.
 The previous nearest-noun variant rejected four such scrambling cases
 and one genitive possessor. A person counter before `の` can introduce
-a possessor and is therefore not forced to count the following noun.
+a possessor with its own counted head.
 
 English existential raising preserves the number of the nominal
 associate through the infinitival complement and the higher finite
@@ -147,8 +147,7 @@ subject raising (31 to 13), and Japanese JCoLA overall (435 to 423).
 The anchored Japanese paradigm trial avoided the earlier false
 matches inside `期待した` and recovered 17 net cases, but still cost
 about 2.1 kB and misread the causative `帰した` and one request
-ending in `ください`. It remains a comparison rather than a model
-component.
+ending in `ください`. The trial is retained for comparison.
 
 ### Embedded clauses and open argument positions
 
@@ -157,8 +156,8 @@ argument through selected finite complements. A closed adjunct can
 follow an independently licensed gap. A stranded preposition can
 provide the gap for a predicate that lacks a direct-object slot.
 For example, the embedded clause in `Which memo did the reviewer say
-the intern checked?` can discharge a direct-object dependency;
-the corresponding `slept` clause cannot.
+the intern checked?` can discharge a direct-object dependency.
+The corresponding `slept` clause has only an intransitive reading here.
 
 Japanese now distinguishes clear subordinate clause linkers from
 punctuation within a constituent. The normal scope check preserves
@@ -265,8 +264,8 @@ predictions exactly.
 The independent Japanese character-chart trial with scoped
 nominatives made 22 corrections unnecessary and added 10, but
 cost roughly 3.5 kB in the separate archive. Treating all locative
-heads alike blocked paths such as `浜辺を歩く`; treating every
-double nominative alike blocked affected-possessor constructions
+heads alike blocked paths such as `浜辺を歩く`. A uniform limit on
+nominatives blocked affected-possessor constructions
 such as `母が足が止まった`. That chart remains a trial.
 
 ### Clausal subjects, clefts, and lexical attributes
@@ -274,8 +273,8 @@ such as `母が足が止まった`. That chart remains a trial.
 English auxiliary projection now uses one table for the complement
 selected by each auxiliary. The same specifications generate
 ordinary, interrogative, and gapped predicate forms. Inversion with
-a prefixed negator requires a contracted auxiliary; ordinary
-post-subject negation can still use the full form. The separate
+a prefixed negator requires a contracted auxiliary. Ordinary
+post-subject negation can use the full form. The separate
 inversion trial recovered 32 observations and introduced two
 errors before exact repairs.
 
@@ -286,11 +285,10 @@ The same referent compatibility used for local reflexives now
 checks reflexives reconstructed at a gap in a cleft. The isolated
 cleft trial recovered 28 observations and introduced four errors.
 
-Japanese perception and reciprocal predicates do not license a
-direct accusative in the tested local frame. Ordinary event
+The tested local frames for Japanese perception and reciprocal
+predicates exclude a direct accusative. Ordinary event
 predicates license one local nominative, with affected body-part
-and possessor readings kept open. A body-part expression in a
-result construction does not supply a directional goal. These
+and possessor readings kept open. A body-part expression fills a result slot under these predicates. These
 local checks recovered 22 observations with no new unanimous
 errors in their combined trial.
 
@@ -314,8 +312,8 @@ mixed-judgment charge increases by 1.585 bits.
 
 ### Compact and high-coverage candidates
 
-Re-encoding the earlier checkpoints along the same axes showed why
-the stronger grammar does not yet have the lowest matched MDL.
+Re-encoding the earlier checkpoints measured how much the
+stronger grammar spends on additional coverage.
 Bilingual polarity and argument frames plus echo questions reached
 75,807.621 B with 2,654 repairs. The later additions improve
 coverage, but the bundled source increase can exceed the saved
@@ -352,8 +350,8 @@ gain the ordinary preposition reading without losing their
 lexical categories. The Japanese particle check distinguishes
 repeated `で` from the compositional boundary `までで`.
 The unrestricted `とを` filter was rejected because it also
-matches the end of `ことを`; only quotative or visibly finite
-contexts use the new restriction.
+matches the end of `ことを`. The adopted restriction covers
+quotative and visibly finite contexts.
 
 | Model | Separate archive MDL (B) | Matched MDL (B) | Exact repairs |
 | --- | ---: | ---: | ---: |
@@ -368,3 +366,18 @@ exact repairs. Compiling canonical Python source before
 bundling was also checked on the preceding checkpoints. It
 preserves the predictions and leaves the ordering of the two
 candidates and exp16 unchanged.
+
+### Auxiliary attachment and derivations
+
+Japanese auxiliary links require a converb before forms such as
+`てから` and a continuative stem before forms such as `ながら`.
+Seven inherited English pattern groups were removed after testing
+their effect on all observations. Those removals eliminated 25
+repairs and introduced 22 before the other changes.
+
+This checkpoint scores 82,108.819 B in the separate archive and
+77,003.819 B under matched encodings, with 2,207 exact repairs.
+The inspector can display one admitted English derivation or the
+Japanese clause segmentation. Its output is outside the archive.
+The model-side interface for derivation inspection adds 70 B to
+the separately compressed model and leaves its judgments unchanged.
