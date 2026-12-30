@@ -1,0 +1,1408 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "repeats": 3,
+  "criterion": "Every item must match before any sentence-specific test correction.",
+  "items": [
+    {
+      "id": "en-001",
+      "pair": "initial-en-01",
+      "language": "en",
+      "sentence": "This is apple sweet.",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s024"
+    },
+    {
+      "id": "en-002",
+      "pair": "initial-en-01",
+      "language": "en",
+      "sentence": "This apple is sweet.",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s054"
+    },
+    {
+      "id": "en-003",
+      "pair": "initial-en-02",
+      "language": "en",
+      "sentence": "Am this I cup rinsing.",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s007"
+    },
+    {
+      "id": "en-004",
+      "pair": "initial-en-02",
+      "language": "en",
+      "sentence": "I am rinsing this cup.",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s037"
+    },
+    {
+      "id": "en-005",
+      "pair": "initial-en-03",
+      "language": "en",
+      "sentence": "The two candles are still burning.",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s038"
+    },
+    {
+      "id": "en-006",
+      "pair": "initial-en-03",
+      "language": "en",
+      "sentence": "The two candles is still burning.",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s055"
+    },
+    {
+      "id": "en-007",
+      "pair": "initial-en-04",
+      "language": "en",
+      "sentence": "Her brother walk to school.",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s013"
+    },
+    {
+      "id": "en-008",
+      "pair": "initial-en-04",
+      "language": "en",
+      "sentence": "Her brother walks to school.",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s036"
+    },
+    {
+      "id": "en-009",
+      "pair": "initial-en-05",
+      "language": "en",
+      "sentence": "These shoes belong to Mia.",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s039"
+    },
+    {
+      "id": "en-010",
+      "pair": "initial-en-05",
+      "language": "en",
+      "sentence": "This shoes belong to Mia.",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s041"
+    },
+    {
+      "id": "en-011",
+      "pair": "initial-en-06",
+      "language": "en",
+      "sentence": "We bought round a mirror.",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s018"
+    },
+    {
+      "id": "en-012",
+      "pair": "initial-en-06",
+      "language": "en",
+      "sentence": "We bought a round mirror.",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s023"
+    },
+    {
+      "id": "en-013",
+      "pair": "initial-en-07",
+      "language": "en",
+      "sentence": "The duck little followed its mother.",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s029"
+    },
+    {
+      "id": "en-014",
+      "pair": "initial-en-07",
+      "language": "en",
+      "sentence": "The little duck followed its mother.",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s033"
+    },
+    {
+      "id": "en-015",
+      "pair": "initial-en-08",
+      "language": "en",
+      "sentence": "He will wash the cups.",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s049"
+    },
+    {
+      "id": "en-016",
+      "pair": "initial-en-08",
+      "language": "en",
+      "sentence": "He will washes the cups.",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s058"
+    },
+    {
+      "id": "en-017",
+      "pair": "initial-en-09",
+      "language": "en",
+      "sentence": "Did you open the window?",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s008"
+    },
+    {
+      "id": "en-018",
+      "pair": "initial-en-09",
+      "language": "en",
+      "sentence": "Did you opened the window?",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s019"
+    },
+    {
+      "id": "en-019",
+      "pair": "initial-en-10",
+      "language": "en",
+      "sentence": "I have already eaten lunch.",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s006"
+    },
+    {
+      "id": "en-020",
+      "pair": "initial-en-10",
+      "language": "en",
+      "sentence": "I have already ate lunch.",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s053"
+    },
+    {
+      "id": "en-021",
+      "pair": "initial-en-11",
+      "language": "en",
+      "sentence": "The parcels were being delivers.",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s026"
+    },
+    {
+      "id": "en-022",
+      "pair": "initial-en-11",
+      "language": "en",
+      "sentence": "The parcels were being delivered.",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s059"
+    },
+    {
+      "id": "en-023",
+      "pair": "initial-en-12",
+      "language": "en",
+      "sentence": "Those children are draw pictures.",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s002"
+    },
+    {
+      "id": "en-024",
+      "pair": "initial-en-12",
+      "language": "en",
+      "sentence": "Those children are drawing pictures.",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s056"
+    },
+    {
+      "id": "en-025",
+      "pair": "initial-en-13",
+      "language": "en",
+      "sentence": "Can your sister swim?",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s001"
+    },
+    {
+      "id": "en-026",
+      "pair": "initial-en-13",
+      "language": "en",
+      "sentence": "Can your sister swims?",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s020"
+    },
+    {
+      "id": "en-027",
+      "pair": "initial-en-14",
+      "language": "en",
+      "sentence": "My uncle gave me a scarf.",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s031"
+    },
+    {
+      "id": "en-028",
+      "pair": "initial-en-14",
+      "language": "en",
+      "sentence": "My uncle gave I a scarf.",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s040"
+    },
+    {
+      "id": "en-029",
+      "pair": "initial-en-15",
+      "language": "en",
+      "sentence": "She sat beside he.",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s017"
+    },
+    {
+      "id": "en-030",
+      "pair": "initial-en-15",
+      "language": "en",
+      "sentence": "She sat beside him.",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s044"
+    },
+    {
+      "id": "en-031",
+      "pair": "initial-en-16",
+      "language": "en",
+      "sentence": "Them helped us move the sofa.",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s010"
+    },
+    {
+      "id": "en-032",
+      "pair": "initial-en-16",
+      "language": "en",
+      "sentence": "They helped us move the sofa.",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s046"
+    },
+    {
+      "id": "en-033",
+      "pair": "initial-en-17",
+      "language": "en",
+      "sentence": "This box have a lid.",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s021"
+    },
+    {
+      "id": "en-034",
+      "pair": "initial-en-17",
+      "language": "en",
+      "sentence": "This box has a lid.",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s030"
+    },
+    {
+      "id": "en-035",
+      "pair": "initial-en-18",
+      "language": "en",
+      "sentence": "Where did put you the towels?",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s005"
+    },
+    {
+      "id": "en-036",
+      "pair": "initial-en-18",
+      "language": "en",
+      "sentence": "Where did you put the towels?",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s032"
+    },
+    {
+      "id": "en-037",
+      "pair": "initial-en-19",
+      "language": "en",
+      "sentence": "The door did not open.",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s011"
+    },
+    {
+      "id": "en-038",
+      "pair": "initial-en-19",
+      "language": "en",
+      "sentence": "The door did not opened.",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s027"
+    },
+    {
+      "id": "en-039",
+      "pair": "initial-en-20",
+      "language": "en",
+      "sentence": "I want to buy some bread.",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s012"
+    },
+    {
+      "id": "en-040",
+      "pair": "initial-en-20",
+      "language": "en",
+      "sentence": "I want buy to some bread.",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s052"
+    },
+    {
+      "id": "en-041",
+      "pair": "initial-en-21",
+      "language": "en",
+      "sentence": "We can to hear the rain.",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s004"
+    },
+    {
+      "id": "en-042",
+      "pair": "initial-en-21",
+      "language": "en",
+      "sentence": "We can hear the rain.",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s045"
+    },
+    {
+      "id": "en-043",
+      "pair": "initial-en-22",
+      "language": "en",
+      "sentence": "There are three cups on the shelf.",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s014"
+    },
+    {
+      "id": "en-044",
+      "pair": "initial-en-22",
+      "language": "en",
+      "sentence": "There three are cups the on shelf.",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s034"
+    },
+    {
+      "id": "en-045",
+      "pair": "initial-en-23",
+      "language": "en",
+      "sentence": "Which coat did Nina choose?",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s025"
+    },
+    {
+      "id": "en-046",
+      "pair": "initial-en-23",
+      "language": "en",
+      "sentence": "Which did coat Nina choose?",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s028"
+    },
+    {
+      "id": "en-047",
+      "pair": "initial-en-24",
+      "language": "en",
+      "sentence": "The coach thanked the the players.",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s009"
+    },
+    {
+      "id": "en-048",
+      "pair": "initial-en-24",
+      "language": "en",
+      "sentence": "The coach thanked the players.",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s048"
+    },
+    {
+      "id": "en-049",
+      "pair": "initial-en-25",
+      "language": "en",
+      "sentence": "Moved our neighbors last week our.",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s003"
+    },
+    {
+      "id": "en-050",
+      "pair": "initial-en-25",
+      "language": "en",
+      "sentence": "Our neighbors moved last week.",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/en",
+      "item_id": "s051"
+    },
+    {
+      "id": "ja-051",
+      "pair": "initial-ja-01",
+      "language": "ja",
+      "sentence": "弟は昨日、台所で皿をを洗った。",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s004"
+    },
+    {
+      "id": "ja-052",
+      "pair": "initial-ja-01",
+      "language": "ja",
+      "sentence": "弟は昨日、台所で皿を洗った。",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s037"
+    },
+    {
+      "id": "ja-053",
+      "pair": "initial-ja-02",
+      "language": "ja",
+      "sentence": "公園で小さな犬が走っている。",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s017"
+    },
+    {
+      "id": "ja-054",
+      "pair": "initial-ja-02",
+      "language": "ja",
+      "sentence": "公園で小さな犬がを走っている。",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s056"
+    },
+    {
+      "id": "ja-055",
+      "pair": "initial-ja-03",
+      "language": "ja",
+      "sentence": "母は駅で新しい切符を買った。",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s027"
+    },
+    {
+      "id": "ja-056",
+      "pair": "initial-ja-03",
+      "language": "ja",
+      "sentence": "母は駅で新しい切符がを買った。",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s036"
+    },
+    {
+      "id": "ja-057",
+      "pair": "initial-ja-04",
+      "language": "ja",
+      "sentence": "青いかばんを机の上にを置いた。",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s026"
+    },
+    {
+      "id": "ja-058",
+      "pair": "initial-ja-04",
+      "language": "ja",
+      "sentence": "青いかばんを机の上に置いた。",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s046"
+    },
+    {
+      "id": "ja-059",
+      "pair": "initial-ja-05",
+      "language": "ja",
+      "sentence": "祖父は夕方に庭へが出た。",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s023"
+    },
+    {
+      "id": "ja-060",
+      "pair": "initial-ja-05",
+      "language": "ja",
+      "sentence": "祖父は夕方に庭へ出た。",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s044"
+    },
+    {
+      "id": "ja-061",
+      "pair": "initial-ja-06",
+      "language": "ja",
+      "sentence": "先生が教室でを名前を呼んだ。",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s035"
+    },
+    {
+      "id": "ja-062",
+      "pair": "initial-ja-06",
+      "language": "ja",
+      "sentence": "先生が教室で名前を呼んだ。",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s038"
+    },
+    {
+      "id": "ja-063",
+      "pair": "initial-ja-07",
+      "language": "ja",
+      "sentence": "子どもが布団で眠っている。",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s003"
+    },
+    {
+      "id": "ja-064",
+      "pair": "initial-ja-07",
+      "language": "ja",
+      "sentence": "子どもが布団でが眠っている。",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s025"
+    },
+    {
+      "id": "ja-065",
+      "pair": "initial-ja-08",
+      "language": "ja",
+      "sentence": "私は来週の月曜日に図書館へ行く。",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s011"
+    },
+    {
+      "id": "ja-066",
+      "pair": "initial-ja-08",
+      "language": "ja",
+      "sentence": "私は来週の月曜日をに図書館へ行く。",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s022"
+    },
+    {
+      "id": "ja-067",
+      "pair": "initial-ja-09",
+      "language": "ja",
+      "sentence": "この冷たい水を飲んでください。",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s020"
+    },
+    {
+      "id": "ja-068",
+      "pair": "initial-ja-09",
+      "language": "ja",
+      "sentence": "この冷たい水を飲んでをください。",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s030"
+    },
+    {
+      "id": "ja-069",
+      "pair": "initial-ja-10",
+      "language": "ja",
+      "sentence": "妹は明日、赤い傘を持っていく。",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s039"
+    },
+    {
+      "id": "ja-070",
+      "pair": "initial-ja-10",
+      "language": "ja",
+      "sentence": "妹は明日、赤い傘を持ってをいく。",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s060"
+    },
+    {
+      "id": "ja-071",
+      "pair": "initial-ja-11",
+      "language": "ja",
+      "sentence": "友達と公園でおにぎりを食べた。",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s040"
+    },
+    {
+      "id": "ja-072",
+      "pair": "initial-ja-11",
+      "language": "ja",
+      "sentence": "友達と公園でおにぎりを食べましたた。",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s043"
+    },
+    {
+      "id": "ja-073",
+      "pair": "initial-ja-12",
+      "language": "ja",
+      "sentence": "書類は机の引き出しに入っていますた。",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s033"
+    },
+    {
+      "id": "ja-074",
+      "pair": "initial-ja-12",
+      "language": "ja",
+      "sentence": "書類は机の引き出しに入っています。",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s034"
+    },
+    {
+      "id": "ja-075",
+      "pair": "initial-ja-13",
+      "language": "ja",
+      "sentence": "昼までに駅に着きました。",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s008"
+    },
+    {
+      "id": "ja-076",
+      "pair": "initial-ja-13",
+      "language": "ja",
+      "sentence": "昼までに駅に着きましたます。",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s042"
+    },
+    {
+      "id": "ja-077",
+      "pair": "initial-ja-14",
+      "language": "ja",
+      "sentence": "窓を開けると、涼しい風がを入ってきた。",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s018"
+    },
+    {
+      "id": "ja-078",
+      "pair": "initial-ja-14",
+      "language": "ja",
+      "sentence": "窓を開けると、涼しい風が入ってきた。",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s047"
+    },
+    {
+      "id": "ja-079",
+      "pair": "initial-ja-15",
+      "language": "ja",
+      "sentence": "廊下を走らないをでください。",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s045"
+    },
+    {
+      "id": "ja-080",
+      "pair": "initial-ja-15",
+      "language": "ja",
+      "sentence": "廊下を走らないでください。",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s058"
+    },
+    {
+      "id": "ja-081",
+      "pair": "initial-ja-16",
+      "language": "ja",
+      "sentence": "昨日は雨が降らないかった。",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s005"
+    },
+    {
+      "id": "ja-082",
+      "pair": "initial-ja-16",
+      "language": "ja",
+      "sentence": "昨日は雨が降らなかった。",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s021"
+    },
+    {
+      "id": "ja-083",
+      "pair": "initial-ja-17",
+      "language": "ja",
+      "sentence": "妹は手紙を書かないかった。",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s019"
+    },
+    {
+      "id": "ja-084",
+      "pair": "initial-ja-17",
+      "language": "ja",
+      "sentence": "妹は手紙を書かなかった。",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s024"
+    },
+    {
+      "id": "ja-085",
+      "pair": "initial-ja-18",
+      "language": "ja",
+      "sentence": "もう夕飯は作りましたをか。",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s014"
+    },
+    {
+      "id": "ja-086",
+      "pair": "initial-ja-18",
+      "language": "ja",
+      "sentence": "もう夕飯は作りましたか。",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s031"
+    },
+    {
+      "id": "ja-087",
+      "pair": "initial-ja-19",
+      "language": "ja",
+      "sentence": "小さな棚に写真を飾るます。",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s002"
+    },
+    {
+      "id": "ja-088",
+      "pair": "initial-ja-19",
+      "language": "ja",
+      "sentence": "小さな棚に写真を飾ります。",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s013"
+    },
+    {
+      "id": "ja-089",
+      "pair": "initial-ja-20",
+      "language": "ja",
+      "sentence": "夏休みに祖母の家を訪ねる。",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s016"
+    },
+    {
+      "id": "ja-090",
+      "pair": "initial-ja-20",
+      "language": "ja",
+      "sentence": "夏休みに祖母のを家を訪ねる。",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s052"
+    },
+    {
+      "id": "ja-091",
+      "pair": "initial-ja-21",
+      "language": "ja",
+      "sentence": "電車に乗る前がに飲み物を買った。",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s029"
+    },
+    {
+      "id": "ja-092",
+      "pair": "initial-ja-21",
+      "language": "ja",
+      "sentence": "電車に乗る前に飲み物を買った。",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s055"
+    },
+    {
+      "id": "ja-093",
+      "pair": "initial-ja-22",
+      "language": "ja",
+      "sentence": "重い荷物は床に置いてください。",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s007"
+    },
+    {
+      "id": "ja-094",
+      "pair": "initial-ja-22",
+      "language": "ja",
+      "sentence": "重い荷物は床に置いてくださいた。",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s059"
+    },
+    {
+      "id": "ja-095",
+      "pair": "initial-ja-23",
+      "language": "ja",
+      "sentence": "弟が帰るまで、私は台所で待った。",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s048"
+    },
+    {
+      "id": "ja-096",
+      "pair": "initial-ja-23",
+      "language": "ja",
+      "sentence": "弟が帰るまでをが、私は台所で待った。",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s054"
+    },
+    {
+      "id": "ja-097",
+      "pair": "initial-ja-24",
+      "language": "ja",
+      "sentence": "このボタンを押すと、画面が明るくなる。",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s006"
+    },
+    {
+      "id": "ja-098",
+      "pair": "initial-ja-24",
+      "language": "ja",
+      "sentence": "このボタンを押すと、画面が明るいくなる。",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s032"
+    },
+    {
+      "id": "ja-099",
+      "pair": "initial-ja-25",
+      "language": "ja",
+      "sentence": "となりの部屋はとても静かです。",
+      "label": true,
+      "votes": [
+        true,
+        true,
+        true
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s012"
+    },
+    {
+      "id": "ja-100",
+      "pair": "initial-ja-25",
+      "language": "ja",
+      "sentence": "となりの部屋はとても静かいです。",
+      "label": false,
+      "votes": [
+        false,
+        false,
+        false
+      ],
+      "run": "runs/initial/ja",
+      "item_id": "s015"
+    }
+  ]
+}
