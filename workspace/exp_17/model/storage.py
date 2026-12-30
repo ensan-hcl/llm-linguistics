@@ -112,8 +112,32 @@ def derived_forms(words: dict[str, int], tags: list[str]) -> dict[str, int]:
     return dict(derived)
 
 
+VOWELS = "aeiou"
+DOUBLED_CODA = 128
+
+
+def regular_past(word: str, double_coda: bool, orthography: int) -> str:
+    if double_coda:
+        return word + word[-1] + "ed"
+    if orthography and len(word) > 1 and word.endswith("y") and word[-2] not in VOWELS:
+        return word[:-1] + "ied"
+    if orthography and word.endswith("c"):
+        return word + "ked"
+    return past_form(word)
+
+
+def regular_progressive(word: str, double_coda: bool, orthography: int) -> str:
+    if double_coda:
+        return word + word[-1] + "ing"
+    if orthography and word.endswith("ie"):
+        return word[:-2] + "ying"
+    if orthography and word.endswith("c"):
+        return word + "king"
+    return progressive_form(word)
+
+
 def inflections(
-    words: dict[str, int], tags: list[str], families: int
+    words: dict[str, int], tags: list[str], families: int, orthography: int = 0
 ) -> Iterator[tuple[int, str, str, int]]:
     if not families:
         return
@@ -132,6 +156,7 @@ def inflections(
     for word, mask in words.items():
         if families & NOUN_PLURAL and mask & noun:
             yield NOUN_PLURAL, word, plural(word), noun_plural
+        double_coda = bool(orthography and (mask >> len(tags)) & DOUBLED_CODA)
         agreement_tags = past_tags = progressive_tags = 0
         for base, agreement, past, progressive in sources:
             if mask & base:
@@ -141,14 +166,21 @@ def inflections(
         if families & VERB_AGREEMENT and agreement_tags:
             yield VERB_AGREEMENT, word, plural(word), agreement_tags
         if families & VERB_PAST and past_tags:
-            yield VERB_PAST, word, past_form(word), past_tags
+            yield VERB_PAST, word, regular_past(word, double_coda, orthography), past_tags
         if families & VERB_PROGRESSIVE and progressive_tags:
-            yield VERB_PROGRESSIVE, word, progressive_form(word), progressive_tags
+            yield (
+                VERB_PROGRESSIVE,
+                word,
+                regular_progressive(word, double_coda, orthography),
+                progressive_tags,
+            )
 
 
-def regular_forms(words: dict[str, int], tags: list[str], families: int) -> dict[str, int]:
+def regular_forms(
+    words: dict[str, int], tags: list[str], families: int, orthography: int = 0
+) -> dict[str, int]:
     generated: dict[str, int] = defaultdict(int)
-    for family, root, word, mask in inflections(words, tags, families):
+    for family, root, word, mask in inflections(words, tags, families, orthography):
         if not words[root] & (family << len(tags)):
             generated[word] |= mask
     return dict(generated)
@@ -169,7 +201,7 @@ def read_english(path: Path) -> dict[str, list[str]]:
                 masks[word] |= mask
     for word, mask in derived_forms(masks, tags).items():
         masks[word] ^= mask
-    for word, mask in regular_forms(masks, tags, info["morph"]).items():
+    for word, mask in regular_forms(masks, tags, info["morph"], info.get("orthography", 0)).items():
         masks[word] ^= mask
     return {
         word: [tag for i, tag in enumerate(tags) if mask & (1 << i)]

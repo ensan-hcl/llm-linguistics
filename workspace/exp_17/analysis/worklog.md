@@ -495,3 +495,38 @@ extraposition decreased repairs by eight at an extra 180 B after
 retaining ordinary adjective readings. Adding animacy constraints
 to Japanese existential associates removed 16 repairs and
 introduced 13. These candidates were left out of this checkpoint.
+
+### Productive lexical morphology and mechanism ablation
+
+Regular `-ly` adverbs are projected from adjective roots. The
+English inflection archive now also shares spelling rules for
+forms such as `carried` and `dying` and stores a class for bases
+that double their final consonant. It recovers the same lexical
+entries from the prior compact adverb representation. Refitting
+after the adverb projection requires the same exact repairs,
+and the mixed-text decisions are unchanged.
+
+| Model | Separate archive MDL (B) | Matched MDL (B) | Exact repairs |
+| --- | ---: | ---: | ---: |
+| Exp16 | 85,833.621 | 75,471.621 | 3,117 |
+| Compact candidate, 75bc8fed | 76,857.496 | 72,445.496 | 2,249 |
+| High-coverage candidate | 80,410.694 | 74,507.694 | 1,967 |
+
+Removing each mechanism in isolation and refitting the literal
+repairs gave the following changes. The ablations disable the
+mechanism in place. They measure coverage on the observation
+corpus.
+
+| Mechanism disabled | Additional English repairs | Additional Japanese repairs |
+| --- | ---: | ---: |
+| Polarity environments | 268 | 75 |
+| Predicate frame guard | 63 | 63 |
+| Japanese classifier compatibility | 0 | 30 |
+| English reflexive referent features | 77 | 0 |
+| English nominal ellipsis | 35 | 0 |
+| Japanese utterance mood | 0 | 51 |
+
+The productive comparative trial added 39 repairs net. Moving
+the rich Japanese grammar wholesale to the smaller candidate
+reduced repairs by 88 and increased matched MDL by 807 B before
+this morphology revision.

@@ -16,6 +16,7 @@ def paradigm_encoding(payload: bytes) -> bytes:
     shift = len(tags)
     tag_mask = (1 << shift) - 1
     families = metadata["morph"]
+    orthography = metadata.get("orthography", 0)
     raw = {
         word: masks[int.from_bytes(indexes[i * size : (i + 1) * size], "little")]
         for i, word in enumerate(words)
@@ -23,10 +24,10 @@ def paradigm_encoding(payload: bytes) -> bytes:
     roots = raw.copy()
     for word, mask in derived_forms(raw, tags).items():
         roots[word] = roots.get(word, 0) ^ mask
-    before = regular_forms(roots, tags, families)
+    before = regular_forms(roots, tags, families, orthography)
 
     blockers: dict[str, int] = {}
-    for family, root, target, _ in inflections(roots, tags, families):
+    for family, root, target, _ in inflections(roots, tags, families, orthography):
         flag = family << shift
         observed_tags = (roots.get(target, 0) ^ before.get(target, 0)) & tag_mask
         if not observed_tags and not roots[root] & flag:
@@ -35,7 +36,7 @@ def paradigm_encoding(payload: bytes) -> bytes:
         roots[root] |= flags
         raw[root] = raw.get(root, 0) | flags
 
-    after = regular_forms(roots, tags, families)
+    after = regular_forms(roots, tags, families, orthography)
     for word in before.keys() | after.keys():
         flipped = before.get(word, 0) ^ after.get(word, 0)
         if flipped:

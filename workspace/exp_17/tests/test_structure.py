@@ -129,3 +129,9 @@ def test_japanese_past_and_purpose_select_distinct_forms(grammar: Grammar) -> No
 def test_multiword_proper_names_project_one_nominal(grammar: Grammar) -> None:
     assert grammar.parse("Winston Churchill had gone fishing.")
     assert grammar.parse("Both Alice and Ben are quiet.")
+
+
+def test_derived_adverb_and_productive_verb_spellings(grammar: Grammar) -> None:
+    assert grammar.parse("The assistant carefully checked the labels.")
+    assert grammar.parse("The interns stopped near the printer.")
+    assert grammar.parse("The interns were carrying the labels.")

@@ -18,7 +18,7 @@ from .english_lexicon import (
 from .english_rules import build_rules
 from .frames import extraction_categories
 from .nominal import INANIMATE, OPEN, PERSON, REFERENT_KINDS, Nominal
-from .storage import plural
+from .storage import adverb_form, plural
 from .text import ENGLISH_TOKEN
 
 EN_REFERENTS = {
@@ -182,6 +182,11 @@ class English:
                 self.open_words[word] = ordinary
         self.names = frozenset(names)
         self.personal_names = self.names - NONPERSON_NAMES
+        self.derived_adverbs = {
+            adverb_form(word)
+            for word, tags in self.open_words.items()
+            if "ADJ" in tags and word.isalpha() and not word.endswith("ly")
+        }
         self.closed_words = closed_classes()
         self.rules = build_rules()
 
@@ -215,6 +220,8 @@ class English:
         if not word[0].isalpha():
             return set()
         tags = set(self.open_words.get(word, ()))
+        if word in self.derived_adverbs:
+            tags.add("ADVERB")
         if "V_BASE" in tags:
             tags.add("N_SG")
         if "V_SG" in tags:
