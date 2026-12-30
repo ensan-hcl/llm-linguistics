@@ -1146,3 +1146,36 @@ after restoring the activity reading in `went fishing`. Adding
 goal and agent trial removed nine repairs. Each expanded the
 archive and remains a candidate. Productive English verbal
 prefixes and hyphenated heads changed no observed decisions.
+
+### Attachment, bare relatives, and remaining surface rules
+
+English zero object relatives reuse the extracted clause.
+Permitting them throughout all noun phrases removed six
+repairs but introduced ten. Restricting them to main subjects
+and splitting direct gaps from stranded complements removed
+two repairs without introducing any, at a matched cost of
+178 B. The two earlier false parses treated infinitival
+`to` after `want` or `propose` as a stranded preposition.
+
+An English stem table for irregular verbs let complement
+and passive projections recover the same lemma. The small
+inventory removed one repair at 40 B added under matched
+packing. The larger inventory also introduced one new
+repair. The exact spelling-to-category automaton was longer
+than the current lexical representation by over 6 kB,
+before encoding its reader.
+
+Japanese classifier and honorific trials replaced three
+surface overrides with counter selection and one with
+continuative-stem selection. The first removed one repair
+and added 67 B under matched packing. The second preserved
+the repair set and added 42 B. A wider Japanese case-domain
+trial removed 20 repairs and introduced nine. Its remaining
+errors include treating a relative-clause subject as the
+matrix subject and counting arguments across a property
+clause ending in `くて` or `で`.
+
+The evaluation refactor reuses the executable predictions to
+compute training MDL. Extra probes still appear in the layer
+comparison and leave the training score unchanged. The audit
+replayed all 50 archived rounds and their 5,000 forecasts.

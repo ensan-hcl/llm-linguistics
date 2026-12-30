@@ -29,7 +29,6 @@ from .scoring import (
     errors_in,
     examples_for,
     score_batch,
-    score_training,
     training_cost,
 )
 
@@ -71,15 +70,12 @@ def verify_model(probes: list[str], *, require_equivalence: bool = False) -> dic
     history = through_exp16()
     previous, reference = final_reference(history)
     current = pack_model()
+    observed_texts = len(history.counts)
     corpus = [("text", text) for text in dict.fromkeys([*history.counts, *probes])]
     old_base, new_base = without_repairs(previous, current)
-    layers = {
-        "structural": (structural_archive(old_base), structural_archive(new_base)),
-        "surface_patterns": (old_base, new_base),
-        "executable": (previous, current),
-    }
     comparisons = {}
-    for name, (left, right) in layers.items():
+
+    def compare_layer(name: str, left: bytes, right: bytes) -> tuple[list[bool], list[bool]]:
         old_answers = predict(left, corpus)
         new_answers = predict(right, corpus)
         changed = [
@@ -98,8 +94,13 @@ def verify_model(probes: list[str], *, require_equivalence: bool = False) -> dic
             "fixed": len(old_errors - new_errors),
             "introduced": len(new_errors - old_errors),
         }
-    previous_cost = score_training(previous, history.counts)
-    current_cost = score_training(current, history.counts)
+        return old_answers, new_answers
+
+    compare_layer("structural", structural_archive(old_base), structural_archive(new_base))
+    compare_layer("surface_patterns", old_base, new_base)
+    old_answers, new_answers = compare_layer("executable", previous, current)
+    previous_cost = training_cost(len(previous), history.counts, old_answers[:observed_texts])
+    current_cost = training_cost(len(current), history.counts, new_answers[:observed_texts])
     if previous_cost.mdl_bytes != reference["training_mdl_bytes"]:
         raise ValueError("The reference training MDL changed.")
     return {
