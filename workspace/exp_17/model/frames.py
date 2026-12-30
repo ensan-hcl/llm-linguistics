@@ -34,7 +34,12 @@ JA_OBJECTS = re.compile(r"を(?P<next>[一-龯ァ-ヿーの]{1,27})を")
 JA_GOALS = re.compile(r"へ(?P<next>[一-龯ァ-ヿーの]{1,22})へ")
 JA_MOTION = re.compile(r"(?:歩|走|通|渡|移|出|入|行|帰|越)[ぁ-ん]{1,10}(?:[。！？]|$)")
 JA_ROUTE_HEAD = re.compile(r"(?:道|坂|山|公園|門|橋|川|空|通り|入口|廊下)$")
-JA_CASE_BOUNDARY = re.compile(r"[、。！？]|(?:た|る|ない)(?:まで|ため|から|ので|のに|と)")
+JA_CASE_BOUNDARY = re.compile(
+    r"[、。！？]"
+    r"|(?:(?<=[たるうくぐつむぬす])|(?<=ない))"
+    r"(?:まで|ため|から|ので|のに|こと(?:を|は|が(?!でき))|かどうか|と(?=[言思聞話決]))"
+    r"|(?:(?<=[っいしん]て)|(?<=[いん]で))(?:から|も|は)"
+)
 JA_NOMINAL = re.compile(r"[一-龯ァ-ヿー]{1,11}$")
 JA_BODY_PART = re.compile(r"(?:指|目|髪|腕|足|頭|歯|手|背中|耳|肩|首)$")
 JA_PERSON_COUNT = re.compile(r"を(?:約|およそ)?[0-9０-９一二三四五六七八九十百千数]+(?:人|名)")
@@ -213,3 +218,34 @@ def licenses_frames(text: str, english) -> bool:
     tokens = english.tokens(text)
     labels = [english.categories(word, i) for i, word in enumerate(tokens)]
     return english_frames([word.lower() for word in tokens], labels, text.rstrip().endswith("?"))
+
+
+CLEAR_INTRANSITIVES = frozenset(
+    {
+        "arrive",
+        "blink",
+        "cough",
+        "depart",
+        "die",
+        "happen",
+        "occur",
+        "sleep",
+        "sneeze",
+        "yawn",
+        "vanish",
+        "weep",
+    }
+)
+CLEAR_INTRANSITIVE_FORMS = {"slept", "died", "wept"}
+
+
+def extraction_categories(word: str, tags: set[str]) -> set[str]:
+    verb_forms = {tag[2:] for tag in tags if tag.startswith("V_")}
+    if not verb_forms:
+        return set()
+    roots = set(inflection_stems(word))
+    allows_direct_gap = word not in CLEAR_INTRANSITIVE_FORMS and not roots & CLEAR_INTRANSITIVES
+    labels = {f"OPEN_{form}" for form in verb_forms} if allows_direct_gap else set()
+    if "ING" in verb_forms and EN_PREDICATES.get(lemma(word), DEFAULT).licenses([]):
+        labels.add("COMPLETE_PROGRESSIVE")
+    return labels

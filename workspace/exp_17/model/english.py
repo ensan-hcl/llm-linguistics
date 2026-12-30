@@ -6,13 +6,16 @@ from pathlib import Path
 from llm_linguistics.chart import recognize
 
 from .english_lexicon import (
+    BRIDGE_PARTICLES,
     EXISTENTIAL_BY_WORD,
     MASS,
+    bridge_categories,
     closed_classes,
     existential_categories,
     vowel_onset,
 )
 from .english_rules import build_rules
+from .frames import extraction_categories
 from .nominal import INANIMATE, OPEN, PERSON, REFERENT_KINDS, Nominal
 from .storage import read_groups
 from .text import ENGLISH_TOKEN
@@ -151,9 +154,9 @@ class English:
         word = token.lower()
         if word.endswith(("'s", "s'")) and word[:-2] not in {"it", "he", "she", "that", "what"}:
             return {"GENITIVE"}
-        existential = EXISTENTIAL_BY_WORD.get(word, set())
+        construction = EXISTENTIAL_BY_WORD.get(word, set()) | BRIDGE_PARTICLES.get(word, set())
         if word in self.closed_words:
-            tags = self.closed_words[word] | existential
+            tags = self.closed_words[word] | construction
             if word in {"have", "has", "had", "do", "does", "did", "like"}:
                 return tags | set(self.open_words.get(word, ()))
             return tags | ({"N_SG"} if {"TIME_UNIT", "BARE_PLACE", "TRANSPORT"} & tags else set())
@@ -189,7 +192,9 @@ class English:
         }:
             tags.discard("N_SG")
             tags.add("N_PL")
-        return tags | existential | existential_categories(word, tags)
+        return (
+            tags | construction | existential_categories(word, tags) | bridge_categories(word, tags)
+        )
 
     def nominal_categories(self, token: str, labels: set[str]) -> set[str]:
         noun_roles = labels & {"N_SG", "NAME", "SUBJ_third"}
@@ -232,7 +237,11 @@ class English:
         lexicon: dict[str, set[str]] = defaultdict(set)
         symbols = [f"{index} " for index in range(len(tokens))]
         for symbol, token, categories in zip(symbols, tokens, labels, strict=True):
-            categories = categories | self.nominal_categories(token, categories)
+            categories = (
+                categories
+                | self.nominal_categories(token, categories)
+                | extraction_categories(token.lower(), categories)
+            )
             if {"ADJ", "V_PAST"} <= categories and "V_PART" not in categories:
                 categories = (categories - {"ADJ"}) | {"STATE_ADJ"}
             for category in categories:

@@ -3,6 +3,7 @@ from enum import IntFlag
 from typing import NamedTuple
 
 from .english import tokens_for
+from .frames import JA_CASE_BOUNDARY
 from .text import is_japanese
 
 
@@ -64,7 +65,6 @@ JA_STRONG = re.compile(r"(?<![かし])しか(?![けっしりな])|二度と|決�
 JA_NEG = re.compile(
     r"ない|なかっ|なく|ません|ぬ(?:$|[。！？、])|ず(?:$|[。！？、])|まい|無い|ダメ|駄目|禁止|るな(?:と|[。！、]|$)"
 )
-JA_CLAUSE = re.compile(r"[。！？]|(?:た|る|ない)と(?=[言思話聞])")
 
 
 def is_licensed(requirements: list[tuple[License, Domain]]) -> bool:
@@ -113,7 +113,7 @@ def japanese_requirements(text: str) -> list[tuple[License, Domain]]:
     for pattern, required in ((JA_WH, STRONG), (JA_STRONG, License.NEGATIVE)):
         for match in pattern.finditer(text):
             tail = text[match.end() :]
-            local = JA_CLAUSE.split(tail, maxsplit=1)[0]
+            local = JA_CASE_BOUNDARY.split(tail.replace("、", ""), maxsplit=1)[0]
             environment = License(0)
             if JA_NEG.search(local):
                 environment |= License.NEGATIVE

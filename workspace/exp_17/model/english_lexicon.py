@@ -66,6 +66,7 @@ def closed_classes() -> dict[str, set[str]]:
             "today yesterday tomorrow sometimes unfortunately fortunately perhaps please"
         ),
         "SUBORD": "that if whether because although",
+        "DECLARATIVE_C": "that",
         "WH": "who whom what which where when why how",
         "WH_SUBJECT": "who what which",
         "WHDET": "what which whose",
@@ -181,3 +182,64 @@ def existential_categories(word: str, tags: set[str]) -> set[str]:
         if roots & lexemes:
             roles.update(tag.replace("V_", prefix + "_") for tag in tags if tag.startswith("V_"))
     return roles
+
+
+BRIDGE_STEMS = {
+    "believe",
+    "consider",
+    "decide",
+    "discover",
+    "expect",
+    "explain",
+    "figure",
+    "forget",
+    "guess",
+    "hear",
+    "imagine",
+    "learn",
+    "mention",
+    "notice",
+    "realize",
+    "recall",
+    "remember",
+    "report",
+    "reveal",
+    "say",
+    "see",
+    "suppose",
+    "tell",
+    "think",
+    "understand",
+}
+BRIDGE_IRREGULAR = {
+    "thought",
+    "forgot",
+    "forgotten",
+    "heard",
+    "said",
+    "saw",
+    "seen",
+    "told",
+    "understood",
+}
+
+
+def bridge_categories(word: str, tags: set[str]) -> set[str]:
+    verb_forms = {tag[2:] for tag in tags if tag.startswith("V_")}
+    if not verb_forms:
+        return set()
+    roots = set(inflection_stems(word))
+    labels = set()
+    if word in BRIDGE_IRREGULAR or roots & BRIDGE_STEMS:
+        labels.update(f"BRIDGE_{form}" for form in verb_forms)
+    if word == "found" or roots & {"find", "figure"}:
+        labels.update(f"BRIDGE_OUT_{form}" for form in verb_forms)
+    return labels
+
+
+BRIDGE_PARTICLES = {
+    "out": {"OUT"},
+    **dict.fromkeys(
+        ("without", "after", "before", "while", "by", "since", "although", "when"), {"ADJUNCT_C"}
+    ),
+}

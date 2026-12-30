@@ -149,3 +149,30 @@ matches inside `期待した` and recovered 17 net cases, but still cost
 about 2.1 kB and misread the causative `帰した` and one request
 ending in `ください`. It remains a comparison rather than a model
 component.
+
+### Embedded clauses and open argument positions
+
+English questions and relative clauses can propagate one open
+argument through selected finite complements. A closed adjunct can
+follow an independently licensed gap. A stranded preposition can
+provide the gap for a predicate that lacks a direct-object slot.
+For example, the embedded clause in `Which memo did the reviewer say
+the intern checked?` can discharge a direct-object dependency;
+the corresponding `slept` clause cannot.
+
+Japanese now distinguishes clear subordinate clause linkers from
+punctuation within a constituent. The normal scope check preserves
+the negative marker on the embedded predicate instead of
+consuming it as part of the boundary. Both the case frame and
+floating-classifier lookup use the refined clause boundaries.
+The tested rougher boundary cut consumed the negative in examples
+such as `誰も自分を愛していないこと` and misread the nominalized
+modal construction in `何も食べることができなかった`.
+
+The verified model at this step scores 84,665.621 B with 2,486
+repairs. In the direct trial against the previous checkpoint, scoped
+extraction alone reached 2,495 repairs, and the Japanese boundary
+revision brought the trial to 2,485 before final cleanup. Against
+exp16, the checked-in model removes 797 pre-repair errors and
+introduces 166. The unchanged final predictions are verified over
+all 15,367 texts.

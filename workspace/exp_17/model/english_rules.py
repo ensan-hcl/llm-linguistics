@@ -88,10 +88,23 @@ def build_rules() -> dict[str, list[Rule]]:
     add("PARTICIPLE", "@V_PART TAIL", "@BE_PART BCOMP")
     add("PERFECT", "PARTICIPLE", "@ADVERB PERFECT")
     add("EMBED", "@WH_GAP GAP_CLAUSE", "@WH_ADJUNCT SIMPLE")
-    add("GAP_TAIL", "", "@PREP", "PP GAP_TAIL", "END_ADVERBS")
-    add("GAP_BARE", "@V_BASE GAP_TAIL")
-    add("GAP_PART", "@V_PART GAP_TAIL")
-    add("GAP_PROGRESSIVE", "@V_ING GAP_TAIL")
+    add(
+        "GAP_TAIL",
+        "",
+        "@PREP",
+        "PP GAP_TAIL",
+        "END_ADVERBS",
+        "CLOSED_ADJUNCT",
+        "@PREP CLOSED_ADJUNCT",
+    )
+    add("CLOSED_ADJUNCT", "@ADJUNCT_C ADJUNCT_PROGRESSIVE", "@ADJUNCT_C CLAUSE")
+    add("ADJUNCT_PROGRESSIVE", "@COMPLETE_PROGRESSIVE TAIL", "@V_ING OBJECT TAIL", "@V_ING PP TAIL")
+    add("STRANDED", "@PREP", "PP STRANDED", "@PREP CLOSED_ADJUNCT")
+    for head, form in (("GAP_BARE", "BASE"), ("GAP_PART", "PART"), ("GAP_PROGRESSIVE", "ING")):
+        add(head, f"@OPEN_{form} GAP_TAIL", f"@V_{form} STRANDED")
+    add("GAP_CONTENT", "GAP_CLAUSE", "@DECLARATIVE_C GAP_CLAUSE")
+    for head, form in (("GAP_BARE", "BASE"), ("GAP_PART", "PART"), ("GAP_PROGRESSIVE", "ING")):
+        add(head, f"@BRIDGE_{form} GAP_CONTENT", f"@BRIDGE_OUT_{form} @OUT GAP_CONTENT")
     for group in AGREEMENT:
         predicate = f"GAP_PRED_{group}"
         suffix = "SG" if group == "third" else "BASE"
@@ -99,8 +112,14 @@ def build_rules() -> dict[str, list[Rule]]:
         add("EMBED", f"@WH_GAP {predicate}")
         add(
             predicate,
-            f"@V_{suffix} GAP_TAIL",
-            "@V_PAST GAP_TAIL",
+            f"@OPEN_{suffix} GAP_TAIL",
+            "@OPEN_PAST GAP_TAIL",
+            f"@V_{suffix} STRANDED",
+            "@V_PAST STRANDED",
+            f"@BRIDGE_{suffix} GAP_CONTENT",
+            f"@BRIDGE_OUT_{suffix} @OUT GAP_CONTENT",
+            "@BRIDGE_PAST GAP_CONTENT",
+            "@BRIDGE_OUT_PAST @OUT GAP_CONTENT",
             f"@DO_{group} GAP_BARE",
             f"@DO_{group} @NEG GAP_BARE",
             f"@BE_{group} GAP_PROGRESSIVE",
