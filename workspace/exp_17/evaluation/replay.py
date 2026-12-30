@@ -14,7 +14,15 @@ from ..experiment.observations import (
     through_exp15,
     through_exp16,
 )
-from .archive import digest, encode_repairs, pack_model, repair_keys, replace_member
+from .archive import (
+    PACKAGE,
+    bundle_package,
+    digest,
+    encode_repairs,
+    pack_model,
+    repair_keys,
+    replace_member,
+)
 from .scoring import examples_for, score_batch, score_training
 
 REFERENCE = WORKSPACE / "exp_16"
@@ -94,6 +102,27 @@ def verify_model(probes: list[str], *, require_equivalence: bool = False) -> dic
         "refactored_repair_keys": len(repair_keys(current)),
         "refactored_sha256": digest(current),
     }
+
+
+def compare_packing() -> dict:
+    history = through_exp16()
+    final = read_json(REFERENCE / "final" / "frozen.json")
+    if history.digest != final["training_sha256"]:
+        raise ValueError("The training data changed since exp16 was frozen.")
+    examples = [("text", text) for text in history.counts]
+    results = {}
+    for name, archive, package in (
+        ("exp16", reference_archive(final["model"]), OLD_FLIPS.split("/")[0]),
+        ("exp17", pack_model(), PACKAGE),
+    ):
+        bundled = bundle_package(archive, package)
+        if predict(archive, examples) != predict(bundled, examples):
+            raise ValueError(f"Bundling changed a prediction of {name}.")
+        results[name] = {
+            "per_file_mdl_bytes": score_training(archive, history.counts).mdl_bytes,
+            "bundled_mdl_bytes": score_training(bundled, history.counts).mdl_bytes,
+        }
+    return results
 
 
 def consensus_errors(

@@ -39,6 +39,24 @@ def pack_model(source: Path = MODEL) -> bytes:
         return pack_theory(root, members, {"text": (PACKAGE, "Grammar")})
 
 
+def bundle_package(archive: bytes, package: str) -> bytes:
+    def bundle(root: Path, _entries: dict[str, tuple[str, ...]]) -> None:
+        directory = root / package
+        initializer = directory / "__init__.py"
+        modules = {
+            file.stem: file.read_text(encoding="utf-8")
+            for file in sorted(directory.glob("*.py"))
+            if file != initializer
+        }
+        payload = compact_json([modules, initializer.read_text(encoding="utf-8")])
+        (directory / "sources.bz2").write_bytes(bz2.compress(payload))
+        for name in modules:
+            (directory / f"{name}.py").unlink()
+        initializer.write_bytes((HERE / "bundle_runtime.py").read_bytes())
+
+    return rewrite(archive, bundle)
+
+
 def compact_json(value: object) -> bytes:
     return json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode()
 

@@ -16,6 +16,9 @@ PYTHONPATH=src uv run python -m workspace.exp_17 inspect 'The tea has cooled.'
 PYTHONPATH=src uv run python -m workspace.exp_17 pack exp17.zip
 ```
 
+`packing` compares ordinary and bundled source archives for exp16 and
+exp17. `pack --bundle exp17.zip` writes the bundled form.
+
 Use `cycle BLiMP.zip in_domain_train-v1.0.json --output RUN --prepare-only`
 to freeze the first pending round. Additional models can be compared
 with `--candidate NAME=MODEL_DIRECTORY`. A model directory uses the

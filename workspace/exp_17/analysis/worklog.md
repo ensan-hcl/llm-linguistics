@@ -205,3 +205,22 @@ corrections. Against the published exp16 model, it saves 379 B and
 664 corrections. The 829 recovered and 165 newly mispredicted cases
 are counted before exact repairs. Re-executing the archive restores
 every unanimous judgment.
+
+### Matched source packing
+
+The source modules remain separate in the working tree. An
+alternative archive compresses the package's source modules together
+and instantiates them with a small bundled loader. The loader,
+lexicons, and exact repairs are included in both scores. Applying the
+same packer to the published exp16 archive gives the following results.
+
+| Archive | Separate source members (B) | Bundled source (B) | Exact repairs |
+| --- | ---: | ---: | ---: |
+| Exp16 | 85,833.621 | 84,757.621 | 3,117 |
+| Exp17 | 85,454.621 | 80,745.621 | 2,453 |
+
+Both archives were executed on all 15,367 texts in each form and
+produced identical predictions before and after repacking. The
+matched bundle comparison saves 4,012 B at the same 664-repair
+reduction. The source-file comparison and original exp16 archive
+remain the historical comparison. The bundle adds no grammar rules.
