@@ -11,6 +11,7 @@ repairs.
 
 ```sh
 PYTHONPATH=src uv run python -m workspace.exp_17 verify
+PYTHONPATH=src uv run python -m workspace.exp_17 coverage
 PYTHONPATH=src uv run python -m workspace.exp_17 inspect 'The tea has cooled.'
 PYTHONPATH=src uv run python -m workspace.exp_17 pack exp17.zip
 ```

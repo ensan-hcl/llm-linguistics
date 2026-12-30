@@ -3,6 +3,7 @@ import json
 import sys
 from pathlib import Path
 
+from .analysis.coverage import compare_coverage
 from .analysis.errors import inspect_sentence
 from .evaluation.archive import pack_model
 from .evaluation.replay import verify_model, verify_replay
@@ -18,6 +19,8 @@ def main() -> None:
     verify.add_argument("--require-equivalence", action="store_true")
     inspect = commands.add_parser("inspect")
     inspect.add_argument("text")
+    coverage = commands.add_parser("coverage")
+    coverage.add_argument("--structural", action="store_true")
     pack = commands.add_parser("pack")
     pack.add_argument("output", type=Path)
     pack.add_argument("--source", type=Path)
@@ -31,6 +34,8 @@ def main() -> None:
         }
     elif args.command == "inspect":
         result = inspect_sentence(Grammar(), args.text)
+    elif args.command == "coverage":
+        result = compare_coverage(structural=args.structural)
     elif args.command == "pack":
         archive = pack_model(args.source) if args.source else pack_model()
         args.output.write_bytes(archive)

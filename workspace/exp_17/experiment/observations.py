@@ -30,6 +30,7 @@ class Observation:
 class History:
     counts: Counts = field(default_factory=dict)
     sessions: set[str] = field(default_factory=set)
+    conditions: dict[str, set[tuple[str, str]]] | None = None
 
     @property
     def digest(self) -> str:
@@ -50,6 +51,9 @@ class History:
         self.sessions.update(sources)
         for row in observations:
             self.counts.setdefault(row.text, Counter())[row.answer] += 1
+            if self.conditions is not None:
+                key = row.language, row.item.condition
+                self.conditions.setdefault(row.text, set()).add(key)
 
 
 def read_run(directory: Path, *, singleton: bool = False) -> list[Observation]:
@@ -108,8 +112,8 @@ class Batch:
         return cls(tuple(responses), tuple(items))
 
 
-def through_exp15() -> History:
-    history = History()
+def through_exp15(*, include_conditions: bool = False) -> History:
+    history = History(conditions={} if include_conditions else None)
     for experiment in range(1, 10):
         for manifest in sorted((WORKSPACE / f"exp_{experiment}").rglob("manifest.json")):
             history.add(read_run(manifest.parent))
@@ -125,8 +129,8 @@ def through_exp15() -> History:
     return history
 
 
-def through_exp16() -> History:
-    history = through_exp15()
+def through_exp16(*, include_conditions: bool = False) -> History:
+    history = through_exp15(include_conditions=include_conditions)
     for number in range(1, 51):
         directory = WORKSPACE / "exp_16" / "rounds" / f"{number:02}"
         history.add(Batch.load(directory, history).response_order, fresh=True)
