@@ -242,3 +242,12 @@ def test_sentence_initial_capitalization_preserves_a_common_plural(grammar: Gram
 def test_property_category_preserves_the_verbal_participle(grammar: Grammar) -> None:
     assert grammar.parse("The teacher is irritating the assistant.")
     assert grammar.parse("The report is interesting to read.")
+
+
+def test_japanese_honorific_and_ease_predicates_select_a_continuative_stem(
+    grammar: Grammar,
+) -> None:
+    assert grammar.parse("先生がお帰りになった。")
+    assert not grammar.parse("先生がお帰ってになった。")
+    assert grammar.parse("この本は子どもにも読みやすい。")
+    assert not grammar.parse("この本は子どもにも読んでやすい。")

@@ -836,3 +836,26 @@ Matched MDL is 72,880.694 B and separate archive MDL is
 79,146.694 B. Two noun-compound trials used attestation
 of a nominal head to restrict productive conversion. The
 additive and restrictive versions both needed more repairs.
+
+### Japanese auxiliaries that select a continuative stem
+
+The requirement to match the selected form locally applies to
+Japanese suffixes as well as English auxiliary projections.
+`お帰りになる` and `読みやすい` take a continuative stem.
+An intervening converb cannot fill that slot in
+`お帰ってになる` or `読んでやすい`. The same local check
+blocks the finite form before desiderative or potential endings.
+
+This removes eight Japanese repairs without adding any.
+Matched MDL falls by 15 B to 72,865.694 B, and the separate
+archive increases by 46 B to 79,192.694 B. The broader
+trial, including independently selected past and negative
+forms and nominal fragments, eliminates another 12 repairs
+at 73,212.694 B under matched packing. That trial also
+distinguishes interrogative nominal fragments ending in
+`かどうかの問題` from a single `かの問題`.
+
+Reusing the classifier's animate nominal types as existential
+subject restrictions fixes two Japanese errors in the narrower
+trial, at an extra 194 B under matched packing before the
+continuative change. This stays a separate candidate.

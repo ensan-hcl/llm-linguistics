@@ -250,6 +250,12 @@ AUXILIARY_ATTACHMENT = re.compile(
     r"(?:て(?=い[るた]|から|お[くい]|しま[うっ]|み[るた]|ください)|ながら|しまった|おいた|みた)"
     r"|(?:られ|させ)たない|たい(?:ます|ました)"
 )
+CONTINUATIVE_SELECTION = re.compile(
+    r"お[一-龯][ぁ-ん]{0,4}(?:[るうくぐすつむぬぶ]|[っいしきぎちびみりん]て|[いん]で)にな(?:る|っ|り|ら)"
+    r"|お[一-龯][ぁ-ん]{0,4}に(?:ありませ|ありました|したでした)"
+    r"|[一-龯][ぁ-ん]{0,4}[るうくぐすつむぬぶ](?:たく(?:ない|なかった)|やす(?:い|かった)|にく(?:い|かった)|える(?=$|[。！？、]))"
+    r"|(?:[っいしん]て|[いん]で)(?:やす|にく)(?:い|く|かっ)"
+)
 BARE_BEFORE_PAST = re.compile(
     r"[一-龯][ぁ-ん]{0,3}[るうくぐすつぬぶむ]た(?=$|[よねか。！？一-龯ァ-ヿ]|ら|い)"
 )
@@ -306,6 +312,7 @@ CLAUSE_CONSTRAINTS = (
     CONVERB_CASE,
     POLITE_COLLISION,
     AUXILIARY_ATTACHMENT,
+    CONTINUATIVE_SELECTION,
     ADJECTIVE_COLLISION,
     PREDICATE_CASE,
 )
