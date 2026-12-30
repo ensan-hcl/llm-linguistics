@@ -50,6 +50,12 @@ def closed_classes() -> dict[str, set[str]]:
         "OBJ": ("me you him her it us them"),
         "DET_SG": "a an this that each every either neither another one",
         "DET_PL": "these those many few several both two three four five six seven eight nine ten",
+        "DEFINITENESS_PL": "all most",
+        "ALL": "all",
+        "MOST": "most",
+        "MANY": "many",
+        "FEW": "few",
+        "A": "a",
         "CARD_PL": "two three four five six seven eight nine ten eleven twelve",
         "DEM_PL": "these those",
         "DET_ANY": "the some any no my your his her its our their",
@@ -109,7 +115,7 @@ def closed_classes() -> dict[str, set[str]]:
         "TIME": "last next this every",
         "TIME_UNIT": "day week month year morning afternoon evening night",
         "COMMA": ",",
-        "ADVERB": "today yesterday tomorrow soon then here there again too very suddenly",
+        "ADVERB": "today yesterday tomorrow soon then here there again too very suddenly all most",
     }
     words: dict[str, set[str]] = defaultdict(set)
     for label, forms in groups.items():

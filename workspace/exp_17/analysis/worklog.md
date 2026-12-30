@@ -396,3 +396,34 @@ The separately evaluated changes removed five English and three
 Japanese exact repairs. The combined candidate removed 14 and
 introduced none. It scores 82,079.819 B in the separate archive and
 76,922.819 B under matched encodings, with 2,193 exact repairs.
+
+### Quantified nominals and lexical `have`
+
+`All` and `most` project ordinary quantified nominals and cannot
+enter an existential associate as adjectives. The same quantity
+projection supplies full or elliptic noun phrases. An overt
+antecedent in a preceding conjunct licenses forms such as
+`at least as many`. `A few` leaves polarity unchanged. Extending
+ellipsis to unrestricted adjectival remnants added 34 errors while
+removing 11 in the corresponding trial.
+
+Possessive `have` requires an object or infinitive. The perfect
+auxiliary selects a participle. Compound noun spans carry the
+head's number and permit removal of inherited phrase overrides.
+
+| Model | Separate archive MDL (B) | Matched MDL (B) | Exact repairs |
+| --- | ---: | ---: | ---: |
+| Exp16 | 85,833.621 | 75,471.621 | 3,117 |
+| Compact candidate, 83a1d29c | 77,939.621 | 73,962.621 | 2,304 |
+| High-coverage candidate | 81,399.819 | 76,094.819 | 2,063 |
+
+Relative to the preceding high-coverage checkpoint, these changes
+remove 160 repairs and introduce 30. The full fitted archive
+reproduces every unanimous binary judgment.
+
+The finite English complement-role trial removes 40 net repairs at
+an added matched cost of 204 B. The Japanese event nominalizer trial
+removes nine net repairs relative to its immediate parent, at an
+added matched cost of 215 B. The candidate that assigns Japanese
+case through adjacent phrase runs removes no net repairs. These
+three candidates remain separate from the checkpoint.

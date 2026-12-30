@@ -41,8 +41,8 @@ def build_rules() -> dict[str, list[Rule]]:
         "@WHDET PLURAL PRED_plural",
     )
     add("COMMAND", "BARE", "@DO_plural @NEG BARE")
-    add("SINGULAR", "@N_SG", "@ADJ SINGULAR")
-    add("PLURAL", "@N_PL", "@ADJ PLURAL")
+    add("SINGULAR", "@N_SG", "@ADJ SINGULAR", "@MOST @ADJ SINGULAR")
+    add("PLURAL", "@N_PL", "@ADJ PLURAL", "@MOST @ADJ PLURAL")
     add("MASS", "@N_MASS", "@ADJ MASS")
     add(
         "NP_SG",
@@ -51,6 +51,7 @@ def build_rules() -> dict[str, list[Rule]]:
         "@NAME",
         "MASS",
         "@DET_ANY MASS",
+        "@DEFINITENESS_PL MASS",
         "LOTS MASS",
         "NP_SG PP",
     )
@@ -61,10 +62,14 @@ def build_rules() -> dict[str, list[Rule]]:
         "@CARD_PL PLURAL",
         "@DET_ANY PLURAL",
         "@DET_ANY @CARD_PL PLURAL",
+        "@DEFINITENESS_PL PLURAL",
+        "@ALL NP_PL",
+        "@DET_ANY @MOST PLURAL",
         "@DEM_PL @CARD_PL PLURAL",
         "MEASURE PLURAL",
         "NP_PL PP",
     )
+    add("MEASURE", "@AS @MANY", "@AT @BOUND @AS @MANY", "@A @FEW", "@APPROX @AS @MANY")
     add("SUBJ_first", "@SUBJ_first")
     add("SUBJ_third", "@SUBJ_third", "NP_SG", "NOMINAL_CLAUSE")
     add(
@@ -83,12 +88,17 @@ def build_rules() -> dict[str, list[Rule]]:
     add("TAIL", "", "OBJECT TAIL", "PP TAIL", "END_ADVERBS", "@TIME @TIME_UNIT TAIL")
     add("TAIL", "@SUBORD CLAUSE", "CLAUSE", "EMBED", "INFINITIVE")
     add("BCOMP", "@ADJ", "@STATE_ADJ", "OBJECT", "LOC_PP", "PROGRESSIVE", "PARTICIPLE")
-    add("BCOMP", "PREPOSITIONAL_PASSIVE")
+    add("BCOMP", "PREPOSITIONAL_PASSIVE", "@THERE", "@THERE PROGRESSIVE")
     add("BCOMP", "@TOUGH_ADJ @TO GAP_BARE", "@RAISING_ADJ INFINITIVE")
+    add("GAP_BARE", "@POSSESS_BASE GAP_TAIL")
+    add("GAP_PART", "@POSSESS_PART GAP_TAIL")
     add("PREPOSITIONAL_PASSIVE", "@V_PART @PREP", "@V_PART @PREP @BY OBJECT")
     add("BCOMP", "@ADVERB BCOMP", "BCOMP PP", "BCOMP @ADVERB")
     add("BARE", "@V_BASE TAIL", "@CONTROL_BASE OBJECT BARE", "@ADVERB BARE", "@BE_BASE BCOMP")
     add("BARE", "@HAVE_BASE PERFECT")
+    add("BARE", "@POSSESS_BASE POSSESS_TAIL")
+    add("PARTICIPLE", "@POSSESS_PART POSSESS_TAIL")
+    add("POSSESS_TAIL", "OBJECT TAIL", "@ADVERB POSSESS_TAIL", "INFINITIVE")
     add("INFINITIVE", "@TO BARE")
     add("PROGRESSIVE", "@V_ING TAIL", "@BE_ING BCOMP")
     add("PARTICIPLE", "@V_PART TAIL", "@BE_PART BCOMP")
@@ -118,6 +128,8 @@ def build_rules() -> dict[str, list[Rule]]:
         add(
             predicate,
             f"@OPEN_{suffix} GAP_TAIL",
+            f"@POSSESS_{suffix} GAP_TAIL",
+            "@POSSESS_PAST GAP_TAIL",
             "@OPEN_PAST GAP_TAIL",
             f"@V_{suffix} STRANDED",
             "@V_PAST STRANDED",
@@ -137,6 +149,8 @@ def build_rules() -> dict[str, list[Rule]]:
             head,
             f"@V_{suffix} TAIL",
             "@V_PAST TAIL",
+            f"@POSSESS_{suffix} POSSESS_TAIL",
+            "@POSSESS_PAST POSSESS_TAIL",
             f"@CONTROL_{suffix} OBJECT BARE",
             "@CONTROL_PAST OBJECT BARE",
             f"@LINK_{suffix} BCOMP",
@@ -152,6 +166,8 @@ def build_rules() -> dict[str, list[Rule]]:
     add("NP_SG", "@GENITIVE SINGULAR", "@ECHO SINGULAR", "@ECHO MASS", "@NO @ONE")
     add("NP_PL", "@ECHO PLURAL")
     add("NP_PL", "@GENITIVE PLURAL", "@DET_ANY @PL_NAME")
+    add("NP_SG", "@DET_ANY @GENITIVE SINGULAR", "@DET_SG @GENITIVE SINGULAR")
+    add("NP_PL", "@DET_ANY @GENITIVE PLURAL")
     add("NP_SG", "@ELLIPTIC_SG")
     add("NP_PL", "@ELLIPTIC_PL")
     add("OBJECT", "PROGRESSIVE")
@@ -249,6 +265,7 @@ def bind_reflexives(rules: dict[str, list[Rule]]) -> None:
         "PP",
         "LOC_PP",
         "TAIL",
+        "POSSESS_TAIL",
         "BCOMP",
         "BARE",
         "INFINITIVE",

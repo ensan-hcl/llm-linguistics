@@ -16,6 +16,7 @@ from .english_lexicon import (
 from .english_rules import build_rules
 from .frames import extraction_categories
 from .nominal import INANIMATE, OPEN, PERSON, REFERENT_KINDS, Nominal
+from .storage import plural
 from .text import ENGLISH_TOKEN
 
 EN_REFERENTS = {
@@ -102,7 +103,34 @@ NONPERSON_NAMES = frozenset(
     ]
 )
 
+NOMINAL_COMPOUNDS = (
+    ("art", "gallery"),
+    ("college", "campus"),
+    ("grocery", "store"),
+    ("high", "school"),
+    ("movie", "theater"),
+    ("newspaper", "article"),
+    ("public", "park"),
+)
+COMPOUND_HEADS = {
+    **{phrase: "N_SG" for phrase in NOMINAL_COMPOUNDS},
+    **{(modifier, plural(head)): "N_PL" for modifier, head in NOMINAL_COMPOUNDS},
+    ("ice", "cream"): "N_MASS",
+}
+
+
 NEGATIVE_AUXILIARIES = {"ca": "can", "wo": "will", "sha": "shall"}
+NOMINAL_MEASURES = (
+    ("at", "least", "as", "many"),
+    ("at", "most", "as", "many"),
+    ("almost", "as", "many"),
+    ("just", "as", "many"),
+    ("as", "many"),
+    ("a", "lot"),
+    ("a", "few"),
+)
+COMPARATIVE_MARKERS = {"almost": {"APPROX"}, "just": {"APPROX"}, "as": {"AS"}}
+MEASURE_INITIALS = {phrase[0] for phrase in NOMINAL_MEASURES}
 DEMONSTRATIVE_NUMBER = {"this": "N_SG", "that": "N_SG", "these": "N_PL", "those": "N_PL"}
 
 
@@ -160,11 +188,18 @@ class English:
         if word.endswith(("'s", "s'")) and word[:-2] not in {"it", "he", "she", "that", "what"}:
             return {"GENITIVE"}
         construction = EXISTENTIAL_BY_WORD.get(word, set()) | BRIDGE_PARTICLES.get(word, set())
+        construction |= COMPARATIVE_MARKERS.get(word, set())
         if word in DIRECTIONAL_PREPOSITIONS:
             construction |= {"PREP"}
         if word in self.closed_words:
             tags = self.closed_words[word] | construction
-            if word in {"have", "has", "had", "do", "does", "did"}:
+            if word in {"have", "has", "had"}:
+                return tags | {
+                    tag if tag.startswith("CONTROL_") else tag.replace("V_", "POSSESS_")
+                    for tag in self.open_words.get(word, ())
+                    if tag.startswith(("V_", "CONTROL_"))
+                }
+            if word in {"do", "does", "did"}:
                 return tags | {
                     tag
                     for tag in self.open_words.get(word, ())
@@ -238,9 +273,13 @@ class English:
                 return False
         return True
 
-    def nominal_ellipsis(self, tokens: list[str], labels: list[set[str]]) -> None:
+    def nominal_ellipsis(
+        self, tokens: list[str], labels: list[set[str]]
+    ) -> dict[tuple[int, int], str]:
+        spans: dict[tuple[int, int], str] = {}
         has_antecedent = False
         ellipsis_context = False
+        words = [token.lower() for token in tokens]
         quantifiers = {
             "one",
             "two",
@@ -265,21 +304,40 @@ class English:
             if "COORD" in tags and has_antecedent:
                 ellipsis_context = True
             quantifier = tokens[index].lower()
-            if quantifier not in quantifiers and not tags & {"CARD_PL", "WEAK_SG", "WEAK_PL"}:
+            if (
+                quantifier not in quantifiers
+                and not tags & {"CARD_PL", "WEAK_SG", "WEAK_PL"}
+                and quantifier not in MEASURE_INITIALS
+            ):
                 continue
-            head = index + 1
+            length = next(
+                (
+                    len(measure)
+                    for measure in NOMINAL_MEASURES
+                    if tuple(words[index : index + len(measure)]) == measure
+                ),
+                1,
+            )
+            span = index + length
+            head = span
             while head < len(labels) and labels[head] & {"ADJ", "V_PART"}:
                 head += 1
             if head < len(labels) and labels[head] & {"N_SG", "N_PL", "N_MASS"}:
                 has_antecedent = True
-            if not ellipsis_context or (quantifier not in quantifiers and "CARD_PL" not in tags):
+            if not ellipsis_context or (
+                span == index + 1 and quantifier not in quantifiers and "CARD_PL" not in tags
+            ):
                 continue
-            if index + 1 < len(labels):
-                following = labels[index + 1]
+            if span < len(labels):
+                following = labels[span]
                 if not following & {"COORD", "PREP", "COMMA"} or "ADJ" in following:
                     continue
             name = "ELLIPTIC_SG" if quantifier == "one" else "ELLIPTIC_PL"
-            labels[index] = tags | {name}
+            if span == index + 1:
+                labels[index] = tags | {name}
+            else:
+                spans[index, span] = name
+        return spans
 
     def chart_input(self, sentence: str) -> tuple[str, list[str], dict[str, set[str]]] | None:
         tokens = tokens_for(sentence, keep_contraction=True)
@@ -290,7 +348,7 @@ class English:
             for index, token in enumerate(tokens):
                 if token.lower() in {"what", "which", "whose"}:
                     labels[index] = labels[index] | {"ECHO"}
-        self.nominal_ellipsis(tokens, labels)
+        ellipses = self.nominal_ellipsis(tokens, labels)
         lexicon: dict[str, set[str]] = defaultdict(set)
         symbols = [f"{index} " for index in range(len(tokens))]
         for symbol, token, categories in zip(symbols, tokens, labels, strict=True):
@@ -303,6 +361,16 @@ class English:
                 categories = (categories - {"ADJ"}) | {"STATE_ADJ"}
             for category in categories:
                 lexicon[category].add(symbol)
+        for (start, end), category in ellipses.items():
+            lexicon[category].add("".join(symbols[start:end]))
+        words = [token.lower() for token in tokens]
+        for index, phrase in enumerate(pairwise(words)):
+            category = COMPOUND_HEADS.get(phrase)
+            if category is not None:
+                span = "".join(symbols[index : index + 2])
+                lexicon[category].add(span)
+                if category == "N_SG":
+                    lexicon["N_SG_inanimate"].add(span)
         return "".join(symbols), tokens, lexicon
 
     def accepts(self, sentence: str) -> bool:

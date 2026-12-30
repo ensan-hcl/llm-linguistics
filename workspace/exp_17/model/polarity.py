@@ -77,6 +77,13 @@ def is_licensed(requirements: list[tuple[License, License]]) -> bool:
     return all(required & offered for required, offered in requirements)
 
 
+def is_restrictive(words: list[str]) -> bool:
+    return any(
+        word in RESTRICTORS and not (word == "few" and i and words[i - 1] == "a")
+        for i, word in enumerate(words)
+    )
+
+
 def english_requirements(text: str) -> list[tuple[License, License]]:
     words = [token.lower() for token in tokens_for(text)]
     question = License.QUESTION if text.rstrip().endswith("?") else License(0)
@@ -108,13 +115,13 @@ def english_requirements(text: str) -> list[tuple[License, License]]:
                 ),
                 len(prefix),
             )
-            if RESTRICTORS.intersection(prefix[: min(4, boundary)]):
+            if is_restrictive(prefix[: min(4, boundary)]):
                 environment |= License.RESTRICTIVE
             requirements.append((STRONG, environment))
         else:
             if NEGATORS.intersection(scope):
                 environment |= License.NEGATIVE
-            if RESTRICTORS.intersection(scope):
+            if is_restrictive(scope):
                 environment |= License.RESTRICTIVE
             if IRREALIS.intersection([*scope, *words[index + 1 : index + 9]]):
                 environment |= License.IRREALIS

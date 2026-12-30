@@ -304,6 +304,8 @@ def english_frames(words: list[str], labels: list[set[str]], question: bool) -> 
                 return False
             continue
         if not tail:
+            if words[0] == "there" and word.endswith("ing"):
+                continue
             if not frame.licenses([]):
                 return False
             continue

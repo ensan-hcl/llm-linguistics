@@ -79,3 +79,27 @@ def test_polarity_distinguishes_japanese_free_choice_and_negative_reporting(
     assert grammar.parse("今日は誰でも参加できる。")
     assert grammar.parse("今日は誰も来ると思わない。")
     assert not grammar.parse("今日は誰も来ると思う。")
+
+
+def test_existential_selects_weak_quantified_associate(grammar: Grammar) -> None:
+    assert grammar.parse("There were some computers working on the problem.")
+    assert grammar.parse("Most computers were working on the problem.")
+    assert not grammar.parse("There were most computers working on the problem.")
+
+
+def test_measure_phrase_preserves_parallel_nominal_ellipsis(grammar: Grammar) -> None:
+    assert grammar.parse(
+        "The teacher bought three books and her colleague bought at least as many."
+    )
+
+
+def test_a_few_does_not_license_polarity_item(grammar: Grammar) -> None:
+    assert grammar.parse("A few interns reviewed the letters.")
+    assert not grammar.parse("A few interns reviewed any letters.")
+
+
+def test_lexical_have_requires_a_complement(grammar: Grammar) -> None:
+    assert grammar.parse("Most pupils should have a notebook.")
+    assert grammar.parse("Most pupils should have left.")
+    assert grammar.parse("Most pupils should have to leave.")
+    assert not grammar.parse("Most pupils should have.")
