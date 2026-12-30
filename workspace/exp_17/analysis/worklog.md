@@ -530,3 +530,25 @@ The productive comparative trial added 39 repairs net. Moving
 the rich Japanese grammar wholesale to the smaller candidate
 reduced repairs by 88 and increased matched MDL by 807 B before
 this morphology revision.
+
+### Particle stacks and connective forms
+
+Adjacent case and topic markers are checked at lexical boundaries.
+Lexical sequences such as `すでに`, `おいでになる`, and
+`のんびり` remain licensed. The expanded version also checks
+selected adnominal and clause-linking forms. It removes 39 exact
+Japanese repairs and introduces none. English pre-repair decisions
+are unchanged. The core particle constraint alone removes 30 in
+the high-coverage grammar and 31 in the compact grammar.
+
+| Model | Separate archive MDL (B) | Matched MDL (B) | Exact repairs |
+| --- | ---: | ---: | ---: |
+| Exp16 | 85,833.621 | 75,471.621 | 3,117 |
+| Compact candidate, 425dedfc | 76,690.496 | 72,247.496 | 2,218 |
+| High-coverage candidate | 80,492.694 | 74,484.694 | 1,928 |
+
+The broader particle test without lexical boundary checks removed
+as many repairs as it introduced. English subject-gap threading
+helped two sentences and regressed two. Applying nominal-type
+constraints to Japanese existential associates also misclassified
+valid readings of `要る` and animate possessions with `ある`.

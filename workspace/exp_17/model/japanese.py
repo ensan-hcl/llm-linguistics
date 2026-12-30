@@ -172,6 +172,29 @@ def licenses_property(text: str) -> bool:
     return True
 
 
+ADJACENT_CASES = re.compile(
+    r"がが|にに(?!おい|や|ぎ)|[がを]は(?=[一-龯ァ-ヿ、。]|$)|をの(?=[一-龯ァ-ヿ、。]|$)"
+    r"|(?<![ますい])でに|(?:に|で)へ|(?<![こひ])とへ"
+    r"|(?:に|へ|と|は)から|から(?:へ|まで)(?=[一-龯ァ-ヿ、。]|$)"
+    r"|(?:[るた]|ない|[」』])とと(?!も)"
+)
+
+BAD_NOMINAL_LINK = re.compile(
+    r"[をが]しか(?=[一-龯ァ-ヿ])"
+    r"|(?:のに|ので|ために)(?:だ|です)(?=[、。！？]|$)"
+    r"|(?:の[にへ][上下前後]|(?:駅|学校|部屋|机|家)なの近く)"
+)
+
+RELATIVE_GOVERNOR = re.compile(
+    r"(?:と思う|と考える|という|書く|読む|買う|見つける|開ける|閉める|作る|つくる|取る|運ぶ)"
+    r"(?:た|ない)(?=$|[一-龯ァ-ヿー、。！？])"
+)
+SUBORDINATE_ATTACHMENT = re.compile(
+    r"(?:[ぬむぶるうくぐつす]|ない)はいた(?=$|[。！？、])"
+    r"|(?:[一-龯][ぁ-ん]{0,2}た)て(?=$|[。！？、]|[一-龯ァ-ヿ])"
+    r"|(?:(?:かっ|なく|眠く|暗く|静かに|暑く|寒く|狭く|広く)の(?=[一-龯ァ-ヿ]))"
+)
+
 CASE_COLLISION = re.compile(
     r"[がをへ][をへ]|[をへにで]が|[にで]を|[をへ]に"
     r"|にへ|(?<!ま)でで(?=[一-龯ァ-ヿ])|(?:[るた]|ない|[」』])とを"
@@ -213,6 +236,10 @@ ASSERTION_END = re.compile(r"[いうくぐすつぬぶむるたんだれえか�
 
 
 CLAUSE_CONSTRAINTS = (
+    ADJACENT_CASES,
+    BAD_NOMINAL_LINK,
+    RELATIVE_GOVERNOR,
+    SUBORDINATE_ATTACHMENT,
     BARE_BEFORE_PAST,
     COPULA_ATTACHMENT,
     CASE_COLLISION,

@@ -135,3 +135,11 @@ def test_derived_adverb_and_productive_verb_spellings(grammar: Grammar) -> None:
     assert grammar.parse("The assistant carefully checked the labels.")
     assert grammar.parse("The interns stopped near the printer.")
     assert grammar.parse("The interns were carrying the labels.")
+
+
+def test_japanese_case_stacking_respects_word_boundaries(grammar: Grammar) -> None:
+    assert grammar.parse("夕方までに先生はすでに帰った。")
+    assert grammar.parse("太郎は新しい本をのんびり読んだ。")
+    assert grammar.parse("先生は教室においでになる。")
+    assert not grammar.parse("弟はどこでに昨日の名前を書いた。")
+    assert not grammar.parse("その話をは私も聞いた。")
