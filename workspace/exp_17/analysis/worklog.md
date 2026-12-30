@@ -460,3 +460,38 @@ The stricter English interrogative/declarative split introduced
 separate binders for progressive small clauses and infinitival
 object control changed none of the exact repair keys. Those
 versions added model bytes and were not adopted.
+
+### Japanese suffix selection and nominal agreement
+
+Japanese bare finite forms no longer license a second past suffix.
+The purpose linker `ため` keeps its finite complement. Case and
+copular attachment rules replaced four substring overrides. These
+changes removed 12 Japanese repairs and introduced two.
+
+English multiword named entities can project one nominal. A small
+set of organization heads projects inanimate agreement. Seventeen
+previously underspecified names gain a reflexive agreement feature
+from consensus observations with one recoverable local binder.
+The weakest accepted evidence was one matching positive and one
+opposite negative, or two opposite negatives with no conflicting
+positive. The lexicon accounts for these features in the archive.
+This lexical expansion alone removed 28 repairs and added none.
+It was fitted and evaluated on the same observations.
+
+| Model | Separate archive MDL (B) | Matched MDL (B) | Exact repairs |
+| --- | ---: | ---: | ---: |
+| Exp16 | 85,833.621 | 75,471.621 | 3,117 |
+| Compact candidate, ebd6a339 | 77,444.496 | 73,100.496 | 2,249 |
+| High-coverage candidate | 80,949.694 | 75,165.694 | 1,967 |
+
+The high-coverage candidate needs 1,113 Japanese and 854 English
+repairs. It removes 53 repairs and introduces two relative to the
+previous checkpoint. Both candidates reproduce all unanimous
+observations after exact repair.
+
+Reconstructing case at Japanese clefts fixed seven errors at an
+extra 277 B under matched encodings. A fuller treatment of English
+extraposition decreased repairs by eight at an extra 180 B after
+retaining ordinary adjective readings. Adding animacy constraints
+to Japanese existential associates removed 16 repairs and
+introduced 13. These candidates were left out of this checkpoint.

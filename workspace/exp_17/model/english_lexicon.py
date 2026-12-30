@@ -74,7 +74,6 @@ def closed_classes() -> dict[str, set[str]]:
         "SUBORD": "that if whether because although",
         "ADJUNCTION_C": "if unless because although after before since when while",
         "POLAR_C": "if whether",
-        "COMPLEMENT_C": "that",
         "CLAUSAL_PROPERTY": (
             "obvious clear apparent true false odd strange unusual surprising astonishing "
             "interesting sad disappointing worrying regrettable possible unlikely certain"

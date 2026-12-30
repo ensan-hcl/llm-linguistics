@@ -142,7 +142,7 @@ def stem_pattern(stems: tuple[str, ...]) -> str:
 I_STEM = stem_pattern(I_PROPERTIES)
 NA_STEM = stem_pattern(NA_PROPERTIES)
 BEFORE_PROPERTY = r"(?<![一-龯ァ-ヿー])"
-PROPERTY_COPULA = r"だ(?:った)?(?=$|[、。！？]|[よねか])"
+PROPERTY_COPULA = r"だ(?:った)?(?=$|[、。！？]|[よねか]|ので|から)"
 PROPERTY_BOUNDARY = r"(?=$|[、。！？])"
 PROPERTY_MODIFIER_HEAD = r"(?=[一-龯ァ-ヿー])"
 BAD_PROPERTY_FORM = re.compile(
@@ -174,7 +174,7 @@ def licenses_property(text: str) -> bool:
 
 CASE_COLLISION = re.compile(
     r"[がをへ][をへ]|[をへにで]が|[にで]を|[をへ]に"
-    r"|(?<!ま)でで(?=[一-龯ァ-ヿ])|(?:[るた]|ない|[」』])とを"
+    r"|にへ|(?<!ま)でで(?=[一-龯ァ-ヿ])|(?:[るた]|ない|[」』])とを"
 )
 CASE_BOUNDARY_COLLISION = re.compile(r"(?:がに|をで)(?=[一-龯ァ-ヿ、]|ください|$)")
 DOUBLE_OBJECT = re.compile(r"のを[一-龯ァ-ヿー]+を[^てで、。]*$")
@@ -184,6 +184,10 @@ AUXILIARY_ATTACHMENT = re.compile(
     r"(?:て(?=い[るた]|から|お[くい]|しま[うっ]|み[るた]|ください)|ながら|しまった|おいた|みた)"
     r"|(?:られ|させ)たない|たい(?:ます|ました)"
 )
+BARE_BEFORE_PAST = re.compile(
+    r"[一-龯][ぁ-ん]{0,3}[るうくぐすつぬぶむ]た(?=$|[よねか。！？一-龯ァ-ヿ]|ら|い)"
+)
+COPULA_ATTACHMENT = re.compile(r"だで|(?<![いん])だので|(?:です|ます)だ(?:ので|から)")
 POLITE_COLLISION = re.compile(
     r"(?:ました|ください)(?:た|ます)|(?:ます|です)た"
     r"|(?:です|ました|ます)を(?:か|だ|$)"
@@ -209,6 +213,8 @@ ASSERTION_END = re.compile(r"[いうくぐすつぬぶむるたんだれえか�
 
 
 CLAUSE_CONSTRAINTS = (
+    BARE_BEFORE_PAST,
+    COPULA_ATTACHMENT,
     CASE_COLLISION,
     CASE_BOUNDARY_COLLISION,
     DOUBLE_OBJECT,

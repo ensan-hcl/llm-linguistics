@@ -380,6 +380,22 @@ class English:
                 categories = (categories - {"ADJ"}) | {"STATE_ADJ"}
             for category in categories:
                 lexicon[category].add(symbol)
+        for index in range(len(tokens) - 1):
+            if (
+                tokens[index][0].isupper()
+                and tokens[index + 1][0].isupper()
+                and "NAME" in (labels[index] | labels[index + 1])
+                and all("DET_ANY" not in item for item in labels[index : index + 2])
+                and all(token.isalpha() for token in tokens[index : index + 2])
+                and any(token.lower() in self.names for token in tokens[index : index + 2])
+            ):
+                span = "".join(symbols[index : index + 2])
+                lexicon["NAME"].add(span)
+                if tokens[index + 1].lower() in {"university", "college", "institute", "school"}:
+                    lexicon["NAME_inanimate"].add(span)
+                else:
+                    for category in self.nominal_categories(tokens[index], {"NAME"}):
+                        lexicon[category].add(span)
         for (start, end), category in ellipses.items():
             lexicon[category].add("".join(symbols[start:end]))
         words = [token.lower() for token in tokens]

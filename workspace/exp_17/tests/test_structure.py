@@ -117,3 +117,15 @@ def test_japanese_utterance_endings_license_questions_and_imperatives(grammar: G
     assert grammar.parse("ここで待て。")
     assert grammar.parse("私が音楽を聴くこと。")
     assert not grammar.parse("この人は大学の先生だの？")
+
+
+def test_japanese_past_and_purpose_select_distinct_forms(grammar: Grammar) -> None:
+    assert grammar.parse("本を読むために図書館へ行った。")
+    assert grammar.parse("子供が遊んだので、先生は喜んだ。")
+    assert not grammar.parse("昨日、兄は図書館で本を読むた。")
+    assert not grammar.parse("生徒は教室にへ歩いた。")
+
+
+def test_multiword_proper_names_project_one_nominal(grammar: Grammar) -> None:
+    assert grammar.parse("Winston Churchill had gone fishing.")
+    assert grammar.parse("Both Alice and Ben are quiet.")
