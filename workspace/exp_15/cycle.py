@@ -1,10 +1,11 @@
 import argparse
 import subprocess
-from collections import Counter
+from collections import Counter, deque
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from pathlib import Path
-from time import sleep
+from threading import Lock
+from time import monotonic, sleep
 
 from llm_linguistics import codex
 from llm_linguistics.collection import DEFAULT_MODEL, load_responses, pending, prepare, record
@@ -17,6 +18,26 @@ from .sampling import PER_LANGUAGE, SEED, SOURCE_HASHES, VARIETIES, key, pool, s
 HERE = Path(__file__).resolve().parent
 WORKSPACE = HERE.parent
 CYCLES = 50
+REQUEST_WINDOW_SECONDS = 62
+REQUESTS_PER_WINDOW = 75
+
+
+class RequestPacer:
+    def __init__(self) -> None:
+        self.starts: deque[float] = deque()
+        self.lock = Lock()
+
+    def wait_for_slot(self) -> None:
+        while True:
+            with self.lock:
+                now = monotonic()
+                while self.starts and now - self.starts[0] >= REQUEST_WINDOW_SECONDS:
+                    self.starts.popleft()
+                if len(self.starts) < REQUESTS_PER_WINDOW:
+                    self.starts.append(now)
+                    return
+                delay = self.starts[0] + REQUEST_WINDOW_SECONDS - now
+            sleep(delay)
 
 
 def import_run(directory: Path, counts: Counts, sources: set[str], *, current: bool) -> None:
@@ -136,7 +157,7 @@ def freeze_predictions(
     return computed
 
 
-def collect(round_dir: Path, runs: dict[str, Run], workers: int) -> None:
+def collect(round_dir: Path, runs: dict[str, Run], workers: int, pacer: RequestPacer) -> None:
     requests = [
         (round_dir / language, run, request)
         for language, run in runs.items()
@@ -148,6 +169,7 @@ def collect(round_dir: Path, runs: dict[str, Run], workers: int) -> None:
         waits = (3, 10, 30, 60)
         for attempt in range(len(waits) + 1):
             try:
+                pacer.wait_for_slot()
                 source, raw = codex.query(request, run, timeout=90)
                 record(directory, run, request.id, raw, source_id=source, audit="codex_events")
             except (RuntimeError, ValueError, OSError, subprocess.TimeoutExpired) as error:
@@ -241,7 +263,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run the exp15 sequential MDL comparison.")
     parser.add_argument("blimp", type=Path)
     parser.add_argument("jcola", type=Path)
-    parser.add_argument("--workers", type=int, default=10)
+    parser.add_argument("--workers", type=int, default=20)
     parser.add_argument("--output", type=Path, default=HERE)
     parser.add_argument("--prepare-only", action="store_true")
     args = parser.parse_args()
@@ -271,6 +293,7 @@ def main() -> None:
         write_json(protocol, settings)
 
     reports = []
+    pacer = RequestPacer()
     for n in range(1, CYCLES + 1):
         start = out / "rounds" / f"{n:02}"
         frozen = freeze(out, start, counts)
@@ -281,7 +304,7 @@ def main() -> None:
             print(f"Cycle {n:02}: {len(items)} frozen predictions per model", flush=True)
             if args.prepare_only:
                 return
-            collect(start, runs, args.workers)
+            collect(start, runs, args.workers, pacer)
         report = settle(out, start, frozen, counts, sources, runs, predictions)
         reports.append(report)
         summarize(out, reports, counts)
