@@ -112,6 +112,10 @@ class English:
         labels = [self.categories(token, index) for index, token in enumerate(tokens)]
         if not (self.demonstratives_agree(tokens, labels) and articles_agree(tokens)):
             return False
+        if sentence.rstrip().endswith("?"):
+            for index, token in enumerate(tokens):
+                if token.lower() in {"what", "which", "whose"}:
+                    labels[index] = labels[index] | {"ECHO"}
         lexicon: dict[str, set[str]] = defaultdict(set)
         symbols = [f"{index} " for index in range(len(tokens))]
         for symbol, categories in zip(symbols, labels, strict=True):

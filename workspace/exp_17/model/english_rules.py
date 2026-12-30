@@ -150,7 +150,8 @@ def build_rules() -> dict[str, list[Rule]]:
         )
     for noun, agreement in (("NP_SG", "third"), ("NP_PL", "plural")):
         add(noun, f"{noun} @REL_SUBJECT PRED_{agreement}", f"{noun} @REL_OBJECT GAP_CLAUSE")
-    add("NP_SG", "@GENITIVE SINGULAR")
+    add("NP_SG", "@GENITIVE SINGULAR", "@ECHO SINGULAR", "@ECHO MASS")
+    add("NP_PL", "@ECHO PLURAL")
     add("NP_PL", "@GENITIVE PLURAL", "@DET_ANY @PL_NAME")
     add("OBJECT", "PROGRESSIVE")
     add("TAIL", "@ADVERB OBJECT TAIL")

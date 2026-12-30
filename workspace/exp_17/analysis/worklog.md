@@ -72,3 +72,35 @@ English rules. Some granted blanket acceptance to phrases ending in
 outperform the override. Removing all five made 23 exact repairs
 unnecessary and introduced 11. The fitted archive scores 83,543.621 B
 with 2,688 exact repairs. Its structural predictions are unchanged.
+
+### Clause type and predicate projection trials
+
+Allowing an interrogative determiner inside a noun phrase in a
+punctuated English question accounts for echo questions such as
+`Victoria has thought about whose glove?`. Subject–auxiliary inversion
+and object-gap questions still use their existing clause rules. On
+the full corpus this change makes 34 exact repairs unnecessary and
+creates none. The checked-in checkpoint is 83,345.621 B with 2,654
+repairs.
+
+Independent alternatives, starting from the 83,543.621 B checkpoint
+before echo questions:
+
+| Trial | MDL (B) | Repairs |
+| --- | ---: | ---: |
+| Echo questions plus typed English interrogative complements | 83,614.621 | 2,646 |
+| Add Japanese attachment and nominal-clause checks | 83,958.621 | 2,635 |
+| Scoped existential associates, including subject and object raising | 83,981.621 | 2,625 |
+| Echo questions plus generated Japanese paradigms and intransitive frames | 85,598.847 | 2,667 |
+
+The existential projection handles agreement with a lower nominal
+associate across finite auxiliaries and infinitival raising, and
+licenses weak quantified associates. It also rejects eight negated
+strong-quantifier existentials that received positive observations.
+The trial with generated Japanese paradigms confuses some compound
+and light-verb boundaries with inflectional boundaries. For example,
+a suffix search rejected `期待した` while attempting to block
+an incorrect past of `待つ`. An intransitive-frame trial also
+confused the arguments of the clauses in `ジョンの試験を受けた日に雨が降った。`.
+These trials are evidence for representing the boundary before widening
+the morphology or case checks.
