@@ -159,7 +159,30 @@ def finalize(out: Path, counts: Counts, evaluator: Evaluator, current: Program) 
             raise ValueError("The final training snapshot changed.")
     else:
         write_json(path, final)
+    compare_seed(out, counts, evaluator, result)
     print(f"Final training fit: {len(counts)} texts", flush=True)
+
+
+def compare_seed(out: Path, counts: Counts, evaluator: Evaluator, adopted: dict) -> None:
+    raw = evaluator.predict((), list(counts))
+    archive, keys, literal = fit_candidate((), raw, counts)
+    verify(archive, counts, raw, keys)
+    save_archive(out, archive)
+    output = {
+        "training_sha256": training_digest(counts),
+        "adopted": json.loads(serialized(adopted)),
+        "exp15_with_literal_repairs_only": literal,
+        "training_mdl_saved_bytes": round(
+            literal["training_mdl_bytes"] - adopted["training_mdl_bytes"], 6
+        ),
+        "net_literal_keys_removed": literal["literal_keys"] - adopted["literal_keys"],
+    }
+    path = out / "final" / "comparison.json"
+    if path.exists():
+        if read_json(path) != output:
+            raise ValueError("The final comparison changed.")
+    else:
+        write_json(path, output)
 
 
 def seed_feedback() -> list[Row]:

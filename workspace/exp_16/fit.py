@@ -1,5 +1,5 @@
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 from copy import copy
 from functools import lru_cache
 from hashlib import sha256
@@ -208,29 +208,46 @@ def applicable(edit: Edit, current: Program, evaluator: Evaluator) -> Program | 
 
 
 def propose(
-    evaluator: Evaluator, current: Program, counts: Counts, feedback: list[Row], cycle: int
+    evaluator: Evaluator,
+    current: Program,
+    counts: Counts,
+    feedback: list[Row],
+    cycle: int,
+    baseline: dict[str, bool],
 ) -> tuple[dict[str, Program], dict]:
     recent = {text: expected for text, expected, _ in feedback}
-    seen = evaluator.predict(current, list(recent))
-    raw_misses = [(text, expected) for text, expected in recent.items() if expected != seen[text]]
+    raw_misses = [(text, label) for text, label in recent.items() if label != baseline[text]]
     historical_errors = [
         (text, expected) for text, expected, predicted in feedback if expected != predicted
     ]
     panel = dict(recent)
     older = [text for text, votes in counts.items() if text not in recent and len(votes) == 1]
-    extra = Random(160100 + cycle).sample(older, 70)
+    rng = Random(160100 + cycle)
+    extra = rng.sample(older, 70)
     panel.update({text: next(iter(counts[text])) for text in extra})
-    base = evaluator.predict(current, list(panel))
+    strata: dict[tuple[str, bool], list[str]] = defaultdict(list)
+    for text in older:
+        label = next(iter(counts[text]))
+        if label != baseline[text]:
+            strata[language(text), label].append(text)
+    past_errors = [
+        (text, label)
+        for (_, label), errors in sorted(strata.items())
+        for text in rng.sample(errors, min(32, len(errors)))
+    ]
+    panel.update(past_errors)
+    hypothesis_examples = raw_misses + past_errors
+    base = {text: baseline[text] for text in panel}
     model = evaluator.configuration(entries(current))
     options = []
-    for edit in (*GRAMMATICAL, *lexical_edits(raw_misses, model)):
+    for edit in (*GRAMMATICAL, *lexical_edits(hypothesis_examples, model)):
         candidate = applicable(edit, current, evaluator)
         if candidate is not None:
             options.append((edit.family, edit.name, candidate))
     for index, edit in enumerate(current):
         options.append((edit.family, f"remove/{edit.name}", current[:index] + current[index + 1 :]))
 
-    best = {}
+    ranked = defaultdict(list)
     metrics = []
     for family, name, candidate in options:
         prediction = evaluator.predict(candidate, list(panel))
@@ -241,11 +258,23 @@ def propose(
         )
         metrics.append({"family": family, "name": name, "fixed": len(fixed), "broken": len(broken)})
         signature = gain, len(fixed) - len(broken), len(fixed), -len(entries(candidate))
-        previous = best.get(family)
-        if previous is None or signature > previous[0]:
-            best[family] = signature, candidate
-    selected = {family: best[family][1] for family in FAMILIES if family in best}
-    joins = [candidate[-1] for candidate in selected.values() if len(candidate) == len(current) + 1]
+        ranked[family].append((signature, candidate))
+    selected = {}
+    joins = []
+    for family in FAMILIES:
+        if not ranked[family]:
+            continue
+        ordered = sorted(ranked[family], key=lambda row: row[0], reverse=True)
+        best = ordered[0][1]
+        selected[family] = best
+        if len(best) == len(current) + 1:
+            joins.append(best[-1])
+        alternate = next(
+            (state for signature, state in ordered[1:] if signature[2] >= 2 and state != best),
+            None,
+        )
+        if alternate is not None:
+            selected[f"{family}_alternate"] = alternate
     if len(joins) > 1:
         combined = current
         for edit in joins:
@@ -255,6 +284,8 @@ def propose(
     return selected, {
         "previous_prediction_errors": [[text, expected] for text, expected in historical_errors],
         "structural_errors_on_previous_batch": [[text, expected] for text, expected in raw_misses],
+        "historical_structural_errors_sampled": len(past_errors),
+        "screening_texts": len(panel),
         "screening": metrics,
     }
 
@@ -267,11 +298,12 @@ def fit(
     verify(model, counts, baseline, control_flips)
     bundles = {"literal": model}
     candidates = {"literal": literal}
-    tested, analysis = propose(evaluator, current, counts, feedback, cycle)
+    tested, analysis = propose(evaluator, current, counts, feedback, cycle, baseline)
     for family, program in tested.items():
         raw = evaluator.predict(program, list(counts))
         archive, corrected, result = fit_candidate(program, raw, counts)
         verify(archive, counts, raw, corrected)
+        result["family"] = family.removesuffix("_alternate")
         result["removed_literal_keys"] = len(control_flips - corrected)
         result["introduced_literal_keys"] = len(corrected - control_flips)
         result["removed_keys"] = sorted(control_flips - corrected)

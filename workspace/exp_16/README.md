@@ -3,7 +3,9 @@
 Exp16 starts from the final exp15 grammar and its training observations.
 Each cycle uses errors on the preceding batch to screen changes to CFG
 productions, case constraints, inflection and lexical categories. The
-first cycle uses the final exp15 batch for feedback.
+first cycle uses the final exp15 batch for feedback. From cycle 8,
+screening also samples earlier structural errors by language and
+judgment and can retain a second candidate in each family.
 
 Each shortlisted revision and the unchanged grammar receives the exact
 sentence repairs it still needs for all observations available at that
@@ -20,7 +22,7 @@ observations. Its prospective score is recorded in cycle 50 before
 that refit.
 
 [Protocol](protocol.json) · [Results](results.json) · [Rounds](rounds/) ·
-[Final training fit](final/frozen.json)
+[Final training fit](final/frozen.json) · [Final comparison](final/comparison.json)
 
 ```sh
 PYTHONPATH=src uv run --no-sync python -m workspace.exp_16.cycle BLiMP.zip in_domain_train-v1.0.json
