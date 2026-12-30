@@ -14,6 +14,7 @@ from ..experiment.observations import (
     through_exp15,
     through_exp16,
 )
+from ..model.storage import decode_groups
 from .archive import (
     PACKAGE,
     bundle_package,
@@ -23,7 +24,8 @@ from .archive import (
     repair_keys,
     replace_member,
 )
-from .scoring import examples_for, score_batch, score_training
+from .lexicon_encoding import paradigm_encoding
+from .scoring import examples_for, score_batch, score_training, training_cost
 
 REFERENCE = WORKSPACE / "exp_16"
 OLD_FLIPS = "exp14/flips.bin"
@@ -116,13 +118,31 @@ def compare_packing() -> dict:
         ("exp17", pack_model(), PACKAGE),
     ):
         bundled = bundle_package(archive, package)
-        if predict(archive, examples) != predict(bundled, examples):
-            raise ValueError(f"Bundling changed a prediction of {name}.")
-        results[name] = {
-            "per_file_mdl_bytes": score_training(archive, history.counts).mdl_bytes,
-            "bundled_mdl_bytes": score_training(bundled, history.counts).mdl_bytes,
+        normalized = normalize_packing(bundled, package)
+        expected = predict(archive, examples)
+        sizes = {
+            "per_file_mdl_bytes": training_cost(len(archive), history.counts, expected).mdl_bytes
         }
+        for scheme, repacked in (
+            ("bundled_mdl_bytes", bundled),
+            ("normalized_mdl_bytes", normalized),
+        ):
+            outputs = predict(repacked, examples)
+            if outputs != expected:
+                raise ValueError(f"Repacking changed a prediction of {name}.")
+            sizes[scheme] = training_cost(len(repacked), history.counts, outputs).mdl_bytes
+        results[name] = sizes
     return results
+
+
+def normalize_packing(archive: bytes, package: str) -> bytes:
+    lexicon = f"{package}/en.bin"
+    flips = f"{package}/flips.bin"
+    with ZipFile(BytesIO(archive)) as source:
+        encoded = paradigm_encoding(source.read(lexicon))
+        (keys,), _ = decode_groups(source.read(flips))
+    archive = replace_member(archive, lexicon, encoded)
+    return replace_member(archive, flips, encode_repairs(keys))
 
 
 def consensus_errors(

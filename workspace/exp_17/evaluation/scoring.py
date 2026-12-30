@@ -24,13 +24,17 @@ def examples_for(batch: Batch) -> list[Example]:
 
 def score_training(archive: bytes, counts: Counts) -> TrainingCost:
     outputs = predict(archive, [("text", text) for text in counts])
+    return training_cost(len(archive), counts, outputs)
+
+
+def training_cost(theory_bytes: int, counts: Counts, outputs: Sequence[bool]) -> TrainingCost:
     residual = []
     for (text, votes), output in zip(counts.items(), outputs, strict=True):
         if type(output) is not bool or not votes[output]:
             raise ValueError(f"The candidate misses an observed judgment for {text!r}.")
         if len(votes) == 2:
             residual.append(-log2(votes[output] / votes.total()))
-    return TrainingCost(len(archive), fsum(residual))
+    return TrainingCost(theory_bytes, fsum(residual))
 
 
 def fit_repairs(archive: bytes, counts: Counts) -> tuple[bytes, TrainingCost, set[str]]:
