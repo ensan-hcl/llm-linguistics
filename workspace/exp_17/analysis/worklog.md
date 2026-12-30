@@ -622,3 +622,21 @@ are unchanged. Inducing roots independently from each inflected
 word produced spurious stems when multiple spellings led to the
 same output. Requiring unique support preserved the coverage gain
 and shortened the lexicon instead of expanding it.
+
+### Case at quotation boundaries
+
+A closed quotation introduces a quoted complement. The matrix
+case immediately after it must therefore belong to a quotation
+construction. Stacking dative case after quotative `と`, or an
+extra quotative `と` after accusative `を`, fails that check.
+The rule still allows `「本を読んで」と言った` and does not constrain
+dative arguments in the matrix clause.
+
+The revised high-coverage model needs 1,852 exact repairs, five
+fewer, with no new repairs. Matched MDL is 74,118.694 B and the
+separate archive measures 80,449.694 B. Adding an animate
+existential restriction and detailed resultative or potential
+case constraints recovered some additional texts but increased
+MDL. A chart-wide English polarity feature recovered two examples
+where a relative clause incorrectly licensed matrix `any`, at a
+cost of about 296 B. These proposals were kept separate.

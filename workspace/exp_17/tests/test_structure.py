@@ -176,3 +176,9 @@ def test_required_object_and_passive_share_a_lexical_predicate(grammar: Grammar)
     assert grammar.parse("The letter was found.")
     assert grammar.parse("The teacher has made the clerk read.")
     assert not grammar.parse("The clerk found.")
+
+
+def test_quotation_marker_cannot_stack_with_matrix_case(grammar: Grammar) -> None:
+    assert grammar.parse("母は弟に「本を読んで」と言った。")
+    assert not grammar.parse("母は弟に「本を読んで」に言った。")
+    assert not grammar.parse("母は弟に「本を読んで」とに言った。")
