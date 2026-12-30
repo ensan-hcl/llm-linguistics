@@ -162,7 +162,7 @@ def build_rules() -> dict[str, list[Rule]]:
     add("OBJECT", "NP_SG", "NP_PL", "@OBJ", "OBJECT PP", "OBJECT @COORD OBJECT")
     add("PP", "@PREP OBJECT", "@PREP @BARE_PLACE", "@BY @TRANSPORT")
     add("LOC_PP", "@LOC OBJECT", "@LOC @BARE_PLACE")
-    add("END_ADVERBS", "@ADVERB", "@ADVERB END_ADVERBS")
+    add("END_ADVERBS", "@ADVERB", "@ADVERB END_ADVERBS", "@DEGREE")
     for tail in ("TAIL", "AFTER_OBJECT"):
         add(tail, "", f"PP {tail}", "END_ADVERBS", f"@TIME @TIME_UNIT {tail}")
         add(tail, "@ADJUNCTION_C CLAUSE", "INFINITIVE")
@@ -170,6 +170,18 @@ def build_rules() -> dict[str, list[Rule]]:
     add("POLAR_CONTENT", "EMBED", "@POLAR_C CLAUSE", "OBJECT POLAR_CONTENT")
     add("OBJECT_TAIL", "OBJECT AFTER_OBJECT", "@ADVERB OBJECT_TAIL")
     add("TAIL", "OBJECT AFTER_OBJECT", "@ADVERB OBJECT AFTER_OBJECT")
+    add(
+        "DEGREE_PROPERTY",
+        "@COMPARATIVE_ADJ",
+        "@COMPARATIVE_ADJ @THAN STANDARD",
+        "@DEGREE @ADJ",
+        "@DEGREE @ADJ @THAN STANDARD",
+        "@AS @ADJ @AS STANDARD",
+    )
+    add("STANDARD", "OBJECT", "@SUBJ_first", "@SUBJ_third", "@SUBJ_plural")
+    for group in AGREEMENT:
+        add("STANDARD", f"SUBJ_{group} @BE_{group}")
+    add("BCOMP", "DEGREE_PROPERTY")
     add("BCOMP", "@ADJ", "@STATE_ADJ", "OBJECT", "LOC_PP", "PROGRESSIVE", "PASSIVE_STATE")
     add("EVALUATION", "@CLAUSAL_PROPERTY", "@EVALUATIVE_ADJ", "@DET_SG @EVALUATIVE_NOUN")
     add(

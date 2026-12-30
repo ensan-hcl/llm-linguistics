@@ -1179,3 +1179,26 @@ The evaluation refactor reuses the executable predictions to
 compute training MDL. Extra probes still appear in the layer
 comparison and leave the training score unchanged. The audit
 replayed all 50 archived rounds and their 5,000 forecasts.
+
+### Degree and measure projections
+
+English comparative morphology licenses `quieter than her`,
+`quieter than she`, and `quieter than I am`. An overt
+standard clause retains its own agreement. A separate
+degree head licenses `more careful` and cannot attach
+to an already comparative adjective such as `taller`.
+
+Japanese measurement predicates distinguish a bare
+specification such as `高さ20メートルある` from a measured
+subject such as `そのビルの高さが20メートルある`. The
+measure noun phrase in `10メートルの高さ` can serve
+as a copular predicate and needs case to serve as an
+existential argument. The comparative standard also
+keeps the ordinary property and copular forms distinct.
+
+Both changes remove 24 repairs and introduce none,
+leaving 1,398. Matched MDL is 73,659.173 B and separate
+archive MDL is 80,770.173 B. The unrestricted suffix
+trial scored slightly shorter on the corpus. The
+adopted version constrains the productive `-er`
+alternation to eligible adjective stems.

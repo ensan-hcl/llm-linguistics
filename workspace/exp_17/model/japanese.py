@@ -493,7 +493,23 @@ TEMPORAL_ADJUNCT = re.compile(
 )
 
 
+DIMENSION_NOMINAL = r"(?:高さ|低さ|重さ|軽さ|長さ|短さ|深さ|浅さ|厚さ|薄さ|広さ|幅|身長|体重)"
+MEASURE_UNIT = r"(?:ミリメートル|センチメートル|メートル|センチ|ミリ|キログラム|キロ|グラム|トン)"
+DIMENSION_AMOUNT = rf"{JA_NUMBER}(?:[.．][0-9０-９]+)?{MEASURE_UNIT}"
+MEASURE_PREDICATION = re.compile(
+    rf"(?:{DIMENSION_AMOUNT}(?:の)?{DIMENSION_NOMINAL}|{DIMENSION_NOMINAL})(?:ある|あります)"
+    rf"|(?:の{DIMENSION_NOMINAL}|軽さ){DIMENSION_AMOUNT}(?:で)?(?:ある|あります)"
+    rf"|{DIMENSION_NOMINAL}がで(?:ある|あります)"
+    rf"|より{DIMENSION_NOMINAL}{DIMENSION_AMOUNT}(?:で)?(?:ある|あります)"
+)
+ADNOMINAL_DEGREE = re.compile(
+    rf"(?:{NA_STEM}|可能|困難|容易|不可能|明らか|明白)(?:だ(?=[一-龯ァ-ヿー])|[だな](?=より)|な(?=と(?:思|考)))"
+)
+
+
 CLAUSE_CONSTRAINTS = (
+    MEASURE_PREDICATION,
+    ADNOMINAL_DEGREE,
     EVIDENTIAL_SELECTION,
     NEGATIVE_MANNER,
     SHARED_SUBJECT_CONVERB,

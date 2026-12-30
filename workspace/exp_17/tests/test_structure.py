@@ -379,3 +379,19 @@ def test_english_attributive_and_prepositional_like_have_complements(grammar: Gr
     assert grammar.parse("The chairs look like these couches.")
     assert grammar.parse("The teacher read the like report.")
     assert not grammar.parse("The chairs look like.")
+
+
+def test_english_comparison_preserves_degree_and_local_agreement(grammar: Grammar) -> None:
+    assert grammar.parse("The editor is quieter than I am.")
+    assert grammar.parse("The interns are more careful than the teachers are.")
+    assert not grammar.parse("The editor is quieter than I is.")
+    assert not grammar.parse("The editor is more taller than the doctor.")
+    assert not grammar.parse("The nurses are carefuler than the doctors.")
+
+
+def test_japanese_measure_terms_project_the_required_case(grammar: Grammar) -> None:
+    assert grammar.parse("このビルは高さ20メートルある。")
+    assert grammar.parse("このビルは10メートルの高さである。")
+    assert not grammar.parse("このビルは10メートルの高さある。")
+    assert grammar.parse("もしそのビルの高さが20メートルあるならば、太郎は驚くだろう。")
+    assert not grammar.parse("もしそのビルの高さ20メートルあるならば、太郎は驚くだろう。")

@@ -1,3 +1,4 @@
+import re
 from collections import defaultdict
 from itertools import pairwise
 
@@ -202,6 +203,27 @@ def articles_agree(tokens: list[str]) -> bool:
             if onset is not None and onset != (article.lower() == "an"):
                 return False
     return True
+
+
+COMPARATIVE_IRREGULAR = {"better", "worse", "farther", "further", "older", "elder"}
+
+
+def comparative_stems(word: str) -> set[str]:
+    if not word.endswith("er"):
+        return set()
+    stem = word[:-2]
+    stems = {stem, stem + "e"}
+    if stem[-2:-1] == stem[-1:]:
+        stems.add(stem[:-1])
+    if stem.endswith("i"):
+        stems.add(stem[:-1] + "y")
+    return {
+        candidate
+        for candidate in stems
+        if len(re.findall(r"[aeiouy]+", candidate.rstrip("e"))) <= 1
+        or candidate.endswith(("y", "le", "ow", "er"))
+        or candidate in {"quiet", "common", "polite", "pleasant"}
+    }
 
 
 class English:
@@ -449,6 +471,12 @@ class English:
             categories |= passive_projection(token.lower(), categories)
             if {"ADJ", "V_PAST"} <= categories and "V_PART" not in categories:
                 categories = (categories - {"ADJ"}) | {"STATE_ADJ"}
+            if token.lower() in COMPARATIVE_IRREGULAR or any(
+                "ADJ" in self.open_words.get(stem, ()) for stem in comparative_stems(token.lower())
+            ):
+                categories = categories | {"COMPARATIVE_ADJ"}
+            if token.lower() in {"more", "less"}:
+                categories = (categories - {"ADVERB"}) | {"DEGREE"}
             if {"N_SG", "N_MASS"} & categories:
                 categories = categories | {"COMPOUND_MODIFIER"}
             for category in categories:
