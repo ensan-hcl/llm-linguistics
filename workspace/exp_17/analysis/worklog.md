@@ -1043,3 +1043,28 @@ five Japanese surface patterns and remove ten exact
 repairs without adding any. The adopted model has 1,544
 repairs and 1,600 structural errors. Matched MDL is
 73,223.173 B and separate archive MDL is 79,945.173 B.
+
+### Agreement and small predications under embedding
+
+The nominal associate of existential `there` determines
+agreement in questions as well as declaratives. The
+grammar carries that number through perfect auxiliaries
+and raising, including `There appears to have been a
+mistake`. Evaluative governors share their lexical
+inventory across the `it` and `there` complements. Directive
+governors can license an existential complement of their
+own.
+
+Regular noun plurals such as `letters` remain plural when
+their lemmas can also be verbs. The small-clause frame
+licenses a predicate with an overt object, as in
+`The assistant considers the letters safe`, and preserves
+that property in `The letters were considered safe`. A
+ditransitive frame continues to license two nominal
+arguments.
+
+These revisions eliminate 41 repairs and introduce three,
+leaving 1,506. Matched MDL is 73,168.173 B and separate
+archive MDL is 80,001.173 B. The three new repairs record
+rejections of existential object complements that the
+structural lexical frames now admit.

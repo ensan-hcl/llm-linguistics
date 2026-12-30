@@ -7,6 +7,9 @@ MASS = {
     "air",
     "art",
     "bread",
+    "broccoli",
+    "fish",
+    "travel",
     "cheese",
     "coffee",
     "food",
@@ -213,6 +216,7 @@ CONSTRUCTION_WORDS = {
     ),
     "TOUGH_NOMINAL_HEAD": "challenge breeze nightmare pleasure delight pain nuisance",
     "TOUGH_WORK": "work",
+    "EXIST_INDEFINITE": "someone somebody something anyone anybody anything nobody no-one nothing",
     "WEAK_SG": "a an another one some any no",
     "WEAK_PL": "many few several two three four five six seven eight nine ten some any no",
     "WEAK_MASS": "some any no",
@@ -232,24 +236,42 @@ for label, forms in CONSTRUCTION_WORDS.items():
         CONSTRUCTION_BY_WORD[word].add(label)
 
 EXIST_RAISING = frozenset(
-    ["appear", "seem", "happen", "prove", "turn", "manage", "tend", "continue", "remain", "fail"]
-)
-EXIST_RAISING_OBJECT = frozenset(
     [
-        "believe",
-        "consider",
-        "declare",
-        "discover",
-        "encourage",
-        "expect",
-        "find",
-        "judge",
-        "know",
-        "report",
-        "suppose",
-        "want",
-        "urge",
+        "appear",
+        "seem",
+        "happen",
+        "prove",
+        "turn",
+        "manage",
+        "tend",
+        "continue",
+        "remain",
+        "fail",
+        "look",
+        "threaten",
     ]
+)
+EVALUATIVE_RAISING = {
+    "allow",
+    "ascertain",
+    "believe",
+    "consider",
+    "declare",
+    "discover",
+    "expect",
+    "find",
+    "judge",
+    "know",
+    "need",
+    "prefer",
+    "require",
+    "suppose",
+    "want",
+}
+EXIST_RAISING_OBJECT = (
+    EVALUATIVE_RAISING
+    | {"encourage", "report", "urge", "predict"}
+    | {"advise", "command", "compel", "order", "permit", "prompt"}
 )
 
 
@@ -509,7 +531,7 @@ POLAR_PREDICATES = POLAR_ONLY | {"ascertain", "doubt", "inquire", "know"}
 
 COMPLEMENT_GOVERNORS = {
     "RAISE": (EXIST_RAISING, frozenset()),
-    "RAISE_OBJ": (EXIST_RAISING_OBJECT, frozenset()),
+    "RAISE_OBJ": (EXIST_RAISING_OBJECT, {"found", "known", "knew"}),
     "RAISE_OUT": ({"turn"}, frozenset()),
     "CONTROL_INFINITIVE": (
         {"try", "hope", "plan", "intend", "want", "need", "prefer", "choose", "promise"},
@@ -517,14 +539,38 @@ COMPLEMENT_GOVERNORS = {
     ),
     "DO_ACTION": ({"do"}, {"did", "done", "doing", "does"}),
     "RAISE_IT": (
-        EXIST_RAISING_OBJECT - {"encourage", "urge", "report"}
-        | {"allow", "ascertain", "need", "prefer", "require"}
-        | {"ask", "induce", "order", "permit", "propose", "predict"},
+        EVALUATIVE_RAISING | {"ask", "induce", "order", "permit", "propose", "predict"},
         {"found", "known", "knew"},
     ),
     "BRIDGE": (BRIDGE_STEMS, BRIDGE_IRREGULAR),
     "BRIDGE_OUT": ({"find", "figure"}, {"found"}),
     "DOUBLE": (DOUBLE_OBJECT_GOVERNORS, DOUBLE_OBJECT_IRREGULAR),
+    "RESULT": (
+        {
+            "call",
+            "consider",
+            "cut",
+            "deem",
+            "declare",
+            "elect",
+            "find",
+            "get",
+            "hold",
+            "judge",
+            "keep",
+            "leave",
+            "make",
+            "name",
+            "paint",
+            "pronounce",
+            "render",
+            "regard",
+            "think",
+            "want",
+            "wipe",
+        },
+        {"found", "got", "gotten", "held", "kept", "left", "made", "thought"},
+    ),
     "PERCEIVE": (SMALL_PREDICATION_GOVERNORS, SMALL_PREDICATION_IRREGULAR),
 }
 

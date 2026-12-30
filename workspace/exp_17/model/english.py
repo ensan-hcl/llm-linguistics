@@ -16,7 +16,7 @@ from .english_lexicon import (
 from .english_rules import build_rules
 from .frames import extraction_categories, lexical_argument_projection, passive_projection
 from .nominal import INANIMATE, OPEN, PERSON, REFERENT_KINDS, Nominal
-from .storage import adverb_form
+from .storage import adverb_form, plural
 from .text import ENGLISH_TOKEN
 
 EN_REFERENTS = {
@@ -125,6 +125,25 @@ INVARIANT_NUMBER = {
     "series",
     "sheep",
     "species",
+}
+
+PLURAL_SPELLING_WITH_SINGULAR_READINGS = {
+    "acoustics",
+    "athletics",
+    "barracks",
+    "corps",
+    "crossroads",
+    "economics",
+    "ethics",
+    "gallows",
+    "headquarters",
+    "mathematics",
+    "means",
+    "news",
+    "physics",
+    "politics",
+    "statistics",
+    "works",
 }
 
 NEGATIVE_AUXILIARIES = {"ca": "can", "wo": "will", "sha": "shall"}
@@ -268,6 +287,20 @@ class English:
         }:
             tags.discard("N_SG")
             tags.add("N_PL")
+        if (
+            "N_PL" in tags
+            and "N_SG" in tags
+            and "V_SG" in tags
+            and word not in PLURAL_SPELLING_WITH_SINGULAR_READINGS
+            and any(
+                root != word
+                and root not in VERB_ONLY_ROOTS
+                and {"N_SG", "V_BASE"}.intersection(self.open_words.get(root, ()))
+                and plural(root) == word
+                for root in inflection_stems(word)
+            )
+        ):
+            tags.discard("N_SG")
         if word in INVARIANT_NUMBER:
             tags.update(("N_SG", "N_PL"))
         return tags | construction

@@ -17,6 +17,7 @@ LEXICAL_COMPLEMENTS = {
     "TRANSITIVE": "OBJECT_TAIL",
     "POSSESS": "POSSESS_TAIL",
     "DOUBLE": "DOUBLE_TAIL",
+    "RESULT": "RESULT_TAIL",
     "PERCEIVE": "SCENE",
     "CONTENT": "CONTENT",
     "POLAR": "POLAR_CONTENT",
@@ -190,7 +191,7 @@ def build_rules() -> dict[str, list[Rule]]:
         "PASSIVE_STATE",
         "@PASSIVE_PART AFTER_OBJECT",
         "@DOUBLE_PART OBJECT AFTER_OBJECT",
-        "@PASSIVE_PART @ADJ AFTER_OBJECT",
+        "@RESULT_PART RESULT_STATE",
     )
     add("BCOMP", "PREPOSITIONAL_PASSIVE", "@THERE", "@THERE PROGRESSIVE")
     add("BCOMP", "@TOUGH_ADJ @TO GAP_BARE", "@RAISING_ADJ INFINITIVE")
@@ -210,7 +211,16 @@ def build_rules() -> dict[str, list[Rule]]:
     add("PROGRESSIVE", "@BE_ING BCOMP", "@PREVERBAL PROGRESSIVE")
     add("PARTICIPLE", "@BE_PART BCOMP", "@PREVERBAL PARTICIPLE")
     add("SCENE", "OBJECT PROGRESSIVE", "OBJECT PASSIVE_STATE")
-    add("DOUBLE_TAIL", "OBJECT OBJECT AFTER_OBJECT", "OBJECT @ADJ AFTER_OBJECT")
+    add("DOUBLE_TAIL", "OBJECT OBJECT AFTER_OBJECT")
+    add("RESULT_TAIL", "OBJECT RESULT_STATE", "OBJECT @AS RESULT_STATE")
+    add(
+        "RESULT_STATE",
+        "@ADJ AFTER_OBJECT",
+        "@STATE_ADJ AFTER_OBJECT",
+        "@ADVERB RESULT_STATE",
+        "SINGULAR AFTER_OBJECT",
+        "LOC_PP AFTER_OBJECT",
+    )
     for predicate, _, form in NONFINITE_FORMS:
         add(predicate, *lexical_projections((form,), LEXICAL_COMPLEMENTS))
         for content in ("CONTENT", "POLAR_CONTENT"):
@@ -375,6 +385,8 @@ def bind_reflexives(rules: dict[str, list[Rule]]) -> None:
         "OBJECT_TAIL",
         "PASSIVE_STATE",
         "DOUBLE_TAIL",
+        "RESULT_TAIL",
+        "RESULT_STATE",
         "SCENE",
         "CONTENT",
         "POLAR_CONTENT",
@@ -406,7 +418,14 @@ def bind_reflexives(rules: dict[str, list[Rule]]) -> None:
 
 def add_existentials(add: Callable[..., None]) -> None:
     add("EXIST_STATE", "", "PROGRESSIVE", "PASSIVE_STATE", "LOC_PP", "@ADJ", "INFINITIVE")
-    add("EXIST_HEAD_SG", "@WEAK_SG SINGULAR", "MASS", "@WEAK_MASS MASS")
+    add(
+        "EXIST_HEAD_SG",
+        "@WEAK_SG SINGULAR",
+        "MASS",
+        "@WEAK_MASS MASS",
+        "@EXIST_INDEFINITE",
+        "@NO @ONE",
+    )
     add("EXIST_HEAD_PL", "PLURAL", "@WEAK_PL PLURAL", "MEASURE PLURAL")
     add(
         "MEASURE",
@@ -423,7 +442,7 @@ def add_existentials(add: Callable[..., None]) -> None:
         part = f"EXIST_PART_{number}"
         add(associate, f"EXIST_HEAD_{number}", f"{associate} PP")
         add(lower, f"{associate} EXIST_STATE")
-        add(bare, f"@BE_BASE {lower}", f"@RAISE_BASE {raising}")
+        add(bare, f"@BE_BASE {lower}", f"@RAISE_BASE {raising}", f"@HAVE_BASE {part}")
         add(part, f"@BE_PART {lower}", f"@RAISE_PART {raising}")
         add(raising, f"@TO {bare}", f"@TURN_OUT @TO {bare}")
         finite = "SG" if group == "third" else "BASE"
@@ -433,6 +452,8 @@ def add_existentials(add: Callable[..., None]) -> None:
             f"@THERE @BE_{group} @NEG {lower}",
             f"@THERE @RAISE_{finite} {raising}",
             f"@THERE @RAISE_PAST {raising}",
+            f"@THERE @DO_{group} @RAISE_BASE {raising}",
+            f"@THERE @DO_{group} @NEG @RAISE_BASE {raising}",
             f"@THERE @MODAL {bare}",
             f"@THERE @MODAL @NEG {bare}",
             f"@THERE @HAVE_{group} {part}",
@@ -440,6 +461,17 @@ def add_existentials(add: Callable[..., None]) -> None:
             f"@THERE @BE_{group} @EXIST_RAISING_ADJ {raising}",
             f"@THERE @BE_{group} @NEG @EXIST_RAISING_ADJ {raising}",
         )
+        for auxiliary, complement in (
+            (f"@BE_{group}", lower),
+            ("@MODAL", bare),
+            (f"@HAVE_{group}", part),
+        ):
+            add(
+                "QUESTION",
+                f"{auxiliary} @THERE {complement}",
+                f"{auxiliary} @CONTRACTED_NEG @THERE {complement}",
+                f"{auxiliary} @THERE @NEG {complement}",
+            )
         add("RAISED_EXIST", f"@THERE @TO {bare}")
     add("BARE", "@RAISE_OBJ_BASE RAISED_EXIST")
     add("PROGRESSIVE", "@RAISE_OBJ_ING RAISED_EXIST")

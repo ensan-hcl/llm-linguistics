@@ -323,3 +323,16 @@ def test_japanese_nominalized_clause_can_take_external_case(grammar: Grammar) ->
     assert not grammar.parse("母が帰ったを確かめた。")
     assert grammar.parse("私は書きかたを習った。")
     assert grammar.parse("ジョンが本を買ったかどうかの問題。")
+
+
+def test_inverted_existential_agrees_with_its_nominal_associate(grammar: Grammar) -> None:
+    assert grammar.parse("Are there any letters in the cabinet?")
+    assert not grammar.parse("Is there any letters in the cabinet?")
+    assert not grammar.parse("Has there been any letters in the box?")
+    assert grammar.parse("There appears to have been a mistake.")
+
+
+def test_adjectival_complement_can_predicate_on_a_plural_object(grammar: Grammar) -> None:
+    assert grammar.parse("The assistant considers the letters safe.")
+    assert grammar.parse("The letters were considered safe.")
+    assert grammar.parse("The doctor did not get any letters ready.")
