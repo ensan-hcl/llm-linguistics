@@ -54,6 +54,7 @@ def build_rules() -> dict[str, list[Rule]]:
         "@NAME",
         "MASS",
         "@DET_ANY MASS",
+        "LOTS MASS",
         "NP_SG PP",
     )
     add(
@@ -64,6 +65,7 @@ def build_rules() -> dict[str, list[Rule]]:
         "@DET_ANY PLURAL",
         "@DET_ANY @CARD_PL PLURAL",
         "@DEM_PL @CARD_PL PLURAL",
+        "MEASURE PLURAL",
         "NP_PL PP",
     )
     add("SUBJ_first", "@SUBJ_first")
@@ -169,6 +171,8 @@ def build_rules() -> dict[str, list[Rule]]:
     add("NP_SG", "@GENITIVE SINGULAR", "@ECHO SINGULAR", "@ECHO MASS")
     add("NP_PL", "@ECHO PLURAL")
     add("NP_PL", "@GENITIVE PLURAL", "@DET_ANY @PL_NAME")
+    add("NP_SG", "@ELLIPTIC_SG")
+    add("NP_PL", "@ELLIPTIC_PL")
     add("OBJECT", "PROGRESSIVE")
     add("TAIL", "@ADVERB OBJECT TAIL")
     typed_subjects(rules)
@@ -262,9 +266,9 @@ def add_existentials(add: Callable[..., None]) -> None:
         "MEASURE",
         "@COMPARATIVE @THAN @CARD_PL",
         "@AT @BOUND @CARD_PL",
-        "@WEAK_SG @LOT @OF",
-        "@QUANTIFIER @OF",
+        "LOTS",
     )
+    add("LOTS", "@WEAK_SG @LOT @OF", "@QUANTIFIER @OF")
     for number, group in (("SG", "third"), ("PL", "plural")):
         associate = f"EXIST_ASSOC_{number}"
         lower = f"EXIST_LOWER_{number}"

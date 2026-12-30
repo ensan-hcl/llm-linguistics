@@ -225,6 +225,49 @@ class English:
                 return False
         return True
 
+    def nominal_ellipsis(self, tokens: list[str], labels: list[set[str]]) -> None:
+        has_antecedent = False
+        ellipsis_context = False
+        quantifiers = {
+            "one",
+            "two",
+            "three",
+            "four",
+            "five",
+            "six",
+            "seven",
+            "eight",
+            "nine",
+            "ten",
+            "many",
+            "few",
+            "some",
+            "any",
+            "several",
+            "both",
+            "more",
+            "fewer",
+        }
+        for index, tags in enumerate(labels):
+            if "COORD" in tags and has_antecedent:
+                ellipsis_context = True
+            quantifier = tokens[index].lower()
+            if quantifier not in quantifiers and not tags & {"CARD_PL", "WEAK_SG", "WEAK_PL"}:
+                continue
+            head = index + 1
+            while head < len(labels) and labels[head] & {"ADJ", "V_PART"}:
+                head += 1
+            if head < len(labels) and labels[head] & {"N_SG", "N_PL", "N_MASS"}:
+                has_antecedent = True
+            if not ellipsis_context or (quantifier not in quantifiers and "CARD_PL" not in tags):
+                continue
+            if index + 1 < len(labels):
+                following = labels[index + 1]
+                if not following & {"COORD", "PREP", "COMMA"} or "ADJ" in following:
+                    continue
+            name = "ELLIPTIC_SG" if quantifier == "one" else "ELLIPTIC_PL"
+            labels[index] = tags | {name}
+
     def accepts(self, sentence: str) -> bool:
         tokens = tokens_for(sentence)
         labels = [self.categories(token, index) for index, token in enumerate(tokens)]
@@ -234,6 +277,7 @@ class English:
             for index, token in enumerate(tokens):
                 if token.lower() in {"what", "which", "whose"}:
                     labels[index] = labels[index] | {"ECHO"}
+        self.nominal_ellipsis(tokens, labels)
         lexicon: dict[str, set[str]] = defaultdict(set)
         symbols = [f"{index} " for index in range(len(tokens))]
         for symbol, token, categories in zip(symbols, tokens, labels, strict=True):

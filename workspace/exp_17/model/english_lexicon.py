@@ -171,6 +171,8 @@ def inflection_stems(word: str) -> Iterator[str]:
             stem = word[: -len(ending)]
             yield stem
             yield stem + "e"
+            if stem.endswith("i") and ending in {"es", "ed"}:
+                yield stem[:-1] + "y"
             if stem[-2:-1] == stem[-1:]:
                 yield stem[:-1]
 

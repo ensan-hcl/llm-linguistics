@@ -33,3 +33,13 @@ def test_floating_classifier_respects_clause_boundaries(grammar: Grammar) -> Non
 def test_matrix_negation_can_license_a_matrix_argument(grammar: Grammar) -> None:
     assert grammar.parse("誰も花子が来ることを知らなかった。")
     assert not grammar.parse("私は誰も味方になってくれたことを忘れなかった。")
+
+
+def test_passive_can_promote_a_selected_prepositional_argument(grammar: Grammar) -> None:
+    assert grammar.parse("The teachers were laughed at by the students.")
+    assert not grammar.parse("The teachers were laughed by the students.")
+
+
+def test_quantifier_ellipsis_uses_the_other_conjunct(grammar: Grammar) -> None:
+    assert grammar.parse("The teacher selected three books and her colleague selected two.")
+    assert not grammar.parse("The teacher selected three books and her colleague selected two bad.")

@@ -134,6 +134,42 @@ EN_PREDICATES = {
     ),
     **dict.fromkeys(("boast", "disagree", "rely", "depend", "consist", "apologize"), PREPOSITIONAL),
 }
+PASSIVE_OBLIQUES = {
+    "chat": {"with", "to"},
+    "clash": {"with"},
+    "collaborate": {"with"},
+    "compete": {"with", "against"},
+    "complain": {"about", "to", "of"},
+    "confer": {"with", "on"},
+    "conspire": {"with", "against"},
+    "disagree": {"with", "about", "on"},
+    "grin": {"at"},
+    "joke": {"about", "with"},
+    "laugh": {"at", "with", "about"},
+    "lie": {"to", "about"},
+    "reply": {"to"},
+    "respond": {"to"},
+}
+NO_PASSIVE_SUBJECT = frozenset(
+    {
+        "arrive",
+        "blink",
+        "concur",
+        "cough",
+        "depart",
+        "die",
+        "grin",
+        "happen",
+        "occur",
+        "shiver",
+        "sigh",
+        "sneeze",
+        "struggle",
+        "vanish",
+        "weep",
+        "yawn",
+    }
+)
 IRREGULAR = {
     "died": "die",
     "wept": "weep",
@@ -176,6 +212,14 @@ def japanese_frames(text: str) -> bool:
     return True
 
 
+def has_passive_argument(word: str, tail: list[str]) -> bool:
+    roots = set(inflection_stems(word))
+    prepositional = roots & PASSIVE_OBLIQUES.keys()
+    if prepositional:
+        return bool(tail) and any(tail[0] in PASSIVE_OBLIQUES[root] for root in prepositional)
+    return not roots & NO_PASSIVE_SUBJECT
+
+
 def english_frames(words: list[str], labels: list[set[str]], question: bool) -> bool:
     if question or EN_WH.intersection(words) or EN_EMBEDDED.intersection(words):
         return True
@@ -184,7 +228,7 @@ def english_frames(words: list[str], labels: list[set[str]], question: bool) -> 
     for index in range(1, len(words)):
         word = words[index]
         root = lemma(word)
-        if not root or not labels[index] & {"V_BASE", "V_SG", "V_PAST", "V_ING", "V_PART"}:
+        if not labels[index] & {"V_BASE", "V_SG", "V_PAST", "V_ING", "V_PART"}:
             continue
         if words[index - 1] in EN_SUBJECT_NP | {"to"}:
             continue
@@ -196,6 +240,10 @@ def english_frames(words: list[str], labels: list[set[str]], question: bool) -> 
             and "V_PART" in labels[index]
             and bool(EN_BE.intersection(words[max(0, index - 3) : index]))
         )
+        if passive and not has_passive_argument(word, tail):
+            return False
+        if not root:
+            continue
         frame = EN_PREDICATES[root]
         if passive:
             if frame == INTRANSITIVE and tail[:1] == ["by"]:

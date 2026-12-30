@@ -224,3 +224,47 @@ produced identical predictions before and after repacking. The
 matched bundle comparison saves 4,012 B at the same 664-repair
 reduction. The source-file comparison and original exp16 archive
 remain the historical comparison. The bundle adds no grammar rules.
+
+### Quantifier heads, selected passives, and paradigm storage
+
+The quantifier phrase is available in ordinary noun phrases and
+existential associates. Its nominal head still determines number.
+A quantifier in a later conjunct may stand for an overt nominal
+projection from an earlier conjunct. A bare quantifier is licensed
+at a phrase boundary, so it cannot absorb a following adjective.
+The isolated ellipsis trial removes 22 exact repairs and adds none.
+
+In English passives, verbs with a selected oblique can promote that
+argument only when the governing preposition remains overt. The
+isolated prepositional-passive trial removes 24 repairs and adds
+none. The shared structural comparison counts regular agreement,
+passive argument realization, and quantification before the
+exact corrections are applied. Three inherited surface overrides
+were deleted as these projections became available.
+
+The English word table now encodes absent inflections on the
+paradigm root. Replacing (2,511) word records with paradigm flags
+reduces the table's ZIP contribution by 1,946 B and exactly
+preserves the expanded mapping of words to syntactic categories.
+No archive loader change is required for that lexical representation.
+
+| Comparison | Exp16 MDL (B) | Exp17 MDL (B) |
+| --- | ---: | ---: |
+| Original separate source archives | 85,833.621 | 82,886.621 |
+| Bundled sources | 84,757.621 | 78,049.621 |
+| Bundled sources with matched lexicon and repair encodings | 75,471.621 | 78,049.621 |
+
+The ordinary archive is 2,947 B shorter than the published exp16
+reference. With both lexical and repair encoding improvements
+given to exp16, exp17 still costs 2,578 B more. Exp17 needs 2,356
+exact repairs, 761 fewer than exp16, under every packaging scheme.
+The structural layer removes 1,181 old errors and introduces 171.
+All packing comparisons reproduce each model's 15,367 binary
+predictions exactly.
+
+The independent Japanese character-chart trial with scoped
+nominatives made 22 corrections unnecessary and added 10, but
+cost roughly 3.5 kB in the separate archive. Treating all locative
+heads alike blocked paths such as `浜辺を歩く`; treating every
+double nominative alike blocked affected-possessor constructions
+such as `母が足が止まった`. That chart remains a trial.
