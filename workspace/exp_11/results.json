@@ -1,0 +1,86 @@
+{
+  "corpus": {
+    "runs": 203,
+    "responses": 1195,
+    "judgments": 6199,
+    "distinct_sentences": 5247,
+    "judgments_by_language": {
+      "en": 1490,
+      "ja": 4709
+    },
+    "judgments_by_experiment": {
+      "exp_1": 24,
+      "exp_2": 240,
+      "exp_3": 216,
+      "exp_4": 3503,
+      "exp_7": 716,
+      "exp_9": 1500
+    },
+    "example_slots_sha256": "946568e42622cb4f2c0a797f6a2abacbc3179ccea40a8499e2c7452beb0c56de",
+    "judgments_sha256": "4ba83e53c7a4782df874977119bcfc94e6c981d437c189a68fb54845b020ba53"
+  },
+  "text_keys": 5247,
+  "unanimous_texts": 5206,
+  "exception_texts": 1938,
+  "mixed_texts": 41,
+  "repaired_constant_1": {
+    "repaired_texts": 1938,
+    "rule_bytes_in_zip": 26505,
+    "theory_zip_bytes": 27318,
+    "mixed_residual_bits": 49.385323,
+    "total_bits": 218593.385323,
+    "total_bytes_equivalent": 27324.173165,
+    "theory_zip_sha256": "c0cc13637d6c9455265a739e020433cf5b1ae96b1b56703e472e7ca7fe68e388"
+  },
+  "exp10": {
+    "theory_zip_bytes": 14092,
+    "rules_compressed_bytes": 12992,
+    "mixed_residual_bits": 50.747894,
+    "total_bits": 112786.747894,
+    "total_bytes_equivalent": 14098.343487,
+    "theory_zip_sha256": "0267e6cbab76dc18b8ffd32473eda70d1f6433e358e5a017362f97381131635f",
+    "by_language": {
+      "en": {
+        "default": 1,
+        "general_rules": 194,
+        "sentence_exceptions": 290
+      },
+      "ja": {
+        "default": 1,
+        "general_rules": 308,
+        "sentence_exceptions": 474
+      }
+    }
+  },
+  "models": {
+    "literal": {
+      "encoding": {
+        "encoding": "utf-8",
+        "reversed": true,
+        "front_coded": true,
+        "compression": "bzip2"
+      },
+      "theory_zip_bytes": 21410,
+      "rules_bytes": 20446,
+      "rules_compressed_bytes": 20456,
+      "mixed_residual_bits": 49.385323,
+      "total_bits": 171329.385323,
+      "total_bytes_equivalent": 21416.173165,
+      "theory_zip_sha256": "5643bbd1393fa4d6dff0961a222c575ba97258158afc479f7bf52306b7393952"
+    },
+    "indexed": {
+      "encoding": {
+        "width": 5255,
+        "degree": 9,
+        "seed": 0
+      },
+      "theory_zip_bytes": 1480,
+      "rules_bytes": 662,
+      "rules_compressed_bytes": 667,
+      "mixed_residual_bits": 49.385323,
+      "total_bits": 11889.385323,
+      "total_bytes_equivalent": 1486.173165,
+      "theory_zip_sha256": "1f63db2e374e3908ee2ee2d6f4a8999d78ed56e8920abd10b70d1bed0675abb5"
+    }
+  }
+}
