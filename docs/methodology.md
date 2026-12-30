@@ -48,6 +48,8 @@ Compare the frozen predictions with the observations and examine which rules or 
 
 The current PoC examined how well executable theories predict grammaticality judgments collected under specified experimental conditions.
 
+We make no claims of novelty for theory implementations produced using this methodology.
+
 The experiments use GPT-6.1 Terra for practical convenience. Using an open-weight model with fixed weights, inference environment, and decoding settings would make it easier to replicate an experiment under the same conditions. Varying only the prompt can reveal how prompt differences affect judgments and inform criteria for prompt design.
 
 How to measure theory complexity remains an open question. Using the same measures of description size and prediction accuracy within an experiment makes it possible to compare multiple theories. One way to assess brevity and fit together is minimum description length (MDL), which compares the combined length of a theory’s description and the observations encoded under it.
