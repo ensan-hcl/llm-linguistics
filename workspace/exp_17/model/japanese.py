@@ -2,6 +2,7 @@ import re
 
 from .frames import INTRANSITIVE, JA_CASE_BOUNDARY, Role
 from .nominal import PERSON, Nominal, overlaps
+from .text import japanese_clause_text
 
 JA_NOMINAL_KINDS = {
     PERSON: [
@@ -409,7 +410,7 @@ class Japanese:
         self.na_endings = tuple(na_adjectives)
 
     def accepts(self, sentence: str) -> bool:
-        text = "".join(sentence.split()).rstrip("。！？?!」")
+        text = japanese_clause_text(sentence)
         interrogative = sentence.rstrip().endswith(("?", "？"))
         if BAD_ADJECTIVAL_NOMINALIZATION.search(text):
             return False

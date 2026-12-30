@@ -48,6 +48,11 @@ EN_PREDICATES = {
     **dict.fromkeys(
         (
             "admire",
+            "astound",
+            "criticize",
+            "exasperate",
+            "praise",
+            "startle",
             "appreciate",
             "approach",
             "ascertain",
@@ -112,6 +117,7 @@ EN_PREDICATES = {
             "collaborate",
             "grin",
             "chuckle",
+            "struggle",
             "shiver",
             "swim",
             "cough",
@@ -141,38 +147,14 @@ PASSIVE_OBLIQUES = {
     "reply": {"to"},
     "respond": {"to"},
 }
-NO_PASSIVE_SUBJECT = frozenset(
-    {
-        "arrive",
-        "blink",
-        "concur",
-        "cough",
-        "depart",
-        "die",
-        "grin",
-        "happen",
-        "occur",
-        "shiver",
-        "sigh",
-        "sneeze",
-        "struggle",
-        "vanish",
-        "weep",
-        "yawn",
-    }
-)
 IRREGULAR = {
     "found": "find",
     "fell": "fall",
     "fallen": "fall",
     "told": "tell",
-    "died": "die",
     "wept": "weep",
     "swam": "swim",
     "swum": "swim",
-    "disappeared": "disappear",
-    "appearing": "appear",
-    "occurring": "occur",
 }
 
 
@@ -287,12 +269,11 @@ def passive_projection(word: str, categories: set[str]) -> set[str]:
     if "V_PART" not in categories:
         return set()
     roots = set(inflection_stems(word))
-    blocked = roots & NO_PASSIVE_SUBJECT
     markers = {
         marker for root in roots & PASSIVE_OBLIQUES.keys() for marker in PASSIVE_OBLIQUES[root]
     }
     roles = {f"PASSIVE_PART_{marker}" for marker in markers}
-    if not blocked and not markers:
+    if not markers:
         frame = EN_PREDICATES.get(lemma(word), DEFAULT)
         if frame.licenses([Role.OBJECT]):
             roles.add("PASSIVE_PART")
@@ -303,85 +284,39 @@ def licenses_frames(text: str) -> bool:
     return not is_japanese(text) or japanese_frames(text)
 
 
-CLEAR_INTRANSITIVES = frozenset(
-    {
-        "arrive",
-        "blink",
-        "cough",
-        "depart",
-        "die",
-        "happen",
-        "occur",
-        "sleep",
-        "sneeze",
-        "yawn",
-        "vanish",
-        "weep",
-    }
-)
 CLEAR_INTRANSITIVE_FORMS = {"slept", "died", "wept"}
 
 
 OBLIQUE_ONLY_GAPS = {
     "agree",
-    "apologize",
-    "boast",
+    "bike",
     "chat",
     "clash",
-    "collaborate",
-    "compete",
     "complain",
-    "concur",
     "confer",
     "conspire",
-    "disagree",
-    "exist",
     "go",
-    "grin",
-    "interact",
     "joke",
-    "laugh",
     "lie",
     "listen",
     "look",
-    "rely",
-    "reply",
-    "respond",
     "seem",
     "skate",
-    "smile",
-    "sneeze",
+    "sleep",
     "sound",
     "stare",
     "surrender",
     "wait",
-    "arrive",
-    "depart",
-    "bike",
 }
 ADJUNCT_OBJECT_REQUIRED = {
     "annoy",
-    "astound",
     "bore",
-    "boycott",
-    "conceal",
-    "describe",
-    "discover",
-    "disgust",
     "disturb",
-    "distract",
-    "find",
     "heal",
     "help",
     "hurt",
-    "impress",
-    "insult",
-    "praise",
-    "research",
     "see",
     "shock",
-    "startle",
-    "stun",
     "take",
 }
 MOTION_WITH_OBJECT = {"escape", "flee", "run", "turn", "walk"}
@@ -396,7 +331,7 @@ def extraction_categories(word: str, tags: set[str]) -> set[str]:
     frame = EN_PREDICATES.get(lemma(word), DEFAULT)
     allows_direct_gap = (
         word not in CLEAR_INTRANSITIVE_FORMS | IRREGULAR_NO_DIRECT_GAP
-        and not roots & (CLEAR_INTRANSITIVES | OBLIQUE_ONLY_GAPS)
+        and not roots & OBLIQUE_ONLY_GAPS
         and (frame.licenses([Role.OBJECT]) or "swim" in roots)
     )
     labels = set()

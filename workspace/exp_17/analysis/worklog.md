@@ -952,3 +952,18 @@ resultative distinctions. Three mixed-judgment predictions
 differ from exp16. The score includes the likelihood cost of
 every mixed judgment, and all unanimous executable
 predictions agree.
+
+Passive, extraction, and adjunct projections now inherit
+their common object restrictions from the English frame
+inventory. Their separate lists describe only projection-
+specific restrictions. Regular spellings such as
+`disappeared` recover the stem through the morphology.
+Moving `criticize` into the object-selecting class removes
+one additional repair. The result is 1,580 repairs,
+73,059.173 B under matched packing, and 79,530.173 B in
+the separate archive.
+
+`inspect --tree` now reports the Japanese clause spans
+and the active constraint matches using the grammar's
+normalization. For example, it identifies the lower theme's
+case in `母は子どもに野菜が食べてほしい`.

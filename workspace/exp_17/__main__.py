@@ -7,14 +7,12 @@ from .analysis.ablation import shared_constraint_coverage
 from .analysis.contrasts import compare_contrasts
 from .analysis.coverage import compare_coverage, english_rule_coverage
 from .analysis.inspection import inspect_sentence
-from .analysis.trees import english_tree
 from .evaluation.archive import PACKAGE, bundle_package, pack_model, parse_candidates
 from .evaluation.candidates import compare_candidates
 from .evaluation.lexical_repertoire import Repertoire
 from .evaluation.replay import compare_packing, verify_model, verify_replay
 from .experiment import cycle
 from .model import Grammar
-from .model.frames import JA_CASE_BOUNDARY
 
 
 def main() -> None:
@@ -51,14 +49,7 @@ def main() -> None:
             "historical_replay": verify_replay(),
         }
     elif args.command == "inspect":
-        grammar = Grammar()
-        result = inspect_sentence(grammar, args.text)
-        if args.tree and result["language"] == "en":
-            result["tree"] = english_tree(grammar.english, args.text)
-        elif args.tree:
-            result["clause_segments"] = [
-                segment for segment in JA_CASE_BOUNDARY.split(args.text) if segment
-            ]
+        result = inspect_sentence(Grammar(), args.text, include_tree=args.tree)
     elif args.command == "coverage":
         if args.rules:
             result = english_rule_coverage()
