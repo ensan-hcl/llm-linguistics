@@ -33,6 +33,8 @@ EXP9 = Theory(
             "exp_9/japanese/inventory.py",
             "exp_9/japanese/morphology.py",
             "exp_9/english/lexicon.py",
+            "exp_9/vocabulary_data/en.json",
+            "exp_9/vocabulary_data/ja.json",
         ),
         "code": (
             "exp_9/__init__.py",
@@ -42,6 +44,7 @@ EXP9 = Theory(
             "exp_9/japanese/syntax.py",
             "exp_9/english/__init__.py",
             "exp_9/english/syntax.py",
+            "exp_9/vocabulary.py",
         ),
     },
 )

@@ -43,4 +43,32 @@ method that assumes that ordering.
 PYTHONPATH=src uv run --no-sync python -m workspace.exp_9.report
 ```
 
-[Results and fingerprints](results.json)
+[Closed-vocabulary results and fingerprints](results.json) record the
+original exp9 snapshot at commit `5e67f2c`.
+
+## Expanded vocabulary
+
+The current exp9 grammar adds vocabulary selected from the 500 random-panel
+sentence texts. The builder reads the manifests and lexical sources.
+It uses WordNet for English lexical categories and verb frames, UniMorph
+for English inflections, SudachiDict for Japanese segmentation and
+lexical categories, and JMdict for Japanese verb transitivity. The tables
+include several attested English proper names and Japanese nominal
+compounds with honorific or plural affixes. The grammar ZIP includes both
+tables and the loader. The closed profile remains available through
+`Grammar(language, "closed")`.
+
+The extended report compares the current grammar with the archived closed
+snapshot on the same observations. It reports the random panel used to
+select vocabulary separately from the earlier observation corpus.
+
+```sh
+PYTHONPATH=src uv run --no-sync python -m workspace.exp_9.vocabulary_report
+
+PYTHONPATH=src uv run --with sudachipy==0.7.0 --with sudachidict-small==20261015 \
+  python -m workspace.exp_9.build_vocabulary WORDNET_DICT UNIMORPH_ENG JMDICT_GZIP \
+  --output /tmp/exp9-vocabulary-rebuilt
+```
+
+[Expanded-vocabulary results](vocabulary_results.json) ·
+[Lexical sources and licenses](../../docs/third-party.md)

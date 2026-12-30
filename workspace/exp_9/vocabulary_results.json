@@ -1,0 +1,164 @@
+{
+  "closed_revision": "5e67f2c1229df8ed5f69411f529d3e8a78709a29",
+  "corpus": {
+    "runs": 199,
+    "responses": 1095,
+    "judgments": 5199,
+    "distinct_sentences": 4247,
+    "judgments_by_language": {
+      "en": 990,
+      "ja": 4209
+    },
+    "judgments_by_experiment": {
+      "exp_1": 24,
+      "exp_2": 240,
+      "exp_3": 216,
+      "exp_4": 3503,
+      "exp_7": 716,
+      "exp_9": 500
+    },
+    "example_slots_sha256": "1e0e664aa3c252b665fb182c098c65fbee2324475fd503c2f32429d25736d631",
+    "judgments_sha256": "c881500cb49b07c7672feeb0bd7b31d05dc8a66174d3b494c109b29291723e5a"
+  },
+  "expanded_vocabulary_source": "500 exp9 random-panel texts and dictionary entries",
+  "models": {
+    "closed": {
+      "lexical_entries": {
+        "en": 953,
+        "ja": 57562
+      },
+      "grammar_zip_bytes": 23290,
+      "grammar_zip_sha256": "2d8fcd884cc633a5ab5b6ce2d9a13cade81c9fbcc9fba55670d3b4abfe61e08d",
+      "noise_parameter_bytes": 16,
+      "model_bytes": 23306,
+      "answer_bits": 4498.760945,
+      "total_bits": 190946.760945,
+      "verified_answer_stream_bytes": 563,
+      "segments": {
+        "all": {
+          "by_language": {
+            "en": {
+              "judgments": 990,
+              "covered": 735,
+              "matches": 849
+            },
+            "ja": {
+              "judgments": 4209,
+              "covered": 2835,
+              "matches": 2755
+            }
+          },
+          "model_bytes": 0,
+          "answer_bits": 4498.760945,
+          "total_bits": 4498.760945,
+          "verified_answer_stream_bytes": 563
+        },
+        "legacy": {
+          "by_language": {
+            "en": {
+              "judgments": 740,
+              "covered": 735,
+              "matches": 727
+            },
+            "ja": {
+              "judgments": 3959,
+              "covered": 2817,
+              "matches": 2719
+            }
+          },
+          "model_bytes": 0,
+          "answer_bits": 3762.06948,
+          "total_bits": 3762.06948,
+          "verified_answer_stream_bytes": 471
+        },
+        "random_panel": {
+          "by_language": {
+            "en": {
+              "judgments": 250,
+              "covered": 0,
+              "matches": 122
+            },
+            "ja": {
+              "judgments": 250,
+              "covered": 18,
+              "matches": 36
+            }
+          },
+          "model_bytes": 0,
+          "answer_bits": 736.691464,
+          "total_bits": 736.691464,
+          "verified_answer_stream_bytes": 93
+        }
+      }
+    },
+    "expanded": {
+      "lexical_entries": {
+        "en": 2529,
+        "ja": 105036
+      },
+      "grammar_zip_bytes": 30854,
+      "grammar_zip_sha256": "e3a3bb8a6152299c23b80068b2a62c54856853a2884035d50f81f077d4a2edec",
+      "noise_parameter_bytes": 16,
+      "model_bytes": 30870,
+      "answer_bits": 4122.121095,
+      "total_bits": 251082.121095,
+      "verified_answer_stream_bytes": 516,
+      "segments": {
+        "all": {
+          "by_language": {
+            "en": {
+              "judgments": 990,
+              "covered": 978,
+              "matches": 906
+            },
+            "ja": {
+              "judgments": 4209,
+              "covered": 3248,
+              "matches": 2948
+            }
+          },
+          "model_bytes": 0,
+          "answer_bits": 4122.121095,
+          "total_bits": 4122.121095,
+          "verified_answer_stream_bytes": 516
+        },
+        "legacy": {
+          "by_language": {
+            "en": {
+              "judgments": 740,
+              "covered": 735,
+              "matches": 727
+            },
+            "ja": {
+              "judgments": 3959,
+              "covered": 3021,
+              "matches": 2784
+            }
+          },
+          "model_bytes": 0,
+          "answer_bits": 3613.127353,
+          "total_bits": 3613.127353,
+          "verified_answer_stream_bytes": 452
+        },
+        "random_panel": {
+          "by_language": {
+            "en": {
+              "judgments": 250,
+              "covered": 243,
+              "matches": 179
+            },
+            "ja": {
+              "judgments": 250,
+              "covered": 227,
+              "matches": 164
+            }
+          },
+          "model_bytes": 0,
+          "answer_bits": 508.993742,
+          "total_bits": 508.993742,
+          "verified_answer_stream_bytes": 64
+        }
+      }
+    }
+  }
+}

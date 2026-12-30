@@ -20,9 +20,18 @@ documentation. The following external materials retain their upstream licenses.
   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - **JMdict** by James William Breen and the Electronic Dictionary Research
   and Development Group. Exp4 incorporates selected transitivity tags in
-  dictionary diagnostics and the lexical inventory.
+  dictionary diagnostics and the lexical inventory. Exp9 uses the same
+  snapshot to assign transitivity to added Japanese verbs.
   [Source](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project) ·
   [EDRDG dictionary licence (CC BY-SA 4.0)](https://www.edrdg.org/edrdg/licence.html)
 - **SudachiDict** by Works Applications. Exp4 records token attributes
-  obtained using SudachiDict Small.
+  obtained using SudachiDict Small. Exp9 uses the same dictionary to
+  select and classify Japanese vocabulary from its sample texts.
   [Source and upstream notices](https://github.com/WorksApplications/SudachiDict#licenses)
+- **Princeton WordNet 3.0** supplies English lexical categories and verb
+  frames for the added exp9 vocabulary.
+  [Source](https://wordnet.princeton.edu/) · [WordNet license](wordnet-license.txt)
+- **UniMorph English** supplies English inflected forms for the added exp9
+  vocabulary.
+  [Source revision](https://github.com/unimorph/eng/tree/66e0e9e8e2dcd196da081a25a48e5c1fe3d8b49b) ·
+  [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)

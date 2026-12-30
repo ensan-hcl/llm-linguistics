@@ -8,8 +8,10 @@ from llm_linguistics.chart import Rule, first_characters, index_lexicon, recogni
 from .english.syntax import compile_english
 from .japanese.inventory import lexical_entries
 from .japanese.syntax import compile_syntax
+from .vocabulary import expand_lexicon
 
 Language = Literal["en", "ja"]
+Vocabulary = Literal["closed", "expanded"]
 JAPANESE_IGNORED = str.maketrans("", "", "。、「」！？ \n\t")
 
 
@@ -20,7 +22,7 @@ def english_tokens(sentence: str) -> list[str]:
 
 
 class Grammar:
-    def __init__(self, language: Language) -> None:
+    def __init__(self, language: Language, vocabulary: Vocabulary = "expanded") -> None:
         self.language = language
         rules: dict[str, list[Rule]]
         if language == "en":
@@ -29,6 +31,10 @@ class Grammar:
             rules, lexicon = compile_syntax(), lexical_entries()
         else:
             raise ValueError(f"Unsupported language: {language}")
+        if vocabulary == "expanded":
+            expand_lexicon(language, lexicon)
+        elif vocabulary != "closed":
+            raise ValueError(f"Unsupported vocabulary: {vocabulary}")
 
         symbols = {
             symbol for alternatives in rules.values() for rhs in alternatives for symbol in rhs
