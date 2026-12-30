@@ -343,3 +343,19 @@ def test_referent_type_is_inherited_from_the_local_antecedent(grammar: Grammar) 
     assert not grammar.parse("Charles said Nina appreciates himself.")
     assert grammar.parse("The print repeated itself.")
     assert not grammar.parse("The print repeated herself.")
+
+
+def test_tough_property_preserves_the_experiencer_verbs_object_requirement(
+    grammar: Grammar,
+) -> None:
+    assert grammar.parse("Martin was tough to listen to.")
+    assert grammar.parse("The soup is ready to eat.")
+    assert not grammar.parse("The movie was irritating to watch the previews.")
+
+
+def test_japanese_desire_and_ease_keep_their_selected_case(grammar: Grammar) -> None:
+    assert grammar.parse("子どもは本が読みたい。")
+    assert grammar.parse("子どもは本を読みたがった。")
+    assert not grammar.parse("子どもは本が読みたがった。")
+    assert grammar.parse("初心者にはこの本が読みやすい。")
+    assert not grammar.parse("私はこの本に読みやすい。")

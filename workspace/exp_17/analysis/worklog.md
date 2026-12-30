@@ -1088,3 +1088,27 @@ repairs at 73,080.173 B under matched packing and
 79,904.173 B in the separate archive. The source-only
 name inventory gives the same corpus predictions at a
 higher description cost.
+
+### Experiencer predicates keep their local argument choices
+
+English emotion verbs such as `annoy`, `excite`, and
+`irritate` select an object in their verbal projection.
+Their participles can still function as properties.
+`Tough` selects a gap, and `ready` licenses both the
+ordinary infinitive and the gap reading in `The soup is
+ready to eat`.
+
+Japanese `読みたい` still admits a nominative theme.
+`読みたがる` selects an accusative theme in the
+corresponding construction. With `読みやすい`, a
+dative experiencer such as `初心者には` can coexist
+with the nominative theme. These constraints replace the
+surface override for `に読み`.
+
+The adopted version removes 24 repairs and adds none.
+It has 1,457 exact repairs and 1,507 structural errors.
+Matched MDL is 73,186.173 B and separate archive MDL
+is 80,113.173 B. Moving broadly alternating predicates
+such as `cure` into the object-required class introduced
+several observed false rejections, so the narrower
+emotion-verb class is retained.

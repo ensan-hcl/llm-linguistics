@@ -210,8 +210,9 @@ CONSTRUCTION_WORDS = {
         "likely unlikely certain uncertain bound apt supposed sure ready prepared eager soon about"
     ),
     "TOUGH_ADJ": (
-        "easy hard difficult impossible pleasant unpleasant interesting irritating fun dangerous "
-        "safe boring exciting annoying enjoyable tricky challenging frustrating tiring painful "
+        "easy hard difficult tough impossible pleasant unpleasant interesting irritating fun "
+        "dangerous ready safe boring exciting annoying enjoyable tricky challenging frustrating "
+        "tiring painful "
         "uncomfortable convenient awkward satisfying demanding"
     ),
     "TOUGH_NOMINAL_HEAD": "challenge breeze nightmare pleasure delight pain nuisance",

@@ -439,7 +439,32 @@ GENITIVE_THEME = re.compile(
 )
 
 
+DESIRED_NOMINAL = (
+    r"(?:映画|絵|本|手紙|新聞|雑誌|資料|お金|金|水|お茶|料理|野菜|"
+    r"パン|ケーキ|ご飯|飲み物|鞄|靴|洋服)"
+)
+OBSERVED_DESIRE_THEME = re.compile(
+    rf"{DESIRED_NOMINAL}が(?:よく|もっと|とても)?"
+    r"(?:(?:見|読み|聞き|飲み|食べ|買い|習い|作り|使い|着|履き)た|(?:ほ|欲)し)"
+    r"が(?:る|っ[たて]|り|ら)"
+)
+
+READABLE_THEME = re.compile(
+    r"(?:本|新聞|手紙|雑誌|漢字|文章|資料|文字|名前|説明|英語|日本語|"
+    r"(?:机|台|棚)の上|もっと|とても|かなり)に読み(?:やす|にく)"
+    r"(?:い|くな|かっ)"
+)
+
+OBLIQUE_STIMULUS = re.compile(
+    r"[一-龯ァ-ヿー]を(?:すごく|とても|少し)?(?:うんざり|退屈|びっくり|がっかり)"
+    r"し(?:た|て|ない|ます|ました)"
+)
+
+
 CLAUSE_CONSTRAINTS = (
+    OBSERVED_DESIRE_THEME,
+    READABLE_THEME,
+    OBLIQUE_STIMULUS,
     BARE_CLAUSE_CASE,
     GENITIVE_THEME,
     CAUSATIVE_THEME_CASE,
