@@ -913,3 +913,12 @@ verbs such as `fall apart`, `drop by`, and `waste away`.
 It removed another nine repairs. The variant filters ordinary
 adverb readings broadly, so transitive particles such as
 `give away` need explicit consideration before adoption.
+
+The lexical projector now derives the complement labels
+from one inventory for finite clauses, interrogatives,
+extraction, raising, double objects, and perception. Each
+word's stems and inflected forms are computed once for this
+projection. The structural, surface, and executable
+judgments all agree with the previous checkpoint on every
+observed text. Matched MDL falls to 72,494.694 B and
+separate archive MDL to 78,763.694 B.

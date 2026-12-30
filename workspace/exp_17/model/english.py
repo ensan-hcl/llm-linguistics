@@ -8,12 +8,9 @@ from .english_lexicon import (
     CONSTRUCTION_BY_WORD,
     DIRECTIONAL_PREPOSITIONS,
     MASS,
-    bridge_categories,
     closed_classes,
-    content_categories,
-    existential_categories,
+    complement_projections,
     inflection_stems,
-    object_projection_categories,
     vowel_onset,
 )
 from .english_rules import build_rules
@@ -273,9 +270,7 @@ class English:
             tags.add("N_PL")
         if word in INVARIANT_NUMBER:
             tags.update(("N_SG", "N_PL"))
-        return (
-            tags | construction | existential_categories(word, tags) | bridge_categories(word, tags)
-        )
+        return tags | construction
 
     def nominal_categories(self, token: str, labels: set[str]) -> set[str]:
         noun_roles = labels & {"N_SG", "NAME", "SUBJ_third"}
@@ -396,10 +391,7 @@ class English:
         for symbol, token, categories in zip(symbols, tokens, labels, strict=True):
             categories = (
                 categories
-                | object_projection_categories(token.lower(), categories)
-                | content_categories(
-                    token.lower(), categories | bridge_categories(token.lower(), categories)
-                )
+                | complement_projections(token.lower(), categories)
                 | self.nominal_categories(token, categories)
                 | extraction_categories(token.lower(), categories)
             )

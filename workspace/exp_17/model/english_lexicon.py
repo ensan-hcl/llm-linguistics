@@ -214,17 +214,6 @@ def inflection_stems(word: str) -> Iterator[str]:
                 yield stem[:-1]
 
 
-def existential_categories(word: str, tags: set[str]) -> set[str]:
-    roots = set(inflection_stems(word))
-    roles = set()
-    for lexemes, prefix in ((EXIST_RAISING, "RAISE"), (EXIST_RAISING_OBJECT, "RAISE_OBJ")):
-        if roots & lexemes:
-            roles.update(tag.replace("V_", prefix + "_") for tag in tags if tag.startswith("V_"))
-    if "turn" in roots:
-        roles.update(tag.replace("V_", "RAISE_OUT_") for tag in tags if tag.startswith("V_"))
-    return roles
-
-
 BRIDGE_STEMS = {
     "believe",
     "consider",
@@ -263,19 +252,6 @@ BRIDGE_IRREGULAR = {
     "told",
     "understood",
 }
-
-
-def bridge_categories(word: str, tags: set[str]) -> set[str]:
-    verb_forms = {tag[2:] for tag in tags if tag.startswith("V_")}
-    if not verb_forms:
-        return set()
-    roots = set(inflection_stems(word))
-    labels = set()
-    if word in BRIDGE_IRREGULAR or roots & BRIDGE_STEMS:
-        labels.update(f"BRIDGE_{form}" for form in verb_forms)
-    if word == "found" or roots & {"find", "figure"}:
-        labels.update(f"BRIDGE_OUT_{form}" for form in verb_forms)
-    return labels
 
 
 BRIDGE_PARTICLES = {
@@ -419,19 +395,6 @@ SMALL_PREDICATION_GOVERNORS = frozenset(
 SMALL_PREDICATION_IRREGULAR = {"felt", "found", "heard", "kept", "left", "saw", "seen"}
 
 
-def object_projection_categories(word: str, tags: set[str]) -> set[str]:
-    forms = {tag[2:] for tag in tags if tag.startswith("V_")}
-    if not forms:
-        return set()
-    stems = set(inflection_stems(word))
-    categories = set()
-    if word in DOUBLE_OBJECT_IRREGULAR or DOUBLE_OBJECT_GOVERNORS.intersection(stems):
-        categories.update(f"DOUBLE_{form}" for form in forms)
-    if word in SMALL_PREDICATION_IRREGULAR or SMALL_PREDICATION_GOVERNORS.intersection(stems):
-        categories.update(f"PERCEIVE_{form}" for form in forms)
-    return categories
-
-
 CONTENT_EXTRA = frozenset(
     [
         "admit",
@@ -491,20 +454,30 @@ POLAR_ONLY = {"ask", "investigate", "wonder"}
 POLAR_PREDICATES = POLAR_ONLY | {"ascertain", "doubt", "inquire", "know"}
 
 
-def content_categories(word: str, tags: set[str]) -> set[str]:
-    forms = {tag[2:] for tag in tags if tag.startswith("V_")}
+COMPLEMENT_GOVERNORS = {
+    "RAISE": (EXIST_RAISING, frozenset()),
+    "RAISE_OBJ": (EXIST_RAISING_OBJECT, frozenset()),
+    "RAISE_OUT": ({"turn"}, frozenset()),
+    "BRIDGE": (BRIDGE_STEMS, BRIDGE_IRREGULAR),
+    "BRIDGE_OUT": ({"find", "figure"}, {"found"}),
+    "DOUBLE": (DOUBLE_OBJECT_GOVERNORS, DOUBLE_OBJECT_IRREGULAR),
+    "PERCEIVE": (SMALL_PREDICATION_GOVERNORS, SMALL_PREDICATION_IRREGULAR),
+}
+
+
+def complement_projections(word: str, categories: set[str]) -> set[str]:
+    forms = {tag[2:] for tag in categories if tag.startswith("V_")}
     if not forms:
         return set()
     stems = set(inflection_stems(word))
-    optional = stems & CONTENT_EXTRA or word in CONTENT_IRREGULAR
-    bridge = {
-        tag[7:] for tag in tags if tag.startswith("BRIDGE_") and not tag.startswith("BRIDGE_OUT_")
+    frames = {
+        frame
+        for frame, (regular, irregular) in COMPLEMENT_GOVERNORS.items()
+        if stems & regular or word in irregular
     }
-    if not optional and not bridge:
-        return set()
-    labels = set()
-    if not stems & POLAR_ONLY:
-        labels.update(f"CONTENT_{form}" for form in forms)
-    if stems & POLAR_PREDICATES:
-        labels.update(f"POLAR_{form}" for form in forms)
-    return labels
+    if stems & CONTENT_EXTRA or word in CONTENT_IRREGULAR or "BRIDGE" in frames:
+        if not stems & POLAR_ONLY:
+            frames.add("CONTENT")
+        if stems & POLAR_PREDICATES:
+            frames.add("POLAR")
+    return {f"{frame}_{form}" for frame in frames for form in forms}
