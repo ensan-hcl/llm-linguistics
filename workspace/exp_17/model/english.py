@@ -231,6 +231,11 @@ class English:
         if not word[0].isalpha():
             return set()
         tags = set(self.open_words.get(word, ()))
+        if construction & {"TOUGH_ADJ", "CLAUSAL_PROPERTY", "RAISING_ADJ"} and word not in {
+            "about",
+            "soon",
+        }:
+            tags.add("ADJ")
         if word in self.derived_adverbs:
             tags.add("ADVERB")
         if tags & {"V_BASE", "V_SG"} and not VERB_ONLY_ROOTS.intersection(inflection_stems(word)):
@@ -250,6 +255,8 @@ class English:
                 tags.add("ADJ")
         if "NAME" in tags and word.endswith("s"):
             tags.add("PL_NAME")
+            if not position and word not in self.names and word not in self.open_words:
+                tags.add("N_PL")
         if word in {
             "men",
             "women",

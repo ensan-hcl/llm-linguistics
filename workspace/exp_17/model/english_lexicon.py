@@ -49,6 +49,10 @@ def closed_classes() -> dict[str, set[str]]:
         "SUBJ_third": "he she it",
         "SUBJ_plural": "you we they",
         "OBJ": ("me you him her it us them"),
+        "INDEFINITE": (
+            "somebody someone something anybody anyone anything everybody everyone everything "
+            "nobody no-one nothing either neither"
+        ),
         "DET_SG": "a an this that each every either neither another one",
         "DET_PL": "these those many few several both two three four five six seven eight nine ten",
         "DEFINITENESS_PL": "all most",
@@ -84,10 +88,6 @@ def closed_classes() -> dict[str, set[str]]:
         "SUBORD": "that if whether because although",
         "ADJUNCTION_C": "if unless because although after before since when while",
         "POLAR_C": "if whether",
-        "CLAUSAL_PROPERTY": (
-            "obvious clear apparent true false odd strange unusual surprising astonishing "
-            "interesting sad disappointing worrying regrettable possible unlikely certain"
-        ),
         "DECLARATIVE_C": "that",
         "WH": "who whom what which where when why how",
         "WH_SUBJECT": "who what which",
@@ -116,11 +116,6 @@ def closed_classes() -> dict[str, set[str]]:
         "NEG": "not n't",
         "CONTRACTED_NEG": "n't",
         "FOCUS": "only even",
-        "TOUGH_ADJ": (
-            "easy hard difficult impossible pleasant unpleasant interesting "
-            "irritating fun dangerous safe boring exciting"
-        ),
-        "RAISING_ADJ": "likely unlikely certain uncertain bound apt supposed",
         "TO": "to",
         "BY": "by",
         "BARE_PLACE": "school home work church bed hospital college university town prison",
@@ -152,13 +147,20 @@ def closed_classes() -> dict[str, set[str]]:
 
 
 CONSTRUCTION_WORDS = {
-    "TOUGH_NOMINAL_HEAD": "challenge breeze nightmare pleasure delight pain nuisance",
-    "TOUGH_WORK": "work",
+    "CLAUSAL_PROPERTY": (
+        "obvious clear apparent true false odd strange unusual surprising astonishing "
+        "interesting sad disappointing worrying regrettable possible unlikely certain"
+    ),
+    "RAISING_ADJ": (
+        "likely unlikely certain uncertain bound apt supposed sure ready prepared eager soon about"
+    ),
     "TOUGH_ADJ": (
-        "annoying enjoyable tricky challenging frustrating tiring painful "
+        "easy hard difficult impossible pleasant unpleasant interesting irritating fun dangerous "
+        "safe boring exciting annoying enjoyable tricky challenging frustrating tiring painful "
         "uncomfortable convenient awkward satisfying demanding"
     ),
-    "RAISING_ADJ": "sure ready prepared eager soon about",
+    "TOUGH_NOMINAL_HEAD": "challenge breeze nightmare pleasure delight pain nuisance",
+    "TOUGH_WORK": "work",
     "WEAK_SG": "a an another one some any no",
     "WEAK_PL": "many few several two three four five six seven eight nine ten some any no",
     "WEAK_MASS": "some any no",
@@ -218,6 +220,8 @@ def existential_categories(word: str, tags: set[str]) -> set[str]:
     for lexemes, prefix in ((EXIST_RAISING, "RAISE"), (EXIST_RAISING_OBJECT, "RAISE_OBJ")):
         if roots & lexemes:
             roles.update(tag.replace("V_", prefix + "_") for tag in tags if tag.startswith("V_"))
+    if "turn" in roots:
+        roles.update(tag.replace("V_", "RAISE_OUT_") for tag in tags if tag.startswith("V_"))
     return roles
 
 

@@ -814,3 +814,25 @@ retaining the morphological grammar. These deltas report
 separate interventions and are not additive. The exp16 replay at
 the preceding checkpoint reproduced all 50 rounds and 5,000
 judgments.
+
+### Lexical readings coexist with construction categories
+
+Property words now keep their ordinary lexical readings when
+they also select a clause or a gap. That lets `irritating`
+serve as a progressive predicate while `interesting to read`
+still uses its gap construction. A sentence-initial capital
+can mark a common plural, so `Nieces have arrived` gets the
+same number analysis as `The nieces have arrived`. Definiteness
+and possessive determination can coexist in `all her friends`.
+
+The perception construction accepts both progressive and
+passive secondary predicates. `Turn out` selects a particle
+followed by an infinitive, and `entreat` uses the ordinary
+verbal paradigm. These changes remove the `not ever` and
+`by some` surface overrides.
+
+Individual repairs fall from 1,727 to 1,668, all in English.
+Matched MDL is 72,880.694 B and separate archive MDL is
+79,146.694 B. Two noun-compound trials used attestation
+of a nominal head to restrict productive conversion. The
+additive and restrictive versions both needed more repairs.

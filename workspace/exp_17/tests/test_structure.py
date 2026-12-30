@@ -232,3 +232,13 @@ def test_stative_theme_case_differs_from_causative_object_case(grammar: Grammar)
     assert grammar.parse("妹は赤い鉛筆がほしい。")
     assert not grammar.parse("妹は赤い鉛筆をほしい。")
     assert grammar.parse("メアリーがジョンに英語を分からせる。")
+
+
+def test_sentence_initial_capitalization_preserves_a_common_plural(grammar: Grammar) -> None:
+    assert grammar.parse("Nieces have arrived.")
+    assert not grammar.parse("The nieces has arrived.")
+
+
+def test_property_category_preserves_the_verbal_participle(grammar: Grammar) -> None:
+    assert grammar.parse("The teacher is irritating the assistant.")
+    assert grammar.parse("The report is interesting to read.")

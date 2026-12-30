@@ -19,6 +19,7 @@ LEXICAL_COMPLEMENTS = {
     "PERCEIVE": "SCENE",
     "CONTENT": "CONTENT",
     "POLAR": "POLAR_CONTENT",
+    "RAISE_OUT": "@OUT INFINITIVE",
 }
 
 
@@ -98,6 +99,7 @@ def build_rules() -> dict[str, list[Rule]]:
         "@DET_SG SINGULAR",
         "@DET_ANY SINGULAR",
         "@NAME",
+        "@INDEFINITE",
         "MASS",
         "@DET_ANY MASS",
         "@DEFINITENESS_PL MASS",
@@ -184,7 +186,7 @@ def build_rules() -> dict[str, list[Rule]]:
     add("INFINITIVE", "@TO BARE")
     add("PROGRESSIVE", "@BE_ING BCOMP")
     add("PARTICIPLE", "@BE_PART BCOMP")
-    add("SCENE", "OBJECT PROGRESSIVE")
+    add("SCENE", "OBJECT PROGRESSIVE", "OBJECT PASSIVE_STATE")
     add("DOUBLE_TAIL", "OBJECT OBJECT AFTER_OBJECT", "OBJECT @ADJ AFTER_OBJECT")
     for predicate, _, form in NONFINITE_FORMS:
         add(predicate, *lexical_projections((form,), LEXICAL_COMPLEMENTS))
@@ -246,7 +248,7 @@ def build_rules() -> dict[str, list[Rule]]:
     add("NP_PL", "@ECHO PLURAL")
     add("NP_PL", "@GENITIVE PLURAL", "@DET_ANY @PL_NAME")
     add("NP_SG", "@DET_ANY @GENITIVE SINGULAR", "@DET_SG @GENITIVE SINGULAR")
-    add("NP_PL", "@DET_ANY @GENITIVE PLURAL")
+    add("NP_PL", "@DET_ANY @GENITIVE PLURAL", "@DEFINITENESS_PL @GENITIVE PLURAL")
     add("NP_SG", "@ELLIPTIC_SG")
     add("NP_PL", "@ELLIPTIC_PL")
     add("OBJECT", "PROGRESSIVE")
@@ -318,7 +320,8 @@ def typed_subjects(rules: dict[str, list[Rule]]) -> None:
             rules[typed] = [
                 tuple(nominal_symbols.get(symbol, symbol) for symbol in rhs)
                 for rhs in alternatives
-                if "MASS" not in rhs or kind in (INANIMATE, OPEN)
+                if ("MASS" not in rhs or kind in (INANIMATE, OPEN))
+                and ("@INDEFINITE" not in rhs or kind == OPEN)
             ]
         rules[f"SUBJ_third_{nominal}"] = [
             (nominal_symbols["@SUBJ_third"],),
