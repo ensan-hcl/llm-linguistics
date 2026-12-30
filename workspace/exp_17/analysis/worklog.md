@@ -572,3 +572,29 @@ and all 5,000 judgments. Derivation profiling then identified
 the ordinary prepositional tail of an extraction as a frequent
 source of English false accepts. One admitted derivation used
 that tail in 49 unanimous rejections and ten unanimous acceptances.
+
+### Direct and prepositional gaps
+
+Lexical frames distinguish direct-object extraction from
+preposition stranding. For motion verbs with both readings,
+a direct gap still allows ordinary locative adjuncts. Verbs
+with an object requirement cannot bypass it inside a progressive
+adjunct. Embedded questions also allow a wh determiner to modify
+an overt subject nominal.
+
+This removes 40 earlier English repairs and adds four. The
+incidental noun reading of a verb such as `disagree` had allowed
+the auxiliary `did` to be misread as an ordinary lexical verb
+in a malformed question. Restricting nominal conversion for
+a small set of verb roots closes that path.
+
+| Model | Separate archive MDL (B) | Matched MDL (B) | Exact repairs |
+| --- | ---: | ---: | ---: |
+| Exp16 | 85,833.621 | 75,471.621 | 3,117 |
+| Compact candidate, 564e8428 | 76,725.496 | 72,185.496 | 2,192 |
+| High-coverage candidate | 80,621.694 | 74,394.694 | 1,885 |
+
+A shorter trial disabled all direct readings for the affected
+motion verbs. It had the same repairs on the observation corpus.
+The adopted account keeps independently motivated readings such
+as `What did the editor run?`.

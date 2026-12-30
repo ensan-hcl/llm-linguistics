@@ -348,13 +348,90 @@ CLEAR_INTRANSITIVES = frozenset(
 CLEAR_INTRANSITIVE_FORMS = {"slept", "died", "wept"}
 
 
+OBLIQUE_ONLY_GAPS = {
+    "agree",
+    "apologize",
+    "boast",
+    "chat",
+    "clash",
+    "collaborate",
+    "compete",
+    "complain",
+    "concur",
+    "confer",
+    "conspire",
+    "disagree",
+    "exist",
+    "go",
+    "grin",
+    "interact",
+    "joke",
+    "laugh",
+    "lie",
+    "listen",
+    "look",
+    "rely",
+    "reply",
+    "respond",
+    "seem",
+    "skate",
+    "smile",
+    "sneeze",
+    "sound",
+    "stare",
+    "surrender",
+    "wait",
+    "arrive",
+    "depart",
+    "bike",
+}
+ADJUNCT_OBJECT_REQUIRED = {
+    "annoy",
+    "astound",
+    "bore",
+    "boycott",
+    "conceal",
+    "describe",
+    "discover",
+    "disgust",
+    "disturb",
+    "distract",
+    "find",
+    "heal",
+    "help",
+    "hurt",
+    "impress",
+    "insult",
+    "praise",
+    "research",
+    "see",
+    "shock",
+    "startle",
+    "stun",
+    "take",
+}
+MOTION_WITH_OBJECT = {"escape", "flee", "run", "turn", "walk"}
+IRREGULAR_NO_DIRECT_GAP = {"gone", "went", "lay", "lain"}
+
+
 def extraction_categories(word: str, tags: set[str]) -> set[str]:
     verb_forms = {tag[2:] for tag in tags if tag.startswith("V_")}
     if not verb_forms:
         return set()
     roots = set(inflection_stems(word))
-    allows_direct_gap = word not in CLEAR_INTRANSITIVE_FORMS and not roots & CLEAR_INTRANSITIVES
-    labels = {f"OPEN_{form}" for form in verb_forms} if allows_direct_gap else set()
-    if "ING" in verb_forms and EN_PREDICATES.get(lemma(word), DEFAULT).licenses([]):
+    allows_direct_gap = (
+        word not in CLEAR_INTRANSITIVE_FORMS | IRREGULAR_NO_DIRECT_GAP
+        and not roots & (CLEAR_INTRANSITIVES | OBLIQUE_ONLY_GAPS)
+    )
+    labels = set()
+    if allows_direct_gap:
+        constrained = roots & MOTION_WITH_OBJECT or word in {"ran", "fled"}
+        prefix = "MOTION_GAP" if constrained else "OPEN"
+        labels.update(f"{prefix}_{form}" for form in verb_forms)
+    if (
+        "ING" in verb_forms
+        and not (roots & ADJUNCT_OBJECT_REQUIRED)
+        and EN_PREDICATES.get(lemma(word), DEFAULT).licenses([])
+    ):
         labels.add("COMPLETE_PROGRESSIVE")
     return labels

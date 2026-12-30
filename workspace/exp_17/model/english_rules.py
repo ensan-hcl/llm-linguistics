@@ -136,6 +136,8 @@ def build_rules() -> dict[str, list[Rule]]:
         add(predicate, f"@BRIDGE_OUT_{form} @OUT CONTENT", f"@BRIDGE_OUT_{form} @OUT POLAR_CONTENT")
     add("PERFECT", "PARTICIPLE", "@ADVERB PERFECT")
     add("EMBED", "@WH_GAP GAP_CLAUSE", "@WH_ADJUNCT SIMPLE")
+    for noun, agreement in (("SINGULAR", "third"), ("PLURAL", "plural")):
+        add("EMBED", f"@WHDET {noun} PRED_{agreement}", f"@WHDET {noun} GAP_CLAUSE")
     add(
         "GAP_TAIL",
         "",
@@ -148,9 +150,15 @@ def build_rules() -> dict[str, list[Rule]]:
     add("CLOSED_ADJUNCT", "@ADJUNCT_C ADJUNCT_PROGRESSIVE", "@ADJUNCT_C CLAUSE")
     add("ADJUNCT_PROGRESSIVE", "@COMPLETE_PROGRESSIVE TAIL", "@V_ING OBJECT TAIL", "@V_ING PP TAIL")
     add("STRANDED", "@PREP", "PP STRANDED", "@PREP CLOSED_ADJUNCT")
+    add("MOTION_GAP_TAIL", "", "LOC_PP MOTION_GAP_TAIL", "END_ADVERBS", "CLOSED_ADJUNCT")
     add("GAP_CONTENT", "GAP_CLAUSE", "@DECLARATIVE_C GAP_CLAUSE")
     for head, form in (("GAP_BARE", "BASE"), ("GAP_PART", "PART"), ("GAP_PROGRESSIVE", "ING")):
-        add(head, f"@OPEN_{form} GAP_TAIL", f"@V_{form} STRANDED")
+        add(
+            head,
+            f"@OPEN_{form} GAP_TAIL",
+            f"@V_{form} STRANDED",
+            f"@MOTION_GAP_{form} MOTION_GAP_TAIL",
+        )
         add(head, f"@BRIDGE_{form} GAP_CONTENT", f"@BRIDGE_OUT_{form} @OUT GAP_CONTENT")
     for group in AGREEMENT:
         predicate = f"GAP_PRED_{group}"
@@ -163,6 +171,8 @@ def build_rules() -> dict[str, list[Rule]]:
             f"@POSSESS_{suffix} GAP_TAIL",
             "@POSSESS_PAST GAP_TAIL",
             "@OPEN_PAST GAP_TAIL",
+            f"@MOTION_GAP_{suffix} MOTION_GAP_TAIL",
+            "@MOTION_GAP_PAST MOTION_GAP_TAIL",
             f"@V_{suffix} STRANDED",
             "@V_PAST STRANDED",
             f"@BRIDGE_{suffix} GAP_CONTENT",

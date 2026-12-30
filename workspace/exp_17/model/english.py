@@ -12,6 +12,7 @@ from .english_lexicon import (
     closed_classes,
     content_categories,
     existential_categories,
+    inflection_stems,
     object_projection_categories,
     vowel_onset,
 )
@@ -104,6 +105,17 @@ NONPERSON_NAMES = frozenset(
         "university",
     ]
 )
+
+VERB_ONLY_ROOTS = {
+    "agree",
+    "apologize",
+    "collaborate",
+    "concur",
+    "conspire",
+    "consist",
+    "depend",
+    "disagree",
+}
 
 NEGATIVE_AUXILIARIES = {"ca": "can", "wo": "will", "sha": "shall"}
 NOMINAL_MEASURES = (
@@ -206,10 +218,11 @@ class English:
         tags = set(self.open_words.get(word, ()))
         if word in self.derived_adverbs:
             tags.add("ADVERB")
-        if "V_BASE" in tags:
-            tags.add("N_SG")
-        if "V_SG" in tags:
-            tags.add("N_PL")
+        if tags & {"V_BASE", "V_SG"} and not VERB_ONLY_ROOTS.intersection(inflection_stems(word)):
+            if "V_BASE" in tags:
+                tags.add("N_SG")
+            if "V_SG" in tags:
+                tags.add("N_PL")
         if word in MASS:
             tags.add("N_MASS")
         if token[0].isupper() and (position or not tags or word in self.names):

@@ -156,3 +156,10 @@ def test_japanese_purpose_linker_selects_the_correct_stem(grammar: Grammar) -> N
     assert grammar.parse("忘れないようにメモを取った。")
     assert not grammar.parse("日本語を学びために来日した。")
     assert not grammar.parse("忘れなくようにメモを取った。")
+
+
+def test_extraction_tracks_direct_and_prepositional_arguments(grammar: Grammar) -> None:
+    assert grammar.parse("Who did the reviewer disagree with?")
+    assert grammar.parse("What did the intern put on the table?")
+    assert not grammar.parse("Who did the reviewer disagree with the editor?")
+    assert grammar.parse("What did the editor run?")
