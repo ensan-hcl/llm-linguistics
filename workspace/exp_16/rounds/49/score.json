@@ -1,0 +1,129 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 80,
+      "test_repair_bytes": 1123,
+      "mdl_bytes": 86612.621286,
+      "patched_sha256": "54ad91fe4de9239b97d62bbd811d8da78dce7b14ac1e67e06ebff7d7914e689a"
+    },
+    "revision": {
+      "correct": 80,
+      "test_repair_bytes": 1123,
+      "mdl_bytes": 86612.621286,
+      "patched_sha256": "54ad91fe4de9239b97d62bbd811d8da78dce7b14ac1e67e06ebff7d7914e689a"
+    },
+    "literal": {
+      "correct": 80,
+      "test_repair_bytes": 1123,
+      "mdl_bytes": 86681.621286,
+      "patched_sha256": "2b01004bbd6fa6fa9b26edbee504dbe435a33fbf75ec46d6d06d51d38f560628"
+    }
+  },
+  "choice": "syntax_alternate",
+  "training_mdl_delta_bytes": -69.0,
+  "removed_literal_keys": 23,
+  "introduced_literal_keys": 12,
+  "adopted_errors": [
+    {
+      "text": "Many gloves looked like.",
+      "phenomenon": "inchoative",
+      "expected": false
+    },
+    {
+      "text": "Carrie hasn't concealed Pamela's daughter.",
+      "phenomenon": "transitive",
+      "expected": true
+    },
+    {
+      "text": "Elaine's daughters aren't boring to examine.",
+      "phenomenon": "tough_vs_raising_1",
+      "expected": true
+    },
+    {
+      "text": "People were sitting down.",
+      "phenomenon": "irregular_plural_subject_verb_agreement_1",
+      "expected": true
+    },
+    {
+      "text": "Matt was crashing those bikes.",
+      "phenomenon": "causative",
+      "expected": true
+    },
+    {
+      "text": "Janice wasn't talked about by Roger's daughters.",
+      "phenomenon": "passive_1",
+      "expected": true
+    },
+    {
+      "text": "It's herself that Naomi has irritated.",
+      "phenomenon": "principle_A_reconstruction",
+      "expected": true
+    },
+    {
+      "text": "Who hasn't Phillip revealed he talked to?",
+      "phenomenon": "wh_island",
+      "expected": true
+    },
+    {
+      "text": "This lake disturbed that unconvinced men.",
+      "phenomenon": "determiner_noun_agreement_with_adj_irregular_2",
+      "expected": false
+    },
+    {
+      "text": "Even all shawls clearly flatten.",
+      "phenomenon": "npi_present_1",
+      "expected": true
+    },
+    {
+      "text": "That college campus is difficult to lift.",
+      "phenomenon": "tough_vs_raising_1",
+      "expected": true
+    },
+    {
+      "text": "Nina says Timothy discusses herself.",
+      "phenomenon": "principle_A_domain_3",
+      "expected": false
+    },
+    {
+      "text": "The boy didn't command there to be many glaciers annoying Dawn.",
+      "phenomenon": "existential_there_object_raising",
+      "expected": true
+    },
+    {
+      "text": "Christina has ascended whose slopes?",
+      "phenomenon": "left_branch_island_echo_question",
+      "expected": true
+    },
+    {
+      "text": "佐々木先生はいくらでも酒をお飲めになる。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "列車が大阪に着くまでで食事をした。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンが子供たちの指を10人折った。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンが来ると、一緒に食事をするつもりです。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "彼らがデモをしたことが新聞にでた学生がいた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "多くの人々は何の目的も持たなくて留学する。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

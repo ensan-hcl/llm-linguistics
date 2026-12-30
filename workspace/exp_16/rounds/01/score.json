@@ -1,0 +1,129 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 80,
+      "test_repair_bytes": 1218,
+      "mdl_bytes": 110173.621286,
+      "patched_sha256": "84803a8c240e238e033c45e8eebebd7c8439b5675f9553640f64fc9e497cf5a5"
+    },
+    "revision": {
+      "correct": 80,
+      "test_repair_bytes": 1218,
+      "mdl_bytes": 111359.621286,
+      "patched_sha256": "35a230268ed3ccf299e3248eaa08300cb545bd8ac1006a6684f2603500489dd5"
+    },
+    "literal": {
+      "correct": 80,
+      "test_repair_bytes": 1218,
+      "mdl_bytes": 110173.621286,
+      "patched_sha256": "84803a8c240e238e033c45e8eebebd7c8439b5675f9553640f64fc9e497cf5a5"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "Carolyn hadn't alarmed herself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": true
+    },
+    {
+      "text": "There is an eye disappearing.",
+      "phenomenon": "existential_there_quantifiers_1",
+      "expected": true
+    },
+    {
+      "text": "Who was some glacier's astounding Valerie alarming.",
+      "phenomenon": "sentential_subject_island",
+      "expected": true
+    },
+    {
+      "text": "Chad isn't concealing those adults.",
+      "phenomenon": "determiner_noun_agreement_1",
+      "expected": true
+    },
+    {
+      "text": "Jeffrey wouldn't imagine Rachelle didn't like herself.",
+      "phenomenon": "principle_A_domain_3",
+      "expected": true
+    },
+    {
+      "text": "Denise's senator isn't disagreed with by the children.",
+      "phenomenon": "passive_1",
+      "expected": true
+    },
+    {
+      "text": "There was a university obligating the waiters to answer.",
+      "phenomenon": "existential_there_quantifiers_1",
+      "expected": true
+    },
+    {
+      "text": "There weren't unlikely to be few documentaries upsetting Kathleen.",
+      "phenomenon": "existential_there_subject_raising",
+      "expected": true
+    },
+    {
+      "text": "Whose is a child descending slopes?",
+      "phenomenon": "left_branch_island_echo_question",
+      "expected": true
+    },
+    {
+      "text": "Adam insults itself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": false
+    },
+    {
+      "text": "Some computer astounds three excited ex-boyfriends and Jennifer's dermatologists astounds at least as many displeased.",
+      "phenomenon": "ellipsis_n_bar_2",
+      "expected": false
+    },
+    {
+      "text": "Deborah's tutors anticipate there to be a box stunning Jennifer.",
+      "phenomenon": "existential_there_object_raising",
+      "expected": false
+    },
+    {
+      "text": "Linda saw all hospitals that Gary discussed that had aggravated drivers.",
+      "phenomenon": "wh_questions_subject_gap_long_distance",
+      "expected": true
+    },
+    {
+      "text": "Amelia doesn't return to those hospitals.",
+      "phenomenon": "determiner_noun_agreement_2",
+      "expected": true
+    },
+    {
+      "text": "The Clintons have one black rug and the senator's sisters have three.",
+      "phenomenon": "ellipsis_n_bar_1",
+      "expected": true
+    },
+    {
+      "text": "メアリーからジョンを愛した。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "自分が可愛がっていた犬が死んでしまった子供。",
+      "phenomenon": "jcola",
+      "expected": true
+    },
+    {
+      "text": "私は代表団は明日の朝まで着くと思わない。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "あの包丁は田中さんが肉を刻んだ。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "学長は学生を集めるために、掲示を出した。",
+      "phenomenon": "jcola",
+      "expected": true
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 74,
+      "test_repair_bytes": 1282,
+      "mdl_bytes": 111732.621286,
+      "patched_sha256": "da80d21bccf4ee350ef5be63d8270ca18680e5a4bc0287563a53c4acba2593e5"
+    },
+    "revision": {
+      "correct": 74,
+      "test_repair_bytes": 1282,
+      "mdl_bytes": 111762.621286,
+      "patched_sha256": "d75c04a5489eedf09523cff2f3019e6e9daaa202fee76c89889c146cd3fe4675"
+    },
+    "literal": {
+      "correct": 74,
+      "test_repair_bytes": 1282,
+      "mdl_bytes": 111732.621286,
+      "patched_sha256": "da80d21bccf4ee350ef5be63d8270ca18680e5a4bc0287563a53c4acba2593e5"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "These senators aren't learning that a lot of photographs look like.",
+      "phenomenon": "wh_vs_that_with_gap",
+      "expected": false
+    },
+    {
+      "text": "A waitress could learn that some woman is concealing.",
+      "phenomenon": "wh_vs_that_with_gap",
+      "expected": false
+    },
+    {
+      "text": "John approached Randolf's oncologist.",
+      "phenomenon": "transitive",
+      "expected": true
+    },
+    {
+      "text": "These drivers concealed this gray oxen.",
+      "phenomenon": "determiner_noun_agreement_with_adj_irregular_2",
+      "expected": false
+    },
+    {
+      "text": "Margaret's grandmothers aren't hurt.",
+      "phenomenon": "passive_2",
+      "expected": true
+    },
+    {
+      "text": "The broke bicycles aren't cheap.",
+      "phenomenon": "irregular_past_participle_adjectives",
+      "expected": false
+    },
+    {
+      "text": "This committee doesn't reveal that every woman has cured.",
+      "phenomenon": "wh_vs_that_with_gap",
+      "expected": false
+    },
+    {
+      "text": "Commentaries about literature impress one big museum and hills impress a lot.",
+      "phenomenon": "ellipsis_n_bar_1",
+      "expected": true
+    },
+    {
+      "text": "Anne's brothers are sure to cope.",
+      "phenomenon": "tough_vs_raising_2",
+      "expected": true
+    },
+    {
+      "text": "All waitresses certainly appear to resemble a print.",
+      "phenomenon": "npi_present_2",
+      "expected": true
+    },
+    {
+      "text": "Tracy might cure those patients.",
+      "phenomenon": "determiner_noun_agreement_1",
+      "expected": true
+    },
+    {
+      "text": "It's herself who Debra has annoyed.",
+      "phenomenon": "principle_A_reconstruction",
+      "expected": true
+    },
+    {
+      "text": "Beth's girlfriend was interesting to care for.",
+      "phenomenon": "tough_vs_raising_1",
+      "expected": true
+    },
+    {
+      "text": "A girl that describes Paul distracted herself.",
+      "phenomenon": "principle_A_c_command",
+      "expected": true
+    },
+    {
+      "text": "Heather will think that she hadn't hurt Samantha.",
+      "phenomenon": "principle_A_case_1",
+      "expected": true
+    },
+    {
+      "text": "Who was Kathleen returning to while concealing Tiffany?",
+      "phenomenon": "adjunct_island",
+      "expected": true
+    },
+    {
+      "text": "Amy might like.",
+      "phenomenon": "drop_argument",
+      "expected": false
+    },
+    {
+      "text": "The Clintons mess up this mall.",
+      "phenomenon": "determiner_noun_agreement_1",
+      "expected": true
+    },
+    {
+      "text": "The Clintons figure out what this teenager that hired every patient hadn't biked to.",
+      "phenomenon": "wh_vs_that_with_gap_long_distance",
+      "expected": true
+    },
+    {
+      "text": "日本からが心理学者がその会に来た。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンにメアリーが好きだ。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "僕は逃げるを軽蔑しない。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "宇宙中継で入ってきたニュース。",
+      "phenomenon": "jcola",
+      "expected": true
+    },
+    {
+      "text": "ジョンが本を買ったかジョンが本を買ったか？",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "一体誰が来たんですからしい。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "メアリーがジョンにリンゴを2つとボブにバナナを3本あげた。",
+      "phenomenon": "jcola",
+      "expected": true
+    }
+  ]
+}

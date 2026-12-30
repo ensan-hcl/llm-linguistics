@@ -1,0 +1,134 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 79,
+      "test_repair_bytes": 1145,
+      "mdl_bytes": 85791.621286,
+      "patched_sha256": "5610622ee3181d611a85b3007dc70f0759373fb0764b7e5959cc1278f683b47b"
+    },
+    "revision": {
+      "correct": 79,
+      "test_repair_bytes": 1145,
+      "mdl_bytes": 85791.621286,
+      "patched_sha256": "5610622ee3181d611a85b3007dc70f0759373fb0764b7e5959cc1278f683b47b"
+    },
+    "literal": {
+      "correct": 79,
+      "test_repair_bytes": 1145,
+      "mdl_bytes": 85905.621286,
+      "patched_sha256": "f154907c927d076f8015f346c5403630d81443fb362df11e8260fe8025f324a9"
+    }
+  },
+  "choice": "new_direction",
+  "training_mdl_delta_bytes": -114.0,
+  "removed_literal_keys": 134,
+  "introduced_literal_keys": 83,
+  "adopted_errors": [
+    {
+      "text": "Carrie does investigate that some dancer wore every hat.",
+      "phenomenon": "wh_vs_that_no_gap",
+      "expected": false
+    },
+    {
+      "text": "Those teenagers are disagreed.",
+      "phenomenon": "passive_2",
+      "expected": false
+    },
+    {
+      "text": "That ice is easy to lift.",
+      "phenomenon": "tough_vs_raising_1",
+      "expected": true
+    },
+    {
+      "text": "There has threatened to be water aggravating Angela.",
+      "phenomenon": "existential_there_subject_raising",
+      "expected": true
+    },
+    {
+      "text": "There wasn't certain to be spinach going bad.",
+      "phenomenon": "existential_there_subject_raising",
+      "expected": true
+    },
+    {
+      "text": "Russell's piano teachers were irritating to listen to.",
+      "phenomenon": "tough_vs_raising_1",
+      "expected": true
+    },
+    {
+      "text": "Matt hadn't revealed these popular reports.",
+      "phenomenon": "determiner_noun_agreement_with_adj_2",
+      "expected": true
+    },
+    {
+      "text": "Matt figures out that a lot of cups look like.",
+      "phenomenon": "wh_vs_that_with_gap",
+      "expected": false
+    },
+    {
+      "text": "Most men worried a few standing grandmothers and Alicia worried a lot sick.",
+      "phenomenon": "ellipsis_n_bar_2",
+      "expected": true
+    },
+    {
+      "text": "Who do a lot of chairs' astounding Andrew astound.",
+      "phenomenon": "sentential_subject_island",
+      "expected": false
+    },
+    {
+      "text": "Lakes are hard to bike to.",
+      "phenomenon": "tough_vs_raising_1",
+      "expected": true
+    },
+    {
+      "text": "A lot of bicycles cleaned.",
+      "phenomenon": "inchoative",
+      "expected": false
+    },
+    {
+      "text": "Only Jerry's ex-wife who Elaine has escaped from ever urged Theodore to argue.",
+      "phenomenon": "only_npi_scope",
+      "expected": true
+    },
+    {
+      "text": "Most doctors are disappearing this river.",
+      "phenomenon": "causative",
+      "expected": false
+    },
+    {
+      "text": "It's themselves that hadn't sounded like some ladies.",
+      "phenomenon": "principle_A_reconstruction",
+      "expected": false
+    },
+    {
+      "text": "Thomas can investigate some organization that Regina would worry.",
+      "phenomenon": "wh_questions_object_gap",
+      "expected": true
+    },
+    {
+      "text": "Even a museum really reacted.",
+      "phenomenon": "npi_present_1",
+      "expected": true
+    },
+    {
+      "text": "正男が花子を指を折った。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "印鑑が綺麗におさっている。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ぶったジョンがメアリーを。",
+      "phenomenon": "jcola",
+      "expected": true
+    },
+    {
+      "text": "太郎がお互いに殴り合ったチンピラはこの人だ。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

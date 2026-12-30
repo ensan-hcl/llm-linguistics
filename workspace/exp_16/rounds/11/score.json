@@ -1,0 +1,144 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 77,
+      "test_repair_bytes": 1291,
+      "mdl_bytes": 112747.621286,
+      "patched_sha256": "f591efe1caa61dd82347535b02ac7234cdb038b04e8798a13bb8dd8b11a46bbf"
+    },
+    "revision": {
+      "correct": 77,
+      "test_repair_bytes": 1291,
+      "mdl_bytes": 112747.621286,
+      "patched_sha256": "f591efe1caa61dd82347535b02ac7234cdb038b04e8798a13bb8dd8b11a46bbf"
+    },
+    "literal": {
+      "correct": 78,
+      "test_repair_bytes": 1268,
+      "mdl_bytes": 112746.621286,
+      "patched_sha256": "58bad3670db0850f1a6379a23968a80869a989778075c9e2d4af9b9ed2b5fbd5"
+    }
+  },
+  "choice": "syntax_alternate",
+  "training_mdl_delta_bytes": -22.0,
+  "removed_literal_keys": 16,
+  "introduced_literal_keys": 12,
+  "adopted_errors": [
+    {
+      "text": "What lakes had Elaine escaped from and Gary thought about?",
+      "phenomenon": "coordinate_structure_constraint_complex_left_branch",
+      "expected": true
+    },
+    {
+      "text": "Randolf would research that good plays.",
+      "phenomenon": "determiner_noun_agreement_with_adj_2",
+      "expected": false
+    },
+    {
+      "text": "Heidi was imagining that Travis wasn't referencing herself.",
+      "phenomenon": "principle_A_domain_1",
+      "expected": true
+    },
+    {
+      "text": "Some customers really litter.",
+      "phenomenon": "npi_present_2",
+      "expected": true
+    },
+    {
+      "text": "Tina shouldn't take three orange mountains and Elizabeth's guests shouldn't take almost as many.",
+      "phenomenon": "ellipsis_n_bar_1",
+      "expected": true
+    },
+    {
+      "text": "Jerry notices the coat that bored Aaron.",
+      "phenomenon": "wh_questions_subject_gap",
+      "expected": true
+    },
+    {
+      "text": "Allison couldn't imagine that herself hasn't walked through a movie theater.",
+      "phenomenon": "principle_A_case_1",
+      "expected": false
+    },
+    {
+      "text": "Who aren't a lot of guests who were helping Teresa's contractors disgusting?",
+      "phenomenon": "complex_NP_island",
+      "expected": false
+    },
+    {
+      "text": "Every bird embarrassed this unemployed men.",
+      "phenomenon": "determiner_noun_agreement_with_adj_irregular_2",
+      "expected": false
+    },
+    {
+      "text": "Diana's cousin that was referencing the books has not ever believed Renee to skate around most glaciers.",
+      "phenomenon": "sentential_negation_npi_scope",
+      "expected": false
+    },
+    {
+      "text": "Even Roger ever hopes to care for Thomas.",
+      "phenomenon": "npi_present_1",
+      "expected": false
+    },
+    {
+      "text": "Who might Tracy's colleagues leave this lady that respected?",
+      "phenomenon": "complex_NP_island",
+      "expected": false
+    },
+    {
+      "text": "Even all hats could ever fray.",
+      "phenomenon": "npi_present_1",
+      "expected": false
+    },
+    {
+      "text": "All drivers who won't pass every bank weren't insulting itself.",
+      "phenomenon": "principle_A_c_command",
+      "expected": false
+    },
+    {
+      "text": "Who had those slopes' hurting the teenagers bored.",
+      "phenomenon": "sentential_subject_island",
+      "expected": true
+    },
+    {
+      "text": "Samantha is expecting there to be some guys disappearing.",
+      "phenomenon": "existential_there_object_raising",
+      "expected": true
+    },
+    {
+      "text": "Which have these waitresses disagreed with ladies?",
+      "phenomenon": "left_branch_island_simple_question",
+      "expected": false
+    },
+    {
+      "text": "Elizabeth had discussed this good college campuses.",
+      "phenomenon": "determiner_noun_agreement_with_adj_2",
+      "expected": false
+    },
+    {
+      "text": "All guys discover who a lot of banks weren't working with Heidi.",
+      "phenomenon": "wh_vs_that_no_gap",
+      "expected": false
+    },
+    {
+      "text": "ジョンが頭を割ったのはメアリーをだ。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンがリンゴを1つとビルがバナナを1本違う人にあげた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "愛するは簡単だ。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "正男が頬花子をぶったのいつ？",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

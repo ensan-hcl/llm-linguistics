@@ -1,0 +1,119 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 82,
+      "test_repair_bytes": 1033,
+      "mdl_bytes": 83492.621286,
+      "patched_sha256": "09d2283754640bfebe3830500bbdbabe1e36789e0316e0f558f4132507e448bd"
+    },
+    "revision": {
+      "correct": 82,
+      "test_repair_bytes": 1033,
+      "mdl_bytes": 83501.621286,
+      "patched_sha256": "1f9d14e4b3e75c844d743004fa823af809b0c80df671d1e5056274b38e720bc0"
+    },
+    "literal": {
+      "correct": 82,
+      "test_repair_bytes": 1033,
+      "mdl_bytes": 83492.621286,
+      "patched_sha256": "09d2283754640bfebe3830500bbdbabe1e36789e0316e0f558f4132507e448bd"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "Some actress who will notice most glaciers thought about herself.",
+      "phenomenon": "principle_A_c_command",
+      "expected": true
+    },
+    {
+      "text": "All planes are thought about by the doctors.",
+      "phenomenon": "animate_subject_passive",
+      "expected": true
+    },
+    {
+      "text": "Stacy disturbs this men.",
+      "phenomenon": "determiner_noun_agreement_irregular_1",
+      "expected": false
+    },
+    {
+      "text": "The committee realizes what some child that wasn't cleaning a chair could bike to a mountain.",
+      "phenomenon": "wh_vs_that_no_gap_long_distance",
+      "expected": false
+    },
+    {
+      "text": "Travel did also hurt every student.",
+      "phenomenon": "npi_present_2",
+      "expected": true
+    },
+    {
+      "text": "Even the Clintons also weep.",
+      "phenomenon": "npi_present_1",
+      "expected": true
+    },
+    {
+      "text": "Julia won't say that this bird had bothered herself.",
+      "phenomenon": "principle_A_domain_1",
+      "expected": false
+    },
+    {
+      "text": "Naomi's cousins would order there to be many doctors passing public parks.",
+      "phenomenon": "existential_there_object_raising",
+      "expected": true
+    },
+    {
+      "text": "It's herself who Monica wasn't fleeing from.",
+      "phenomenon": "principle_A_reconstruction",
+      "expected": true
+    },
+    {
+      "text": "Monet's student broke unicycles.",
+      "phenomenon": "transitive",
+      "expected": true
+    },
+    {
+      "text": "Sandra fled from herself.",
+      "phenomenon": "anaphor_number_agreement",
+      "expected": true
+    },
+    {
+      "text": "Laurie's nephews weren't exciting to flee from.",
+      "phenomenon": "tough_vs_raising_1",
+      "expected": true
+    },
+    {
+      "text": "Dan had shouted George.",
+      "phenomenon": "transitive",
+      "expected": false
+    },
+    {
+      "text": "Who should the actress's bringing all schools aggravate.",
+      "phenomenon": "sentential_subject_island",
+      "expected": true
+    },
+    {
+      "text": "Who hadn't Michael's dermatologist that notices Michael revealed?",
+      "phenomenon": "complex_NP_island",
+      "expected": true
+    },
+    {
+      "text": "The broke bicycle isn't gray.",
+      "phenomenon": "irregular_past_participle_adjectives",
+      "expected": false
+    },
+    {
+      "text": "Martin wasn't wept by Raymond.",
+      "phenomenon": "passive_1",
+      "expected": false
+    },
+    {
+      "text": "昔、あるところにお爺さんとお婆さんがありました。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

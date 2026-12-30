@@ -1,0 +1,18 @@
+{
+  "previous_cycle": 29,
+  "name": "case_of_cleft_focus",
+  "family": "syntax",
+  "hypothesis": "Replace the isolated verb-plus-copula collision with a cleft configuration. A focus NP after no-wa cannot directly retain nominative or accusative case immediately before the copula; keep oblique PPs outside this restriction.",
+  "evidence": [
+    "先生が太郎を読ませたのは本をだ。",
+    "猿を飼っているのは山田さんがだ。"
+  ],
+  "operations": [
+    [
+      "source_edit",
+      "ja",
+      "PREDICATE_CASE = re.compile(r\"[るた]をだ$\")",
+      "PREDICATE_CASE = re.compile(r\"の[はが][^、。]+[がを](?:だ|だった|です|でした)(?:よ|ね)?$\")"
+    ]
+  ]
+}

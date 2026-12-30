@@ -1,0 +1,129 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 80,
+      "test_repair_bytes": 1149,
+      "mdl_bytes": 85181.621286,
+      "patched_sha256": "95289ac557e91391aae706e211a5209e808153e8d86da69f0bb4c52da2b4fbd2"
+    },
+    "revision": {
+      "correct": 80,
+      "test_repair_bytes": 1149,
+      "mdl_bytes": 85181.621286,
+      "patched_sha256": "95289ac557e91391aae706e211a5209e808153e8d86da69f0bb4c52da2b4fbd2"
+    },
+    "literal": {
+      "correct": 81,
+      "test_repair_bytes": 1118,
+      "mdl_bytes": 85216.621286,
+      "patched_sha256": "a7556b9aebed19121176b09dc996cf1567be46721fcfa709f98517e9c241b028"
+    }
+  },
+  "choice": "new_direction",
+  "training_mdl_delta_bytes": -66.0,
+  "removed_literal_keys": 22,
+  "introduced_literal_keys": 4,
+  "adopted_errors": [
+    {
+      "text": "All adults that wore some sock questioned itself.",
+      "phenomenon": "principle_A_c_command",
+      "expected": false
+    },
+    {
+      "text": "The Borgias are praised.",
+      "phenomenon": "passive_2",
+      "expected": true
+    },
+    {
+      "text": "The student has boasted about.",
+      "phenomenon": "intransitive",
+      "expected": false
+    },
+    {
+      "text": "Adults think about that picture that Gerald finds.",
+      "phenomenon": "wh_questions_object_gap",
+      "expected": true
+    },
+    {
+      "text": "A lot of organizations talked about.",
+      "phenomenon": "intransitive",
+      "expected": false
+    },
+    {
+      "text": "Aaron escaped from themselves.",
+      "phenomenon": "anaphor_number_agreement",
+      "expected": false
+    },
+    {
+      "text": "Some actors' tutor hadn't questioned Candice's mentors.",
+      "phenomenon": "transitive",
+      "expected": true
+    },
+    {
+      "text": "There did attempt to be a lot of wheelbarrows stopping.",
+      "phenomenon": "existential_there_subject_raising",
+      "expected": false
+    },
+    {
+      "text": "Melinda discovers who some people that weren't hurting a customer sound like.",
+      "phenomenon": "wh_vs_that_with_gap_long_distance",
+      "expected": true
+    },
+    {
+      "text": "Most ladies bothered Barbara's nephew.",
+      "phenomenon": "transitive",
+      "expected": true
+    },
+    {
+      "text": "The girl that resembled every print hides herself.",
+      "phenomenon": "principle_A_c_command",
+      "expected": true
+    },
+    {
+      "text": "Beverly remembered newspaper articles that most plays sound like that had scared every university.",
+      "phenomenon": "wh_questions_subject_gap_long_distance",
+      "expected": true
+    },
+    {
+      "text": "Those students will attack one hidden associate and a child will attack many.",
+      "phenomenon": "ellipsis_n_bar_1",
+      "expected": true
+    },
+    {
+      "text": "Steve would appreciate what museums?",
+      "phenomenon": "left_branch_island_echo_question",
+      "expected": true
+    },
+    {
+      "text": "The men that had talked to Mitchell weren't describing himself.",
+      "phenomenon": "principle_A_c_command",
+      "expected": false
+    },
+    {
+      "text": "The ice certainly vaporized.",
+      "phenomenon": "npi_present_2",
+      "expected": true
+    },
+    {
+      "text": "何もすると、家へ帰れないよ。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "彼らは、山が見えるために、丘の斜面にいた。",
+      "phenomenon": "jcola",
+      "expected": true
+    },
+    {
+      "text": "警察が容疑者を緊急の逮捕をした。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ニューヨークが高かった物価",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

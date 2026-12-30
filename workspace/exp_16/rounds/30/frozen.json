@@ -1,0 +1,3785 @@
+{
+  "training_texts": 13267,
+  "training_judgments": 14459,
+  "training_sha256": "056be2b3fd424213d28f2d63a8ee033067d9748e88dc5e601eb710a47ae87710",
+  "feedback_sha256": "e8632231ea85bc4cba33722df5e6ee7c0fd82fbd32fbf431e4545bd00539cb67",
+  "choice": "new_direction",
+  "best_revision": "new_direction",
+  "analysis": {
+    "previous_prediction_errors": [
+      [
+        "Bruce couldn't explain that Carol respects himself.",
+        false
+      ],
+      [
+        "Clyde took all shirts.",
+        false
+      ],
+      [
+        "Tiffany isn't unlikely to believe some shawl to flatten.",
+        true
+      ],
+      [
+        "Teachers who worry every organization don't investigate itself.",
+        false
+      ],
+      [
+        "Some grandmothers of Tammy could sigh Tanya.",
+        false
+      ],
+      [
+        "Who will the unicycle's impressing Caroline worry.",
+        true
+      ],
+      [
+        "Only those planes that the student likes have ever slowed.",
+        true
+      ],
+      [
+        "Charles was taking that bad turtle.",
+        true
+      ],
+      [
+        "Russell watches these unsure women.",
+        true
+      ],
+      [
+        "It's herself that some lady fires.",
+        true
+      ],
+      [
+        "バスと電車とどちらもは便利でない。",
+        false
+      ],
+      [
+        "先生が太郎を読ませたのは本をだ。",
+        false
+      ],
+      [
+        "誰をジョンが連れてくるの？",
+        true
+      ],
+      [
+        "猿を飼っているのは山田さんがだ。",
+        false
+      ],
+      [
+        "ジョンは、俳句を、絵を描いたし、作った。",
+        false
+      ],
+      [
+        "太郎は食べなくて来た。",
+        false
+      ]
+    ],
+    "structural_errors_on_previous_batch": [
+      [
+        "Bruce couldn't explain that Carol respects himself.",
+        false
+      ],
+      [
+        "Clyde took all shirts.",
+        false
+      ],
+      [
+        "Tiffany isn't unlikely to believe some shawl to flatten.",
+        true
+      ],
+      [
+        "Teachers who worry every organization don't investigate itself.",
+        false
+      ],
+      [
+        "Some grandmothers of Tammy could sigh Tanya.",
+        false
+      ],
+      [
+        "Who will the unicycle's impressing Caroline worry.",
+        true
+      ],
+      [
+        "Only those planes that the student likes have ever slowed.",
+        true
+      ],
+      [
+        "Charles was taking that bad turtle.",
+        true
+      ],
+      [
+        "Russell watches these unsure women.",
+        true
+      ],
+      [
+        "It's herself that some lady fires.",
+        true
+      ],
+      [
+        "バスと電車とどちらもは便利でない。",
+        false
+      ],
+      [
+        "先生が太郎を読ませたのは本をだ。",
+        false
+      ],
+      [
+        "誰をジョンが連れてくるの？",
+        true
+      ],
+      [
+        "猿を飼っているのは山田さんがだ。",
+        false
+      ],
+      [
+        "ジョンは、俳句を、絵を描いたし、作った。",
+        false
+      ],
+      [
+        "太郎は食べなくて来た。",
+        false
+      ]
+    ],
+    "historical_structural_errors_sampled": 128,
+    "screening_texts": 297,
+    "screening": [
+      {
+        "family": "syntax",
+        "name": "free_relative",
+        "fixed": 0,
+        "broken": 2
+      },
+      {
+        "family": "syntax",
+        "name": "gerund_subject",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "left_adverbial_clause",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "left_temporal_frame",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "comparative_complement",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "plural_existential_lower_agreement",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "non_finite_subject",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "clausal_subject",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "nominal_apposition",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "postposed_finite_subject",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "unmarked_infinitival_complement",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "require_overt_complementizer",
+        "fixed": 2,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "restrict_two_adjacent_objects",
+        "fixed": 9,
+        "broken": 9
+      },
+      {
+        "family": "syntax",
+        "name": "restrict_clausal_inversion_fragments",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "adjacent_case_particles",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "duplicated_topic_marker",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "object_before_predicative_copula",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "genitive_before_direct_object",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "bare_case_at_end",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "stacked_subject_object",
+        "fixed": 0,
+        "broken": 2
+      },
+      {
+        "family": "syntax",
+        "name": "case_before_clause_ending",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "finite_before_past_copula",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "consonant_before_polite_past",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "past_before_polite_imperative",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "adjective_before_plain_copula",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "double_negative_affix",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "nonfinite_polite_collision",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "double_causative_affix",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "productive_ed",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "productive_ing",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "productive_s",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "productive_ly",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "comparative_word",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "predicative_only_adjectives",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "common_mass_senses",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/certainly/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/ever/V_BASE",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/ever/V_PART",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_untag/broke/ADJ",
+        "fixed": 2,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_untag/found/V_PAST",
+        "fixed": 1,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_untag/thought/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "ja_na/小さ",
+        "fixed": 2,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/appreciate/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/books/ADJ",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/boy/ADJ",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/classmates/V_SG",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/dancer/ADJ",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/dermatologists/V_SG",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/doctor/ADJ",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/donald/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/driver/ADJ",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/drivers/ADJ",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/editor/ADJ",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/ever/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/explore/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/forgotten/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/gloves/V_SG",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/hill/ADJ",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/imagine/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/interns/ADJ",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/jill/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/letter/ADJ",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/librarians/ADJ",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/likely/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/lutherans/ADJ",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "recurrent_lexical_categories",
+        "fixed": 5,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "remove/adjective_object_modifier",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "remove/relative_subject",
+        "fixed": 0,
+        "broken": 1
+      },
+      {
+        "family": "syntax",
+        "name": "remove/relative_object",
+        "fixed": 0,
+        "broken": 1
+      },
+      {
+        "family": "syntax",
+        "name": "remove/gerund_object",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "resources",
+        "name": "remove/productive_nominal_defaults",
+        "fixed": 9,
+        "broken": 1
+      },
+      {
+        "family": "resources",
+        "name": "remove/productive_na_suffix_classes",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "remove/object_after_adverb",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "remove/finite_scope_for_ever",
+        "fixed": 0,
+        "broken": 1
+      },
+      {
+        "family": "syntax",
+        "name": "remove/embedded_gap_propagation",
+        "fixed": 2,
+        "broken": 1
+      },
+      {
+        "family": "syntax",
+        "name": "remove/demonstrative_agreement_across_modifiers",
+        "fixed": 1,
+        "broken": 2
+      }
+    ],
+    "resource_candidates": [
+      "resources_seed_productive",
+      "resources_defaults_active"
+    ],
+    "new_direction": {
+      "previous_cycle": 29,
+      "name": "case_of_cleft_focus",
+      "family": "syntax",
+      "hypothesis": "Replace the isolated verb-plus-copula collision with a cleft configuration. A focus NP after no-wa cannot directly retain nominative or accusative case immediately before the copula; keep oblique PPs outside this restriction.",
+      "evidence": [
+        "先生が太郎を読ませたのは本をだ。",
+        "猿を飼っているのは山田さんがだ。"
+      ],
+      "operations": [
+        [
+          "source_edit",
+          "ja",
+          "PREDICATE_CASE = re.compile(r\"[るた]をだ$\")",
+          "PREDICATE_CASE = re.compile(r\"の[はが][^、。]+[がを](?:だ|だった|です|でした)(?:よ|ね)?$\")"
+        ]
+      ]
+    }
+  },
+  "candidates": {
+    "literal": {
+      "theory_bytes": 82532,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 82538.621286,
+      "literal_keys": 2918,
+      "program": [
+        {
+          "name": "adjective_object_modifier",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "OBJECT @ADJ"
+            ]
+          ]
+        },
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        },
+        {
+          "name": "relative_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD SIMPLE"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD SIMPLE"
+            ]
+          ]
+        },
+        {
+          "name": "gerund_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "PROGRESSIVE"
+            ]
+          ]
+        },
+        {
+          "name": "productive_nominal_defaults",
+          "family": "resources",
+          "operations": [
+            [
+              "en_resource",
+              "defaults"
+            ]
+          ]
+        },
+        {
+          "name": "productive_na_suffix_classes",
+          "family": "resources",
+          "operations": [
+            [
+              "ja_resource",
+              "productive"
+            ]
+          ]
+        },
+        {
+          "name": "object_after_adverb",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "TAIL",
+              "@ADVERB OBJECT TAIL"
+            ]
+          ]
+        },
+        {
+          "name": "finite_scope_for_ever",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        words = [token.lower() for token in tokens]\n        auxiliaries = {\"am\", \"is\", \"are\", \"was\", \"were\", \"do\", \"does\", \"did\",\n                       \"can\", \"could\", \"will\", \"would\", \"should\", \"may\", \"might\", \"must\"}\n        for index, word in enumerate(words):\n            if word != \"ever\" or sentence.rstrip().endswith(\"?\"):\n                continue\n            prefix = words[:index]\n            scoped = max((i for i, item in enumerate(prefix) if item in auxiliaries), default=-1)\n            predicate = prefix[max(scoped, 0):]\n            negative = {\"not\", \"never\", \"hardly\", \"scarcely\", \"fail\", \"failed\"}\n            quantifier = {\"no\", \"nobody\", \"nothing\", \"neither\", \"only\"}\n            if not (negative.intersection(predicate) or quantifier.intersection(prefix[:4])):\n                return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        },
+        {
+          "name": "embedded_gap_propagation",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "    add(\"EMBED\", \"@WH SIMPLE\")",
+              "    add(\"EMBED\", \"@WH_GAP GAP_CLAUSE\", \"@WH_ADJUNCT SIMPLE\")\n    add(\"GAP_TAIL\", \"\", \"@PREP\", \"PP GAP_TAIL\", \"END_ADVERBS\")\n    add(\"GAP_BARE\", \"@V_BASE GAP_TAIL\")\n    add(\"GAP_PART\", \"@V_PART GAP_TAIL\")\n    add(\"GAP_PROGRESSIVE\", \"@V_ING GAP_TAIL\")\n    for group in AGREEMENT:\n        predicate = f\"GAP_PRED_{group}\"\n        suffix = \"SG\" if group == \"third\" else \"BASE\"\n        add(\"GAP_CLAUSE\", f\"SUBJ_{group} {predicate}\")\n        add(\"EMBED\", f\"@WH_GAP {predicate}\")\n        add(predicate, f\"@V_{suffix} GAP_TAIL\", \"@V_PAST GAP_TAIL\",\n            f\"@DO_{group} GAP_BARE\", f\"@DO_{group} @NEG GAP_BARE\",\n            f\"@BE_{group} GAP_PROGRESSIVE\", f\"@BE_{group} @NEG GAP_PROGRESSIVE\",\n            f\"@HAVE_{group} GAP_PART\", f\"@HAVE_{group} @NEG GAP_PART\",\n            \"@MODAL GAP_BARE\", \"@MODAL @NEG GAP_BARE\", f\"@PREVERBAL {predicate}\")"
+            ],
+            [
+              "source_edit",
+              "en",
+              "        \"WHDET\": \"what which whose\",",
+              "        \"WHDET\": \"what which whose\",\n        \"WH_GAP\": \"who whom what which\",\n        \"WH_ADJUNCT\": \"where when why how\","
+            ]
+          ]
+        },
+        {
+          "name": "demonstrative_agreement_across_modifiers",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        demonstrative = {\"this\": \"N_SG\", \"that\": \"N_SG\", \"these\": \"N_PL\", \"those\": \"N_PL\"}\n        for i, word in enumerate(tokens[:-2]):\n            number = demonstrative.get(word.lower())\n            if not number:\n                continue\n            head = i + 1\n            while head < len(tokens) and \"ADJ\" in self.categories(tokens[head], head):\n                head += 1\n            if i + 1 < head < len(tokens):\n                tags = self.categories(tokens[head], head)\n                if tags & {\"N_SG\", \"N_PL\"} and number not in tags:\n                    return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "08ac28872a83c5ed7a9dc35f22747661c49fec1d5548946282fe5783394aa598"
+    },
+    "syntax": {
+      "theory_bytes": 82758,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 82764.621286,
+      "literal_keys": 2936,
+      "program": [
+        {
+          "name": "adjective_object_modifier",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "OBJECT @ADJ"
+            ]
+          ]
+        },
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        },
+        {
+          "name": "relative_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD SIMPLE"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD SIMPLE"
+            ]
+          ]
+        },
+        {
+          "name": "gerund_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "PROGRESSIVE"
+            ]
+          ]
+        },
+        {
+          "name": "productive_nominal_defaults",
+          "family": "resources",
+          "operations": [
+            [
+              "en_resource",
+              "defaults"
+            ]
+          ]
+        },
+        {
+          "name": "productive_na_suffix_classes",
+          "family": "resources",
+          "operations": [
+            [
+              "ja_resource",
+              "productive"
+            ]
+          ]
+        },
+        {
+          "name": "object_after_adverb",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "TAIL",
+              "@ADVERB OBJECT TAIL"
+            ]
+          ]
+        },
+        {
+          "name": "finite_scope_for_ever",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        words = [token.lower() for token in tokens]\n        auxiliaries = {\"am\", \"is\", \"are\", \"was\", \"were\", \"do\", \"does\", \"did\",\n                       \"can\", \"could\", \"will\", \"would\", \"should\", \"may\", \"might\", \"must\"}\n        for index, word in enumerate(words):\n            if word != \"ever\" or sentence.rstrip().endswith(\"?\"):\n                continue\n            prefix = words[:index]\n            scoped = max((i for i, item in enumerate(prefix) if item in auxiliaries), default=-1)\n            predicate = prefix[max(scoped, 0):]\n            negative = {\"not\", \"never\", \"hardly\", \"scarcely\", \"fail\", \"failed\"}\n            quantifier = {\"no\", \"nobody\", \"nothing\", \"neither\", \"only\"}\n            if not (negative.intersection(predicate) or quantifier.intersection(prefix[:4])):\n                return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        },
+        {
+          "name": "embedded_gap_propagation",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "    add(\"EMBED\", \"@WH SIMPLE\")",
+              "    add(\"EMBED\", \"@WH_GAP GAP_CLAUSE\", \"@WH_ADJUNCT SIMPLE\")\n    add(\"GAP_TAIL\", \"\", \"@PREP\", \"PP GAP_TAIL\", \"END_ADVERBS\")\n    add(\"GAP_BARE\", \"@V_BASE GAP_TAIL\")\n    add(\"GAP_PART\", \"@V_PART GAP_TAIL\")\n    add(\"GAP_PROGRESSIVE\", \"@V_ING GAP_TAIL\")\n    for group in AGREEMENT:\n        predicate = f\"GAP_PRED_{group}\"\n        suffix = \"SG\" if group == \"third\" else \"BASE\"\n        add(\"GAP_CLAUSE\", f\"SUBJ_{group} {predicate}\")\n        add(\"EMBED\", f\"@WH_GAP {predicate}\")\n        add(predicate, f\"@V_{suffix} GAP_TAIL\", \"@V_PAST GAP_TAIL\",\n            f\"@DO_{group} GAP_BARE\", f\"@DO_{group} @NEG GAP_BARE\",\n            f\"@BE_{group} GAP_PROGRESSIVE\", f\"@BE_{group} @NEG GAP_PROGRESSIVE\",\n            f\"@HAVE_{group} GAP_PART\", f\"@HAVE_{group} @NEG GAP_PART\",\n            \"@MODAL GAP_BARE\", \"@MODAL @NEG GAP_BARE\", f\"@PREVERBAL {predicate}\")"
+            ],
+            [
+              "source_edit",
+              "en",
+              "        \"WHDET\": \"what which whose\",",
+              "        \"WHDET\": \"what which whose\",\n        \"WH_GAP\": \"who whom what which\",\n        \"WH_ADJUNCT\": \"where when why how\","
+            ]
+          ]
+        },
+        {
+          "name": "demonstrative_agreement_across_modifiers",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        demonstrative = {\"this\": \"N_SG\", \"that\": \"N_SG\", \"these\": \"N_PL\", \"those\": \"N_PL\"}\n        for i, word in enumerate(tokens[:-2]):\n            number = demonstrative.get(word.lower())\n            if not number:\n                continue\n            head = i + 1\n            while head < len(tokens) and \"ADJ\" in self.categories(tokens[head], head):\n                head += 1\n            if i + 1 < head < len(tokens):\n                tags = self.categories(tokens[head], head)\n                if tags & {\"N_SG\", \"N_PL\"} and number not in tags:\n                    return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        },
+        {
+          "name": "require_overt_complementizer",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_remove",
+              "TAIL",
+              "CLAUSE"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "890def10df6280b63e2f9d1613f75a72c7a461f23c70a52184965f13c7eb391f",
+      "family": "syntax",
+      "removed_literal_keys": 33,
+      "introduced_literal_keys": 51,
+      "removed_keys": [
+        "Angela couldn't think Vincent does distract himself.",
+        "Brett says Bethany does cure himself.",
+        "Dan says Christina did talk about himself.",
+        "Donald should think Lisa could help himself.",
+        "Every dog that finds these blouses have appeared.",
+        "Gary should explain Grace could complain about himself.",
+        "Gerald should imagine Christina might know himself.",
+        "John is thinking Melissa hasn't impressed himself.",
+        "Lawrence thinks Jessica wouldn't question himself.",
+        "Many committees that will respect Charles induces Adam to look like most pictures.",
+        "Michael should say every actress should heal himself.",
+        "Mitchell wouldn't imagine Julia describes himself.",
+        "Omar can't say Anne can discuss himself.",
+        "Patrick says Marie can aggravate himself.",
+        "Paul imagines those drivers aren't attacking himself.",
+        "Peter isn't saying Sandra helped himself.",
+        "Ronald thinks Jessica discusses himself.",
+        "Steven wasn't saying Catherine can't kiss himself.",
+        "The doctor found the letters place on the shelf.",
+        "The teacher let they review the reports.",
+        "Travis hasn't said Emily appreciates himself.",
+        "What can Lucille conceal she climbs down?",
+        "What could every guest hurt boys and Valerie leave?",
+        "What does Carla respect senators and Eva look like?",
+        "What has Kathleen toured lakes and Bruce explored?",
+        "What should Wayne aggravate children and Guy attack?",
+        "What should Wayne hire customers and Elaine hug?",
+        "Which can Tanya love dancers and Spain hire?",
+        "Which label did the reviewer say the intern slept?",
+        "Which might Tina annoy boys and every drawing impress?",
+        "Who did the teacher greeted?",
+        "Who had Theresa approached and Mark?",
+        "Who has Travis concealed he has kissed?"
+      ],
+      "introduced_keys": [
+        "A nephew of that woman does approach three granddaughters and Sharon's husband does approach almost as many concealed granddaughters.",
+        "Amy says Roger saw himself.",
+        "Beverly did say Robert does shock himself.",
+        "Denise said Adam wasn't leaving himself.",
+        "Donna says Benjamin should hurt himself.",
+        "Erin thinks Timothy did describe himself.",
+        "Even Bruce often cried.",
+        "Even Carol also criticizes this waiter.",
+        "Even Daniel often cooperates.",
+        "Even Deanna did also require Rodney to disappear.",
+        "Even Diane did certainly care for Noah.",
+        "Even Gerald also happened to boast.",
+        "Even Mark might often irritate the pedestrians.",
+        "Even every museum should certainly meet.",
+        "Even many chairs should also drop.",
+        "Even some carriage had clearly maneuvered.",
+        "Even that customer had clearly answered.",
+        "Even the children also shout.",
+        "Even the organizations also implore Carrie to laugh.",
+        "Even the students also hunt.",
+        "Even this dancer could really wash.",
+        "Kathleen explains Homer will visit himself.",
+        "Lori might explain Timothy might dislike himself.",
+        "Monica didn't explain Peter couldn't hurt himself.",
+        "Nina explains Gerald isn't criticizing himself.",
+        "Nina thinks Craig couldn't question himself.",
+        "Paul doesn't explain Renee wasn't revealing himself.",
+        "Rarely do the reviewers visit the garden.",
+        "Samantha says Andrew shouldn't irritate himself.",
+        "Samantha wouldn't explain Liam could confuse himself.",
+        "Sonia hadn't imagined Carlos revealed himself.",
+        "Tara thinks Richard won't admire himself.",
+        "That man doesn't explain Stacey doesn't help himself.",
+        "The grandmothers of Peter weren't imagining that adult hugged Mary.",
+        "The nurse opened the window after the doctor arrived.",
+        "The schools forget that most offspring that should clean many carriages cure.",
+        "The senators think Gary boasted about himself.",
+        "Those waitresses say Curtis hadn't alarmed himself.",
+        "Tiffany doesn't explain Gary will hug himself.",
+        "Tiffany thinks Joel shouldn't listen to himself.",
+        "Tina hasn't thought Andrew couldn't care for himself.",
+        "Wendy imagines Chad wasn't complaining about himself.",
+        "What could Alan discover he has run around?",
+        "Which cats has Kevin brought and Liam brought?",
+        "Which has Carl returned to closets and Patricia researched?",
+        "Which should Martin exit hospitals and Ellen research?",
+        "Who had Sara found out she admires?",
+        "Who has Tammy remembered she isn't researching?",
+        "Who has Walter known he should disturb?",
+        "Who should Sally reveal she had impressed?",
+        "Who would Richard forget he admired?"
+      ]
+    },
+    "syntax_alternate": {
+      "theory_bytes": 83324,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 83330.621286,
+      "literal_keys": 2978,
+      "program": [
+        {
+          "name": "adjective_object_modifier",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "OBJECT @ADJ"
+            ]
+          ]
+        },
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        },
+        {
+          "name": "relative_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD SIMPLE"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD SIMPLE"
+            ]
+          ]
+        },
+        {
+          "name": "gerund_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "PROGRESSIVE"
+            ]
+          ]
+        },
+        {
+          "name": "productive_nominal_defaults",
+          "family": "resources",
+          "operations": [
+            [
+              "en_resource",
+              "defaults"
+            ]
+          ]
+        },
+        {
+          "name": "productive_na_suffix_classes",
+          "family": "resources",
+          "operations": [
+            [
+              "ja_resource",
+              "productive"
+            ]
+          ]
+        },
+        {
+          "name": "object_after_adverb",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "TAIL",
+              "@ADVERB OBJECT TAIL"
+            ]
+          ]
+        },
+        {
+          "name": "finite_scope_for_ever",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        words = [token.lower() for token in tokens]\n        auxiliaries = {\"am\", \"is\", \"are\", \"was\", \"were\", \"do\", \"does\", \"did\",\n                       \"can\", \"could\", \"will\", \"would\", \"should\", \"may\", \"might\", \"must\"}\n        for index, word in enumerate(words):\n            if word != \"ever\" or sentence.rstrip().endswith(\"?\"):\n                continue\n            prefix = words[:index]\n            scoped = max((i for i, item in enumerate(prefix) if item in auxiliaries), default=-1)\n            predicate = prefix[max(scoped, 0):]\n            negative = {\"not\", \"never\", \"hardly\", \"scarcely\", \"fail\", \"failed\"}\n            quantifier = {\"no\", \"nobody\", \"nothing\", \"neither\", \"only\"}\n            if not (negative.intersection(predicate) or quantifier.intersection(prefix[:4])):\n                return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        },
+        {
+          "name": "demonstrative_agreement_across_modifiers",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        demonstrative = {\"this\": \"N_SG\", \"that\": \"N_SG\", \"these\": \"N_PL\", \"those\": \"N_PL\"}\n        for i, word in enumerate(tokens[:-2]):\n            number = demonstrative.get(word.lower())\n            if not number:\n                continue\n            head = i + 1\n            while head < len(tokens) and \"ADJ\" in self.categories(tokens[head], head):\n                head += 1\n            if i + 1 < head < len(tokens):\n                tags = self.categories(tokens[head], head)\n                if tags & {\"N_SG\", \"N_PL\"} and number not in tags:\n                    return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "3a486fc86a5f4a0ffdb9a79dab2944fd8623fb1016d54ef49d9ec1b59f69bd74",
+      "family": "syntax",
+      "removed_literal_keys": 16,
+      "introduced_literal_keys": 76,
+      "removed_keys": [
+        "Erin had noticed what waitresses find some window.",
+        "Sandra wouldn't know who many waitresses find a waitress.",
+        "Teresa notices what pants resembled those drawings.",
+        "These doctors investigate what these horses that annoy some school climb up the hill.",
+        "What does Allison remember who thinks about?",
+        "What does Jennifer know who passed?",
+        "What had Brad investigated who wasn't scanning?",
+        "What was Raymond remembering who hadn't boycotted?",
+        "Who can those daughters of Claire appreciate a nephew of Deanna who investigates?",
+        "Who could Anne realize who will approach?",
+        "Who had Alice discovered who is confusing?",
+        "Who has Colleen remembered who isn't talking to?",
+        "Who is April concealing who left?",
+        "Who should most drivers remember who haven't questioned?",
+        "Who would Brett realize who hasn't attacked?",
+        "Who would Richard forget who admired?"
+      ],
+      "introduced_keys": [
+        "A hospital has known who every teacher disagrees with.",
+        "Alexander investigates what the adults ascend those stairs.",
+        "Alice has discovered who most children can appreciate Leslie.",
+        "All waiters research what some customers buy a thesis.",
+        "Angela is buying what pictures?",
+        "Anna knows who Tonya notices a child.",
+        "Anne investigates what dancers that aren't coping were going to.",
+        "April hadn't learned who all windows did irritate Michael.",
+        "Becky reveals who the doctors did hug Douglas.",
+        "Bethany hasn't remembered what Thomas could embarrass some museum.",
+        "Bradley can see what the eggplants do resemble that picture.",
+        "Bradley researches what a sketch that Guy bought impresses some museum.",
+        "Brian can't investigate who these children can't admire Sarah.",
+        "Carl wouldn't investigate what an organization that Debra wouldn't boycott appreciated some theses.",
+        "Chad should notice who this glove that Lisa liked disgusted some customers.",
+        "Christina hasn't remembered who Irene had watched that doctor.",
+        "Christopher isn't remembering who these students that profit were investigating Elizabeth.",
+        "Clyde would reveal which waitresses?",
+        "Colleen had fixed what chairs?",
+        "Colleen learned who all boys listen to.",
+        "Connie had learned what every bird that hasn't disturbed the people climbs up some ladder.",
+        "Dana was investigating who the museum impressed Clyde.",
+        "David had learned who all actresses that escaped conceal George.",
+        "Denise has remembered what the octopi broke every screen.",
+        "Derek learns what some photograph has looked like.",
+        "Donald might research what Jessica can't sell the picture.",
+        "Galileo is discovering who that sock that Sharon hid does alarm this offspring.",
+        "Gary does learn who every student that was hiding watches Heather.",
+        "Gary forgot who that girl will praise many ladies.",
+        "Homer has fired which man?",
+        "Jennifer hadn't learned who dancers had hurt this woman.",
+        "Jessica discovers what those closets have embarrassed these legislatures.",
+        "Joseph was lifting what coat?",
+        "Julia might remember who that government hasn't talked to.",
+        "Kathleen was revealing what this actress that can sit down was skated around this museum.",
+        "Kayla isn't questioning what Candice has described that library.",
+        "Kirsten doesn't conceal what that man wasn't driving to.",
+        "Kristen reveals who most ladies that haven't disagreed aren't escaping from.",
+        "Laura was curing what cats?",
+        "Laurie discovered who those trucks stun Carrie.",
+        "Lisa wasn't investigating who Nicole should hate the customer.",
+        "Lisa wasn't revealing what those geese did climb down this slope.",
+        "Lisa wouldn't investigate what every pepper impresses some government.",
+        "Marcus investigated what these drivers resemble a picture.",
+        "Mark researches what this ellipsis is impressing some association.",
+        "Marla investigated what every cashier that an association shocked can mess up all plates.",
+        "Marla might know who those shoes hadn't disgusted Kayla.",
+        "Michael hadn't discovered who every child did confuse Jennifer.",
+        "Michael hadn't seen who every snake can alarm Pamela.",
+        "Nicole can't notice what this customer does boycott those legislatures.",
+        "Phillip hadn't forgotten who a bank hasn't fired Timothy.",
+        "Rachelle knew who every woman that compromises works with.",
+        "Rebecca conceals what many universities that haven't lied like the casseroles.",
+        "Rhonda discovered who every driver appreciates Joel.",
+        "Rodney investigates what some customers go to.",
+        "Ruth isn't investigating who Sherry isn't firing every teenager.",
+        "Sandra hasn't forgotten what Brad praises every documentary.",
+        "Sharon hasn't noticed what Robert hasn't admired the icicles.",
+        "Sherry didn't know who Brian was hurting all ladies.",
+        "Some patients learn who every girl can listen to.",
+        "Some pedestrians forgot what some woman is skated around cafes.",
+        "Stephen learned what a child was arriving at.",
+        "Steve had remembered what some people took the computer.",
+        "Tammy forgets what every teenager isn't biking to.",
+        "Tammy would learn what that driver couldn't conceal all skirts.",
+        "Tanya forgets who all actors that Angela loved weren't embarrassing some guys.",
+        "That hospital realizes what this guy might bike to.",
+        "That teenager shouldn't question who libraries that that dog is disgusting didn't fire a pedestrian.",
+        "The actors discover what some forks that had tipped over annoy these libraries.",
+        "The boy remembered who this student that answers talked to.",
+        "The ladies reveal who these drawings shock Colleen.",
+        "These companies conceal who many waiters hadn't returned to.",
+        "These students reveal who this dress that is upsetting ladies annoys Victoria.",
+        "Those boys should forget who a doctor hates Beverly.",
+        "Tina knew who the teacher isn't appreciating this teacher.",
+        "Vincent had investigated who Theresa wouldn't disturb this offspring."
+      ]
+    },
+    "morphology": {
+      "theory_bytes": 82655,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 82661.621286,
+      "literal_keys": 2923,
+      "program": [
+        {
+          "name": "adjective_object_modifier",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "OBJECT @ADJ"
+            ]
+          ]
+        },
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        },
+        {
+          "name": "relative_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD SIMPLE"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD SIMPLE"
+            ]
+          ]
+        },
+        {
+          "name": "gerund_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "PROGRESSIVE"
+            ]
+          ]
+        },
+        {
+          "name": "productive_nominal_defaults",
+          "family": "resources",
+          "operations": [
+            [
+              "en_resource",
+              "defaults"
+            ]
+          ]
+        },
+        {
+          "name": "productive_na_suffix_classes",
+          "family": "resources",
+          "operations": [
+            [
+              "ja_resource",
+              "productive"
+            ]
+          ]
+        },
+        {
+          "name": "object_after_adverb",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "TAIL",
+              "@ADVERB OBJECT TAIL"
+            ]
+          ]
+        },
+        {
+          "name": "finite_scope_for_ever",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        words = [token.lower() for token in tokens]\n        auxiliaries = {\"am\", \"is\", \"are\", \"was\", \"were\", \"do\", \"does\", \"did\",\n                       \"can\", \"could\", \"will\", \"would\", \"should\", \"may\", \"might\", \"must\"}\n        for index, word in enumerate(words):\n            if word != \"ever\" or sentence.rstrip().endswith(\"?\"):\n                continue\n            prefix = words[:index]\n            scoped = max((i for i, item in enumerate(prefix) if item in auxiliaries), default=-1)\n            predicate = prefix[max(scoped, 0):]\n            negative = {\"not\", \"never\", \"hardly\", \"scarcely\", \"fail\", \"failed\"}\n            quantifier = {\"no\", \"nobody\", \"nothing\", \"neither\", \"only\"}\n            if not (negative.intersection(predicate) or quantifier.intersection(prefix[:4])):\n                return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        },
+        {
+          "name": "embedded_gap_propagation",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "    add(\"EMBED\", \"@WH SIMPLE\")",
+              "    add(\"EMBED\", \"@WH_GAP GAP_CLAUSE\", \"@WH_ADJUNCT SIMPLE\")\n    add(\"GAP_TAIL\", \"\", \"@PREP\", \"PP GAP_TAIL\", \"END_ADVERBS\")\n    add(\"GAP_BARE\", \"@V_BASE GAP_TAIL\")\n    add(\"GAP_PART\", \"@V_PART GAP_TAIL\")\n    add(\"GAP_PROGRESSIVE\", \"@V_ING GAP_TAIL\")\n    for group in AGREEMENT:\n        predicate = f\"GAP_PRED_{group}\"\n        suffix = \"SG\" if group == \"third\" else \"BASE\"\n        add(\"GAP_CLAUSE\", f\"SUBJ_{group} {predicate}\")\n        add(\"EMBED\", f\"@WH_GAP {predicate}\")\n        add(predicate, f\"@V_{suffix} GAP_TAIL\", \"@V_PAST GAP_TAIL\",\n            f\"@DO_{group} GAP_BARE\", f\"@DO_{group} @NEG GAP_BARE\",\n            f\"@BE_{group} GAP_PROGRESSIVE\", f\"@BE_{group} @NEG GAP_PROGRESSIVE\",\n            f\"@HAVE_{group} GAP_PART\", f\"@HAVE_{group} @NEG GAP_PART\",\n            \"@MODAL GAP_BARE\", \"@MODAL @NEG GAP_BARE\", f\"@PREVERBAL {predicate}\")"
+            ],
+            [
+              "source_edit",
+              "en",
+              "        \"WHDET\": \"what which whose\",",
+              "        \"WHDET\": \"what which whose\",\n        \"WH_GAP\": \"who whom what which\",\n        \"WH_ADJUNCT\": \"where when why how\","
+            ]
+          ]
+        },
+        {
+          "name": "demonstrative_agreement_across_modifiers",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        demonstrative = {\"this\": \"N_SG\", \"that\": \"N_SG\", \"these\": \"N_PL\", \"those\": \"N_PL\"}\n        for i, word in enumerate(tokens[:-2]):\n            number = demonstrative.get(word.lower())\n            if not number:\n                continue\n            head = i + 1\n            while head < len(tokens) and \"ADJ\" in self.categories(tokens[head], head):\n                head += 1\n            if i + 1 < head < len(tokens):\n                tags = self.categories(tokens[head], head)\n                if tags & {\"N_SG\", \"N_PL\"} and number not in tags:\n                    return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        },
+        {
+          "name": "finite_before_past_copula",
+          "family": "morphology",
+          "operations": [
+            [
+              "ja_morphology",
+              "(?:ました|ません)でし(?:た|ょう)$"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "b18c7fec845353247f9b03d085d2706589fcedae8b22105bdc5287bd34ed4c18",
+      "family": "morphology",
+      "removed_literal_keys": 1,
+      "introduced_literal_keys": 6,
+      "removed_keys": [
+        "私がその時書きました本は全く売れませんでした。"
+      ],
+      "introduced_keys": [
+        "それが味噌をする時の音だとは気づきませんでした。",
+        "それが味噌をする音だと気がつきませんでした。",
+        "山田先生はこの本をお読みにはなりませんでした。",
+        "父は弟に店で買い物をさせませんでした。",
+        "私が家を出る前には、誰も訪ねて来ませんでした。",
+        "私が知っている人はパーティーに来ませんでした。"
+      ]
+    },
+    "lexicon": {
+      "theory_bytes": 82710,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 82716.621286,
+      "literal_keys": 2913,
+      "program": [
+        {
+          "name": "adjective_object_modifier",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "OBJECT @ADJ"
+            ]
+          ]
+        },
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        },
+        {
+          "name": "relative_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD SIMPLE"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD SIMPLE"
+            ]
+          ]
+        },
+        {
+          "name": "gerund_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "PROGRESSIVE"
+            ]
+          ]
+        },
+        {
+          "name": "productive_nominal_defaults",
+          "family": "resources",
+          "operations": [
+            [
+              "en_resource",
+              "defaults"
+            ]
+          ]
+        },
+        {
+          "name": "productive_na_suffix_classes",
+          "family": "resources",
+          "operations": [
+            [
+              "ja_resource",
+              "productive"
+            ]
+          ]
+        },
+        {
+          "name": "object_after_adverb",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "TAIL",
+              "@ADVERB OBJECT TAIL"
+            ]
+          ]
+        },
+        {
+          "name": "finite_scope_for_ever",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        words = [token.lower() for token in tokens]\n        auxiliaries = {\"am\", \"is\", \"are\", \"was\", \"were\", \"do\", \"does\", \"did\",\n                       \"can\", \"could\", \"will\", \"would\", \"should\", \"may\", \"might\", \"must\"}\n        for index, word in enumerate(words):\n            if word != \"ever\" or sentence.rstrip().endswith(\"?\"):\n                continue\n            prefix = words[:index]\n            scoped = max((i for i, item in enumerate(prefix) if item in auxiliaries), default=-1)\n            predicate = prefix[max(scoped, 0):]\n            negative = {\"not\", \"never\", \"hardly\", \"scarcely\", \"fail\", \"failed\"}\n            quantifier = {\"no\", \"nobody\", \"nothing\", \"neither\", \"only\"}\n            if not (negative.intersection(predicate) or quantifier.intersection(prefix[:4])):\n                return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        },
+        {
+          "name": "embedded_gap_propagation",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "    add(\"EMBED\", \"@WH SIMPLE\")",
+              "    add(\"EMBED\", \"@WH_GAP GAP_CLAUSE\", \"@WH_ADJUNCT SIMPLE\")\n    add(\"GAP_TAIL\", \"\", \"@PREP\", \"PP GAP_TAIL\", \"END_ADVERBS\")\n    add(\"GAP_BARE\", \"@V_BASE GAP_TAIL\")\n    add(\"GAP_PART\", \"@V_PART GAP_TAIL\")\n    add(\"GAP_PROGRESSIVE\", \"@V_ING GAP_TAIL\")\n    for group in AGREEMENT:\n        predicate = f\"GAP_PRED_{group}\"\n        suffix = \"SG\" if group == \"third\" else \"BASE\"\n        add(\"GAP_CLAUSE\", f\"SUBJ_{group} {predicate}\")\n        add(\"EMBED\", f\"@WH_GAP {predicate}\")\n        add(predicate, f\"@V_{suffix} GAP_TAIL\", \"@V_PAST GAP_TAIL\",\n            f\"@DO_{group} GAP_BARE\", f\"@DO_{group} @NEG GAP_BARE\",\n            f\"@BE_{group} GAP_PROGRESSIVE\", f\"@BE_{group} @NEG GAP_PROGRESSIVE\",\n            f\"@HAVE_{group} GAP_PART\", f\"@HAVE_{group} @NEG GAP_PART\",\n            \"@MODAL GAP_BARE\", \"@MODAL @NEG GAP_BARE\", f\"@PREVERBAL {predicate}\")"
+            ],
+            [
+              "source_edit",
+              "en",
+              "        \"WHDET\": \"what which whose\",",
+              "        \"WHDET\": \"what which whose\",\n        \"WH_GAP\": \"who whom what which\",\n        \"WH_ADJUNCT\": \"where when why how\","
+            ]
+          ]
+        },
+        {
+          "name": "demonstrative_agreement_across_modifiers",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        demonstrative = {\"this\": \"N_SG\", \"that\": \"N_SG\", \"these\": \"N_PL\", \"those\": \"N_PL\"}\n        for i, word in enumerate(tokens[:-2]):\n            number = demonstrative.get(word.lower())\n            if not number:\n                continue\n            head = i + 1\n            while head < len(tokens) and \"ADJ\" in self.categories(tokens[head], head):\n                head += 1\n            if i + 1 < head < len(tokens):\n                tags = self.categories(tokens[head], head)\n                if tags & {\"N_SG\", \"N_PL\"} and number not in tags:\n                    return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        },
+        {
+          "name": "recurrent_lexical_categories",
+          "family": "lexicon",
+          "operations": [
+            [
+              "en_tag",
+              "certainly",
+              "V_PAST"
+            ],
+            [
+              "en_tag",
+              "ever",
+              "V_BASE"
+            ],
+            [
+              "en_tag",
+              "ever",
+              "V_PART"
+            ],
+            [
+              "en_untag",
+              "broke",
+              "ADJ"
+            ],
+            [
+              "en_untag",
+              "found",
+              "V_PAST"
+            ],
+            [
+              "en_untag",
+              "thought",
+              "V_PAST"
+            ],
+            [
+              "ja_na",
+              "小さ"
+            ],
+            [
+              "en_tag",
+              "appreciate",
+              "V_PAST"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "366fa7cf73e4f79d45ff953a1cb54293a9aa7168ea18be2eb7ce70981d98dc24",
+      "family": "lexicon",
+      "removed_literal_keys": 22,
+      "introduced_literal_keys": 17,
+      "removed_keys": [
+        "April thought about herself talks about Eva.",
+        "Ronald thought about himself broke a truck.",
+        "Sherry thought about herself questions every adult.",
+        "That sock found.",
+        "The assistant found an information.",
+        "The broke bicycle is black.",
+        "The broke bicycles aren't cheap.",
+        "The broke carriages weren't yellow.",
+        "The broke chairs were popular.",
+        "The broke convertibles weren't concealed.",
+        "The broke couch wasn't lost.",
+        "The broke dishes weren't red.",
+        "The broke unicycle wasn't lost.",
+        "The broke vase was broken.",
+        "The broke vase was green.",
+        "The company appreciate Homer.",
+        "The doctor found the letters place on the shelf.",
+        "The intern found a glasses.",
+        "この粒子はこの機械で計測可能だより小さい。",
+        "この粒子はこの機械で計測可能だ大きさより小さい。",
+        "この粒子はこの機械で計測可能なより小さい。",
+        "兄が顔を小さい。"
+      ],
+      "introduced_keys": [
+        "Carmen thought that Carl couldn't care for her.",
+        "Monet thought about this axis.",
+        "Robert thought that Meredith likes him.",
+        "Ronald thought about himself breaking a truck.",
+        "That waiter thought about some library that Clyde impressed.",
+        "The assistant found some information.",
+        "The broke skateboards aren't bad.",
+        "The broke windows weren't concealed.",
+        "The doctor found the editor tired.",
+        "The doctor found the letters placed on the shelf.",
+        "The intern found some glasses.",
+        "The man appreciate Sarah.",
+        "The university appreciate all teenagers.",
+        "Theodore won't discover what Matt thought about these diagnoses.",
+        "These adults notice the ladies that Beth found.",
+        "この粒子はこの機械で計測可能な大きさより小さい。",
+        "兄が顔が小さい。"
+      ]
+    },
+    "lexicon_alternate": {
+      "theory_bytes": 82553,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 82559.621286,
+      "literal_keys": 2916,
+      "program": [
+        {
+          "name": "adjective_object_modifier",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "OBJECT @ADJ"
+            ]
+          ]
+        },
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        },
+        {
+          "name": "relative_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD SIMPLE"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD SIMPLE"
+            ]
+          ]
+        },
+        {
+          "name": "gerund_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "PROGRESSIVE"
+            ]
+          ]
+        },
+        {
+          "name": "productive_nominal_defaults",
+          "family": "resources",
+          "operations": [
+            [
+              "en_resource",
+              "defaults"
+            ]
+          ]
+        },
+        {
+          "name": "productive_na_suffix_classes",
+          "family": "resources",
+          "operations": [
+            [
+              "ja_resource",
+              "productive"
+            ]
+          ]
+        },
+        {
+          "name": "object_after_adverb",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "TAIL",
+              "@ADVERB OBJECT TAIL"
+            ]
+          ]
+        },
+        {
+          "name": "finite_scope_for_ever",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        words = [token.lower() for token in tokens]\n        auxiliaries = {\"am\", \"is\", \"are\", \"was\", \"were\", \"do\", \"does\", \"did\",\n                       \"can\", \"could\", \"will\", \"would\", \"should\", \"may\", \"might\", \"must\"}\n        for index, word in enumerate(words):\n            if word != \"ever\" or sentence.rstrip().endswith(\"?\"):\n                continue\n            prefix = words[:index]\n            scoped = max((i for i, item in enumerate(prefix) if item in auxiliaries), default=-1)\n            predicate = prefix[max(scoped, 0):]\n            negative = {\"not\", \"never\", \"hardly\", \"scarcely\", \"fail\", \"failed\"}\n            quantifier = {\"no\", \"nobody\", \"nothing\", \"neither\", \"only\"}\n            if not (negative.intersection(predicate) or quantifier.intersection(prefix[:4])):\n                return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        },
+        {
+          "name": "embedded_gap_propagation",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "    add(\"EMBED\", \"@WH SIMPLE\")",
+              "    add(\"EMBED\", \"@WH_GAP GAP_CLAUSE\", \"@WH_ADJUNCT SIMPLE\")\n    add(\"GAP_TAIL\", \"\", \"@PREP\", \"PP GAP_TAIL\", \"END_ADVERBS\")\n    add(\"GAP_BARE\", \"@V_BASE GAP_TAIL\")\n    add(\"GAP_PART\", \"@V_PART GAP_TAIL\")\n    add(\"GAP_PROGRESSIVE\", \"@V_ING GAP_TAIL\")\n    for group in AGREEMENT:\n        predicate = f\"GAP_PRED_{group}\"\n        suffix = \"SG\" if group == \"third\" else \"BASE\"\n        add(\"GAP_CLAUSE\", f\"SUBJ_{group} {predicate}\")\n        add(\"EMBED\", f\"@WH_GAP {predicate}\")\n        add(predicate, f\"@V_{suffix} GAP_TAIL\", \"@V_PAST GAP_TAIL\",\n            f\"@DO_{group} GAP_BARE\", f\"@DO_{group} @NEG GAP_BARE\",\n            f\"@BE_{group} GAP_PROGRESSIVE\", f\"@BE_{group} @NEG GAP_PROGRESSIVE\",\n            f\"@HAVE_{group} GAP_PART\", f\"@HAVE_{group} @NEG GAP_PART\",\n            \"@MODAL GAP_BARE\", \"@MODAL @NEG GAP_BARE\", f\"@PREVERBAL {predicate}\")"
+            ],
+            [
+              "source_edit",
+              "en",
+              "        \"WHDET\": \"what which whose\",",
+              "        \"WHDET\": \"what which whose\",\n        \"WH_GAP\": \"who whom what which\",\n        \"WH_ADJUNCT\": \"where when why how\","
+            ]
+          ]
+        },
+        {
+          "name": "demonstrative_agreement_across_modifiers",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        demonstrative = {\"this\": \"N_SG\", \"that\": \"N_SG\", \"these\": \"N_PL\", \"those\": \"N_PL\"}\n        for i, word in enumerate(tokens[:-2]):\n            number = demonstrative.get(word.lower())\n            if not number:\n                continue\n            head = i + 1\n            while head < len(tokens) and \"ADJ\" in self.categories(tokens[head], head):\n                head += 1\n            if i + 1 < head < len(tokens):\n                tags = self.categories(tokens[head], head)\n                if tags & {\"N_SG\", \"N_PL\"} and number not in tags:\n                    return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        },
+        {
+          "name": "ja_na/小さ",
+          "family": "lexicon",
+          "operations": [
+            [
+              "ja_na",
+              "小さ"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "853bf8770bf727eb2ee32708a88e82329beb2cfa5096b091d22234f2fdc8b836",
+      "family": "lexicon",
+      "removed_literal_keys": 4,
+      "introduced_literal_keys": 2,
+      "removed_keys": [
+        "この粒子はこの機械で計測可能だより小さい。",
+        "この粒子はこの機械で計測可能だ大きさより小さい。",
+        "この粒子はこの機械で計測可能なより小さい。",
+        "兄が顔を小さい。"
+      ],
+      "introduced_keys": [
+        "この粒子はこの機械で計測可能な大きさより小さい。",
+        "兄が顔が小さい。"
+      ]
+    },
+    "combined": {
+      "theory_bytes": 83033,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 83039.621286,
+      "literal_keys": 2937,
+      "program": [
+        {
+          "name": "adjective_object_modifier",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "OBJECT @ADJ"
+            ]
+          ]
+        },
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        },
+        {
+          "name": "relative_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD SIMPLE"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD SIMPLE"
+            ]
+          ]
+        },
+        {
+          "name": "gerund_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "PROGRESSIVE"
+            ]
+          ]
+        },
+        {
+          "name": "productive_nominal_defaults",
+          "family": "resources",
+          "operations": [
+            [
+              "en_resource",
+              "defaults"
+            ]
+          ]
+        },
+        {
+          "name": "productive_na_suffix_classes",
+          "family": "resources",
+          "operations": [
+            [
+              "ja_resource",
+              "productive"
+            ]
+          ]
+        },
+        {
+          "name": "object_after_adverb",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "TAIL",
+              "@ADVERB OBJECT TAIL"
+            ]
+          ]
+        },
+        {
+          "name": "finite_scope_for_ever",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        words = [token.lower() for token in tokens]\n        auxiliaries = {\"am\", \"is\", \"are\", \"was\", \"were\", \"do\", \"does\", \"did\",\n                       \"can\", \"could\", \"will\", \"would\", \"should\", \"may\", \"might\", \"must\"}\n        for index, word in enumerate(words):\n            if word != \"ever\" or sentence.rstrip().endswith(\"?\"):\n                continue\n            prefix = words[:index]\n            scoped = max((i for i, item in enumerate(prefix) if item in auxiliaries), default=-1)\n            predicate = prefix[max(scoped, 0):]\n            negative = {\"not\", \"never\", \"hardly\", \"scarcely\", \"fail\", \"failed\"}\n            quantifier = {\"no\", \"nobody\", \"nothing\", \"neither\", \"only\"}\n            if not (negative.intersection(predicate) or quantifier.intersection(prefix[:4])):\n                return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        },
+        {
+          "name": "embedded_gap_propagation",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "    add(\"EMBED\", \"@WH SIMPLE\")",
+              "    add(\"EMBED\", \"@WH_GAP GAP_CLAUSE\", \"@WH_ADJUNCT SIMPLE\")\n    add(\"GAP_TAIL\", \"\", \"@PREP\", \"PP GAP_TAIL\", \"END_ADVERBS\")\n    add(\"GAP_BARE\", \"@V_BASE GAP_TAIL\")\n    add(\"GAP_PART\", \"@V_PART GAP_TAIL\")\n    add(\"GAP_PROGRESSIVE\", \"@V_ING GAP_TAIL\")\n    for group in AGREEMENT:\n        predicate = f\"GAP_PRED_{group}\"\n        suffix = \"SG\" if group == \"third\" else \"BASE\"\n        add(\"GAP_CLAUSE\", f\"SUBJ_{group} {predicate}\")\n        add(\"EMBED\", f\"@WH_GAP {predicate}\")\n        add(predicate, f\"@V_{suffix} GAP_TAIL\", \"@V_PAST GAP_TAIL\",\n            f\"@DO_{group} GAP_BARE\", f\"@DO_{group} @NEG GAP_BARE\",\n            f\"@BE_{group} GAP_PROGRESSIVE\", f\"@BE_{group} @NEG GAP_PROGRESSIVE\",\n            f\"@HAVE_{group} GAP_PART\", f\"@HAVE_{group} @NEG GAP_PART\",\n            \"@MODAL GAP_BARE\", \"@MODAL @NEG GAP_BARE\", f\"@PREVERBAL {predicate}\")"
+            ],
+            [
+              "source_edit",
+              "en",
+              "        \"WHDET\": \"what which whose\",",
+              "        \"WHDET\": \"what which whose\",\n        \"WH_GAP\": \"who whom what which\",\n        \"WH_ADJUNCT\": \"where when why how\","
+            ]
+          ]
+        },
+        {
+          "name": "demonstrative_agreement_across_modifiers",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        demonstrative = {\"this\": \"N_SG\", \"that\": \"N_SG\", \"these\": \"N_PL\", \"those\": \"N_PL\"}\n        for i, word in enumerate(tokens[:-2]):\n            number = demonstrative.get(word.lower())\n            if not number:\n                continue\n            head = i + 1\n            while head < len(tokens) and \"ADJ\" in self.categories(tokens[head], head):\n                head += 1\n            if i + 1 < head < len(tokens):\n                tags = self.categories(tokens[head], head)\n                if tags & {\"N_SG\", \"N_PL\"} and number not in tags:\n                    return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        },
+        {
+          "name": "require_overt_complementizer",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_remove",
+              "TAIL",
+              "CLAUSE"
+            ]
+          ]
+        },
+        {
+          "name": "finite_before_past_copula",
+          "family": "morphology",
+          "operations": [
+            [
+              "ja_morphology",
+              "(?:ました|ません)でし(?:た|ょう)$"
+            ]
+          ]
+        },
+        {
+          "name": "recurrent_lexical_categories",
+          "family": "lexicon",
+          "operations": [
+            [
+              "en_tag",
+              "certainly",
+              "V_PAST"
+            ],
+            [
+              "en_tag",
+              "ever",
+              "V_BASE"
+            ],
+            [
+              "en_tag",
+              "ever",
+              "V_PART"
+            ],
+            [
+              "en_untag",
+              "broke",
+              "ADJ"
+            ],
+            [
+              "en_untag",
+              "found",
+              "V_PAST"
+            ],
+            [
+              "en_untag",
+              "thought",
+              "V_PAST"
+            ],
+            [
+              "ja_na",
+              "小さ"
+            ],
+            [
+              "en_tag",
+              "appreciate",
+              "V_PAST"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "7f3f010bfcd9758faa9c1c5cdb4abbfc8be7db4d378dbcbf84e4891b3d1e136c",
+      "family": "combined",
+      "removed_literal_keys": 55,
+      "introduced_literal_keys": 74,
+      "removed_keys": [
+        "Angela couldn't think Vincent does distract himself.",
+        "April thought about herself talks about Eva.",
+        "Brett says Bethany does cure himself.",
+        "Dan says Christina did talk about himself.",
+        "Donald should think Lisa could help himself.",
+        "Every dog that finds these blouses have appeared.",
+        "Gary should explain Grace could complain about himself.",
+        "Gerald should imagine Christina might know himself.",
+        "John is thinking Melissa hasn't impressed himself.",
+        "Lawrence thinks Jessica wouldn't question himself.",
+        "Many committees that will respect Charles induces Adam to look like most pictures.",
+        "Michael should say every actress should heal himself.",
+        "Mitchell wouldn't imagine Julia describes himself.",
+        "Omar can't say Anne can discuss himself.",
+        "Patrick says Marie can aggravate himself.",
+        "Paul imagines those drivers aren't attacking himself.",
+        "Peter isn't saying Sandra helped himself.",
+        "Ronald thinks Jessica discusses himself.",
+        "Ronald thought about himself broke a truck.",
+        "Sherry thought about herself questions every adult.",
+        "Steven wasn't saying Catherine can't kiss himself.",
+        "That sock found.",
+        "The assistant found an information.",
+        "The broke bicycle is black.",
+        "The broke bicycles aren't cheap.",
+        "The broke carriages weren't yellow.",
+        "The broke chairs were popular.",
+        "The broke convertibles weren't concealed.",
+        "The broke couch wasn't lost.",
+        "The broke dishes weren't red.",
+        "The broke unicycle wasn't lost.",
+        "The broke vase was broken.",
+        "The broke vase was green.",
+        "The company appreciate Homer.",
+        "The doctor found the letters place on the shelf.",
+        "The intern found a glasses.",
+        "The teacher let they review the reports.",
+        "Travis hasn't said Emily appreciates himself.",
+        "What can Lucille conceal she climbs down?",
+        "What could every guest hurt boys and Valerie leave?",
+        "What does Carla respect senators and Eva look like?",
+        "What has Kathleen toured lakes and Bruce explored?",
+        "What should Wayne aggravate children and Guy attack?",
+        "What should Wayne hire customers and Elaine hug?",
+        "Which can Tanya love dancers and Spain hire?",
+        "Which label did the reviewer say the intern slept?",
+        "Which might Tina annoy boys and every drawing impress?",
+        "Who did the teacher greeted?",
+        "Who had Theresa approached and Mark?",
+        "Who has Travis concealed he has kissed?",
+        "この粒子はこの機械で計測可能だより小さい。",
+        "この粒子はこの機械で計測可能だ大きさより小さい。",
+        "この粒子はこの機械で計測可能なより小さい。",
+        "兄が顔を小さい。",
+        "私がその時書きました本は全く売れませんでした。"
+      ],
+      "introduced_keys": [
+        "A nephew of that woman does approach three granddaughters and Sharon's husband does approach almost as many concealed granddaughters.",
+        "Amy says Roger saw himself.",
+        "Beverly did say Robert does shock himself.",
+        "Carmen thought that Carl couldn't care for her.",
+        "Denise said Adam wasn't leaving himself.",
+        "Donna says Benjamin should hurt himself.",
+        "Erin thinks Timothy did describe himself.",
+        "Even Bruce often cried.",
+        "Even Carol also criticizes this waiter.",
+        "Even Daniel often cooperates.",
+        "Even Deanna did also require Rodney to disappear.",
+        "Even Diane did certainly care for Noah.",
+        "Even Gerald also happened to boast.",
+        "Even Mark might often irritate the pedestrians.",
+        "Even every museum should certainly meet.",
+        "Even many chairs should also drop.",
+        "Even some carriage had clearly maneuvered.",
+        "Even that customer had clearly answered.",
+        "Even the children also shout.",
+        "Even the organizations also implore Carrie to laugh.",
+        "Even the students also hunt.",
+        "Even this dancer could really wash.",
+        "Kathleen explains Homer will visit himself.",
+        "Lori might explain Timothy might dislike himself.",
+        "Monet thought about this axis.",
+        "Monica didn't explain Peter couldn't hurt himself.",
+        "Nina explains Gerald isn't criticizing himself.",
+        "Nina thinks Craig couldn't question himself.",
+        "Paul doesn't explain Renee wasn't revealing himself.",
+        "Rarely do the reviewers visit the garden.",
+        "Robert thought that Meredith likes him.",
+        "Ronald thought about himself breaking a truck.",
+        "Samantha says Andrew shouldn't irritate himself.",
+        "Samantha wouldn't explain Liam could confuse himself.",
+        "Sonia hadn't imagined Carlos revealed himself.",
+        "Tara thinks Richard won't admire himself.",
+        "That man doesn't explain Stacey doesn't help himself.",
+        "That waiter thought about some library that Clyde impressed.",
+        "The assistant found some information.",
+        "The broke skateboards aren't bad.",
+        "The broke windows weren't concealed.",
+        "The doctor found the editor tired.",
+        "The doctor found the letters placed on the shelf.",
+        "The grandmothers of Peter weren't imagining that adult hugged Mary.",
+        "The intern found some glasses.",
+        "The man appreciate Sarah.",
+        "The nurse opened the window after the doctor arrived.",
+        "The schools forget that most offspring that should clean many carriages cure.",
+        "The senators think Gary boasted about himself.",
+        "The university appreciate all teenagers.",
+        "Theodore won't discover what Matt thought about these diagnoses.",
+        "These adults notice the ladies that Beth found.",
+        "Those waitresses say Curtis hadn't alarmed himself.",
+        "Tiffany doesn't explain Gary will hug himself.",
+        "Tiffany thinks Joel shouldn't listen to himself.",
+        "Tina hasn't thought Andrew couldn't care for himself.",
+        "Wendy imagines Chad wasn't complaining about himself.",
+        "What could Alan discover he has run around?",
+        "Which cats has Kevin brought and Liam brought?",
+        "Which has Carl returned to closets and Patricia researched?",
+        "Which should Martin exit hospitals and Ellen research?",
+        "Who had Sara found out she admires?",
+        "Who has Tammy remembered she isn't researching?",
+        "Who has Walter known he should disturb?",
+        "Who should Sally reveal she had impressed?",
+        "Who would Richard forget he admired?",
+        "この粒子はこの機械で計測可能な大きさより小さい。",
+        "それが味噌をする時の音だとは気づきませんでした。",
+        "それが味噌をする音だと気がつきませんでした。",
+        "兄が顔が小さい。",
+        "山田先生はこの本をお読みにはなりませんでした。",
+        "父は弟に店で買い物をさせませんでした。",
+        "私が家を出る前には、誰も訪ねて来ませんでした。",
+        "私が知っている人はパーティーに来ませんでした。"
+      ]
+    },
+    "resources_seed_productive": {
+      "theory_bytes": 92511,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 92517.621286,
+      "literal_keys": 3014,
+      "program": [
+        {
+          "name": "adjective_object_modifier",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "OBJECT @ADJ"
+            ]
+          ]
+        },
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        },
+        {
+          "name": "relative_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD SIMPLE"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD SIMPLE"
+            ]
+          ]
+        },
+        {
+          "name": "gerund_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "PROGRESSIVE"
+            ]
+          ]
+        },
+        {
+          "name": "object_after_adverb",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "TAIL",
+              "@ADVERB OBJECT TAIL"
+            ]
+          ]
+        },
+        {
+          "name": "finite_scope_for_ever",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        words = [token.lower() for token in tokens]\n        auxiliaries = {\"am\", \"is\", \"are\", \"was\", \"were\", \"do\", \"does\", \"did\",\n                       \"can\", \"could\", \"will\", \"would\", \"should\", \"may\", \"might\", \"must\"}\n        for index, word in enumerate(words):\n            if word != \"ever\" or sentence.rstrip().endswith(\"?\"):\n                continue\n            prefix = words[:index]\n            scoped = max((i for i, item in enumerate(prefix) if item in auxiliaries), default=-1)\n            predicate = prefix[max(scoped, 0):]\n            negative = {\"not\", \"never\", \"hardly\", \"scarcely\", \"fail\", \"failed\"}\n            quantifier = {\"no\", \"nobody\", \"nothing\", \"neither\", \"only\"}\n            if not (negative.intersection(predicate) or quantifier.intersection(prefix[:4])):\n                return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        },
+        {
+          "name": "embedded_gap_propagation",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "    add(\"EMBED\", \"@WH SIMPLE\")",
+              "    add(\"EMBED\", \"@WH_GAP GAP_CLAUSE\", \"@WH_ADJUNCT SIMPLE\")\n    add(\"GAP_TAIL\", \"\", \"@PREP\", \"PP GAP_TAIL\", \"END_ADVERBS\")\n    add(\"GAP_BARE\", \"@V_BASE GAP_TAIL\")\n    add(\"GAP_PART\", \"@V_PART GAP_TAIL\")\n    add(\"GAP_PROGRESSIVE\", \"@V_ING GAP_TAIL\")\n    for group in AGREEMENT:\n        predicate = f\"GAP_PRED_{group}\"\n        suffix = \"SG\" if group == \"third\" else \"BASE\"\n        add(\"GAP_CLAUSE\", f\"SUBJ_{group} {predicate}\")\n        add(\"EMBED\", f\"@WH_GAP {predicate}\")\n        add(predicate, f\"@V_{suffix} GAP_TAIL\", \"@V_PAST GAP_TAIL\",\n            f\"@DO_{group} GAP_BARE\", f\"@DO_{group} @NEG GAP_BARE\",\n            f\"@BE_{group} GAP_PROGRESSIVE\", f\"@BE_{group} @NEG GAP_PROGRESSIVE\",\n            f\"@HAVE_{group} GAP_PART\", f\"@HAVE_{group} @NEG GAP_PART\",\n            \"@MODAL GAP_BARE\", \"@MODAL @NEG GAP_BARE\", f\"@PREVERBAL {predicate}\")"
+            ],
+            [
+              "source_edit",
+              "en",
+              "        \"WHDET\": \"what which whose\",",
+              "        \"WHDET\": \"what which whose\",\n        \"WH_GAP\": \"who whom what which\",\n        \"WH_ADJUNCT\": \"where when why how\","
+            ]
+          ]
+        },
+        {
+          "name": "demonstrative_agreement_across_modifiers",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        demonstrative = {\"this\": \"N_SG\", \"that\": \"N_SG\", \"these\": \"N_PL\", \"those\": \"N_PL\"}\n        for i, word in enumerate(tokens[:-2]):\n            number = demonstrative.get(word.lower())\n            if not number:\n                continue\n            head = i + 1\n            while head < len(tokens) and \"ADJ\" in self.categories(tokens[head], head):\n                head += 1\n            if i + 1 < head < len(tokens):\n                tags = self.categories(tokens[head], head)\n                if tags & {\"N_SG\", \"N_PL\"} and number not in tags:\n                    return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        },
+        {
+          "name": "productive_na_suffix_classes",
+          "family": "resources",
+          "operations": [
+            [
+              "ja_resource",
+              "productive"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "4623c21cb72f803d0cb1e5ffb5198e93aa1ddb57d2be1ee0b08d4adc5098fc96",
+      "family": "resources",
+      "removed_literal_keys": 110,
+      "introduced_literal_keys": 206,
+      "removed_keys": [
+        "A daughter of the Impressionists whispers.",
+        "A granddaughter of the Impressionists wasn't lifting a convertible.",
+        "Aaron hadn't admired.",
+        "Aaron is grinned by the nephew of that waitress.",
+        "All drivers weren't there compelling some governments to disgust the Impressionists.",
+        "Amelia wasn't standing up most brothers of Craig.",
+        "April thought about herself talks about Eva.",
+        "Benjamin is forgetting about himself fires Rose.",
+        "Benjamin would fall every scarf.",
+        "Boys learn what these patients that have climbed up every hill wear.",
+        "Bradley examines.",
+        "Bruce couldn't explain that Carol respects himself.",
+        "Chad realizes who many sketches should look like Raymond.",
+        "Christopher hadn't fallen a shoe.",
+        "Christopher hadn't revealed.",
+        "Clyde doesn't explain that Catherine won't annoy himself.",
+        "Clyde took all shirts.",
+        "Customers think that Bruce healed them.",
+        "Edward isn't explaining that Kayla wasn't visiting himself.",
+        "Edward was spoken up.",
+        "Elizabeth had thought about herself irritated Jeffrey.",
+        "Elizabeth was complained.",
+        "Even the Impressionists also correspond.",
+        "Every play about the Great Lakes isn't there impressing Elaine.",
+        "Friends of Alicia observe.",
+        "Gary is concealing.",
+        "Gary should explain Grace could complain about himself.",
+        "George hasn't respected.",
+        "Girls question every driver that the girls conceal.",
+        "Grandmothers of Lawrence weren't criticized.",
+        "Guests discover that a government that knew Bruce was referencing Jerry.",
+        "Jason can imagine Ella sees himself.",
+        "John blinked Leslie's tutors.",
+        "John conceals who a woman is thinking about some guy.",
+        "John is thinking Melissa hasn't impressed himself.",
+        "Joseph wouldn't waste away every box.",
+        "Karen broke all bicycles.",
+        "Kathleen hasn't married the Lutherans.",
+        "Lawrence thinks Jessica wouldn't question himself.",
+        "Mary won't resemble.",
+        "Michael has imagined Meredith talks about himself.",
+        "Michael should say every actress should heal himself.",
+        "Mitchell isn't exciting to upset Peter.",
+        "Mitchell wouldn't imagine Julia describes himself.",
+        "Museums fire Elaine.",
+        "Nina appears every river.",
+        "Noah hadn't thought about himself approaches Kirsten.",
+        "Organizations embarrass four associates and the Great Lakes embarrass five content associates.",
+        "Organizations works with Tammy.",
+        "Patrick isn't lied by Craig.",
+        "Patrick says Marie can aggravate himself.",
+        "Patrick will boast Barbara.",
+        "Paul imagines those drivers aren't attacking himself.",
+        "Paul wasn't thinking that Marie had distracted himself.",
+        "Peter isn't saying Sandra helped himself.",
+        "Rachel didn't collaborate every organization.",
+        "Rachel was suffered.",
+        "Rebecca notices that chair that Kenneth discovers that is shocking some senator.",
+        "Regina learned who every senator that wasn't yelling listened to Wayne.",
+        "Russell imagined that the cup had shocked himself.",
+        "Ruth was thinking about herself skates around a library.",
+        "Samuel had appeared most bicycles.",
+        "Samuel investigates that every child conceals.",
+        "Sarah mutters the photograph of this cilantro.",
+        "Sherry thought about herself questions every adult.",
+        "Sisters of Erin aren't benefiting.",
+        "Students sell that rug.",
+        "Tammy does think about herself irritated James.",
+        "Tara is forgetting that many dancers that couldn't approve admire.",
+        "Teresa imagines herself insults Carmen.",
+        "That story about the Clintons wasn't bound to stun Tanya.",
+        "The Borgias are insulted.",
+        "The Borgias are profited.",
+        "The Borgias grow the bananas.",
+        "The Borgias hadn't shocked all granddaughters of Kathleen.",
+        "The Borgias have loved these bad synopses.",
+        "The Borgias have thought about these dishes.",
+        "The Borgias pass that exposed mall.",
+        "The Borgias won't fire.",
+        "The Clintons attack those ladies.",
+        "The Clintons explain that they had worked with Sally.",
+        "The Clintons mess up this mall.",
+        "The Clintons weren't remembered by the pedestrians.",
+        "The Clintons weren't remembered by the slopes.",
+        "The Clintons worry libraries.",
+        "The Impressionists answered Beverly's friends.",
+        "The Impressionists aren't admired by the waiters.",
+        "The Impressionists aren't left by Helen.",
+        "The Impressionists bake all tomatoes.",
+        "The Impressionists don't see the pie that wasn't annoying some girls.",
+        "The Impressionists drove to the mall.",
+        "The Impressionists impress those hospitals.",
+        "The Impressionists leave that unconvinced waiter.",
+        "The Impressionists notice those tomatoes that the Impressionists cleaned that will look like this photograph.",
+        "The Lutherans aren't thinking that they exited the grocery stores.",
+        "The Lutherans escape from those public parks.",
+        "The Lutherans imagine that they have dropped by many hospitals.",
+        "The Lutherans sell those white paintings.",
+        "The Lutherans think about themselves talking to the Clintons.",
+        "The Lutherans were forgotten.",
+        "The show about the Great Lakes doesn't upset Anna.",
+        "The universities forget some story that the Impressionists describe.",
+        "Timothy wasn't exciting to beg Donna to astound that university.",
+        "Tomatoes weren't rotted.",
+        "Tonya was distracting the Borgias.",
+        "Victoria hid himself.",
+        "Waiters have left that driver.",
+        "Walter is blinked.",
+        "What were the Clintons climbing up after noticing most hills?",
+        "Which were the Borgias breaking bicycles?"
+      ],
+      "introduced_keys": [
+        "Aaron messed up these glasses.",
+        "Aaron will think about himself healing all snakes.",
+        "Actresses question who a lady works with Denise.",
+        "Adam doesn't escape from himself.",
+        "Adam is noticing the cars that do distract this hospital.",
+        "Adam isn't healing.",
+        "Adam referenced himself.",
+        "Adam returned to himself.",
+        "Alexander has compromised Emily.",
+        "Amelia doesn't return to those hospitals.",
+        "Andrew hasn't messed up these cafes.",
+        "Anna had annoyed this dancer.",
+        "Anna remembers who these men that were stretching sound like.",
+        "April had clearly judged all adults to testify.",
+        "April was touring that concealed public park.",
+        "April wasn't examining those reports.",
+        "April wasn't realizing that many waiters that aren't reacting could cure.",
+        "Ben and she are quiet.",
+        "Benjamin had walked through all cafes.",
+        "Benjamin has investigated what this cashier did lift.",
+        "Benjamin questions the offspring that these customers should distract.",
+        "Benjamin sells these coats.",
+        "Benjamin was describing Charles.",
+        "Bradley couldn't upset himself.",
+        "Bradley does clean this sketch.",
+        "Bradley hadn't passed.",
+        "Bradley hid.",
+        "Bradley knew Stacy.",
+        "Bradley shouldn't reveal that many waiters that see Jason lift.",
+        "Bradley thinks about himself boycotting this government.",
+        "Bruce could often cure Angela.",
+        "Bruce hasn't irritated himself.",
+        "Bruce was rusting many carts.",
+        "Bruce was shocked.",
+        "Catherine has also refused to swallow.",
+        "Catherine might distract that organization.",
+        "Catherine wasn't admiring.",
+        "Chad disappears the cart.",
+        "Chad hadn't concealed those alumni.",
+        "Chad hasn't forgotten this troubled doctor.",
+        "Chad isn't concealing those adults.",
+        "Chad should notice this glove that Lisa liked that disgusted some customers.",
+        "Chad wasn't describing those uncertain patients.",
+        "Chad wasn't forgotten by the teacher.",
+        "Chad will alarm himself.",
+        "Clyde would reveal which waitresses?",
+        "Colleen had fixed what chairs?",
+        "Colleen learned who all boys listen to.",
+        "Colleen was watching Robert.",
+        "Cynthia imagined herself questioning Eva.",
+        "Dana can't investigate most drivers that are annoying Nina.",
+        "Dana descends this ladder.",
+        "Dana won't scan this analysis.",
+        "Daniel couldn't hate those cashiers.",
+        "Donna says Benjamin should hurt himself.",
+        "Donna shouldn't die.",
+        "Edward can't think about these exposed mice.",
+        "Edward descends all hills.",
+        "Edward hadn't discovered himself.",
+        "Edward wasn't taking that foot.",
+        "Elizabeth is exciting to reveal.",
+        "Elizabeth wasn't working with these cashiers.",
+        "Equipment was near the window.",
+        "Erin ate.",
+        "Erin can't heal these hamsters.",
+        "Erin investigates.",
+        "Erin thinks Timothy did describe himself.",
+        "Florence does insult those orange theses.",
+        "Florence will return to that confident person.",
+        "Florence won't exit this hospital.",
+        "Florence wouldn't think Gerald thinks about himself.",
+        "Galileo is looking like this important sketch.",
+        "Galileo remembers that every guest wasn't scanning this movie.",
+        "Galileo shouldn't see a mouth that hurts Allison.",
+        "Gary is upsetting this important company.",
+        "George fixes those purple teeth.",
+        "George forgets a guy that Kenneth investigated.",
+        "Gregory was running around.",
+        "Gregory wasn't interesting to compromise.",
+        "Gregory wasn't watched.",
+        "Heather will think that she hadn't hurt Samantha.",
+        "Jason might slump over.",
+        "Jason thinks that he runs around that museum.",
+        "Jason wasn't watched by Ella.",
+        "Jerry notices the coat that bored Aaron.",
+        "John has loosened many hats.",
+        "John hasn't revealed what this guest wasn't lifting.",
+        "John hasn't sounded like Grace.",
+        "Joseph might notice those shirts.",
+        "Joseph was helped.",
+        "Joseph was lifting what coat?",
+        "Karen has attacked this popular child.",
+        "Karen isn't hurt by the newspaper articles about Spain.",
+        "Kimberley had often seemed to distract Michael.",
+        "Kimberley worried this museum.",
+        "Ladies remember who that woman had complained about Homer.",
+        "Maria cracks this bike.",
+        "Maria explained that those guys won't respect her.",
+        "Maria isn't bound to smile.",
+        "Maria went to this mountain.",
+        "Marie isn't realizing that the alumnus approached the Lutherans.",
+        "Martin couldn't disgust himself.",
+        "Martin is running around.",
+        "Martin wore some blouses.",
+        "Mary fled from Becky.",
+        "Melissa did wear this hat.",
+        "Melissa is interesting to reveal.",
+        "Meredith did observe those men.",
+        "Meredith had condensed many rivers.",
+        "Meredith visits many adults.",
+        "Mitchell hadn't broken this chair.",
+        "Mitchell is appreciating Daniel.",
+        "Mitchell said that he climbed up many slopes.",
+        "Monet also references Robert.",
+        "Monet had remembered most rivers that Jane hasn't lifted.",
+        "Monet thought about this axis.",
+        "Nancy forgot that pamphlets that win hadn't shocked Theresa.",
+        "Naomi could think about herself breaking a convertible.",
+        "Naomi cried.",
+        "Naomi heals this concealed louse.",
+        "Nina cared for that displeased alumnus.",
+        "Nina discovers what Eva will think about every dish.",
+        "Nina explains Gerald isn't criticizing himself.",
+        "Nina thinks Craig couldn't question himself.",
+        "Noah couldn't think about himself wearing the sock.",
+        "Noah knows himself.",
+        "Nobody near the printer read any letters.",
+        "Patrick notices that screen that is worrying Melissa.",
+        "Paul discusses this alumnus.",
+        "Paul doesn't explain Renee wasn't revealing himself.",
+        "Paul had sold.",
+        "Paul hasn't changed.",
+        "Paul is praised by the screens.",
+        "Paul stunned that good child.",
+        "Peter appreciates this man.",
+        "Peter can't complain about this driver.",
+        "Peter has those theses.",
+        "Peter went to most high schools.",
+        "Rachel hadn't lifted these white mice.",
+        "Rachel hid.",
+        "Rebecca should notice this foot.",
+        "Rebecca shouldn't imagine that she boasted about Jesus.",
+        "Regina disturbs Matt's guests.",
+        "Regina isn't left.",
+        "Regina took some bread.",
+        "Regina was explaining that she hasn't bored Curtis.",
+        "Robert hides those black cafes.",
+        "Robert questions a teacher that should attack Gary.",
+        "Robert thought that Meredith likes him.",
+        "Russell remembered what the men admire.",
+        "Ruth will dislike these fast dancers.",
+        "Samuel has certainly sighed.",
+        "Sarah examined that bad analysis.",
+        "Sarah has also managed to annoy some governments.",
+        "Sarah imagined that Clyde praises her.",
+        "Sarah imagined that she cares for Naomi.",
+        "Scott appreciates this basis.",
+        "Sherry forgot that play.",
+        "Sherry hadn't helped.",
+        "Sherry shouldn't tour some bank.",
+        "Sherry will know that some actress that is insulting Rachel investigates Melanie.",
+        "Sisters of that guest weren't examining.",
+        "Stephen learned what a child was arriving at.",
+        "Tammy forgets what every teenager isn't biking to.",
+        "Tammy isn't realizing that some waitresses were fleeing from Eva.",
+        "Tara got a job.",
+        "Tara knew this cashier that Ellen kissed.",
+        "Tara thinks Richard won't admire himself.",
+        "Teresa hasn't praised that concealed man.",
+        "The Borgias are going fishing Eric.",
+        "The Borgias come here the teenager's granddaughters.",
+        "The Borgias would fall many unicycles.",
+        "The Clintons fell this icicle.",
+        "The Impressionists know that the government dislikes.",
+        "The Impressionists remember that every cat that isn't climbing down those stairs was finding.",
+        "The Impressionists see what those drawings do look like that spotlight.",
+        "Theresa wouldn't praise Carlos.",
+        "Timothy observes that good woman.",
+        "Timothy wouldn't like those nuclei.",
+        "Todd climbs down.",
+        "Todd is curing this person.",
+        "Todd shouldn't imagine himself helping William.",
+        "Tracy discovered this concealed alumnus.",
+        "Tracy hadn't imagined that she was working with those guests.",
+        "Tracy knew Kathleen.",
+        "Tracy might cure those patients.",
+        "Tracy won't imagine that she had fired Ruth.",
+        "Vanessa did explore that museum.",
+        "Vanessa hasn't described those synopses.",
+        "Vanessa sees this woman.",
+        "Vanessa was healing those purple geese.",
+        "Vanessa will also scan these commentaries.",
+        "Veronica has impressed this library.",
+        "Victoria had thought that Stephen cared for her.",
+        "Victoria is hugged.",
+        "Victoria isn't imagining herself questioning Karen.",
+        "Walter has hired this woman.",
+        "Walter is forgetting about himself messing up that museum.",
+        "Walter went fishing.",
+        "Wayne broke most bicycles.",
+        "Wayne forgets the men that insult Rebecca.",
+        "Wayne hadn't explained that he was discovering Kevin.",
+        "Wayne is worrying that hopeful child.",
+        "Wayne sees.",
+        "What had the Borgias fixed and Sabrina?",
+        "Who was some boy hugging the Borgias after disgusting?"
+      ]
+    },
+    "resources_defaults_active": {
+      "theory_bytes": 82541,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 82547.621286,
+      "literal_keys": 2918,
+      "program": [
+        {
+          "name": "adjective_object_modifier",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "OBJECT @ADJ"
+            ]
+          ]
+        },
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        },
+        {
+          "name": "relative_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD SIMPLE"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD SIMPLE"
+            ]
+          ]
+        },
+        {
+          "name": "gerund_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "PROGRESSIVE"
+            ]
+          ]
+        },
+        {
+          "name": "object_after_adverb",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "TAIL",
+              "@ADVERB OBJECT TAIL"
+            ]
+          ]
+        },
+        {
+          "name": "finite_scope_for_ever",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        words = [token.lower() for token in tokens]\n        auxiliaries = {\"am\", \"is\", \"are\", \"was\", \"were\", \"do\", \"does\", \"did\",\n                       \"can\", \"could\", \"will\", \"would\", \"should\", \"may\", \"might\", \"must\"}\n        for index, word in enumerate(words):\n            if word != \"ever\" or sentence.rstrip().endswith(\"?\"):\n                continue\n            prefix = words[:index]\n            scoped = max((i for i, item in enumerate(prefix) if item in auxiliaries), default=-1)\n            predicate = prefix[max(scoped, 0):]\n            negative = {\"not\", \"never\", \"hardly\", \"scarcely\", \"fail\", \"failed\"}\n            quantifier = {\"no\", \"nobody\", \"nothing\", \"neither\", \"only\"}\n            if not (negative.intersection(predicate) or quantifier.intersection(prefix[:4])):\n                return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        },
+        {
+          "name": "embedded_gap_propagation",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "    add(\"EMBED\", \"@WH SIMPLE\")",
+              "    add(\"EMBED\", \"@WH_GAP GAP_CLAUSE\", \"@WH_ADJUNCT SIMPLE\")\n    add(\"GAP_TAIL\", \"\", \"@PREP\", \"PP GAP_TAIL\", \"END_ADVERBS\")\n    add(\"GAP_BARE\", \"@V_BASE GAP_TAIL\")\n    add(\"GAP_PART\", \"@V_PART GAP_TAIL\")\n    add(\"GAP_PROGRESSIVE\", \"@V_ING GAP_TAIL\")\n    for group in AGREEMENT:\n        predicate = f\"GAP_PRED_{group}\"\n        suffix = \"SG\" if group == \"third\" else \"BASE\"\n        add(\"GAP_CLAUSE\", f\"SUBJ_{group} {predicate}\")\n        add(\"EMBED\", f\"@WH_GAP {predicate}\")\n        add(predicate, f\"@V_{suffix} GAP_TAIL\", \"@V_PAST GAP_TAIL\",\n            f\"@DO_{group} GAP_BARE\", f\"@DO_{group} @NEG GAP_BARE\",\n            f\"@BE_{group} GAP_PROGRESSIVE\", f\"@BE_{group} @NEG GAP_PROGRESSIVE\",\n            f\"@HAVE_{group} GAP_PART\", f\"@HAVE_{group} @NEG GAP_PART\",\n            \"@MODAL GAP_BARE\", \"@MODAL @NEG GAP_BARE\", f\"@PREVERBAL {predicate}\")"
+            ],
+            [
+              "source_edit",
+              "en",
+              "        \"WHDET\": \"what which whose\",",
+              "        \"WHDET\": \"what which whose\",\n        \"WH_GAP\": \"who whom what which\",\n        \"WH_ADJUNCT\": \"where when why how\","
+            ]
+          ]
+        },
+        {
+          "name": "demonstrative_agreement_across_modifiers",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        demonstrative = {\"this\": \"N_SG\", \"that\": \"N_SG\", \"these\": \"N_PL\", \"those\": \"N_PL\"}\n        for i, word in enumerate(tokens[:-2]):\n            number = demonstrative.get(word.lower())\n            if not number:\n                continue\n            head = i + 1\n            while head < len(tokens) and \"ADJ\" in self.categories(tokens[head], head):\n                head += 1\n            if i + 1 < head < len(tokens):\n                tags = self.categories(tokens[head], head)\n                if tags & {\"N_SG\", \"N_PL\"} and number not in tags:\n                    return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        },
+        {
+          "name": "productive_nominal_defaults",
+          "family": "resources",
+          "operations": [
+            [
+              "en_resource",
+              "defaults"
+            ]
+          ]
+        },
+        {
+          "name": "productive_na_suffixes_and_active_stems",
+          "family": "resources",
+          "operations": [
+            [
+              "ja_resource",
+              "active"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "f24eb6892ca3b2308b9b79811b2ee1d0f74631764211058ac2ebfa0a4f893f3b",
+      "family": "resources",
+      "removed_literal_keys": 0,
+      "introduced_literal_keys": 0,
+      "removed_keys": [],
+      "introduced_keys": []
+    },
+    "new_direction": {
+      "theory_bytes": 82491,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 82497.621286,
+      "literal_keys": 2909,
+      "program": [
+        {
+          "name": "adjective_object_modifier",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "OBJECT @ADJ"
+            ]
+          ]
+        },
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        },
+        {
+          "name": "relative_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD SIMPLE"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD SIMPLE"
+            ]
+          ]
+        },
+        {
+          "name": "gerund_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "PROGRESSIVE"
+            ]
+          ]
+        },
+        {
+          "name": "productive_nominal_defaults",
+          "family": "resources",
+          "operations": [
+            [
+              "en_resource",
+              "defaults"
+            ]
+          ]
+        },
+        {
+          "name": "productive_na_suffix_classes",
+          "family": "resources",
+          "operations": [
+            [
+              "ja_resource",
+              "productive"
+            ]
+          ]
+        },
+        {
+          "name": "object_after_adverb",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "TAIL",
+              "@ADVERB OBJECT TAIL"
+            ]
+          ]
+        },
+        {
+          "name": "finite_scope_for_ever",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        words = [token.lower() for token in tokens]\n        auxiliaries = {\"am\", \"is\", \"are\", \"was\", \"were\", \"do\", \"does\", \"did\",\n                       \"can\", \"could\", \"will\", \"would\", \"should\", \"may\", \"might\", \"must\"}\n        for index, word in enumerate(words):\n            if word != \"ever\" or sentence.rstrip().endswith(\"?\"):\n                continue\n            prefix = words[:index]\n            scoped = max((i for i, item in enumerate(prefix) if item in auxiliaries), default=-1)\n            predicate = prefix[max(scoped, 0):]\n            negative = {\"not\", \"never\", \"hardly\", \"scarcely\", \"fail\", \"failed\"}\n            quantifier = {\"no\", \"nobody\", \"nothing\", \"neither\", \"only\"}\n            if not (negative.intersection(predicate) or quantifier.intersection(prefix[:4])):\n                return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        },
+        {
+          "name": "embedded_gap_propagation",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "    add(\"EMBED\", \"@WH SIMPLE\")",
+              "    add(\"EMBED\", \"@WH_GAP GAP_CLAUSE\", \"@WH_ADJUNCT SIMPLE\")\n    add(\"GAP_TAIL\", \"\", \"@PREP\", \"PP GAP_TAIL\", \"END_ADVERBS\")\n    add(\"GAP_BARE\", \"@V_BASE GAP_TAIL\")\n    add(\"GAP_PART\", \"@V_PART GAP_TAIL\")\n    add(\"GAP_PROGRESSIVE\", \"@V_ING GAP_TAIL\")\n    for group in AGREEMENT:\n        predicate = f\"GAP_PRED_{group}\"\n        suffix = \"SG\" if group == \"third\" else \"BASE\"\n        add(\"GAP_CLAUSE\", f\"SUBJ_{group} {predicate}\")\n        add(\"EMBED\", f\"@WH_GAP {predicate}\")\n        add(predicate, f\"@V_{suffix} GAP_TAIL\", \"@V_PAST GAP_TAIL\",\n            f\"@DO_{group} GAP_BARE\", f\"@DO_{group} @NEG GAP_BARE\",\n            f\"@BE_{group} GAP_PROGRESSIVE\", f\"@BE_{group} @NEG GAP_PROGRESSIVE\",\n            f\"@HAVE_{group} GAP_PART\", f\"@HAVE_{group} @NEG GAP_PART\",\n            \"@MODAL GAP_BARE\", \"@MODAL @NEG GAP_BARE\", f\"@PREVERBAL {predicate}\")"
+            ],
+            [
+              "source_edit",
+              "en",
+              "        \"WHDET\": \"what which whose\",",
+              "        \"WHDET\": \"what which whose\",\n        \"WH_GAP\": \"who whom what which\",\n        \"WH_ADJUNCT\": \"where when why how\","
+            ]
+          ]
+        },
+        {
+          "name": "demonstrative_agreement_across_modifiers",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        demonstrative = {\"this\": \"N_SG\", \"that\": \"N_SG\", \"these\": \"N_PL\", \"those\": \"N_PL\"}\n        for i, word in enumerate(tokens[:-2]):\n            number = demonstrative.get(word.lower())\n            if not number:\n                continue\n            head = i + 1\n            while head < len(tokens) and \"ADJ\" in self.categories(tokens[head], head):\n                head += 1\n            if i + 1 < head < len(tokens):\n                tags = self.categories(tokens[head], head)\n                if tags & {\"N_SG\", \"N_PL\"} and number not in tags:\n                    return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        },
+        {
+          "name": "case_of_cleft_focus",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "ja",
+              "PREDICATE_CASE = re.compile(r\"[るた]をだ$\")",
+              "PREDICATE_CASE = re.compile(r\"の[はが][^、。]+[がを](?:だ|だった|です|でした)(?:よ|ね)?$\")"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "8be41e5856a38547a13d4265e72caf780d839f20c81c99f4014c09e3b8253323",
+      "family": "syntax",
+      "hypothesis": "case_of_cleft_focus",
+      "removed_literal_keys": 12,
+      "introduced_literal_keys": 3,
+      "removed_keys": [
+        "メアリーが本を読ませたのはジョンをだ。",
+        "先生が太郎を読ませたのは本をだ。",
+        "国務省がジョンを取り上げたのは旅券をだ。",
+        "太郎が花子を追いかけたのは逃げていくのをだった。",
+        "太郎が読んだから花子が怒ったのはその本をだ。",
+        "正男が指を折ったのは花子をだ。",
+        "正男が指折ったのは花子をだ。",
+        "正男が花子をぶったのは頬をだ。",
+        "正男が花子を折ったのは指をだ。",
+        "正男が頬ぶったのは花子をだ。",
+        "母親が二郎を作らせたのは寿司をだ。",
+        "猿を飼っているのは山田さんがだ。"
+      ],
+      "introduced_keys": [
+        "メアリーがジョンを歩かせたのは浜辺をだ。",
+        "メアリーが浜辺を歩かせたのはジョンをだ。",
+        "駅前の小さな店で切手を売っているをだ。"
+      ]
+    },
+    "simplify_to_resources": {
+      "theory_bytes": 84420,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 84426.621286,
+      "literal_keys": 3113,
+      "program": [
+        {
+          "name": "productive_nominal_defaults",
+          "family": "resources",
+          "operations": [
+            [
+              "en_resource",
+              "defaults"
+            ]
+          ]
+        },
+        {
+          "name": "productive_na_suffix_classes",
+          "family": "resources",
+          "operations": [
+            [
+              "ja_resource",
+              "productive"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "4cc9b7aa0ce56e48ba8e3d5812ab7a554929539395f9f2884f25e29467c76f5b",
+      "family": "simplify_to_resources",
+      "removed_literal_keys": 106,
+      "introduced_literal_keys": 301,
+      "removed_keys": [
+        "A bank that worried Travis works with himself.",
+        "A guy wasn't skated around those oases.",
+        "All banks forget that many steps that couldn't irritate Carrie resemble.",
+        "All socks were looking like.",
+        "Andrew had realized that all associations talk about Linda.",
+        "Associations that did bother the association was donating.",
+        "Carl wasted away these shawls.",
+        "Children realize that all men that had waved conceal.",
+        "Colleen thought about the planes that Rose breaks that hurt that actor.",
+        "Connie realized that all museums were admiring.",
+        "Did the teacher saw the children running?",
+        "Elizabeth had thought about herself irritated Jeffrey.",
+        "Erin had noticed what waitresses find some window.",
+        "Every dog that finds these blouses have appeared.",
+        "Every editor read the article that contained any labels.",
+        "Few editors have ever read the report.",
+        "Joseph wouldn't waste away every box.",
+        "Keith realized that the museums that worried Patricia could dislike.",
+        "Liam wouldn't think about himself confused Natalie.",
+        "Many committees that will respect Charles induces Adam to look like most pictures.",
+        "Rebecca notices that chair that Kenneth discovers that is shocking some senator.",
+        "Regina learned who every senator that wasn't yelling listened to Wayne.",
+        "Ronald thought about himself broke a truck.",
+        "Ruth was thinking about herself skates around a library.",
+        "Sandra wouldn't know who many waitresses find a waitress.",
+        "Sara was discovering every pepper that most organizations like.",
+        "Some fish that upset Richard upset himself.",
+        "Some waiters think about themselves disgusted that woman.",
+        "Some waitresses discover that many libraries that argued reference.",
+        "Tammy does think about herself irritated James.",
+        "Tara is forgetting that many dancers that couldn't approve admire.",
+        "Teresa notices what pants resembled those drawings.",
+        "That adult has brought that purple octopus.",
+        "That woman that hated Scott hadn't talked about himself.",
+        "The actors forget who every teacher that didn't investigate Diana should boast about the doctor.",
+        "The assistant reviewed the letters that contained any labels.",
+        "The doctor knows if the assistants have ever checked the reports.",
+        "The editor read a report that contained any letters.",
+        "The editor read the report that contained any letters.",
+        "The men that distracts Samuel helped himself.",
+        "The nurse told the intern that was the door open.",
+        "The rugs that astound Keith aggravated himself.",
+        "The teacher opened the cabinet that contained any reports.",
+        "There were all drawings of every box existing.",
+        "These carts that haven't confused Daniel have stunned himself.",
+        "They called herself after reading the report.",
+        "This lady thinks about herself lifted some door.",
+        "This man has noticed many doctors that most governments dislike.",
+        "Those drivers know that some guy that was praising Allison would examine.",
+        "Those guys that questioned Peter might see himself.",
+        "We bought round a mirror.",
+        "What are these boys noticing all turtles without finding?",
+        "What does Allison remember who thinks about?",
+        "What does Jennifer know who passed?",
+        "What does Joseph fix most screens without finding?",
+        "What does Travis fix every carriage after breaking?",
+        "What had Brad investigated who wasn't scanning?",
+        "What had Brett bored and a nose?",
+        "What had Travis arrived at many cafes after discussing?",
+        "What had every fork looked like most paintings after looking like?",
+        "What has Cindy run around all closets after walking through?",
+        "What is Brian impressing and Todd?",
+        "What is Dennis hugging pedestrian?",
+        "What is Lissa concealing and Jennifer?",
+        "What is Mitchell descending and Andrea?",
+        "What is Sharon criticizing and Aaron?",
+        "What is Tanya observing and Nina?",
+        "What is that spinach worrying and many doctors?",
+        "What might Anna lift bicycles before selling?",
+        "What might Karla take every sweater without wearing?",
+        "What people was Carl hurting and pictures looking like?",
+        "What was Benjamin exploring banks and Liam cleaning?",
+        "What was Bradley shocking alumni and Becca watching?",
+        "What was Colleen noticing and Ronald?",
+        "What was Derek skated around cafes?",
+        "What was Kayla taking the dress after admiring?",
+        "What was Mary breaking wheelbarrows and that print looking like?",
+        "What was Melanie going to those rivers after taking?",
+        "What was Raymond remembering who hadn't boycotted?",
+        "Which was Jacqueline examining movies and Susan scanning?",
+        "Which was Tina researching glaciers and this guest concealing?",
+        "Who are all girls breaking and Donald?",
+        "Who can those daughters of Claire appreciate a nephew of Deanna who investigates?",
+        "Who could Anne realize who will approach?",
+        "Who had Alice discovered who is confusing?",
+        "Who had Galileo complained about Wayne after stunning?",
+        "Who had Matt remembered Jason after shocking?",
+        "Who had some window's bothering stunned Carmen.",
+        "Who has Colleen remembered who isn't talking to?",
+        "Who has Erin embarrassed Martha without hurting?",
+        "Who has Suzanne admired Connie after scaring?",
+        "Who have the people's hurting Daniel bothered.",
+        "Who is April concealing who left?",
+        "Who is Rodney concealing Stephen after bothering?",
+        "Who is Sonia concealing Katherine before annoying?",
+        "Who should most drivers remember who haven't questioned?",
+        "Who was Beth watching every teacher that disliked?",
+        "Who was James escaping from Valerie before healing?",
+        "Who was Melanie aggravating and James?",
+        "Who was every commentary alarming and that organization?",
+        "Who were all pedestrians hugging most actors after aggravating?",
+        "Who were many women's discussing Debra hurting.",
+        "Who will Lissa sound like Sonia before irritating?",
+        "Who would Brett realize who hasn't attacked?",
+        "Who would Richard forget who admired?",
+        "Who would those schools irritate that university that appreciates?"
+      ],
+      "introduced_keys": [
+        "A child investigated many waitresses that guests heal that flee from the driver.",
+        "A dancer that will admire those rabbits wakes up.",
+        "A hospital has known who every teacher disagrees with.",
+        "A man might ever spin around.",
+        "A nephew of that woman does approach three granddaughters and Sharon's husband does approach almost as many concealed granddaughters.",
+        "A sweater will ever fray.",
+        "Aaron messed up these glasses.",
+        "Adam is noticing the cars that do distract this hospital.",
+        "Alexander investigates what the adults ascend those stairs.",
+        "Alice has discovered who most children can appreciate Leslie.",
+        "Alice would conceal what most actresses that haven't competed have biked to these libraries.",
+        "All cashiers are remembering that most horses would find.",
+        "All companies remember that all ladies were finding.",
+        "All doctors discover some louse that Barbara cured that shouldn't find some chairs.",
+        "All drivers that were talking about Tracy haven't expected the people to work with many waitresses.",
+        "All hats do ever twist.",
+        "All ladies think about themselves working with Sherry.",
+        "All waiters research what some customers buy a thesis.",
+        "Allison boycotts this good legislatures.",
+        "Andrew hasn't messed up these cafes.",
+        "Angela did probably ever heal Becca.",
+        "Angela is buying what pictures?",
+        "Anna knows who Tonya notices a child.",
+        "Anna remembers who these men that were stretching sound like.",
+        "Anne investigates what dancers that aren't coping were going to.",
+        "April hadn't learned who all windows did irritate Michael.",
+        "April wasn't realizing that many waiters that aren't reacting could cure.",
+        "April will ever fail to conceal these ladders.",
+        "Barbara is imagining herself thinking about the customers.",
+        "Becky reveals who the doctors did hug Douglas.",
+        "Bethany hasn't remembered what Thomas could embarrass some museum.",
+        "Bethany questions some hospital that likes Paula.",
+        "Bethany will ever drop by those public parks.",
+        "Bradley can see what the eggplants do resemble that picture.",
+        "Bradley shouldn't reveal that many waiters that see Jason lift.",
+        "Bradley thinks about himself boycotting this government.",
+        "Brian can't investigate who these children can't admire Sarah.",
+        "Candice skated around these oases.",
+        "Carl disliked three waiters and the waiter disliked almost as many hidden waiters.",
+        "Carmen forgets about herself discussing Kenneth.",
+        "Carol does heal that lost octopi.",
+        "Carrie knows the actor that Rachel criticized that resembles this print.",
+        "Chad should notice this glove that Lisa liked that disgusted some customers.",
+        "Christina hasn't remembered who Irene had watched that doctor.",
+        "Christina will ever try to observe Dawn.",
+        "Christine thinks about herself attacking Alicia.",
+        "Clyde would reveal which waitresses?",
+        "Colleen had fixed what chairs?",
+        "Colleen learned who all boys listen to.",
+        "Cynthia imagined herself questioning Eva.",
+        "Dan couldn't walk through this public park.",
+        "Dana can't investigate most drivers that are annoying Nina.",
+        "Dana was investigating who the museum impressed Clyde.",
+        "Danielle does probably ever love the boy.",
+        "Deanna can't scan that small brochures.",
+        "Deanna could ever see a girl.",
+        "Deborah fled from that standing children.",
+        "Debra admires this blue octopi.",
+        "Denise hadn't shocked this bad guys.",
+        "Denise has remembered what the octopi broke every screen.",
+        "Dennis hasn't forgotten about himself scaring Paula.",
+        "Derek learns what some photograph has looked like.",
+        "Did the teacher see the children running?",
+        "Doctors know that those companies that retaliate are alarming Ruth.",
+        "Donald might research what Jessica can't sell the picture.",
+        "Edward was investigating that all alumni sounded like.",
+        "Ellen had probably ever cured Sarah.",
+        "Eric isn't buying that brown geese.",
+        "Even Charles would ever praise Joel.",
+        "Even David could ever talk.",
+        "Even Donna does ever like to help Janice.",
+        "Even Erin should ever clean all glasses.",
+        "Even Helen could ever approach Judy.",
+        "Even Liam might ever like every school.",
+        "Even Mary really cures Alice.",
+        "Even Monet really pressures Aaron to break some dishes.",
+        "Even Susan could ever clean this screen.",
+        "Even all hats could ever fray.",
+        "Even every glass really falls apart.",
+        "Even every museum should ever meet.",
+        "Even most waitresses would ever date.",
+        "Even some convertible really steers.",
+        "Even some men have ever divorced.",
+        "Even some senator really spurs Andrew to break vases.",
+        "Even the shirt did ever unfold.",
+        "Even these actors should ever boast about some pedestrians.",
+        "Even these actors would ever respect Christopher.",
+        "Even these prints have ever looked like every bird.",
+        "Every face irritates that unemployed alumni.",
+        "Every guy might investigate who the children that drink are concealing.",
+        "Every guy that hasn't upset the girls wasn't describing Ronald.",
+        "Every icicle could embarrass this good universities.",
+        "Galileo shouldn't see a mouth that hurts Allison.",
+        "Gary can ever ascertain the skateboard to roll.",
+        "Gary forgot who that girl will praise many ladies.",
+        "Grace skates around those libraries.",
+        "Homer has fired which man?",
+        "Janet learned that some cashiers that disgusted Todd might lift.",
+        "Jason thinks that he runs around that museum.",
+        "Jennifer hadn't learned who dancers had hurt this woman.",
+        "Jennifer skates around this public park.",
+        "Jerry notices the coat that bored Aaron.",
+        "Jessica discovers what those closets have embarrassed these legislatures.",
+        "Jessica doesn't forget that those ladies that might sound like these public parks hide some wheelbarrow.",
+        "Jill had seen the louse that did astound Anna.",
+        "Joseph was lifting what coat?",
+        "Julia has probably ever yearned to reference Jodi.",
+        "Julia might remember who that government hasn't talked to.",
+        "Julie wasn't remembering who the customer that goes to a cafe likes.",
+        "Karla imagined herself returning to Michael.",
+        "Katherine does ever hunt.",
+        "Katherine fixes one plate and Paula fixes a lot out in the open.",
+        "Kayla isn't questioning what Candice has described that library.",
+        "Kayla might probably ever reference Clyde.",
+        "Kirsten doesn't conceal what that man wasn't driving to.",
+        "Kristen reveals who most ladies that haven't disagreed aren't escaping from.",
+        "Laura was curing what cats?",
+        "Laurie discovered who those trucks stun Carrie.",
+        "Linda does ever insult Sheila.",
+        "Linda saw all hospitals that Gary discussed that had aggravated drivers.",
+        "Lisa wasn't investigating who Nicole should hate the customer.",
+        "Lisa wouldn't investigate what every pepper impresses some government.",
+        "Many boys that haven't hidden Teresa weren't wishing to work with this adult.",
+        "Many cats scare that lost pedestrians.",
+        "Many committees that have disliked Robert haven't enticed some organizations to argue.",
+        "Many customers forget that those senators that grinned weren't insulting Naomi.",
+        "Many doctors that aren't astounding a bank don't approve.",
+        "Many editors have ever read the report.",
+        "Many patients realized that a government that debated had criticized Carla.",
+        "Many schools that worry William aren't managing to compete.",
+        "Many teachers should appreciate that bad plays.",
+        "Marcus imagines himself lifting the water.",
+        "Marcus investigated what these drivers resemble a picture.",
+        "Mark researches what this ellipsis is impressing some association.",
+        "Marla doesn't think about herself talking about Marcus.",
+        "Marla might know who those shoes hadn't disgusted Kayla.",
+        "Martin does probably ever prefer all actors to profit.",
+        "Melanie had slumped over Joel.",
+        "Men investigate that good museums.",
+        "Men lift this green schools.",
+        "Meredith might probably ever wave.",
+        "Michael hadn't discovered who every child did confuse Jennifer.",
+        "Michael hadn't seen who every snake can alarm Pamela.",
+        "Michelle imagined herself cleaning the rug.",
+        "Michelle researched the sketches that some actresses have that were scaring some committee.",
+        "Michelle walked through many glaciers.",
+        "Michelle was sitting down Kirsten.",
+        "Mitchell said that he climbed up many slopes.",
+        "Mitchell should ever write.",
+        "Most adults discover the universities that Ellen investigated that haven't talked about all documentaries.",
+        "Most banks will help this content senators.",
+        "Most cashiers haven't seen this print that was astounding Dana.",
+        "Most dogs that disturbed Vincent do fall asleep.",
+        "Most senators that love Melinda come here.",
+        "Nancy forgot that pamphlets that win hadn't shocked Theresa.",
+        "Naomi could think about herself breaking a convertible.",
+        "Nicole can't notice what this customer does boycott those legislatures.",
+        "Nicole loves that unemployed children.",
+        "Nicole should probably ever practice.",
+        "Nina wouldn't like this white feet.",
+        "No editor read the article that contained any labels.",
+        "Noah couldn't think about himself wearing the sock.",
+        "Patrick notices that screen that is worrying Melissa.",
+        "Phillip hadn't forgotten who a bank hasn't fired Timothy.",
+        "Phillip has seen these screens that haven't disgusted every driver.",
+        "Rachel shouldn't care for this sick guys.",
+        "Rachelle knew who every woman that compromises works with.",
+        "Randolf would research that good plays.",
+        "Rhonda discovered who every driver appreciates Joel.",
+        "Robert questions a teacher that should attack Gary.",
+        "Rodney investigates what some customers go to.",
+        "Ronald thought about himself breaking a truck.",
+        "Ruth isn't investigating who Sherry isn't firing every teenager.",
+        "Samantha was forgetting about herself dropping by the mountains.",
+        "Sandra hasn't forgotten what Brad praises every documentary.",
+        "Sarah has probably ever bored Gregory.",
+        "Sharon hasn't noticed what Robert hasn't admired the icicles.",
+        "Sharon might probably ever argue.",
+        "She wiped herself dry.",
+        "Sherry didn't know who Brian was hurting all ladies.",
+        "Sherry will know that some actress that is insulting Rachel investigates Melanie.",
+        "Some customers discovered couches that those guys fix that can scare the waitress.",
+        "Some governments had remembered the offspring that had helped Tracy.",
+        "Some patients learn who every girl can listen to.",
+        "Some scarves do ever look like a sketch.",
+        "Some screen would ever disappear.",
+        "Some teenagers imagine themselves investigating Travis.",
+        "Some woman is thinking about herself worrying Marie.",
+        "Stacey forgets about herself visiting Julie.",
+        "Stacy learned that those boys that can scratch hadn't disliked most teenagers.",
+        "Stephen learned what a child was arriving at.",
+        "Steve had remembered what some people took the computer.",
+        "Steven can ever tour the mall.",
+        "Students spun around Derek.",
+        "Tammy forgets what every teenager isn't biking to.",
+        "Tammy would learn what that driver couldn't conceal all skirts.",
+        "That company should think about itself worrying Becky.",
+        "That hospital realizes what this guy might bike to.",
+        "That rug isn't worrying this bad organizations.",
+        "That university isn't thinking about itself astounded some company.",
+        "That waiter saw most rivers that Valerie hadn't walked through that had shocked students.",
+        "The actresses climb up every hill.",
+        "The assistant considers the letters safe.",
+        "The assistant did not review the letters that contained any labels.",
+        "The assistant has finished reviewing the letters.",
+        "The assistant worked by checking the labels.",
+        "The boy remembered who this student that answers talked to.",
+        "The drivers watch this nice dancers.",
+        "The editor did not read a report that contained any letters.",
+        "The editor enjoyed reading the report.",
+        "The editor left without reading any letters.",
+        "The editor saw the intern reading the book.",
+        "The granddaughters of Thomas have messed up this high school.",
+        "The guy can't notice the cat that Ella might discover that was aggravating those pedestrians.",
+        "The hats will ever soak.",
+        "The intern is reading the letter and checking the labels.",
+        "The invoice that the editor has checked is ready.",
+        "The label that was missing was dirty.",
+        "The labels that the teacher checks are dirty.",
+        "The ladies reveal who these drawings shock Colleen.",
+        "The nurse avoided opening the window.",
+        "The nurse heard them speaking.",
+        "The nurse smiled after reading the book.",
+        "The organization that has shocked these ladies motivates Katherine to forfeit.",
+        "The reviewer can ever read the letters.",
+        "The reviewer did not inspect the printer that contained any labels.",
+        "The schools forget that most offspring that should clean many carriages cure.",
+        "The sons of Scott have prevented every ladder from boring Sara.",
+        "The teacher did not open the cabinet that contained any reports.",
+        "The teacher got the cabinet ready.",
+        "The waiter should ever have that slope.",
+        "Theodore could ever swallow.",
+        "These banks weren't thinking about themselves hurting those patients.",
+        "These cashiers have ever responded.",
+        "These children that discovered Renee haven't scanned some play.",
+        "These companies conceal who many waiters hadn't returned to.",
+        "They called themselves after reading the report.",
+        "This boy that respected these students practices.",
+        "This dancer that has scared Todd knows himself.",
+        "This documentary won't disagree with this good customers.",
+        "This girl that has shocked senators hasn't baked.",
+        "This sketch could ever distract April.",
+        "Those boys run around those popular public parks.",
+        "Those boys should forget who a doctor hates Beverly.",
+        "Those customers revealed what that woman that compromises walked through.",
+        "Those men disturbed three smart contractors and some bird disturbed fewer unemployed.",
+        "Tina knew who the teacher isn't appreciating this teacher.",
+        "Todd can discover that most plates resemble.",
+        "Todd fired this ill senators.",
+        "Todd shouldn't imagine himself helping William.",
+        "Tonya is thinking about herself alarming Meredith.",
+        "Universities realized that a foot that was stunning George hadn't alarmed Travis.",
+        "Victoria isn't imagining herself questioning Karen.",
+        "Vincent had investigated who Theresa wouldn't disturb this offspring.",
+        "Vincent has forgotten the boy that will criticize Carl.",
+        "Waitresses that talked about Caroline stand up.",
+        "Walter biked to this gray oases.",
+        "Walter is forgetting about himself messing up that museum.",
+        "Walter went fishing.",
+        "Wayne thinks about that bad universities.",
+        "Wendy had toured this high schools.",
+        "What are most actors climbing down most hills without climbing up?",
+        "What had Ronald sold without discovering the rugs?",
+        "What had Samantha fixed and Veronica?",
+        "What has Diane researched after disgusting those hospitals?",
+        "What have the boys worn without hiding the shoes?",
+        "What is Karen cleaning before thinking about this print?",
+        "What was Monica examining before insulting all essays?",
+        "What were the photograph and the prints looking like?",
+        "What will Alan bring before discussing the river?",
+        "What will Candice resemble without concealing the print?",
+        "Which guests had Galileo forgotten and Kevin distracted?",
+        "Which guys was every pepper aggravating and Amy annoying?",
+        "Which men were some banks helping and Jill irritating?",
+        "Which trucks is every driver breaking and every sketch looking like?",
+        "Which was every pepper aggravating guys and Amy annoying?",
+        "Who did Emily leave Alan without curing?",
+        "Who had Kayla kissed after upsetting Aaron?",
+        "Who had Rachel concealed Mark without disgusting?",
+        "Who had Sara found out she admires?",
+        "Who had Tracy upset before describing Anne?",
+        "Who had those guys disliked before praising Ronald?",
+        "Who has Brad referenced before discussing Deborah?",
+        "Who has some museum's embarrassing Amelia confused.",
+        "Who have all rabbits that couldn't scare Rachel's bosses found?",
+        "Who have these sisters of Steven that haven't hated Barbara's fathers known?",
+        "Who is Gerald attacking without arguing about Wendy?",
+        "Who is Jacqueline finding after hugging Meredith?",
+        "Who is Nina hiring after astounding Rose?",
+        "Who should that sketch confuse before astounding Kendra?",
+        "Who was Brett worrying without firing Peter?",
+        "Who was Eric impressing without admiring Christina?",
+        "Who was Jessica astounding Margaret after referencing?",
+        "Who was a wheelbarrow disturbing after impressing Ann?",
+        "Who was every rug boring before confusing Rachel?",
+        "Who were many nephews of Adam praising Winston Churchill's supervisors that aren't worrying?",
+        "Who will that actress that appreciated that man observe?",
+        "Who will that screen annoy after scaring some drivers?",
+        "Who would Ann leave Sabrina without confusing?",
+        "Who would Jesus hug without discovering Bradley?",
+        "Whose hills is that guest ascending and Adam walking through?"
+      ]
+    }
+  },
+  "models": {
+    "adopted": {
+      "theory_bytes": 82491,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 82497.621286,
+      "literal_keys": 2909,
+      "program": [
+        {
+          "name": "adjective_object_modifier",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "OBJECT @ADJ"
+            ]
+          ]
+        },
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        },
+        {
+          "name": "relative_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD SIMPLE"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD SIMPLE"
+            ]
+          ]
+        },
+        {
+          "name": "gerund_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "PROGRESSIVE"
+            ]
+          ]
+        },
+        {
+          "name": "productive_nominal_defaults",
+          "family": "resources",
+          "operations": [
+            [
+              "en_resource",
+              "defaults"
+            ]
+          ]
+        },
+        {
+          "name": "productive_na_suffix_classes",
+          "family": "resources",
+          "operations": [
+            [
+              "ja_resource",
+              "productive"
+            ]
+          ]
+        },
+        {
+          "name": "object_after_adverb",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "TAIL",
+              "@ADVERB OBJECT TAIL"
+            ]
+          ]
+        },
+        {
+          "name": "finite_scope_for_ever",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        words = [token.lower() for token in tokens]\n        auxiliaries = {\"am\", \"is\", \"are\", \"was\", \"were\", \"do\", \"does\", \"did\",\n                       \"can\", \"could\", \"will\", \"would\", \"should\", \"may\", \"might\", \"must\"}\n        for index, word in enumerate(words):\n            if word != \"ever\" or sentence.rstrip().endswith(\"?\"):\n                continue\n            prefix = words[:index]\n            scoped = max((i for i, item in enumerate(prefix) if item in auxiliaries), default=-1)\n            predicate = prefix[max(scoped, 0):]\n            negative = {\"not\", \"never\", \"hardly\", \"scarcely\", \"fail\", \"failed\"}\n            quantifier = {\"no\", \"nobody\", \"nothing\", \"neither\", \"only\"}\n            if not (negative.intersection(predicate) or quantifier.intersection(prefix[:4])):\n                return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        },
+        {
+          "name": "embedded_gap_propagation",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "    add(\"EMBED\", \"@WH SIMPLE\")",
+              "    add(\"EMBED\", \"@WH_GAP GAP_CLAUSE\", \"@WH_ADJUNCT SIMPLE\")\n    add(\"GAP_TAIL\", \"\", \"@PREP\", \"PP GAP_TAIL\", \"END_ADVERBS\")\n    add(\"GAP_BARE\", \"@V_BASE GAP_TAIL\")\n    add(\"GAP_PART\", \"@V_PART GAP_TAIL\")\n    add(\"GAP_PROGRESSIVE\", \"@V_ING GAP_TAIL\")\n    for group in AGREEMENT:\n        predicate = f\"GAP_PRED_{group}\"\n        suffix = \"SG\" if group == \"third\" else \"BASE\"\n        add(\"GAP_CLAUSE\", f\"SUBJ_{group} {predicate}\")\n        add(\"EMBED\", f\"@WH_GAP {predicate}\")\n        add(predicate, f\"@V_{suffix} GAP_TAIL\", \"@V_PAST GAP_TAIL\",\n            f\"@DO_{group} GAP_BARE\", f\"@DO_{group} @NEG GAP_BARE\",\n            f\"@BE_{group} GAP_PROGRESSIVE\", f\"@BE_{group} @NEG GAP_PROGRESSIVE\",\n            f\"@HAVE_{group} GAP_PART\", f\"@HAVE_{group} @NEG GAP_PART\",\n            \"@MODAL GAP_BARE\", \"@MODAL @NEG GAP_BARE\", f\"@PREVERBAL {predicate}\")"
+            ],
+            [
+              "source_edit",
+              "en",
+              "        \"WHDET\": \"what which whose\",",
+              "        \"WHDET\": \"what which whose\",\n        \"WH_GAP\": \"who whom what which\",\n        \"WH_ADJUNCT\": \"where when why how\","
+            ]
+          ]
+        },
+        {
+          "name": "demonstrative_agreement_across_modifiers",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        demonstrative = {\"this\": \"N_SG\", \"that\": \"N_SG\", \"these\": \"N_PL\", \"those\": \"N_PL\"}\n        for i, word in enumerate(tokens[:-2]):\n            number = demonstrative.get(word.lower())\n            if not number:\n                continue\n            head = i + 1\n            while head < len(tokens) and \"ADJ\" in self.categories(tokens[head], head):\n                head += 1\n            if i + 1 < head < len(tokens):\n                tags = self.categories(tokens[head], head)\n                if tags & {\"N_SG\", \"N_PL\"} and number not in tags:\n                    return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        },
+        {
+          "name": "case_of_cleft_focus",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "ja",
+              "PREDICATE_CASE = re.compile(r\"[るた]をだ$\")",
+              "PREDICATE_CASE = re.compile(r\"の[はが][^、。]+[がを](?:だ|だった|です|でした)(?:よ|ね)?$\")"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "8be41e5856a38547a13d4265e72caf780d839f20c81c99f4014c09e3b8253323",
+      "family": "syntax",
+      "hypothesis": "case_of_cleft_focus",
+      "removed_literal_keys": 12,
+      "introduced_literal_keys": 3,
+      "removed_keys": [
+        "メアリーが本を読ませたのはジョンをだ。",
+        "先生が太郎を読ませたのは本をだ。",
+        "国務省がジョンを取り上げたのは旅券をだ。",
+        "太郎が花子を追いかけたのは逃げていくのをだった。",
+        "太郎が読んだから花子が怒ったのはその本をだ。",
+        "正男が指を折ったのは花子をだ。",
+        "正男が指折ったのは花子をだ。",
+        "正男が花子をぶったのは頬をだ。",
+        "正男が花子を折ったのは指をだ。",
+        "正男が頬ぶったのは花子をだ。",
+        "母親が二郎を作らせたのは寿司をだ。",
+        "猿を飼っているのは山田さんがだ。"
+      ],
+      "introduced_keys": [
+        "メアリーがジョンを歩かせたのは浜辺をだ。",
+        "メアリーが浜辺を歩かせたのはジョンをだ。",
+        "駅前の小さな店で切手を売っているをだ。"
+      ]
+    },
+    "revision": {
+      "theory_bytes": 82491,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 82497.621286,
+      "literal_keys": 2909,
+      "program": [
+        {
+          "name": "adjective_object_modifier",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "OBJECT @ADJ"
+            ]
+          ]
+        },
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        },
+        {
+          "name": "relative_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD SIMPLE"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD SIMPLE"
+            ]
+          ]
+        },
+        {
+          "name": "gerund_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "PROGRESSIVE"
+            ]
+          ]
+        },
+        {
+          "name": "productive_nominal_defaults",
+          "family": "resources",
+          "operations": [
+            [
+              "en_resource",
+              "defaults"
+            ]
+          ]
+        },
+        {
+          "name": "productive_na_suffix_classes",
+          "family": "resources",
+          "operations": [
+            [
+              "ja_resource",
+              "productive"
+            ]
+          ]
+        },
+        {
+          "name": "object_after_adverb",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "TAIL",
+              "@ADVERB OBJECT TAIL"
+            ]
+          ]
+        },
+        {
+          "name": "finite_scope_for_ever",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        words = [token.lower() for token in tokens]\n        auxiliaries = {\"am\", \"is\", \"are\", \"was\", \"were\", \"do\", \"does\", \"did\",\n                       \"can\", \"could\", \"will\", \"would\", \"should\", \"may\", \"might\", \"must\"}\n        for index, word in enumerate(words):\n            if word != \"ever\" or sentence.rstrip().endswith(\"?\"):\n                continue\n            prefix = words[:index]\n            scoped = max((i for i, item in enumerate(prefix) if item in auxiliaries), default=-1)\n            predicate = prefix[max(scoped, 0):]\n            negative = {\"not\", \"never\", \"hardly\", \"scarcely\", \"fail\", \"failed\"}\n            quantifier = {\"no\", \"nobody\", \"nothing\", \"neither\", \"only\"}\n            if not (negative.intersection(predicate) or quantifier.intersection(prefix[:4])):\n                return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        },
+        {
+          "name": "embedded_gap_propagation",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "    add(\"EMBED\", \"@WH SIMPLE\")",
+              "    add(\"EMBED\", \"@WH_GAP GAP_CLAUSE\", \"@WH_ADJUNCT SIMPLE\")\n    add(\"GAP_TAIL\", \"\", \"@PREP\", \"PP GAP_TAIL\", \"END_ADVERBS\")\n    add(\"GAP_BARE\", \"@V_BASE GAP_TAIL\")\n    add(\"GAP_PART\", \"@V_PART GAP_TAIL\")\n    add(\"GAP_PROGRESSIVE\", \"@V_ING GAP_TAIL\")\n    for group in AGREEMENT:\n        predicate = f\"GAP_PRED_{group}\"\n        suffix = \"SG\" if group == \"third\" else \"BASE\"\n        add(\"GAP_CLAUSE\", f\"SUBJ_{group} {predicate}\")\n        add(\"EMBED\", f\"@WH_GAP {predicate}\")\n        add(predicate, f\"@V_{suffix} GAP_TAIL\", \"@V_PAST GAP_TAIL\",\n            f\"@DO_{group} GAP_BARE\", f\"@DO_{group} @NEG GAP_BARE\",\n            f\"@BE_{group} GAP_PROGRESSIVE\", f\"@BE_{group} @NEG GAP_PROGRESSIVE\",\n            f\"@HAVE_{group} GAP_PART\", f\"@HAVE_{group} @NEG GAP_PART\",\n            \"@MODAL GAP_BARE\", \"@MODAL @NEG GAP_BARE\", f\"@PREVERBAL {predicate}\")"
+            ],
+            [
+              "source_edit",
+              "en",
+              "        \"WHDET\": \"what which whose\",",
+              "        \"WHDET\": \"what which whose\",\n        \"WH_GAP\": \"who whom what which\",\n        \"WH_ADJUNCT\": \"where when why how\","
+            ]
+          ]
+        },
+        {
+          "name": "demonstrative_agreement_across_modifiers",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        demonstrative = {\"this\": \"N_SG\", \"that\": \"N_SG\", \"these\": \"N_PL\", \"those\": \"N_PL\"}\n        for i, word in enumerate(tokens[:-2]):\n            number = demonstrative.get(word.lower())\n            if not number:\n                continue\n            head = i + 1\n            while head < len(tokens) and \"ADJ\" in self.categories(tokens[head], head):\n                head += 1\n            if i + 1 < head < len(tokens):\n                tags = self.categories(tokens[head], head)\n                if tags & {\"N_SG\", \"N_PL\"} and number not in tags:\n                    return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        },
+        {
+          "name": "case_of_cleft_focus",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "ja",
+              "PREDICATE_CASE = re.compile(r\"[るた]をだ$\")",
+              "PREDICATE_CASE = re.compile(r\"の[はが][^、。]+[がを](?:だ|だった|です|でした)(?:よ|ね)?$\")"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "8be41e5856a38547a13d4265e72caf780d839f20c81c99f4014c09e3b8253323",
+      "family": "syntax",
+      "hypothesis": "case_of_cleft_focus",
+      "removed_literal_keys": 12,
+      "introduced_literal_keys": 3,
+      "removed_keys": [
+        "メアリーが本を読ませたのはジョンをだ。",
+        "先生が太郎を読ませたのは本をだ。",
+        "国務省がジョンを取り上げたのは旅券をだ。",
+        "太郎が花子を追いかけたのは逃げていくのをだった。",
+        "太郎が読んだから花子が怒ったのはその本をだ。",
+        "正男が指を折ったのは花子をだ。",
+        "正男が指折ったのは花子をだ。",
+        "正男が花子をぶったのは頬をだ。",
+        "正男が花子を折ったのは指をだ。",
+        "正男が頬ぶったのは花子をだ。",
+        "母親が二郎を作らせたのは寿司をだ。",
+        "猿を飼っているのは山田さんがだ。"
+      ],
+      "introduced_keys": [
+        "メアリーがジョンを歩かせたのは浜辺をだ。",
+        "メアリーが浜辺を歩かせたのはジョンをだ。",
+        "駅前の小さな店で切手を売っているをだ。"
+      ]
+    },
+    "literal": {
+      "theory_bytes": 82532,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 82538.621286,
+      "literal_keys": 2918,
+      "program": [
+        {
+          "name": "adjective_object_modifier",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "OBJECT @ADJ"
+            ]
+          ]
+        },
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        },
+        {
+          "name": "relative_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD SIMPLE"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD SIMPLE"
+            ]
+          ]
+        },
+        {
+          "name": "gerund_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "PROGRESSIVE"
+            ]
+          ]
+        },
+        {
+          "name": "productive_nominal_defaults",
+          "family": "resources",
+          "operations": [
+            [
+              "en_resource",
+              "defaults"
+            ]
+          ]
+        },
+        {
+          "name": "productive_na_suffix_classes",
+          "family": "resources",
+          "operations": [
+            [
+              "ja_resource",
+              "productive"
+            ]
+          ]
+        },
+        {
+          "name": "object_after_adverb",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "TAIL",
+              "@ADVERB OBJECT TAIL"
+            ]
+          ]
+        },
+        {
+          "name": "finite_scope_for_ever",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        words = [token.lower() for token in tokens]\n        auxiliaries = {\"am\", \"is\", \"are\", \"was\", \"were\", \"do\", \"does\", \"did\",\n                       \"can\", \"could\", \"will\", \"would\", \"should\", \"may\", \"might\", \"must\"}\n        for index, word in enumerate(words):\n            if word != \"ever\" or sentence.rstrip().endswith(\"?\"):\n                continue\n            prefix = words[:index]\n            scoped = max((i for i, item in enumerate(prefix) if item in auxiliaries), default=-1)\n            predicate = prefix[max(scoped, 0):]\n            negative = {\"not\", \"never\", \"hardly\", \"scarcely\", \"fail\", \"failed\"}\n            quantifier = {\"no\", \"nobody\", \"nothing\", \"neither\", \"only\"}\n            if not (negative.intersection(predicate) or quantifier.intersection(prefix[:4])):\n                return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        },
+        {
+          "name": "embedded_gap_propagation",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "    add(\"EMBED\", \"@WH SIMPLE\")",
+              "    add(\"EMBED\", \"@WH_GAP GAP_CLAUSE\", \"@WH_ADJUNCT SIMPLE\")\n    add(\"GAP_TAIL\", \"\", \"@PREP\", \"PP GAP_TAIL\", \"END_ADVERBS\")\n    add(\"GAP_BARE\", \"@V_BASE GAP_TAIL\")\n    add(\"GAP_PART\", \"@V_PART GAP_TAIL\")\n    add(\"GAP_PROGRESSIVE\", \"@V_ING GAP_TAIL\")\n    for group in AGREEMENT:\n        predicate = f\"GAP_PRED_{group}\"\n        suffix = \"SG\" if group == \"third\" else \"BASE\"\n        add(\"GAP_CLAUSE\", f\"SUBJ_{group} {predicate}\")\n        add(\"EMBED\", f\"@WH_GAP {predicate}\")\n        add(predicate, f\"@V_{suffix} GAP_TAIL\", \"@V_PAST GAP_TAIL\",\n            f\"@DO_{group} GAP_BARE\", f\"@DO_{group} @NEG GAP_BARE\",\n            f\"@BE_{group} GAP_PROGRESSIVE\", f\"@BE_{group} @NEG GAP_PROGRESSIVE\",\n            f\"@HAVE_{group} GAP_PART\", f\"@HAVE_{group} @NEG GAP_PART\",\n            \"@MODAL GAP_BARE\", \"@MODAL @NEG GAP_BARE\", f\"@PREVERBAL {predicate}\")"
+            ],
+            [
+              "source_edit",
+              "en",
+              "        \"WHDET\": \"what which whose\",",
+              "        \"WHDET\": \"what which whose\",\n        \"WH_GAP\": \"who whom what which\",\n        \"WH_ADJUNCT\": \"where when why how\","
+            ]
+          ]
+        },
+        {
+          "name": "demonstrative_agreement_across_modifiers",
+          "family": "syntax",
+          "operations": [
+            [
+              "source_edit",
+              "en",
+              "        for article, following in pairwise(tokens):",
+              "        demonstrative = {\"this\": \"N_SG\", \"that\": \"N_SG\", \"these\": \"N_PL\", \"those\": \"N_PL\"}\n        for i, word in enumerate(tokens[:-2]):\n            number = demonstrative.get(word.lower())\n            if not number:\n                continue\n            head = i + 1\n            while head < len(tokens) and \"ADJ\" in self.categories(tokens[head], head):\n                head += 1\n            if i + 1 < head < len(tokens):\n                tags = self.categories(tokens[head], head)\n                if tags & {\"N_SG\", \"N_PL\"} and number not in tags:\n                    return False\n        for article, following in pairwise(tokens):"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "08ac28872a83c5ed7a9dc35f22747661c49fec1d5548946282fe5783394aa598"
+    }
+  }
+}

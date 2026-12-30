@@ -1,0 +1,23 @@
+{
+  "previous_cycle": 32,
+  "name": "predicate_only_preterite_homographs",
+  "family": "morphology",
+  "hypothesis": "Split participial attributive modifiers from a state-adjective reading of homographic preterites. Keep the state reading available in predicates, but a preterite with no participial category does not acquire the unrestricted nominal-modifier category.",
+  "evidence": [
+    "The broke bicycle isn't gray."
+  ],
+  "operations": [
+    [
+      "source_edit",
+      "en",
+      "    add(\"BCOMP\", \"@ADJ\", \"OBJECT\", \"LOC_PP\", \"PROGRESSIVE\", \"PARTICIPLE\")",
+      "    add(\"BCOMP\", \"@ADJ\", \"@STATE_ADJ\", \"OBJECT\", \"LOC_PP\", \"PROGRESSIVE\", \"PARTICIPLE\")"
+    ],
+    [
+      "source_edit",
+      "en",
+      "            for label in self.categories(token, i):\n                lexicon[label].add(symbol)",
+      "            categories = self.categories(token, i)\n            if {\"ADJ\", \"V_PAST\"} <= categories and \"V_PART\" not in categories:\n                categories = (categories - {\"ADJ\"}) | {\"STATE_ADJ\"}\n            for label in categories:\n                lexicon[label].add(symbol)"
+    ]
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "previous_cycle": 33,
+  "name": "relative_clauses_share_argument_gaps",
+  "family": "architecture",
+  "hypothesis": "Reuse the finite gap-clause family from interrogatives in English object relatives and retain a separately numbered subject-relative head. Give relatives their own markers instead of letting any ordinary complementizer introduce a relative clause.",
+  "evidence": [
+    "Colleen isn't questioning what an alumnus that Carolyn disliked was climbing up this ladder."
+  ],
+  "earlier_observation_examples": [
+    "The artist who the intern saw was ready.",
+    "Many actresses who did find Lori surrenders."
+  ],
+  "operations": [
+    [
+      "source_edit",
+      "en",
+      "    add('NP_SG', 'NP_SG @SUBORD PRED_third')\n    add('NP_PL', 'NP_PL @SUBORD PRED_plural')",
+      "    for noun, number in ((\"NP_SG\", \"third\"), (\"NP_PL\", \"plural\")):\n        add(noun, f\"{noun} @REL_SUBJECT PRED_{number}\")"
+    ],
+    [
+      "source_edit",
+      "en",
+      "    add('NP_SG', 'NP_SG @SUBORD SIMPLE')\n    add('NP_PL', 'NP_PL @SUBORD SIMPLE')",
+      "    for noun in (\"NP_SG\", \"NP_PL\"):\n        add(noun, f\"{noun} @REL_OBJECT GAP_CLAUSE\")"
+    ],
+    [
+      "source_edit",
+      "en",
+      "        \"WH_GAP\": \"who whom what which\",",
+      "        \"WH_GAP\": \"who whom what which\",\n        \"REL_SUBJECT\": \"that who which\",\n        \"REL_OBJECT\": \"that who whom which\","
+    ]
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "previous_cycle": 24,
+  "name": "finite_scope_for_ever",
+  "family": "syntax",
+  "hypothesis": "Treat ever as a polarity dependency. A negator buried before a later matrix finite head does not license a matrix ever; allow interrogatives and first-subject downward or exclusive quantification as separate licensors.",
+  "evidence": [
+    "Claire can ever go fishing.",
+    "Julia has probably ever yearned to reference Jodi.",
+    "This bank that is not appreciating art galleries would ever discover what haven't shocked a lot of teenagers."
+  ],
+  "operations": [
+    [
+      "source_edit",
+      "en",
+      "        for article, following in pairwise(tokens):",
+      "        words = [token.lower() for token in tokens]\n        auxiliaries = {\"am\", \"is\", \"are\", \"was\", \"were\", \"do\", \"does\", \"did\",\n                       \"can\", \"could\", \"will\", \"would\", \"should\", \"may\", \"might\", \"must\"}\n        for index, word in enumerate(words):\n            if word != \"ever\" or sentence.rstrip().endswith(\"?\"):\n                continue\n            prefix = words[:index]\n            scoped = max((i for i, item in enumerate(prefix) if item in auxiliaries), default=-1)\n            predicate = prefix[max(scoped, 0):]\n            negative = {\"not\", \"never\", \"hardly\", \"scarcely\", \"fail\", \"failed\"}\n            quantifier = {\"no\", \"nobody\", \"nothing\", \"neither\", \"only\"}\n            if not (negative.intersection(predicate) or quantifier.intersection(prefix[:4])):\n                return False\n        for article, following in pairwise(tokens):"
+    ]
+  ]
+}

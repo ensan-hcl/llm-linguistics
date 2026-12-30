@@ -1,0 +1,104 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 85,
+      "test_repair_bytes": 1010,
+      "mdl_bytes": 83297.621286,
+      "patched_sha256": "83c9eff416478073b8c1cb7a5cd69b7c9c54d3bc136677beb3afe6e2b36c786c"
+    },
+    "revision": {
+      "correct": 85,
+      "test_repair_bytes": 1010,
+      "mdl_bytes": 83297.621286,
+      "patched_sha256": "83c9eff416478073b8c1cb7a5cd69b7c9c54d3bc136677beb3afe6e2b36c786c"
+    },
+    "literal": {
+      "correct": 85,
+      "test_repair_bytes": 1010,
+      "mdl_bytes": 83811.621286,
+      "patched_sha256": "8341209a41128b68176554cfc1ccd4428c46ba4e27a4abf2113063727b172fd4"
+    }
+  },
+  "choice": "new_direction",
+  "training_mdl_delta_bytes": -514.0,
+  "removed_literal_keys": 75,
+  "introduced_literal_keys": 27,
+  "adopted_errors": [
+    {
+      "text": "Some person wasn't happening to discuss Connie.",
+      "phenomenon": "irregular_plural_subject_verb_agreement_1",
+      "expected": false
+    },
+    {
+      "text": "Catherine's best friends shouldn't hug.",
+      "phenomenon": "intransitive",
+      "expected": true
+    },
+    {
+      "text": "Carrie has bothered this unsure people.",
+      "phenomenon": "determiner_noun_agreement_with_adj_irregular_1",
+      "expected": false
+    },
+    {
+      "text": "James wouldn't forget some customer that the Impressionists discover.",
+      "phenomenon": "wh_questions_object_gap",
+      "expected": true
+    },
+    {
+      "text": "A lot of hats resembled.",
+      "phenomenon": "intransitive",
+      "expected": false
+    },
+    {
+      "text": "Those senators explain that Martin had hurt themselves.",
+      "phenomenon": "principle_A_domain_1",
+      "expected": false
+    },
+    {
+      "text": "There isn't a grandmother of Eva astounding Rachel.",
+      "phenomenon": "existential_there_quantifiers_1",
+      "expected": true
+    },
+    {
+      "text": "Who has Jodi criticized Paula after hiding?",
+      "phenomenon": "adjunct_island",
+      "expected": false
+    },
+    {
+      "text": "Kevin clearly shrugs.",
+      "phenomenon": "npi_present_2",
+      "expected": true
+    },
+    {
+      "text": "Helen referenced herself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": true
+    },
+    {
+      "text": "Which chairs did Carlos like and every actress break?",
+      "phenomenon": "coordinate_structure_constraint_complex_left_branch",
+      "expected": true
+    },
+    {
+      "text": "新聞を読みたい人が、ここにあります。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "自分が完成した研究が、老教授に満足を与えた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "太郎は食べなくている。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "僕は、僕に徹夜で麻雀をされた。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

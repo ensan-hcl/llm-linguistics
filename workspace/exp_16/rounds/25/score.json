@@ -1,0 +1,129 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 80,
+      "test_repair_bytes": 1159,
+      "mdl_bytes": 83349.621286,
+      "patched_sha256": "5997961edb995327264c6cf992adb0507be51033289fb5b02399568715d4cc9e"
+    },
+    "revision": {
+      "correct": 80,
+      "test_repair_bytes": 1159,
+      "mdl_bytes": 83349.621286,
+      "patched_sha256": "5997961edb995327264c6cf992adb0507be51033289fb5b02399568715d4cc9e"
+    },
+    "literal": {
+      "correct": 80,
+      "test_repair_bytes": 1159,
+      "mdl_bytes": 83576.621286,
+      "patched_sha256": "da1b26244c478030f4f040373e355a2bf1e14634beec9ba94a9a01b94f89ff8a"
+    }
+  },
+  "choice": "new_direction",
+  "training_mdl_delta_bytes": -227.0,
+  "removed_literal_keys": 53,
+  "introduced_literal_keys": 2,
+  "adopted_errors": [
+    {
+      "text": "The actress explains everything.",
+      "phenomenon": "regular_plural_subject_verb_agreement_2",
+      "expected": true
+    },
+    {
+      "text": "Whose is some doctor selling tomato?",
+      "phenomenon": "left_branch_island_echo_question",
+      "expected": true
+    },
+    {
+      "text": "A unicycle rolls.",
+      "phenomenon": "intransitive",
+      "expected": true
+    },
+    {
+      "text": "Kenneth wasn't complained about by the fish.",
+      "phenomenon": "animate_subject_passive",
+      "expected": true
+    },
+    {
+      "text": "Travis prods there to be a coat scaring Jennifer.",
+      "phenomenon": "existential_there_object_raising",
+      "expected": false
+    },
+    {
+      "text": "Cynthia shouldn't order there to be bread disappearing.",
+      "phenomenon": "existential_there_object_raising",
+      "expected": true
+    },
+    {
+      "text": "The shoe that only the doctors hid had ever warped.",
+      "phenomenon": "only_npi_scope",
+      "expected": false
+    },
+    {
+      "text": "Patrick will boast Barbara.",
+      "phenomenon": "causative",
+      "expected": false
+    },
+    {
+      "text": "Gerald was about to sway Anna to bother Martha.",
+      "phenomenon": "tough_vs_raising_2",
+      "expected": false
+    },
+    {
+      "text": "These boys obligated it to be unpleasant that Joel ran around a lot of movie theaters.",
+      "phenomenon": "expletive_it_object_raising",
+      "expected": false
+    },
+    {
+      "text": "Carol is thinking Adam respected himself.",
+      "phenomenon": "principle_A_domain_2",
+      "expected": true
+    },
+    {
+      "text": "Who had an actor and Renee arrived at?",
+      "phenomenon": "coordinate_structure_constraint_object_extraction",
+      "expected": true
+    },
+    {
+      "text": "What was Benjamin exploring banks and Liam cleaning?",
+      "phenomenon": "coordinate_structure_constraint_complex_left_branch",
+      "expected": false
+    },
+    {
+      "text": "Paul doesn't conceal that snakes.",
+      "phenomenon": "determiner_noun_agreement_1",
+      "expected": true
+    },
+    {
+      "text": "What hasn't Ann remembered she revealed?",
+      "phenomenon": "wh_island",
+      "expected": true
+    },
+    {
+      "text": "ジョンがぶったメアリーを。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "太郎が事故になった。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "太郎は行くように二郎を強いた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ルビーか真珠についての今年から安くなった理由を教えて。",
+      "phenomenon": "jcola",
+      "expected": true
+    },
+    {
+      "text": "東京湾の魚が工場排水による海水の汚染でもう既に死者が3名でている。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

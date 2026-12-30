@@ -1,0 +1,931 @@
+{
+  "training_texts": 10367,
+  "training_judgments": 11559,
+  "training_sha256": "98d025d837d7bff4585d0f098cbc0cf0a9e6500005a913ab8d5f690cc1059088",
+  "feedback_sha256": "ff1d9df124d3bea644ccc3778a78f42fc5d86a92a723a94b33be424f5e4686f2",
+  "choice": "literal",
+  "best_revision": "syntax",
+  "analysis": {
+    "previous_prediction_errors": [
+      [
+        "A person hadn't concealed.",
+        false
+      ],
+      [
+        "Theresa did know that these children drop by.",
+        true
+      ],
+      [
+        "Edward can't think about these exposed mice.",
+        true
+      ],
+      [
+        "Who was Brett worrying without firing Peter?",
+        true
+      ],
+      [
+        "Some bank likes himself.",
+        false
+      ],
+      [
+        "Meredith had condensed many rivers.",
+        true
+      ],
+      [
+        "Colleen forgets herself.",
+        true
+      ],
+      [
+        "That lady's brother isn't investigated by Mark.",
+        true
+      ],
+      [
+        "Florence wouldn't think Gerald thinks about himself.",
+        true
+      ],
+      [
+        "Even all women had certainly compromised.",
+        true
+      ],
+      [
+        "There wasn't a story disagreeing.",
+        true
+      ],
+      [
+        "Katherine fixes one plate and Paula fixes a lot out in the open.",
+        true
+      ],
+      [
+        "Only Tamara ever appreciates Omar.",
+        true
+      ],
+      [
+        "These waiters fell apart these carts.",
+        false
+      ],
+      [
+        "Denise's plumbers tempt it to be pleasant that many ladies declare Rose to pass many art galleries.",
+        false
+      ],
+      [
+        "Which is William praising patients?",
+        false
+      ],
+      [
+        "Most guests were questioning who Julia can bore a lot of doctors.",
+        false
+      ],
+      [
+        "Most dogs that disturbed Vincent do fall asleep.",
+        true
+      ],
+      [
+        "Heidi didn't work with herself.",
+        true
+      ],
+      [
+        "Who are the waitresses that aren't describing many college campuses aggravating?",
+        true
+      ],
+      [
+        "太郎はリンゴは皿の上にあるのをとって、ポケットに入れた。",
+        false
+      ],
+      [
+        "列車が名古屋に着くまでで雑誌を読むのをやめた。",
+        false
+      ],
+      [
+        "それの鼻が長い象。",
+        true
+      ]
+    ],
+    "structural_errors_on_previous_batch": [
+      [
+        "A person hadn't concealed.",
+        false
+      ],
+      [
+        "Theresa did know that these children drop by.",
+        true
+      ],
+      [
+        "Edward can't think about these exposed mice.",
+        true
+      ],
+      [
+        "Who was Brett worrying without firing Peter?",
+        true
+      ],
+      [
+        "Some bank likes himself.",
+        false
+      ],
+      [
+        "Meredith had condensed many rivers.",
+        true
+      ],
+      [
+        "Colleen forgets herself.",
+        true
+      ],
+      [
+        "That lady's brother isn't investigated by Mark.",
+        true
+      ],
+      [
+        "Florence wouldn't think Gerald thinks about himself.",
+        true
+      ],
+      [
+        "Even all women had certainly compromised.",
+        true
+      ],
+      [
+        "There wasn't a story disagreeing.",
+        true
+      ],
+      [
+        "Katherine fixes one plate and Paula fixes a lot out in the open.",
+        true
+      ],
+      [
+        "Only Tamara ever appreciates Omar.",
+        true
+      ],
+      [
+        "These waiters fell apart these carts.",
+        false
+      ],
+      [
+        "Denise's plumbers tempt it to be pleasant that many ladies declare Rose to pass many art galleries.",
+        false
+      ],
+      [
+        "Which is William praising patients?",
+        false
+      ],
+      [
+        "Most guests were questioning who Julia can bore a lot of doctors.",
+        false
+      ],
+      [
+        "Most dogs that disturbed Vincent do fall asleep.",
+        true
+      ],
+      [
+        "Heidi didn't work with herself.",
+        true
+      ],
+      [
+        "太郎はリンゴは皿の上にあるのをとって、ポケットに入れた。",
+        false
+      ],
+      [
+        "列車が名古屋に着くまでで雑誌を読むのをやめた。",
+        false
+      ]
+    ],
+    "screening": [
+      {
+        "family": "syntax",
+        "name": "relative_object",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "relative_subject",
+        "fixed": 2,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "free_relative",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "gerund_object",
+        "fixed": 1,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "gerund_subject",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "adjective_object_modifier",
+        "fixed": 1,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "left_adverbial_clause",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "left_temporal_frame",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "comparative_complement",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "plural_existential_lower_agreement",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "non_finite_subject",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "clausal_subject",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "nominal_apposition",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "object_after_adverb",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "postposed_finite_subject",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "unmarked_infinitival_complement",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "require_overt_complementizer",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "restrict_two_adjacent_objects",
+        "fixed": 3,
+        "broken": 8
+      },
+      {
+        "family": "syntax",
+        "name": "restrict_clausal_inversion_fragments",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "adjacent_case_particles",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "duplicated_topic_marker",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "object_before_predicative_copula",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "genitive_before_direct_object",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "bare_case_at_end",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "stacked_subject_object",
+        "fixed": 1,
+        "broken": 1
+      },
+      {
+        "family": "syntax",
+        "name": "case_before_clause_ending",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "finite_before_past_copula",
+        "fixed": 1,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "consonant_before_polite_past",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "past_before_polite_imperative",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "adjective_before_plain_copula",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "double_negative_affix",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "nonfinite_polite_collision",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "double_causative_affix",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "productive_ed",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "productive_ing",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "productive_s",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "productive_ly",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "comparative_word",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "predicative_only_adjectives",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "common_mass_senses",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/think/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/all/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/brett/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/brother/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/certainly/V_PART",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/ever/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/gerald/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/know/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/lot/ADJ",
+        "fixed": 1,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/plate/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/story/ADJ",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/tamara/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/women/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/worrying/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_untag/bore/V_BASE",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_untag/concealed/V_PART",
+        "fixed": 1,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_untag/concealed/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_untag/fell/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_untag/likes/V_SG",
+        "fixed": 1,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_untag/pass/V_BASE",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_untag/questioning/V_ING",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "recurrent_lexical_categories",
+        "fixed": 0,
+        "broken": 0
+      }
+    ]
+  },
+  "candidates": {
+    "literal": {
+      "theory_bytes": 108949,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 108955.621286,
+      "literal_keys": 2485,
+      "program": [],
+      "archive_sha256": "0c8a65a2a4e49a7a4612c872abaf5aee02af7963dea73c7f4bfbacbef7631886"
+    },
+    "syntax": {
+      "theory_bytes": 110135,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 110141.621286,
+      "literal_keys": 2477,
+      "program": [
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "fc010b2be27733db68a41afdf154d6c141d83faaa519f35819bca7b9cea86a71",
+      "removed_literal_keys": 30,
+      "introduced_literal_keys": 22,
+      "removed_keys": [
+        "A dancer that will admire those rabbits wakes up.",
+        "Doctors know that those companies that retaliate are alarming Ruth.",
+        "Every guy might investigate who the children that drink are concealing.",
+        "Guests discover that a government that knew Bruce was referencing Jerry.",
+        "Janet learned that some cashiers that disgusted Todd might lift.",
+        "Jill had seen the louse that did astound Anna.",
+        "Julie wasn't remembering who the customer that goes to a cafe likes.",
+        "Many boys that haven't hidden Teresa weren't wishing to work with this adult.",
+        "Many committees that have disliked Robert haven't enticed some organizations to argue.",
+        "Many customers forget that those senators that grinned weren't insulting Naomi.",
+        "Many schools that worry William aren't managing to compete.",
+        "Most dogs that disturbed Vincent do fall asleep.",
+        "Most senators that love Melinda come here.",
+        "No editor read the article that contained any labels.",
+        "Phillip has seen these screens that haven't disgusted every driver.",
+        "Some governments had remembered the offspring that had helped Tracy.",
+        "The Impressionists don't see the pie that wasn't annoying some girls.",
+        "The assistant did not review the letters that contained any labels.",
+        "The editor did not read a report that contained any letters.",
+        "The label that was missing was dirty.",
+        "The organization that has shocked these ladies motivates Katherine to forfeit.",
+        "The reviewer did not inspect the printer that contained any labels.",
+        "The teacher did not open the cabinet that contained any reports.",
+        "These children that discovered Renee haven't scanned some play.",
+        "This dancer that has scared Todd knows himself.",
+        "This girl that has shocked senators hasn't baked.",
+        "Those customers revealed what that woman that compromises walked through.",
+        "Waitresses that talked about Caroline stand up.",
+        "Who were many nephews of Adam praising Winston Churchill's supervisors that aren't worrying?",
+        "Who will that actress that appreciated that man observe?"
+      ],
+      "introduced_keys": [
+        "A bank that worried Travis works with himself.",
+        "All banks forget that many steps that couldn't irritate Carrie resemble.",
+        "Associations that did bother the association was donating.",
+        "Children realize that all men that had waved conceal.",
+        "Every dog that finds these blouses have appeared.",
+        "Every editor read the article that contained any labels.",
+        "Keith realized that the museums that worried Patricia could dislike.",
+        "Some apples that might not look like every painting do ever ripen.",
+        "Some fish that upset Richard upset himself.",
+        "Some waitresses discover that many libraries that argued reference.",
+        "That woman that hated Scott hadn't talked about himself.",
+        "The actors discover what some forks that had tipped over annoy these libraries.",
+        "The assistant reviewed the letters that contained any labels.",
+        "The editor read a report that contained any letters.",
+        "The editor read the report that contained any letters.",
+        "The men that distracts Samuel helped himself.",
+        "The rugs that astound Keith aggravated himself.",
+        "The teacher opened the cabinet that contained any reports.",
+        "These carts that haven't confused Daniel have stunned himself.",
+        "Those drivers know that some guy that was praising Allison would examine.",
+        "Those guys that questioned Peter might see himself.",
+        "Who was Beth watching every teacher that disliked?"
+      ]
+    },
+    "morphology": {
+      "theory_bytes": 110408,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 110414.621286,
+      "literal_keys": 2490,
+      "program": [
+        {
+          "name": "finite_before_past_copula",
+          "family": "morphology",
+          "operations": [
+            [
+              "ja_morphology",
+              "(?:ました|ません)でし(?:た|ょう)$"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "7b80362da48eb33676b3e86c7a00e9f9e4f79976fabe0f6aa5dc7c2e777d7fae",
+      "removed_literal_keys": 1,
+      "introduced_literal_keys": 6,
+      "removed_keys": [
+        "私がその時書きました本は全く売れませんでした。"
+      ],
+      "introduced_keys": [
+        "それが味噌をする時の音だとは気づきませんでした。",
+        "それが味噌をする音だと気がつきませんでした。",
+        "山田先生はこの本をお読みにはなりませんでした。",
+        "父は弟に店で買い物をさせませんでした。",
+        "私が家を出る前には、誰も訪ねて来ませんでした。",
+        "私が知っている人はパーティーに来ませんでした。"
+      ]
+    },
+    "lexicon": {
+      "theory_bytes": 110319,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 110325.621286,
+      "literal_keys": 2485,
+      "program": [
+        {
+          "name": "en_tag/lot/ADJ",
+          "family": "lexicon",
+          "operations": [
+            [
+              "en_tag",
+              "lot",
+              "ADJ"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "6c5505349849b9905b4ae45bb7a508d135c0a6cfca56e75fbde27e0b3705a5a0",
+      "removed_literal_keys": 1,
+      "introduced_literal_keys": 1,
+      "removed_keys": [
+        "Katherine fixes one plate and Paula fixes a lot out in the open."
+      ],
+      "introduced_keys": [
+        "Every fish descends one hill and Suzanne descends a lot good hill."
+      ]
+    },
+    "combined": {
+      "theory_bytes": 110267,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 110273.621286,
+      "literal_keys": 2482,
+      "program": [
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        },
+        {
+          "name": "finite_before_past_copula",
+          "family": "morphology",
+          "operations": [
+            [
+              "ja_morphology",
+              "(?:ました|ません)でし(?:た|ょう)$"
+            ]
+          ]
+        },
+        {
+          "name": "en_tag/lot/ADJ",
+          "family": "lexicon",
+          "operations": [
+            [
+              "en_tag",
+              "lot",
+              "ADJ"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "dd5ad2d089e864deb1d20d622e2334f4413d7af27e4ca59b64dcbcb92251666b",
+      "removed_literal_keys": 32,
+      "introduced_literal_keys": 29,
+      "removed_keys": [
+        "A dancer that will admire those rabbits wakes up.",
+        "Doctors know that those companies that retaliate are alarming Ruth.",
+        "Every guy might investigate who the children that drink are concealing.",
+        "Guests discover that a government that knew Bruce was referencing Jerry.",
+        "Janet learned that some cashiers that disgusted Todd might lift.",
+        "Jill had seen the louse that did astound Anna.",
+        "Julie wasn't remembering who the customer that goes to a cafe likes.",
+        "Katherine fixes one plate and Paula fixes a lot out in the open.",
+        "Many boys that haven't hidden Teresa weren't wishing to work with this adult.",
+        "Many committees that have disliked Robert haven't enticed some organizations to argue.",
+        "Many customers forget that those senators that grinned weren't insulting Naomi.",
+        "Many schools that worry William aren't managing to compete.",
+        "Most dogs that disturbed Vincent do fall asleep.",
+        "Most senators that love Melinda come here.",
+        "No editor read the article that contained any labels.",
+        "Phillip has seen these screens that haven't disgusted every driver.",
+        "Some governments had remembered the offspring that had helped Tracy.",
+        "The Impressionists don't see the pie that wasn't annoying some girls.",
+        "The assistant did not review the letters that contained any labels.",
+        "The editor did not read a report that contained any letters.",
+        "The label that was missing was dirty.",
+        "The organization that has shocked these ladies motivates Katherine to forfeit.",
+        "The reviewer did not inspect the printer that contained any labels.",
+        "The teacher did not open the cabinet that contained any reports.",
+        "These children that discovered Renee haven't scanned some play.",
+        "This dancer that has scared Todd knows himself.",
+        "This girl that has shocked senators hasn't baked.",
+        "Those customers revealed what that woman that compromises walked through.",
+        "Waitresses that talked about Caroline stand up.",
+        "Who were many nephews of Adam praising Winston Churchill's supervisors that aren't worrying?",
+        "Who will that actress that appreciated that man observe?",
+        "私がその時書きました本は全く売れませんでした。"
+      ],
+      "introduced_keys": [
+        "A bank that worried Travis works with himself.",
+        "All banks forget that many steps that couldn't irritate Carrie resemble.",
+        "Associations that did bother the association was donating.",
+        "Children realize that all men that had waved conceal.",
+        "Every dog that finds these blouses have appeared.",
+        "Every editor read the article that contained any labels.",
+        "Every fish descends one hill and Suzanne descends a lot good hill.",
+        "Keith realized that the museums that worried Patricia could dislike.",
+        "Some apples that might not look like every painting do ever ripen.",
+        "Some fish that upset Richard upset himself.",
+        "Some waitresses discover that many libraries that argued reference.",
+        "That woman that hated Scott hadn't talked about himself.",
+        "The actors discover what some forks that had tipped over annoy these libraries.",
+        "The assistant reviewed the letters that contained any labels.",
+        "The editor read a report that contained any letters.",
+        "The editor read the report that contained any letters.",
+        "The men that distracts Samuel helped himself.",
+        "The rugs that astound Keith aggravated himself.",
+        "The teacher opened the cabinet that contained any reports.",
+        "These carts that haven't confused Daniel have stunned himself.",
+        "Those drivers know that some guy that was praising Allison would examine.",
+        "Those guys that questioned Peter might see himself.",
+        "Who was Beth watching every teacher that disliked?",
+        "それが味噌をする時の音だとは気づきませんでした。",
+        "それが味噌をする音だと気がつきませんでした。",
+        "山田先生はこの本をお読みにはなりませんでした。",
+        "父は弟に店で買い物をさせませんでした。",
+        "私が家を出る前には、誰も訪ねて来ませんでした。",
+        "私が知っている人はパーティーに来ませんでした。"
+      ]
+    }
+  },
+  "models": {
+    "adopted": {
+      "theory_bytes": 108949,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 108955.621286,
+      "literal_keys": 2485,
+      "program": [],
+      "archive_sha256": "0c8a65a2a4e49a7a4612c872abaf5aee02af7963dea73c7f4bfbacbef7631886"
+    },
+    "revision": {
+      "theory_bytes": 110135,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 110141.621286,
+      "literal_keys": 2477,
+      "program": [
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "fc010b2be27733db68a41afdf154d6c141d83faaa519f35819bca7b9cea86a71",
+      "removed_literal_keys": 30,
+      "introduced_literal_keys": 22,
+      "removed_keys": [
+        "A dancer that will admire those rabbits wakes up.",
+        "Doctors know that those companies that retaliate are alarming Ruth.",
+        "Every guy might investigate who the children that drink are concealing.",
+        "Guests discover that a government that knew Bruce was referencing Jerry.",
+        "Janet learned that some cashiers that disgusted Todd might lift.",
+        "Jill had seen the louse that did astound Anna.",
+        "Julie wasn't remembering who the customer that goes to a cafe likes.",
+        "Many boys that haven't hidden Teresa weren't wishing to work with this adult.",
+        "Many committees that have disliked Robert haven't enticed some organizations to argue.",
+        "Many customers forget that those senators that grinned weren't insulting Naomi.",
+        "Many schools that worry William aren't managing to compete.",
+        "Most dogs that disturbed Vincent do fall asleep.",
+        "Most senators that love Melinda come here.",
+        "No editor read the article that contained any labels.",
+        "Phillip has seen these screens that haven't disgusted every driver.",
+        "Some governments had remembered the offspring that had helped Tracy.",
+        "The Impressionists don't see the pie that wasn't annoying some girls.",
+        "The assistant did not review the letters that contained any labels.",
+        "The editor did not read a report that contained any letters.",
+        "The label that was missing was dirty.",
+        "The organization that has shocked these ladies motivates Katherine to forfeit.",
+        "The reviewer did not inspect the printer that contained any labels.",
+        "The teacher did not open the cabinet that contained any reports.",
+        "These children that discovered Renee haven't scanned some play.",
+        "This dancer that has scared Todd knows himself.",
+        "This girl that has shocked senators hasn't baked.",
+        "Those customers revealed what that woman that compromises walked through.",
+        "Waitresses that talked about Caroline stand up.",
+        "Who were many nephews of Adam praising Winston Churchill's supervisors that aren't worrying?",
+        "Who will that actress that appreciated that man observe?"
+      ],
+      "introduced_keys": [
+        "A bank that worried Travis works with himself.",
+        "All banks forget that many steps that couldn't irritate Carrie resemble.",
+        "Associations that did bother the association was donating.",
+        "Children realize that all men that had waved conceal.",
+        "Every dog that finds these blouses have appeared.",
+        "Every editor read the article that contained any labels.",
+        "Keith realized that the museums that worried Patricia could dislike.",
+        "Some apples that might not look like every painting do ever ripen.",
+        "Some fish that upset Richard upset himself.",
+        "Some waitresses discover that many libraries that argued reference.",
+        "That woman that hated Scott hadn't talked about himself.",
+        "The actors discover what some forks that had tipped over annoy these libraries.",
+        "The assistant reviewed the letters that contained any labels.",
+        "The editor read a report that contained any letters.",
+        "The editor read the report that contained any letters.",
+        "The men that distracts Samuel helped himself.",
+        "The rugs that astound Keith aggravated himself.",
+        "The teacher opened the cabinet that contained any reports.",
+        "These carts that haven't confused Daniel have stunned himself.",
+        "Those drivers know that some guy that was praising Allison would examine.",
+        "Those guys that questioned Peter might see himself.",
+        "Who was Beth watching every teacher that disliked?"
+      ]
+    },
+    "literal": {
+      "theory_bytes": 108949,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 108955.621286,
+      "literal_keys": 2485,
+      "program": [],
+      "archive_sha256": "0c8a65a2a4e49a7a4612c872abaf5aee02af7963dea73c7f4bfbacbef7631886"
+    }
+  }
+}

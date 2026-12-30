@@ -1,0 +1,20 @@
+{
+  "previous_cycle": 34,
+  "name": "host_subject_head_across_relative_clause",
+  "family": "architecture",
+  "hypothesis": "Represent the first nominal head and the finite head of the relative and host clauses independently. Test whether host agreement can be recovered from the nominal head across an intervening relative, without taking the relative's verb as the host predicate.",
+  "evidence": [
+    "Noah wasn't investigating what all actors that investigate all actresses sound like a lot of mountains."
+  ],
+  "earlier_observation_examples": [
+    "Many actresses who did find Lori surrenders."
+  ],
+  "operations": [
+    [
+      "source_edit",
+      "en",
+      "        for article, following in pairwise(tokens):",
+      "        # A relative subject contributes its own finite head, not the host NP's number.\n        classes = [self.categories(token, i) for i, token in enumerate(tokens)]\n        relative = next((i for i, tags in enumerate(classes) if \"REL_SUBJECT\" in tags), -1)\n        if relative > 0 and not any(\n            tags & {\"V_SG\", \"V_PAST\", \"BE_third\", \"BE_plural\", \"MODAL\"} for tags in classes[:relative]\n        ):\n            noun = next((tags for tags in classes[:relative] if tags & {\"N_SG\", \"N_PL\"}), set())\n            finite = {\"V_SG\", \"V_PAST\", \"BE_third\", \"BE_plural\", \"MODAL\",\n                      \"DO_third\", \"DO_plural\", \"HAVE_third\", \"HAVE_plural\"}\n            spine = [tags for tags in classes[relative + 1:] if tags & finite]\n            if len(spine) == 2:\n                host = spine[1]\n                needs_singular = bool(host & {\"V_SG\", \"BE_third\", \"HAVE_third\", \"DO_third\"})\n                allows_plural = bool(host & {\"V_PAST\", \"V_BASE\", \"BE_plural\", \"MODAL\",\n                                               \"DO_plural\", \"HAVE_plural\"})\n                if noun & {\"N_PL\"} and \"N_SG\" not in noun and needs_singular and not allows_plural:\n                    return False\n        for article, following in pairwise(tokens):"
+    ]
+  ]
+}

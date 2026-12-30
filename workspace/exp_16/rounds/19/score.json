@@ -1,0 +1,169 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 72,
+      "test_repair_bytes": 1393,
+      "mdl_bytes": 82091.621286,
+      "patched_sha256": "5b4018cae5b9cb0306413bce950960756cf72c393e6dca1a093e8be85fb8417b"
+    },
+    "revision": {
+      "correct": 72,
+      "test_repair_bytes": 1393,
+      "mdl_bytes": 82091.621286,
+      "patched_sha256": "5b4018cae5b9cb0306413bce950960756cf72c393e6dca1a093e8be85fb8417b"
+    },
+    "literal": {
+      "correct": 72,
+      "test_repair_bytes": 1393,
+      "mdl_bytes": 82117.621286,
+      "patched_sha256": "77ea0abf733e3d3d3df0b7dea361a18c299c67b5413dfe5f1f9bc18a6b66cd91"
+    }
+  },
+  "choice": "syntax_alternate",
+  "training_mdl_delta_bytes": -26.0,
+  "removed_literal_keys": 18,
+  "introduced_literal_keys": 20,
+  "adopted_errors": [
+    {
+      "text": "Helen has existed many icicles.",
+      "phenomenon": "causative",
+      "expected": false
+    },
+    {
+      "text": "Who will Lissa sound like Sonia before irritating?",
+      "phenomenon": "adjunct_island",
+      "expected": false
+    },
+    {
+      "text": "Karen hasn't encouraged there to be few rivers freezing.",
+      "phenomenon": "existential_there_object_raising",
+      "expected": true
+    },
+    {
+      "text": "Mark will cure those guys.",
+      "phenomenon": "determiner_noun_agreement_1",
+      "expected": true
+    },
+    {
+      "text": "There turn out to be many movies confusing Todd.",
+      "phenomenon": "existential_there_subject_raising",
+      "expected": true
+    },
+    {
+      "text": "Many waiters are tough to work with.",
+      "phenomenon": "tough_vs_raising_1",
+      "expected": true
+    },
+    {
+      "text": "Most dancers weep Craig's bosses.",
+      "phenomenon": "causative",
+      "expected": false
+    },
+    {
+      "text": "The broke unicycle wasn't lost.",
+      "phenomenon": "irregular_past_participle_adjectives",
+      "expected": false
+    },
+    {
+      "text": "A lot of candles that will not worry some actor have ever faded.",
+      "phenomenon": "sentential_negation_npi_scope",
+      "expected": false
+    },
+    {
+      "text": "Some lady's oncologist investigates three sisters of and Susan investigates at least as many unemployed.",
+      "phenomenon": "ellipsis_n_bar_1",
+      "expected": false
+    },
+    {
+      "text": "Gary's mother isn't pleasant to scare.",
+      "phenomenon": "tough_vs_raising_1",
+      "expected": true
+    },
+    {
+      "text": "That skateboard wasn't concealing.",
+      "phenomenon": "inchoative",
+      "expected": false
+    },
+    {
+      "text": "Sandra could upset herself.",
+      "phenomenon": "anaphor_number_agreement",
+      "expected": true
+    },
+    {
+      "text": "Only that customer that Dana visits ever exercises.",
+      "phenomenon": "only_npi_scope",
+      "expected": true
+    },
+    {
+      "text": "Even these drivers certainly litter.",
+      "phenomenon": "npi_present_1",
+      "expected": true
+    },
+    {
+      "text": "This actress won't investigate that a lot of committees talk about.",
+      "phenomenon": "wh_vs_that_with_gap",
+      "expected": false
+    },
+    {
+      "text": "Those guests respect three serious lawyers and Amy's ex-husbands respect two.",
+      "phenomenon": "ellipsis_n_bar_1",
+      "expected": true
+    },
+    {
+      "text": "A lot of associations know who Christine wasn't thinking about a dancer.",
+      "phenomenon": "wh_questions_object_gap",
+      "expected": false
+    },
+    {
+      "text": "Some doctors who had argued about Aaron don't refuse to resemble some prints.",
+      "phenomenon": "distractor_agreement_relative_clause",
+      "expected": true
+    },
+    {
+      "text": "Holly is soon to flee from.",
+      "phenomenon": "tough_vs_raising_1",
+      "expected": false
+    },
+    {
+      "text": "Carlos kisses most children.",
+      "phenomenon": "regular_plural_subject_verb_agreement_1",
+      "expected": true
+    },
+    {
+      "text": "Kathleen does investigate herself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": true
+    },
+    {
+      "text": "A lot of companies remember that most actresses reference.",
+      "phenomenon": "wh_vs_that_with_gap",
+      "expected": false
+    },
+    {
+      "text": "ジョンは本3冊言語学のを買った。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンはメアリーが誰の何年の写真を探しているか知りたがっているの？",
+      "phenomenon": "jcola",
+      "expected": true
+    },
+    {
+      "text": "その人は、死んだのに誰も悲しまかった。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "二郎が思い通りに振る舞えなかった自分にがっかりした。",
+      "phenomenon": "jcola",
+      "expected": true
+    },
+    {
+      "text": "メアリーがジョンに恋愛している。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

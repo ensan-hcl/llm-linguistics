@@ -1,0 +1,149 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 76,
+      "test_repair_bytes": 1229,
+      "mdl_bytes": 110387.621286,
+      "patched_sha256": "9c5129bdc7b77d6613e629e7a45ed4b6d99a0bb6cf06ee617861b709d26f1f28"
+    },
+    "revision": {
+      "correct": 76,
+      "test_repair_bytes": 1229,
+      "mdl_bytes": 110387.621286,
+      "patched_sha256": "9c5129bdc7b77d6613e629e7a45ed4b6d99a0bb6cf06ee617861b709d26f1f28"
+    },
+    "literal": {
+      "correct": 76,
+      "test_repair_bytes": 1229,
+      "mdl_bytes": 110472.621286,
+      "patched_sha256": "b6aa2d3d68c3ee0783091775241b50871b778608b605a48d6fa8f68895898699"
+    }
+  },
+  "choice": "syntax",
+  "training_mdl_delta_bytes": -85.0,
+  "removed_literal_keys": 17,
+  "introduced_literal_keys": 10,
+  "adopted_errors": [
+    {
+      "text": "Kathleen might lift this fungi.",
+      "phenomenon": "determiner_noun_agreement_irregular_1",
+      "expected": false
+    },
+    {
+      "text": "Stacy's partners persuaded there to be a lot of scarves folding.",
+      "phenomenon": "existential_there_object_raising",
+      "expected": false
+    },
+    {
+      "text": "These cashiers have ever responded.",
+      "phenomenon": "npi_present_2",
+      "expected": false
+    },
+    {
+      "text": "Danielle wasn't fun to conceal.",
+      "phenomenon": "tough_vs_raising_1",
+      "expected": true
+    },
+    {
+      "text": "What banks would these actors drive to and Travis exit?",
+      "phenomenon": "coordinate_structure_constraint_complex_left_branch",
+      "expected": true
+    },
+    {
+      "text": "Who was Donna's ex-wife that should hate Becca's employee confusing?",
+      "phenomenon": "complex_NP_island",
+      "expected": true
+    },
+    {
+      "text": "Anne investigates what dancers that aren't coping were going to.",
+      "phenomenon": "wh_vs_that_with_gap_long_distance",
+      "expected": true
+    },
+    {
+      "text": "Carol does heal that lost octopi.",
+      "phenomenon": "determiner_noun_agreement_with_adj_irregular_1",
+      "expected": false
+    },
+    {
+      "text": "The company appreciate Homer.",
+      "phenomenon": "regular_plural_subject_verb_agreement_2",
+      "expected": true
+    },
+    {
+      "text": "There didn't appear to be a guy attempting to murmur.",
+      "phenomenon": "existential_there_subject_raising",
+      "expected": true
+    },
+    {
+      "text": "The broke vase was green.",
+      "phenomenon": "irregular_past_participle_adjectives",
+      "expected": false
+    },
+    {
+      "text": "All dancers who haven't remembered Ronald sit down.",
+      "phenomenon": "distractor_agreement_relative_clause",
+      "expected": true
+    },
+    {
+      "text": "Which people has every actress discussed and Stephen known?",
+      "phenomenon": "coordinate_structure_constraint_complex_left_branch",
+      "expected": true
+    },
+    {
+      "text": "Judy can't describe itself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": false
+    },
+    {
+      "text": "Paul is praised by the screens.",
+      "phenomenon": "animate_subject_passive",
+      "expected": true
+    },
+    {
+      "text": "Tina didn't talk about himself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": false
+    },
+    {
+      "text": "Tara thinks Richard won't admire himself.",
+      "phenomenon": "principle_A_domain_3",
+      "expected": true
+    },
+    {
+      "text": "Carolyn approached themselves.",
+      "phenomenon": "anaphor_number_agreement",
+      "expected": false
+    },
+    {
+      "text": "富雄がスーザンに真理恵に裁判所に出頭させた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "富雄がスーザンをスーザンが裁判所に出頭させた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンは東京にに行ったが、大阪にに行かなかった。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "正男が花子をぶったのは頬をだ。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "5つ食べた昨日ハンバーガーを太郎が大きい。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "父に花子が帰るのが楽しみだった。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

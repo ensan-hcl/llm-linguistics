@@ -1,0 +1,61 @@
+{
+  "previous_cycle": 44,
+  "name": "binding_number_inherited_in_phrase_structure",
+  "family": "architecture",
+  "hypothesis": "Carry the local subject agreement feature through complement productions, resetting it at an embedded finite clause. License a matching reflexive only in that inherited object category, rather than trying to recover the nearest noun from a linear string. Remove the inherited unconditional reflexive substring cues.",
+  "evidence": [
+    "Melinda concealed themselves.",
+    "Many patients will visit himself.",
+    "Julie can't upset herself."
+  ],
+  "operations": [
+    [
+      "source_edit",
+      "en",
+      "    return dict(rules)",
+      "    inherited = {\"OBJECT\", \"PP\", \"LOC_PP\", \"TAIL\", \"BCOMP\", \"BARE\",\n                 \"INFINITIVE\", \"PROGRESSIVE\", \"PARTICIPLE\", \"PERFECT\"}\n    for group in AGREEMENT:\n        renamed = {head: f\"{head}_BOUND_{group}\" for head in inherited}\n        for head, new_head in renamed.items():\n            rules[new_head] = [\n                tuple(renamed.get(symbol, symbol) for symbol in rhs) for rhs in rules[head]\n            ]\n        rules[renamed[\"OBJECT\"]].append((f\"@REFLEXIVE_{group}\",))\n        predicate = f\"PRED_{group}\"\n        rules[predicate] = [\n            tuple(renamed.get(symbol, symbol) for symbol in rhs) for rhs in rules[predicate]\n        ]\n        subject = f\"SUBJ_{group}\"\n        rules[\"QUESTION\"] = [\n            tuple(renamed.get(symbol, symbol) for symbol in rhs) if subject in rhs else rhs\n            for rhs in rules[\"QUESTION\"]\n        ]\n    return dict(rules)"
+    ],
+    [
+      "source_edit",
+      "en",
+      "    return dict(words)",
+      "    reflexives = {\n        \"first\": \"myself\",\n        \"third\": \"herself himself itself\",\n        \"plural\": \"ourselves themselves yourself yourselves\",\n    }\n    for group, forms in reflexives.items():\n        for word in forms.split():\n            words[word].discard(\"OBJ\")\n            words[word].add(f\"REFLEXIVE_{group}\")\n    return dict(words)"
+    ],
+    [
+      "patterns_subset",
+      "en",
+      "0",
+      "1",
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14",
+      "15",
+      "16",
+      "17",
+      "23",
+      "24",
+      "25",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "38",
+      "44",
+      "45",
+      "48",
+      "50",
+      "53",
+      "56",
+      "59",
+      "61",
+      "62"
+    ]
+  ]
+}

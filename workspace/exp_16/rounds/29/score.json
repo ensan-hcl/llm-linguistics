@@ -1,0 +1,109 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 84,
+      "test_repair_bytes": 1029,
+      "mdl_bytes": 83419.621286,
+      "patched_sha256": "ff025bd6c0c36bc4a62a28b4ecad16a0954f185da876cd11fe25a13c165570b1"
+    },
+    "revision": {
+      "correct": 84,
+      "test_repair_bytes": 1029,
+      "mdl_bytes": 83461.621286,
+      "patched_sha256": "3cb8284d7e4c1478fb38bc008ae12829a55a417416d5add4077c961c3e4a7357"
+    },
+    "literal": {
+      "correct": 84,
+      "test_repair_bytes": 1029,
+      "mdl_bytes": 83419.621286,
+      "patched_sha256": "ff025bd6c0c36bc4a62a28b4ecad16a0954f185da876cd11fe25a13c165570b1"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "Bruce couldn't explain that Carol respects himself.",
+      "phenomenon": "principle_A_domain_1",
+      "expected": false
+    },
+    {
+      "text": "Clyde took all shirts.",
+      "phenomenon": "irregular_past_participle_verbs",
+      "expected": false
+    },
+    {
+      "text": "Tiffany isn't unlikely to believe some shawl to flatten.",
+      "phenomenon": "tough_vs_raising_2",
+      "expected": true
+    },
+    {
+      "text": "Teachers who worry every organization don't investigate itself.",
+      "phenomenon": "principle_A_c_command",
+      "expected": false
+    },
+    {
+      "text": "Some grandmothers of Tammy could sigh Tanya.",
+      "phenomenon": "transitive",
+      "expected": false
+    },
+    {
+      "text": "Who will the unicycle's impressing Caroline worry.",
+      "phenomenon": "sentential_subject_island",
+      "expected": true
+    },
+    {
+      "text": "Only those planes that the student likes have ever slowed.",
+      "phenomenon": "only_npi_scope",
+      "expected": true
+    },
+    {
+      "text": "Charles was taking that bad turtle.",
+      "phenomenon": "determiner_noun_agreement_with_adjective_1",
+      "expected": true
+    },
+    {
+      "text": "Russell watches these unsure women.",
+      "phenomenon": "determiner_noun_agreement_with_adj_irregular_2",
+      "expected": true
+    },
+    {
+      "text": "It's herself that some lady fires.",
+      "phenomenon": "principle_A_reconstruction",
+      "expected": true
+    },
+    {
+      "text": "バスと電車とどちらもは便利でない。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "先生が太郎を読ませたのは本をだ。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "誰をジョンが連れてくるの？",
+      "phenomenon": "jcola",
+      "expected": true
+    },
+    {
+      "text": "猿を飼っているのは山田さんがだ。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンは、俳句を、絵を描いたし、作った。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "太郎は食べなくて来た。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

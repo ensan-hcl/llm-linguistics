@@ -1,0 +1,119 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 82,
+      "test_repair_bytes": 1157,
+      "mdl_bytes": 85429.621286,
+      "patched_sha256": "d0eee4065e6e924f1a63277f00ec853d36d0407864cc2a727f841876d46b6e75"
+    },
+    "revision": {
+      "correct": 82,
+      "test_repair_bytes": 1157,
+      "mdl_bytes": 85438.621286,
+      "patched_sha256": "e2b84bdb03702c2048f1f668501843be19a1a672712b7b01359d21ff88a12408"
+    },
+    "literal": {
+      "correct": 82,
+      "test_repair_bytes": 1157,
+      "mdl_bytes": 85429.621286,
+      "patched_sha256": "d0eee4065e6e924f1a63277f00ec853d36d0407864cc2a727f841876d46b6e75"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "This driver who can work with the Borgias is examining every essay.",
+      "phenomenon": "distractor_agreement_relative_clause",
+      "expected": true
+    },
+    {
+      "text": "That car shocks one bad waitress and the steak shocks some.",
+      "phenomenon": "ellipsis_n_bar_1",
+      "expected": true
+    },
+    {
+      "text": "There were some mothers of Nicole wearing the blouse.",
+      "phenomenon": "existential_there_quantifiers_1",
+      "expected": true
+    },
+    {
+      "text": "Russell's boyfriend resembles a lot of lost sketches of and this public park resembles a few hidden.",
+      "phenomenon": "ellipsis_n_bar_2",
+      "expected": false
+    },
+    {
+      "text": "Many waiters really divorce.",
+      "phenomenon": "npi_present_2",
+      "expected": true
+    },
+    {
+      "text": "Kenneth was visiting themselves.",
+      "phenomenon": "anaphor_number_agreement",
+      "expected": false
+    },
+    {
+      "text": "Who has this newspaper article annoyed Leslie's grandfather that could sound like?",
+      "phenomenon": "complex_NP_island",
+      "expected": false
+    },
+    {
+      "text": "The brothers of April look like.",
+      "phenomenon": "drop_argument",
+      "expected": false
+    },
+    {
+      "text": "Caroline leaves a lot of sons of and Helen leaves a few lost.",
+      "phenomenon": "ellipsis_n_bar_1",
+      "expected": false
+    },
+    {
+      "text": "A lot of actors learn that these drivers conceal.",
+      "phenomenon": "wh_vs_that_with_gap",
+      "expected": false
+    },
+    {
+      "text": "Harvard University stuns five customers and a lot of nieces of Lisa stuns four uncertain.",
+      "phenomenon": "ellipsis_n_bar_1",
+      "expected": false
+    },
+    {
+      "text": "Ella does bike to that big college campuses.",
+      "phenomenon": "determiner_noun_agreement_with_adjective_1",
+      "expected": false
+    },
+    {
+      "text": "Dan reveals what those people concealed.",
+      "phenomenon": "wh_vs_that_with_gap",
+      "expected": true
+    },
+    {
+      "text": "日本がその男性が平均寿命が短い。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "山田先生がこの本をなったお読みは初めてだ。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "空腹が花子に気絶させた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "健は直美を富雄を訪ねさせた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "太郎は誰から借りた本かをなくした。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

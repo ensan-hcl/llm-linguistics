@@ -1,0 +1,164 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 73,
+      "test_repair_bytes": 1376,
+      "mdl_bytes": 83485.621286,
+      "patched_sha256": "ead6073014c88ded1361835a8b030605139a8dbc5075822dde9fcf676f9fc379"
+    },
+    "revision": {
+      "correct": 73,
+      "test_repair_bytes": 1376,
+      "mdl_bytes": 83494.621286,
+      "patched_sha256": "a8a3afebaf684e0d43373c4ec201253e5c6f37f0dd1cb7b142e4fa0642ca0e82"
+    },
+    "literal": {
+      "correct": 73,
+      "test_repair_bytes": 1376,
+      "mdl_bytes": 83485.621286,
+      "patched_sha256": "ead6073014c88ded1361835a8b030605139a8dbc5075822dde9fcf676f9fc379"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "This patient revealed.",
+      "phenomenon": "intransitive",
+      "expected": false
+    },
+    {
+      "text": "Claire can ever go fishing.",
+      "phenomenon": "matrix_question_npi_licensor_present",
+      "expected": false
+    },
+    {
+      "text": "That cashier approaches one determined brother and Karla approaches three fast.",
+      "phenomenon": "ellipsis_n_bar_2",
+      "expected": true
+    },
+    {
+      "text": "Sheila was finding these fungi.",
+      "phenomenon": "determiner_noun_agreement_irregular_1",
+      "expected": true
+    },
+    {
+      "text": "This bank that is not appreciating art galleries would ever discover what haven't shocked a lot of teenagers.",
+      "phenomenon": "sentential_negation_npi_scope",
+      "expected": false
+    },
+    {
+      "text": "That legislature will prod there to be fewer than three screens boring Melanie.",
+      "phenomenon": "existential_there_object_raising",
+      "expected": false
+    },
+    {
+      "text": "George wasn't bound to boycott the grocery store.",
+      "phenomenon": "tough_vs_raising_2",
+      "expected": true
+    },
+    {
+      "text": "Some association that isn't upsetting all governments attempt to donate.",
+      "phenomenon": "distractor_agreement_relative_clause",
+      "expected": true
+    },
+    {
+      "text": "This shawl had worn.",
+      "phenomenon": "inchoative",
+      "expected": false
+    },
+    {
+      "text": "Some guest knows one nice doctor and Patricia knows two.",
+      "phenomenon": "ellipsis_n_bar_1",
+      "expected": true
+    },
+    {
+      "text": "Randolf will research which documentaries?",
+      "phenomenon": "left_branch_island_echo_question",
+      "expected": true
+    },
+    {
+      "text": "Julia has probably ever yearned to reference Jodi.",
+      "phenomenon": "sentential_negation_npi_licensor_present",
+      "expected": false
+    },
+    {
+      "text": "What can Lucille conceal she climbs down?",
+      "phenomenon": "wh_island",
+      "expected": false
+    },
+    {
+      "text": "What is Brian impressing and Todd?",
+      "phenomenon": "coordinate_structure_constraint_object_extraction",
+      "expected": false
+    },
+    {
+      "text": "Derek isn't referencing itself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": false
+    },
+    {
+      "text": "Sheila's dentists watch.",
+      "phenomenon": "drop_argument",
+      "expected": true
+    },
+    {
+      "text": "Jerry wasn't swaying there to be fewer than three paintings aggravating Valerie.",
+      "phenomenon": "existential_there_object_raising",
+      "expected": false
+    },
+    {
+      "text": "What had every fork looked like most paintings after looking like?",
+      "phenomenon": "adjunct_island",
+      "expected": false
+    },
+    {
+      "text": "All customers' grandmothers were attacked.",
+      "phenomenon": "passive_2",
+      "expected": true
+    },
+    {
+      "text": "Jessica discovers what those closets have embarrassed these legislatures.",
+      "phenomenon": "wh_questions_subject_gap",
+      "expected": false
+    },
+    {
+      "text": "ジョンは、メアリーにそれがわかられて、困った。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンがそのお金がある。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンにはロシア語を読める。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "太郎はその飛行機が墜落しましたことを知らなかった。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ニューヨークが郊外に良い住宅街がある。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "父は太郎に過ちを気づかせた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンはメアリーが何を買ったかどうか誰に尋ねたの？",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

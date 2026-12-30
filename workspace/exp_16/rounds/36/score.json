@@ -1,0 +1,124 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 81,
+      "test_repair_bytes": 1105,
+      "mdl_bytes": 84219.621286,
+      "patched_sha256": "3ef69aaa8744867858bb5d4875547755d9fefb94d783e0bdadba4800ed587adf"
+    },
+    "revision": {
+      "correct": 81,
+      "test_repair_bytes": 1105,
+      "mdl_bytes": 84228.621286,
+      "patched_sha256": "79afbc3eabd58d7d5f617d221e205b2be058d3b753c11e35d5e301bfb397757f"
+    },
+    "literal": {
+      "correct": 81,
+      "test_repair_bytes": 1105,
+      "mdl_bytes": 84219.621286,
+      "patched_sha256": "3ef69aaa8744867858bb5d4875547755d9fefb94d783e0bdadba4800ed587adf"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "The Lutherans explain Gerald was appreciating themselves.",
+      "phenomenon": "principle_A_domain_2",
+      "expected": false
+    },
+    {
+      "text": "Julia hasn't impressed himself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": false
+    },
+    {
+      "text": "It's herself that Samantha sounds like.",
+      "phenomenon": "principle_A_reconstruction",
+      "expected": true
+    },
+    {
+      "text": "A lot of patients remember who students that Alice kissed questioned the cashier.",
+      "phenomenon": "wh_questions_subject_gap_long_distance",
+      "expected": false
+    },
+    {
+      "text": "Some mouth has found.",
+      "phenomenon": "inchoative",
+      "expected": false
+    },
+    {
+      "text": "Had Rachelle ever proven to play?",
+      "phenomenon": "matrix_question_npi_licensor_present",
+      "expected": true
+    },
+    {
+      "text": "Those girls haven't resembled.",
+      "phenomenon": "drop_argument",
+      "expected": false
+    },
+    {
+      "text": "Stephen's podiatrists weren't bound to disagree with that newspaper article.",
+      "phenomenon": "tough_vs_raising_2",
+      "expected": true
+    },
+    {
+      "text": "A lot of waiters complain about this ellipses.",
+      "phenomenon": "determiner_noun_agreement_irregular_1",
+      "expected": false
+    },
+    {
+      "text": "Steven's sons aren't worried.",
+      "phenomenon": "passive_2",
+      "expected": true
+    },
+    {
+      "text": "What are these customers arriving at without alarming Spain?",
+      "phenomenon": "adjunct_island",
+      "expected": true
+    },
+    {
+      "text": "Can these people ever concur?",
+      "phenomenon": "matrix_question_npi_licensor_present",
+      "expected": true
+    },
+    {
+      "text": "The girl who had visited most guests were curing a woman.",
+      "phenomenon": "distractor_agreement_relative_clause",
+      "expected": false
+    },
+    {
+      "text": "Kevin realizes that every teenager that goes to that glacier had boasted about.",
+      "phenomenon": "wh_vs_that_with_gap_long_distance",
+      "expected": false
+    },
+    {
+      "text": "Who had every actress's boycotting the Borgias disgusted.",
+      "phenomenon": "sentential_subject_island",
+      "expected": true
+    },
+    {
+      "text": "Some waiters were disagreed with by Michelle's sons.",
+      "phenomenon": "passive_1",
+      "expected": true
+    },
+    {
+      "text": "Jane had upset herself.",
+      "phenomenon": "anaphor_number_agreement",
+      "expected": true
+    },
+    {
+      "text": "ジョンはメアリーが何を買ったかどうか誰に教えましたか？",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "今日は、とても寒いなあ！",
+      "phenomenon": "jcola",
+      "expected": true
+    }
+  ]
+}

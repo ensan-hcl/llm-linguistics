@@ -1,0 +1,18 @@
+{
+  "previous_cycle": 39,
+  "name": "oblique_arguments_are_not_passive_agents",
+  "family": "lexicon",
+  "hypothesis": "Preserve productive stranded prepositions, including motion paths. Only disallow a direct passive immediately followed by by for lemmas whose promoted participant occupies an oblique complement, or for the animate-recipient sense of communicative verbs.",
+  "evidence": [
+    "The universities were replied by a lot of actors.",
+    "All students are communicated by some trucks."
+  ],
+  "operations": [
+    [
+      "source_edit",
+      "en",
+      "        for article, following in pairwise(tokens):",
+      "        # An agentive by-phrase cannot replace an obligatory oblique argument.\n        oblique = {\"replied\", \"corresponded\", \"consisted\", \"depended\", \"concurred\",\n                   \"reacted\", \"disagreed\", \"arrived\", \"occurred\", \"slept\", \"wept\"}\n        animate_heads = {\"person\", \"people\", \"student\", \"students\", \"teacher\", \"teachers\",\n                         \"child\", \"children\", \"man\", \"men\", \"woman\", \"women\"}\n        be = {\"am\", \"is\", \"are\", \"was\", \"were\", \"be\", \"been\", \"being\"}\n        for i, word in enumerate(words[1:-1], start=1):\n            requires_oblique = word in oblique or (\n                word == \"communicated\" and animate_heads.intersection(words[:i])\n            )\n            if requires_oblique and words[i+1] == \"by\" and be.intersection(words[max(0,i-3):i]):\n                return False\n        for article, following in pairwise(tokens):"
+    ]
+  ]
+}

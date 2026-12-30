@@ -1,0 +1,139 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 78,
+      "test_repair_bytes": 1241,
+      "mdl_bytes": 110450.621286,
+      "patched_sha256": "702fd85a9cfe50a55568b3b2ae3d0496fe296a0784b9b910c39228b35e21b755"
+    },
+    "revision": {
+      "correct": 78,
+      "test_repair_bytes": 1241,
+      "mdl_bytes": 110450.621286,
+      "patched_sha256": "702fd85a9cfe50a55568b3b2ae3d0496fe296a0784b9b910c39228b35e21b755"
+    },
+    "literal": {
+      "correct": 78,
+      "test_repair_bytes": 1241,
+      "mdl_bytes": 110619.621286,
+      "patched_sha256": "aa77cb7680a856c64e8bcdbe9743ac8073173a68a7bbcfb2201ee1756dd84d3c"
+    }
+  },
+  "choice": "syntax",
+  "training_mdl_delta_bytes": -169.0,
+  "removed_literal_keys": 30,
+  "introduced_literal_keys": 23,
+  "adopted_errors": [
+    {
+      "text": "Who would some newspaper article disagree with without stunning Stacey?",
+      "phenomenon": "adjunct_island",
+      "expected": true
+    },
+    {
+      "text": "Only Theodore had ever longed to conceal Christine.",
+      "phenomenon": "only_npi_licensor_present",
+      "expected": true
+    },
+    {
+      "text": "Pamela could confuse herself.",
+      "phenomenon": "anaphor_number_agreement",
+      "expected": true
+    },
+    {
+      "text": "A lot of teenagers haven't arrived at.",
+      "phenomenon": "drop_argument",
+      "expected": false
+    },
+    {
+      "text": "There were all drawings of every box existing.",
+      "phenomenon": "existential_there_quantifiers_2",
+      "expected": false
+    },
+    {
+      "text": "There fails to be a woman wishing to sit down.",
+      "phenomenon": "existential_there_subject_raising",
+      "expected": true
+    },
+    {
+      "text": "Theresa wouldn't praise Carlos.",
+      "phenomenon": "animate_subject_trans",
+      "expected": true
+    },
+    {
+      "text": "The broke carriages weren't yellow.",
+      "phenomenon": "irregular_past_participle_adjectives",
+      "expected": false
+    },
+    {
+      "text": "Randolf buys those gray fungi.",
+      "phenomenon": "determiner_noun_agreement_with_adj_irregular_2",
+      "expected": true
+    },
+    {
+      "text": "All governments reveal what all women that haven't yelled admire.",
+      "phenomenon": "wh_vs_that_with_gap_long_distance",
+      "expected": true
+    },
+    {
+      "text": "Carlos hated one newspaper article about and Colleen hated five white newspaper article about.",
+      "phenomenon": "ellipsis_n_bar_2",
+      "expected": false
+    },
+    {
+      "text": "Some libraries should forget that all women that don't appreciate Naomi boast about.",
+      "phenomenon": "wh_vs_that_with_gap_long_distance",
+      "expected": false
+    },
+    {
+      "text": "A lot of doctors who weren't attacking Tonya has murmured.",
+      "phenomenon": "distractor_agreement_relative_clause",
+      "expected": false
+    },
+    {
+      "text": "Travis had thought about itself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": false
+    },
+    {
+      "text": "Which was Tina researching glaciers and this guest concealing?",
+      "phenomenon": "coordinate_structure_constraint_complex_left_branch",
+      "expected": false
+    },
+    {
+      "text": "Jesus knows the cashier that Christine wouldn't visit.",
+      "phenomenon": "wh_questions_object_gap",
+      "expected": true
+    },
+    {
+      "text": "Ronald prefers there to be few legislatures corresponding.",
+      "phenomenon": "existential_there_object_raising",
+      "expected": true
+    },
+    {
+      "text": "Who was a wheelbarrow disturbing after impressing Ann?",
+      "phenomenon": "adjunct_island",
+      "expected": true
+    },
+    {
+      "text": "ジョンは東京ででメアリーに会ったが、大阪でで彼女に会わなかった。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "花子が太郎が買ったと言っていたよ、あの本を。",
+      "phenomenon": "jcola",
+      "expected": true
+    },
+    {
+      "text": "山田は田中をバカかと思った。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "メアリーが勉強したジョン。",
+      "phenomenon": "jcola",
+      "expected": true
+    }
+  ]
+}

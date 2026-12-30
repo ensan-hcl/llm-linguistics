@@ -1,0 +1,17 @@
+{
+  "previous_cycle": 46,
+  "name": "separate_hearsay_from_adnominal_appearance",
+  "family": "morphology",
+  "hypothesis": "Distinguish stem-selecting appearance sou from clause-selecting hearsay sou. Their shared spelling does not license a finite hearsay clause to serve as an ordinary adnominal adjective.",
+  "evidence": [
+    "山田さんが書いたそうな手紙が来た。"
+  ],
+  "operations": [
+    [
+      "source_edit",
+      "ja",
+      "        if text.endswith(\"な\") and any(text[:-1].endswith(stem) for stem in self.na):",
+      "        # Adnominal appearance sou takes a stem; finite sou is hearsay.\n        if re.search(r\"(?:た|だ|る|ない|ます|ません)そうな(?=[一-龯ァ-ヿ])\", text):\n            return False\n        if text.endswith(\"な\") and any(text[:-1].endswith(stem) for stem in self.na):"
+    ]
+  ]
+}

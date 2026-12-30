@@ -1,0 +1,174 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 71,
+      "test_repair_bytes": 1343,
+      "mdl_bytes": 113107.621286,
+      "patched_sha256": "09820106b2720f9d78a5b1f4d097c956713604945cba651ce3908427daf24b7d"
+    },
+    "revision": {
+      "correct": 71,
+      "test_repair_bytes": 1343,
+      "mdl_bytes": 113226.621286,
+      "patched_sha256": "bbec57fdd908b4f148ac2fe372601080475d00e7827c1a16db3bba5e8e7bf91e"
+    },
+    "literal": {
+      "correct": 71,
+      "test_repair_bytes": 1343,
+      "mdl_bytes": 113107.621286,
+      "patched_sha256": "09820106b2720f9d78a5b1f4d097c956713604945cba651ce3908427daf24b7d"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "What was Derek skated around cafes?",
+      "phenomenon": "left_branch_island_simple_question",
+      "expected": false
+    },
+    {
+      "text": "Tina said that Alan was revealing herself.",
+      "phenomenon": "principle_A_domain_1",
+      "expected": true
+    },
+    {
+      "text": "What might Ellen walk through without hiding malls?",
+      "phenomenon": "adjunct_island",
+      "expected": true
+    },
+    {
+      "text": "Even Christine ever messes up a high school.",
+      "phenomenon": "only_npi_licensor_present",
+      "expected": false
+    },
+    {
+      "text": "Some teenagers imagine themselves investigating Travis.",
+      "phenomenon": "principle_A_case_2",
+      "expected": true
+    },
+    {
+      "text": "These pedestrians had realized what many customers that do die are messing up this movie theater.",
+      "phenomenon": "wh_vs_that_no_gap_long_distance",
+      "expected": false
+    },
+    {
+      "text": "The actresses weren't retaliated.",
+      "phenomenon": "passive_2",
+      "expected": false
+    },
+    {
+      "text": "Bruce hasn't irritated himself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": true
+    },
+    {
+      "text": "Marie isn't realizing that the alumnus approached the Lutherans.",
+      "phenomenon": "wh_vs_that_no_gap",
+      "expected": false
+    },
+    {
+      "text": "That guest found out what girls climb up most ladders.",
+      "phenomenon": "wh_vs_that_no_gap",
+      "expected": true
+    },
+    {
+      "text": "Most organizations couldn't respect.",
+      "phenomenon": "intransitive",
+      "expected": false
+    },
+    {
+      "text": "Sandra was remembering that some offspring that aren't forfeiting do scan reports.",
+      "phenomenon": "wh_vs_that_no_gap_long_distance",
+      "expected": true
+    },
+    {
+      "text": "Most ladies confuses that people.",
+      "phenomenon": "determiner_noun_agreement_irregular_1",
+      "expected": false
+    },
+    {
+      "text": "These students reveal who this dress that is upsetting ladies annoys Victoria.",
+      "phenomenon": "wh_vs_that_no_gap_long_distance",
+      "expected": false
+    },
+    {
+      "text": "The ladies reveal who these drawings shock Colleen.",
+      "phenomenon": "wh_vs_that_no_gap",
+      "expected": false
+    },
+    {
+      "text": "Marla's ex-girlfriends vanish.",
+      "phenomenon": "intransitive",
+      "expected": true
+    },
+    {
+      "text": "Angela is buying what pictures?",
+      "phenomenon": "left_branch_island_echo_question",
+      "expected": true
+    },
+    {
+      "text": "Kayla was appreciating which teachers?",
+      "phenomenon": "left_branch_island_echo_question",
+      "expected": true
+    },
+    {
+      "text": "Christina hasn't remembered who Irene had watched that doctor.",
+      "phenomenon": "wh_questions_object_gap",
+      "expected": false
+    },
+    {
+      "text": "Katherine visits herself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": true
+    },
+    {
+      "text": "Only Bethany has ever yearned to perform.",
+      "phenomenon": "only_npi_licensor_present",
+      "expected": true
+    },
+    {
+      "text": "These companies conceal who many waiters hadn't returned to.",
+      "phenomenon": "wh_vs_that_with_gap",
+      "expected": true
+    },
+    {
+      "text": "The people scream.",
+      "phenomenon": "irregular_plural_subject_verb_agreement_2",
+      "expected": true
+    },
+    {
+      "text": "Many girls aren't interacted by Timothy.",
+      "phenomenon": "passive_1",
+      "expected": false
+    },
+    {
+      "text": "太郎が親に2人子供にタバコを吸わせる。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンがリンゴを食べだけした。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "腕を太郎は健を叩いた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンさえが統辞構造論を読んだ。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "逃げるが最上の策だ。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

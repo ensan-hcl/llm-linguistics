@@ -1,0 +1,18 @@
+{
+  "previous_cycle": 30,
+  "name": "parallel_gaps_in_question_coordination",
+  "family": "syntax",
+  "hypothesis": "Give gap-bearing inversion its own root production. Coordinate it with a declarative-order gap clause, so a fronted argument can bind a gap in both conjuncts while one overt nominal fragment cannot serve as a second extracted conjunct.",
+  "evidence": [
+    "What has Mitchell alarmed and Alan?",
+    "Which people had Rachelle cared for and Deanna discovered?"
+  ],
+  "operations": [
+    [
+      "source_edit",
+      "en",
+      "    add(\"QUESTION\", \"@WH QUESTION\", \"@WHDET SINGULAR QUESTION\", \"@WHDET PLURAL QUESTION\")",
+      "    add(\"QUESTION\", \"@WH_ADJUNCT QUESTION\", \"@WH_GAP INV_GAP\",\n        \"@WHDET SINGULAR INV_GAP\", \"@WHDET PLURAL INV_GAP\")\n    add(\"INV_GAP\", \"INV_GAP @COORD GAP_CLAUSE\")\n    for feature in AGREEMENT:\n        subject = f\"SUBJ_{feature}\"\n        add(\"INV_GAP\", f\"@DO_{feature} {subject} GAP_BARE\", f\"@BE_{feature} {subject} GAP_PROGRESSIVE\",\n            f\"@HAVE_{feature} {subject} GAP_PART\", f\"@MODAL {subject} GAP_BARE\",\n            f\"@DO_{feature} {subject} @NEG GAP_BARE\", f\"@HAVE_{feature} {subject} @NEG GAP_PART\")"
+    ]
+  ]
+}

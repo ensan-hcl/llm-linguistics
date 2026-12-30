@@ -1,0 +1,134 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 79,
+      "test_repair_bytes": 1207,
+      "mdl_bytes": 113621.621286,
+      "patched_sha256": "994db02703ce1bd71e47d5a21ee19da8526551ae60bdf537a6704f686c05a4a1"
+    },
+    "revision": {
+      "correct": 79,
+      "test_repair_bytes": 1207,
+      "mdl_bytes": 113621.621286,
+      "patched_sha256": "994db02703ce1bd71e47d5a21ee19da8526551ae60bdf537a6704f686c05a4a1"
+    },
+    "literal": {
+      "correct": 77,
+      "test_repair_bytes": 1267,
+      "mdl_bytes": 113831.621286,
+      "patched_sha256": "fef33e0077a4534f7737d91d2a159ca0c0b09691b05658a75239548bcb1e738c"
+    }
+  },
+  "choice": "syntax_alternate",
+  "training_mdl_delta_bytes": -150.0,
+  "removed_literal_keys": 43,
+  "introduced_literal_keys": 30,
+  "adopted_errors": [
+    {
+      "text": "Who were a lot of patients visiting a lot of drivers that do hug?",
+      "phenomenon": "complex_NP_island",
+      "expected": false
+    },
+    {
+      "text": "The newspaper article about current events has aggravated most associations.",
+      "phenomenon": "distractor_agreement_relational_noun",
+      "expected": true
+    },
+    {
+      "text": "Todd climbs down.",
+      "phenomenon": "drop_argument",
+      "expected": true
+    },
+    {
+      "text": "Charles wore that coat.",
+      "phenomenon": "irregular_past_participle_verbs",
+      "expected": true
+    },
+    {
+      "text": "What dancer had Frank boasted about?",
+      "phenomenon": "left_branch_island_simple_question",
+      "expected": true
+    },
+    {
+      "text": "That patient who respected the Clintons reveals every high school.",
+      "phenomenon": "distractor_agreement_relative_clause",
+      "expected": true
+    },
+    {
+      "text": "The broke chairs were popular.",
+      "phenomenon": "irregular_past_participle_adjectives",
+      "expected": false
+    },
+    {
+      "text": "Those reports aren't boring one ex-boyfriend and every sister of Judy is boring more small.",
+      "phenomenon": "ellipsis_n_bar_1",
+      "expected": false
+    },
+    {
+      "text": "A granddaughter of a lot of teachers weren't judging Carla to complain.",
+      "phenomenon": "distractor_agreement_relational_noun",
+      "expected": false
+    },
+    {
+      "text": "Many committees that will respect Charles induces Adam to look like most pictures.",
+      "phenomenon": "distractor_agreement_relative_clause",
+      "expected": false
+    },
+    {
+      "text": "Some cousins of Karla who only the Clintons might disagree with ever married.",
+      "phenomenon": "only_npi_scope",
+      "expected": false
+    },
+    {
+      "text": "Which does Stacy criticize restaurants and a man escape from?",
+      "phenomenon": "coordinate_structure_constraint_complex_left_branch",
+      "expected": false
+    },
+    {
+      "text": "Craig explains that Melinda returns to himself.",
+      "phenomenon": "principle_A_domain_1",
+      "expected": false
+    },
+    {
+      "text": "What had most children approached drivers?",
+      "phenomenon": "left_branch_island_echo_question",
+      "expected": false
+    },
+    {
+      "text": "The women have bought some unicycle.",
+      "phenomenon": "irregular_plural_subject_verb_agreement_2",
+      "expected": true
+    },
+    {
+      "text": "Debra found out that a child that had painted has descended some mountain.",
+      "phenomenon": "wh_vs_that_no_gap_long_distance",
+      "expected": true
+    },
+    {
+      "text": "Erin investigates.",
+      "phenomenon": "drop_argument",
+      "expected": true
+    },
+    {
+      "text": "Patricia was approaching himself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": false
+    },
+    {
+      "text": "物音に驚け。",
+      "phenomenon": "jcola",
+      "expected": true
+    },
+    {
+      "text": "着ている洋服が汚れている紳士。",
+      "phenomenon": "jcola",
+      "expected": true
+    },
+    {
+      "text": "教科書のまだ買っていない人は、至急売店へ行ってください。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

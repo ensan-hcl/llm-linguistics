@@ -1,0 +1,109 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 84,
+      "test_repair_bytes": 1173,
+      "mdl_bytes": 83018.621286,
+      "patched_sha256": "e861696f75c2f0421bc3849117321b10ca3946eabb1e02ab8100c11963169770"
+    },
+    "revision": {
+      "correct": 84,
+      "test_repair_bytes": 1173,
+      "mdl_bytes": 83018.621286,
+      "patched_sha256": "e861696f75c2f0421bc3849117321b10ca3946eabb1e02ab8100c11963169770"
+    },
+    "literal": {
+      "correct": 82,
+      "test_repair_bytes": 1228,
+      "mdl_bytes": 83862.621286,
+      "patched_sha256": "6de857989ae2c09a253d2c88c29aca6a8adf827c0d37ea1b0a7d4f32c04975c8"
+    }
+  },
+  "choice": "new_direction",
+  "training_mdl_delta_bytes": -789.0,
+  "removed_literal_keys": 74,
+  "introduced_literal_keys": 15,
+  "adopted_errors": [
+    {
+      "text": "Patrick knows what a teacher that Elaine has concealed hasn't skated around some movie theater.",
+      "phenomenon": "wh_questions_subject_gap_long_distance",
+      "expected": false
+    },
+    {
+      "text": "The Borgias have thought about these dishes.",
+      "phenomenon": "determiner_noun_agreement_2",
+      "expected": true
+    },
+    {
+      "text": "Kayla does admire herself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": true
+    },
+    {
+      "text": "All actresses' nephew was littered by Carlos.",
+      "phenomenon": "passive_1",
+      "expected": true
+    },
+    {
+      "text": "Associations have tempted it to be pleasant that Paul conceals Kristen.",
+      "phenomenon": "expletive_it_object_raising",
+      "expected": false
+    },
+    {
+      "text": "Vincent was investigating that the book hasn't resembled every drawing.",
+      "phenomenon": "wh_vs_that_no_gap",
+      "expected": false
+    },
+    {
+      "text": "Who aren't Theresa's contractors that couldn't aggravate Deborah's sisters disagreeing with?",
+      "phenomenon": "complex_NP_island",
+      "expected": true
+    },
+    {
+      "text": "Robert has questioned the Lutherans.",
+      "phenomenon": "regular_plural_subject_verb_agreement_1",
+      "expected": true
+    },
+    {
+      "text": "Stephanie could flee from herself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": true
+    },
+    {
+      "text": "Grace thought that the newspaper articles weren't alarming her.",
+      "phenomenon": "principle_A_domain_1",
+      "expected": true
+    },
+    {
+      "text": "These actors' plumber might worry one important guest and the hospitals might worry a lot.",
+      "phenomenon": "ellipsis_n_bar_1",
+      "expected": true
+    },
+    {
+      "text": "Eric isn't buying that brown geese.",
+      "phenomenon": "determiner_noun_agreement_with_adj_irregular_2",
+      "expected": false
+    },
+    {
+      "text": "Veronica isn't unpleasant to listen to.",
+      "phenomenon": "tough_vs_raising_1",
+      "expected": true
+    },
+    {
+      "text": "Many teachers should appreciate that bad plays.",
+      "phenomenon": "determiner_noun_agreement_with_adjective_1",
+      "expected": false
+    },
+    {
+      "text": "加藤さんが置いて行ったか本はこれだ。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "妃殿下が私の山小屋などにお越しにくくなると寂しいので、今まで書き控えていたのであったが、この度手紙を書くことにした。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "training_texts": 15367,
+  "training_judgments": 16559,
+  "training_sha256": "cd889a483bc45fd9c58543bd12ab1b2b4339182d2975cc7393615db19d0e77d2",
+  "model": {
+    "theory_bytes": 85827,
+    "mixed_bits": 52.970286,
+    "training_mdl_bytes": 85833.621286,
+    "literal_keys": 3117,
+    "program": [
+      {
+        "name": "relative_subject",
+        "family": "syntax",
+        "operations": [
+          [
+            "cfg_add",
+            "NP_SG",
+            "NP_SG @SUBORD PRED_third"
+          ],
+          [
+            "cfg_add",
+            "NP_PL",
+            "NP_PL @SUBORD PRED_plural"
+          ]
+        ]
+      },
+      {
+        "name": "relative_object",
+        "family": "syntax",
+        "operations": [
+          [
+            "cfg_add",
+            "NP_SG",
+            "NP_SG @SUBORD SIMPLE"
+          ],
+          [
+            "cfg_add",
+            "NP_PL",
+            "NP_PL @SUBORD SIMPLE"
+          ]
+        ]
+      },
+      {
+        "name": "gerund_object",
+        "family": "syntax",
+        "operations": [
+          [
+            "cfg_add",
+            "OBJECT",
+            "PROGRESSIVE"
+          ]
+        ]
+      },
+      {
+        "name": "productive_nominal_defaults",
+        "family": "resources",
+        "operations": [
+          [
+            "en_resource",
+            "defaults"
+          ]
+        ]
+      },
+      {
+        "name": "productive_na_suffix_classes",
+        "family": "resources",
+        "operations": [
+          [
+            "ja_resource",
+            "productive"
+          ]
+        ]
+      },
+      {
+        "name": "object_after_adverb",
+        "family": "syntax",
+        "operations": [
+          [
+            "cfg_add",
+            "TAIL",
+            "@ADVERB OBJECT TAIL"
+          ]
+        ]
+      },
+      {
+        "name": "finite_scope_for_ever",
+        "family": "syntax",
+        "operations": [
+          [
+            "source_edit",
+            "en",
+            "        for article, following in pairwise(tokens):",
+            "        words = [token.lower() for token in tokens]\n        auxiliaries = {\"am\", \"is\", \"are\", \"was\", \"were\", \"do\", \"does\", \"did\",\n                       \"can\", \"could\", \"will\", \"would\", \"should\", \"may\", \"might\", \"must\"}\n        for index, word in enumerate(words):\n            if word != \"ever\" or sentence.rstrip().endswith(\"?\"):\n                continue\n            prefix = words[:index]\n            scoped = max((i for i, item in enumerate(prefix) if item in auxiliaries), default=-1)\n            predicate = prefix[max(scoped, 0):]\n            negative = {\"not\", \"never\", \"hardly\", \"scarcely\", \"fail\", \"failed\"}\n            quantifier = {\"no\", \"nobody\", \"nothing\", \"neither\", \"only\"}\n            if not (negative.intersection(predicate) or quantifier.intersection(prefix[:4])):\n                return False\n        for article, following in pairwise(tokens):"
+          ]
+        ]
+      },
+      {
+        "name": "embedded_gap_propagation",
+        "family": "syntax",
+        "operations": [
+          [
+            "source_edit",
+            "en",
+            "    add(\"EMBED\", \"@WH SIMPLE\")",
+            "    add(\"EMBED\", \"@WH_GAP GAP_CLAUSE\", \"@WH_ADJUNCT SIMPLE\")\n    add(\"GAP_TAIL\", \"\", \"@PREP\", \"PP GAP_TAIL\", \"END_ADVERBS\")\n    add(\"GAP_BARE\", \"@V_BASE GAP_TAIL\")\n    add(\"GAP_PART\", \"@V_PART GAP_TAIL\")\n    add(\"GAP_PROGRESSIVE\", \"@V_ING GAP_TAIL\")\n    for group in AGREEMENT:\n        predicate = f\"GAP_PRED_{group}\"\n        suffix = \"SG\" if group == \"third\" else \"BASE\"\n        add(\"GAP_CLAUSE\", f\"SUBJ_{group} {predicate}\")\n        add(\"EMBED\", f\"@WH_GAP {predicate}\")\n        add(predicate, f\"@V_{suffix} GAP_TAIL\", \"@V_PAST GAP_TAIL\",\n            f\"@DO_{group} GAP_BARE\", f\"@DO_{group} @NEG GAP_BARE\",\n            f\"@BE_{group} GAP_PROGRESSIVE\", f\"@BE_{group} @NEG GAP_PROGRESSIVE\",\n            f\"@HAVE_{group} GAP_PART\", f\"@HAVE_{group} @NEG GAP_PART\",\n            \"@MODAL GAP_BARE\", \"@MODAL @NEG GAP_BARE\", f\"@PREVERBAL {predicate}\")"
+          ],
+          [
+            "source_edit",
+            "en",
+            "        \"WHDET\": \"what which whose\",",
+            "        \"WHDET\": \"what which whose\",\n        \"WH_GAP\": \"who whom what which\",\n        \"WH_ADJUNCT\": \"where when why how\","
+          ]
+        ]
+      },
+      {
+        "name": "demonstrative_agreement_across_modifiers",
+        "family": "syntax",
+        "operations": [
+          [
+            "source_edit",
+            "en",
+            "        for article, following in pairwise(tokens):",
+            "        demonstrative = {\"this\": \"N_SG\", \"that\": \"N_SG\", \"these\": \"N_PL\", \"those\": \"N_PL\"}\n        for i, word in enumerate(tokens[:-2]):\n            number = demonstrative.get(word.lower())\n            if not number:\n                continue\n            head = i + 1\n            while head < len(tokens) and \"ADJ\" in self.categories(tokens[head], head):\n                head += 1\n            if i + 1 < head < len(tokens):\n                tags = self.categories(tokens[head], head)\n                if tags & {\"N_SG\", \"N_PL\"} and number not in tags:\n                    return False\n        for article, following in pairwise(tokens):"
+          ]
+        ]
+      },
+      {
+        "name": "case_of_cleft_focus",
+        "family": "syntax",
+        "operations": [
+          [
+            "source_edit",
+            "ja",
+            "PREDICATE_CASE = re.compile(r\"[るた]をだ$\")",
+            "PREDICATE_CASE = re.compile(r\"の[はが][^、。]+[がを](?:だ|だった|です|でした)(?:よ|ね)?$\")"
+          ]
+        ]
+      },
+      {
+        "name": "parallel_gaps_in_question_coordination",
+        "family": "syntax",
+        "operations": [
+          [
+            "source_edit",
+            "en",
+            "    add(\"QUESTION\", \"@WH QUESTION\", \"@WHDET SINGULAR QUESTION\", \"@WHDET PLURAL QUESTION\")",
+            "    add(\"QUESTION\", \"@WH_ADJUNCT QUESTION\", \"@WH_GAP INV_GAP\",\n        \"@WHDET SINGULAR INV_GAP\", \"@WHDET PLURAL INV_GAP\")\n    add(\"INV_GAP\", \"INV_GAP @COORD GAP_CLAUSE\")\n    for feature in AGREEMENT:\n        subject = f\"SUBJ_{feature}\"\n        add(\"INV_GAP\", f\"@DO_{feature} {subject} GAP_BARE\", f\"@BE_{feature} {subject} GAP_PROGRESSIVE\",\n            f\"@HAVE_{feature} {subject} GAP_PART\", f\"@MODAL {subject} GAP_BARE\",\n            f\"@DO_{feature} {subject} @NEG GAP_BARE\", f\"@HAVE_{feature} {subject} @NEG GAP_PART\")"
+          ]
+        ]
+      },
+      {
+        "name": "predicate_only_preterite_homographs",
+        "family": "morphology",
+        "operations": [
+          [
+            "source_edit",
+            "en",
+            "    add(\"BCOMP\", \"@ADJ\", \"OBJECT\", \"LOC_PP\", \"PROGRESSIVE\", \"PARTICIPLE\")",
+            "    add(\"BCOMP\", \"@ADJ\", \"@STATE_ADJ\", \"OBJECT\", \"LOC_PP\", \"PROGRESSIVE\", \"PARTICIPLE\")"
+          ],
+          [
+            "source_edit",
+            "en",
+            "            for label in self.categories(token, i):\n                lexicon[label].add(symbol)",
+            "            categories = self.categories(token, i)\n            if {\"ADJ\", \"V_PAST\"} <= categories and \"V_PART\" not in categories:\n                categories = (categories - {\"ADJ\"}) | {\"STATE_ADJ\"}\n            for label in categories:\n                lexicon[label].add(symbol)"
+          ]
+        ]
+      },
+      {
+        "name": "relative_clauses_share_argument_gaps",
+        "family": "architecture",
+        "operations": [
+          [
+            "source_edit",
+            "en",
+            "    add('NP_SG', 'NP_SG @SUBORD PRED_third')\n    add('NP_PL', 'NP_PL @SUBORD PRED_plural')",
+            "    for noun, number in ((\"NP_SG\", \"third\"), (\"NP_PL\", \"plural\")):\n        add(noun, f\"{noun} @REL_SUBJECT PRED_{number}\")"
+          ],
+          [
+            "source_edit",
+            "en",
+            "    add('NP_SG', 'NP_SG @SUBORD SIMPLE')\n    add('NP_PL', 'NP_PL @SUBORD SIMPLE')",
+            "    for noun in (\"NP_SG\", \"NP_PL\"):\n        add(noun, f\"{noun} @REL_OBJECT GAP_CLAUSE\")"
+          ],
+          [
+            "source_edit",
+            "en",
+            "        \"WH_GAP\": \"who whom what which\",",
+            "        \"WH_GAP\": \"who whom what which\",\n        \"REL_SUBJECT\": \"that who which\",\n        \"REL_OBJECT\": \"that who whom which\","
+          ]
+        ]
+      },
+      {
+        "name": "prepositional_passive_argument_projection",
+        "family": "syntax",
+        "operations": [
+          [
+            "source_edit",
+            "en",
+            "    add(\"BCOMP\", \"@ADJ\", \"@STATE_ADJ\", \"OBJECT\", \"LOC_PP\", \"PROGRESSIVE\", \"PARTICIPLE\")",
+            "    add(\"BCOMP\", \"@ADJ\", \"@STATE_ADJ\", \"OBJECT\", \"LOC_PP\", \"PROGRESSIVE\", \"PARTICIPLE\")\n    add(\"BCOMP\", \"PREPOSITIONAL_PASSIVE\")\n    add(\"PREPOSITIONAL_PASSIVE\", \"@V_PART @PREP\", \"@V_PART @PREP @BY OBJECT\")"
+          ]
+        ]
+      },
+      {
+        "name": "japanese_nominal_and_finite_root_types",
+        "family": "architecture",
+        "operations": [
+          [
+            "source_edit",
+            "ja",
+            "        if not ASSERTION_END.search(text):\n            return False",
+            "        if text.endswith(\"な\") and any(text[:-1].endswith(stem) for stem in self.na):\n            return False\n        if re.search(r\"[るうくぐすつぬぶむ]のことができ\", text):\n            return False\n        nominal_fragment = re.search(r\"(?:[るうくぐすつぬぶむた]|ない)[一-龯ァ-ヿ][一-龯ァ-ヿー]*$\", text)\n        if not nominal_fragment and not ASSERTION_END.search(text):\n            return False"
+          ]
+        ]
+      },
+      {
+        "name": "binding_number_inherited_in_phrase_structure",
+        "family": "architecture",
+        "operations": [
+          [
+            "source_edit",
+            "en",
+            "    return dict(rules)",
+            "    inherited = {\"OBJECT\", \"PP\", \"LOC_PP\", \"TAIL\", \"BCOMP\", \"BARE\",\n                 \"INFINITIVE\", \"PROGRESSIVE\", \"PARTICIPLE\", \"PERFECT\"}\n    for group in AGREEMENT:\n        renamed = {head: f\"{head}_BOUND_{group}\" for head in inherited}\n        for head, new_head in renamed.items():\n            rules[new_head] = [\n                tuple(renamed.get(symbol, symbol) for symbol in rhs) for rhs in rules[head]\n            ]\n        rules[renamed[\"OBJECT\"]].append((f\"@REFLEXIVE_{group}\",))\n        predicate = f\"PRED_{group}\"\n        rules[predicate] = [\n            tuple(renamed.get(symbol, symbol) for symbol in rhs) for rhs in rules[predicate]\n        ]\n        subject = f\"SUBJ_{group}\"\n        rules[\"QUESTION\"] = [\n            tuple(renamed.get(symbol, symbol) for symbol in rhs) if subject in rhs else rhs\n            for rhs in rules[\"QUESTION\"]\n        ]\n    return dict(rules)"
+          ],
+          [
+            "source_edit",
+            "en",
+            "    return dict(words)",
+            "    reflexives = {\n        \"first\": \"myself\",\n        \"third\": \"herself himself itself\",\n        \"plural\": \"ourselves themselves yourself yourselves\",\n    }\n    for group, forms in reflexives.items():\n        for word in forms.split():\n            words[word].discard(\"OBJ\")\n            words[word].add(f\"REFLEXIVE_{group}\")\n    return dict(words)"
+          ],
+          [
+            "patterns_subset",
+            "en",
+            "0",
+            "1",
+            "2",
+            "4",
+            "6",
+            "8",
+            "10",
+            "12",
+            "14",
+            "15",
+            "16",
+            "17",
+            "23",
+            "24",
+            "25",
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "38",
+            "44",
+            "45",
+            "48",
+            "50",
+            "53",
+            "56",
+            "59",
+            "61",
+            "62"
+          ]
+        ]
+      },
+      {
+        "name": "gap_infinitives_selected_by_tough_adjectives",
+        "family": "syntax",
+        "operations": [
+          [
+            "source_edit",
+            "en",
+            "    add(\"BCOMP\", \"PREPOSITIONAL_PASSIVE\")",
+            "    add(\"BCOMP\", \"PREPOSITIONAL_PASSIVE\")\n    add(\"BCOMP\", \"@TOUGH_ADJ @TO GAP_BARE\", \"@RAISING_ADJ INFINITIVE\")"
+          ],
+          [
+            "source_edit",
+            "en",
+            "        \"NEG\": \"not\",",
+            "        \"NEG\": \"not\",\n        \"TOUGH_ADJ\": \"easy hard difficult impossible pleasant unpleasant interesting irritating fun dangerous safe\",\n        \"RAISING_ADJ\": \"likely unlikely certain uncertain bound apt supposed\","
+          ]
+        ]
+      }
+    ],
+    "archive_sha256": "37da5210ad515a1e886974dfeea096f8f96c0993c34b8bfadf764b80a8410c15"
+  }
+}

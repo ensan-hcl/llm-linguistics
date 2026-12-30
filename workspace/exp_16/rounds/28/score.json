@@ -1,0 +1,134 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 79,
+      "test_repair_bytes": 1174,
+      "mdl_bytes": 83252.621286,
+      "patched_sha256": "cc87172c7585dd2939990657374a8745051c9c740ff97ffda479d2623d5afff0"
+    },
+    "revision": {
+      "correct": 79,
+      "test_repair_bytes": 1174,
+      "mdl_bytes": 83252.621286,
+      "patched_sha256": "cc87172c7585dd2939990657374a8745051c9c740ff97ffda479d2623d5afff0"
+    },
+    "literal": {
+      "correct": 79,
+      "test_repair_bytes": 1174,
+      "mdl_bytes": 83255.621286,
+      "patched_sha256": "e420952b6baa0d52757e00fda89d0b73107d5725e787c1d694fbf77e15c9daa8"
+    }
+  },
+  "choice": "new_direction",
+  "training_mdl_delta_bytes": -3.0,
+  "removed_literal_keys": 30,
+  "introduced_literal_keys": 10,
+  "adopted_errors": [
+    {
+      "text": "Phillip says an actress did question herself.",
+      "phenomenon": "principle_A_domain_3",
+      "expected": true
+    },
+    {
+      "text": "The Lutherans escape from those public parks.",
+      "phenomenon": "determiner_noun_agreement_2",
+      "expected": true
+    },
+    {
+      "text": "Erin had noticed what waitresses find some window.",
+      "phenomenon": "wh_questions_object_gap",
+      "expected": true
+    },
+    {
+      "text": "The nephews of John haven't taken all hamsters.",
+      "phenomenon": "distractor_agreement_relational_noun",
+      "expected": false
+    },
+    {
+      "text": "Matt hadn't walked through those hidden oases.",
+      "phenomenon": "determiner_noun_agreement_with_adj_irregular_1",
+      "expected": true
+    },
+    {
+      "text": "Douglas's nephew commissions it to be acceptable that some light hadn't dimmed.",
+      "phenomenon": "expletive_it_object_raising",
+      "expected": false
+    },
+    {
+      "text": "That guest isn't investigating that excited women.",
+      "phenomenon": "determiner_noun_agreement_with_adj_irregular_1",
+      "expected": false
+    },
+    {
+      "text": "Ronald thought about himself broke a truck.",
+      "phenomenon": "principle_A_case_2",
+      "expected": false
+    },
+    {
+      "text": "Most women were thinking about some woman that Kenneth impressed.",
+      "phenomenon": "wh_questions_object_gap",
+      "expected": true
+    },
+    {
+      "text": "There isn't a river impressing Anna.",
+      "phenomenon": "existential_there_quantifiers_1",
+      "expected": true
+    },
+    {
+      "text": "Brian's handymen are marrying.",
+      "phenomenon": "inchoative",
+      "expected": true
+    },
+    {
+      "text": "Michael isn't declaring there to be an essay winning.",
+      "phenomenon": "existential_there_object_raising",
+      "expected": true
+    },
+    {
+      "text": "John is thinking Melissa hasn't impressed himself.",
+      "phenomenon": "principle_A_domain_2",
+      "expected": false
+    },
+    {
+      "text": "Travis hasn't said Emily appreciates himself.",
+      "phenomenon": "principle_A_domain_2",
+      "expected": false
+    },
+    {
+      "text": "Sally watches that actress.",
+      "phenomenon": "determiner_noun_agreement_2",
+      "expected": true
+    },
+    {
+      "text": "A lot of museums realize what all sheep would break this screen.",
+      "phenomenon": "wh_vs_that_no_gap",
+      "expected": false
+    },
+    {
+      "text": "The taken glass was orange.",
+      "phenomenon": "irregular_past_participle_adjectives",
+      "expected": false
+    },
+    {
+      "text": "僕は子供たちから3人本をもらった。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "二度と行った。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "私は水玉模様のあります紙が欲しいと思います。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "加藤さんは、子供を自分がいつも使っている辞書を使わせた。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

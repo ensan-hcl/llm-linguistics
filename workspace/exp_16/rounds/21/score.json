@@ -1,0 +1,164 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 73,
+      "test_repair_bytes": 1356,
+      "mdl_bytes": 82698.621286,
+      "patched_sha256": "dd631979d02e93a8efed6f598d330dd463f31c2094ffa75c6d7d7bde898cad2d"
+    },
+    "revision": {
+      "correct": 73,
+      "test_repair_bytes": 1356,
+      "mdl_bytes": 82755.621286,
+      "patched_sha256": "eac886a29770a4352525ebff8e6052c47ed81a2475191bcb894e44cebf94bb4f"
+    },
+    "literal": {
+      "correct": 73,
+      "test_repair_bytes": 1356,
+      "mdl_bytes": 82698.621286,
+      "patched_sha256": "dd631979d02e93a8efed6f598d330dd463f31c2094ffa75c6d7d7bde898cad2d"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "Most women sound like that blue brochure.",
+      "phenomenon": "determiner_noun_agreement_with_adjective_1",
+      "expected": true
+    },
+    {
+      "text": "Stacy hadn't sounded like herself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": true
+    },
+    {
+      "text": "All teachers are unlikely to respond.",
+      "phenomenon": "tough_vs_raising_2",
+      "expected": true
+    },
+    {
+      "text": "There weren't few paintings upsetting Omar.",
+      "phenomenon": "existential_there_quantifiers_1",
+      "expected": true
+    },
+    {
+      "text": "Who couldn't Tiffany forget she had annoyed?",
+      "phenomenon": "wh_island",
+      "expected": true
+    },
+    {
+      "text": "What could Jason run around without passing malls?",
+      "phenomenon": "adjunct_island",
+      "expected": true
+    },
+    {
+      "text": "Edward really failed to appear.",
+      "phenomenon": "npi_present_2",
+      "expected": true
+    },
+    {
+      "text": "Only a popsicle that Danielle admires ever freezes.",
+      "phenomenon": "only_npi_scope",
+      "expected": true
+    },
+    {
+      "text": "The man who disturbs Sara was discovering himself.",
+      "phenomenon": "principle_A_c_command",
+      "expected": true
+    },
+    {
+      "text": "Tracy hadn't described herself.",
+      "phenomenon": "anaphor_number_agreement",
+      "expected": true
+    },
+    {
+      "text": "This committee is boasting about.",
+      "phenomenon": "intransitive",
+      "expected": false
+    },
+    {
+      "text": "Catherine investigates a lot of associations that the Clintons bothers.",
+      "phenomenon": "wh_questions_object_gap",
+      "expected": false
+    },
+    {
+      "text": "Larry's employees were advising there to be few art galleries worrying Carmen.",
+      "phenomenon": "existential_there_object_raising",
+      "expected": true
+    },
+    {
+      "text": "Who hadn't Mitchell's supervisor who could escape from Danielle talked about?",
+      "phenomenon": "complex_NP_island",
+      "expected": true
+    },
+    {
+      "text": "Rebecca notices that chair that Kenneth discovers that is shocking some senator.",
+      "phenomenon": "wh_questions_subject_gap_long_distance",
+      "expected": false
+    },
+    {
+      "text": "There happened to be screens shocking Elaine.",
+      "phenomenon": "existential_there_subject_raising",
+      "expected": true
+    },
+    {
+      "text": "A library is concealing that these teenagers sound like.",
+      "phenomenon": "wh_vs_that_with_gap",
+      "expected": false
+    },
+    {
+      "text": "Only glasses that Tammy was messing up can ever soak.",
+      "phenomenon": "only_npi_scope",
+      "expected": true
+    },
+    {
+      "text": "Who wasn't Joel learning he had argued about?",
+      "phenomenon": "wh_island",
+      "expected": true
+    },
+    {
+      "text": "正男が指を折ったのは花子をだ。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "太郎が英語を勉強をする。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "誰を批判した人を逮捕した警官も罰せられた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "正男にはその郵便局からが小包みを送れる。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "健が帰って来たある女がやってきた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "正男が頬を花子ぶったのいつ？",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "この議論が僕は1番説得で敵だと思う。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "太郎は子供を泣けた。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

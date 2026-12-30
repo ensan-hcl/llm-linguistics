@@ -1,0 +1,124 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 81,
+      "test_repair_bytes": 1118,
+      "mdl_bytes": 82744.621286,
+      "patched_sha256": "b23083a84bf3aebbc38fa9a25386ccf687891197bdf2782c200859cdfce4e732"
+    },
+    "revision": {
+      "correct": 81,
+      "test_repair_bytes": 1118,
+      "mdl_bytes": 82753.621286,
+      "patched_sha256": "62eea1ab6d2bce2961e926d0e53681927c8e5ab6d674ee8d2ad8ce87cf0f1028"
+    },
+    "literal": {
+      "correct": 81,
+      "test_repair_bytes": 1118,
+      "mdl_bytes": 82744.621286,
+      "patched_sha256": "b23083a84bf3aebbc38fa9a25386ccf687891197bdf2782c200859cdfce4e732"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "Edward was spoken up.",
+      "phenomenon": "passive_2",
+      "expected": false
+    },
+    {
+      "text": "Those boys clearly want to sing.",
+      "phenomenon": "npi_present_2",
+      "expected": true
+    },
+    {
+      "text": "Dan says Christina did talk about himself.",
+      "phenomenon": "principle_A_domain_3",
+      "expected": false
+    },
+    {
+      "text": "Even some senator really spurs Andrew to break vases.",
+      "phenomenon": "npi_present_1",
+      "expected": true
+    },
+    {
+      "text": "Every woman prods there to be a popsicle shocking Clyde.",
+      "phenomenon": "existential_there_object_raising",
+      "expected": false
+    },
+    {
+      "text": "Students spun around Derek.",
+      "phenomenon": "causative",
+      "expected": true
+    },
+    {
+      "text": "All waiters research what some customers buy a thesis.",
+      "phenomenon": "wh_questions_object_gap",
+      "expected": false
+    },
+    {
+      "text": "Those teachers have explained Cindy might embarrass herself.",
+      "phenomenon": "principle_A_domain_2",
+      "expected": true
+    },
+    {
+      "text": "Raymond could explain Kirsten might find herself.",
+      "phenomenon": "principle_A_domain_3",
+      "expected": true
+    },
+    {
+      "text": "Who would those schools irritate that university that appreciates?",
+      "phenomenon": "complex_NP_island",
+      "expected": false
+    },
+    {
+      "text": "Some waitress's classmates remember.",
+      "phenomenon": "drop_argument",
+      "expected": true
+    },
+    {
+      "text": "Gerald should imagine Christina might know himself.",
+      "phenomenon": "principle_A_domain_3",
+      "expected": false
+    },
+    {
+      "text": "Ladies find out that most pedestrians that weren't coping hadn't examined.",
+      "phenomenon": "wh_vs_that_with_gap_long_distance",
+      "expected": false
+    },
+    {
+      "text": "Naomi has walked through what bank?",
+      "phenomenon": "left_branch_island_echo_question",
+      "expected": true
+    },
+    {
+      "text": "犬が泥棒に噛んだ。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "メアリーにざるそばが食べたい。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "床に就いている前に、風呂に入った。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンが子供が先生に叱られた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "学長は学生に集めるために、掲示を出した。",
+      "phenomenon": "jcola",
+      "expected": true
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "previous_cycle": 47,
+  "name": "directive_and_dislocated_question_root_forms",
+  "family": "architecture",
+  "hypothesis": "Allow independently licensed speech-act roots: an instruction can close on the deverbal nominal no koto, and a question can place its demonstrative object after a discourse pause. Apply ordinary case and inflection checks after recognizing either root.",
+  "evidence": [
+    "聞いた、あの噂？",
+    "水曜日までにレポートを提出のこと。"
+  ],
+  "operations": [
+    [
+      "source_edit",
+      "ja",
+      "        if not nominal_fragment and not ASSERTION_END.search(text):\n            return False",
+      "        directive = re.search(r\"(?:までに|必ず|事前に|早めに|直ちに)[^。]{0,30}[一-龯]のこと$\", text)\n        question_fragment = False\n        if sentence.rstrip().endswith((\"？\", \"?\")):\n            clause, comma, remainder = text.rpartition(\"、\")\n            question_fragment = bool(\n                comma and ASSERTION_END.search(clause)\n                and re.match(r\"(?:この|その|あの|どの)[一-龯ァ-ヿ]\", remainder)\n            )\n        if not (directive or question_fragment or nominal_fragment or ASSERTION_END.search(text)):\n            return False"
+    ]
+  ]
+}

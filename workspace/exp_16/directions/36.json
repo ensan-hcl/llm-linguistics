@@ -1,0 +1,30 @@
+{
+  "previous_cycle": 35,
+  "name": "shared_finite_heads_for_binding_and_polarity",
+  "family": "architecture",
+  "hypothesis": "Build one inventory of finite heads for both local antecedent recovery and ever licensing. Check reflexive number only when the local nominal head is clearly singular or plural, and let the same finite boundary delimit polarity scope.",
+  "evidence": [
+    "Edward couldn't praise themselves.",
+    "Beth can imagine Rodney shouldn't research herself."
+  ],
+  "operations": [
+    [
+      "source_edit",
+      "en",
+      "        words = [token.lower() for token in tokens]",
+      "        words = [token.lower() for token in tokens]\n        tags = [self.categories(token, i) for i, token in enumerate(tokens)]\n        finite_tags = {\"MODAL\", \"V_SG\", \"V_PAST\", \"BE_first\", \"BE_third\", \"BE_plural\",\n                       \"DO_first\", \"DO_third\", \"DO_plural\", \"HAVE_first\", \"HAVE_third\", \"HAVE_plural\"}\n        finite_heads = [i for i, categories in enumerate(tags) if categories & finite_tags]\n        singular_reflexives = {\"myself\", \"himself\", \"herself\", \"itself\"}\n        plural_reflexives = {\"ourselves\", \"themselves\", \"yourselves\"}\n        for index, word in enumerate(words):\n            if word not in singular_reflexives | plural_reflexives:\n                continue\n            heads = [i for i in finite_heads if i < index]\n            if not heads:\n                continue\n            left = heads[-2] + 1 if len(heads) > 1 else 0\n            subjects = [(words[i], tags[i]) for i in range(left, heads[-1])\n                        if tags[i] & {\"NAME\", \"N_SG\", \"N_PL\", \"SUBJ_first\", \"SUBJ_third\", \"SUBJ_plural\"}]\n            if not subjects:\n                continue\n            nominal, features = subjects[-1]\n            singular = nominal in {\"i\", \"he\", \"she\", \"it\"} or \"NAME\" in features\n            plural = nominal in {\"we\", \"they\"} or (\n                \"N_PL\" in features and not features & {\"N_SG\", \"NAME\"}\n            )\n            if (singular and word in plural_reflexives) or (plural and word in singular_reflexives):\n                return False"
+    ],
+    [
+      "source_edit",
+      "en",
+      "            scoped = max((i for i, item in enumerate(prefix) if item in auxiliaries), default=-1)",
+      "            scoped = max((i for i in finite_heads if i < index), default=-1)"
+    ],
+    [
+      "source_edit",
+      "en",
+      "        auxiliaries = {\"am\", \"is\", \"are\", \"was\", \"were\", \"do\", \"does\", \"did\",\n                       \"can\", \"could\", \"will\", \"would\", \"should\", \"may\", \"might\", \"must\"}\n",
+      ""
+    ]
+  ]
+}

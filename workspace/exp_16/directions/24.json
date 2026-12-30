@@ -1,0 +1,30 @@
+{
+  "previous_cycle": 23,
+  "name": "productive_verb_valency_frames",
+  "family": "syntax",
+  "hypothesis": "Assign direct-object requirements at the verb lemma and propagate them across regular forms. Separate active perfect participles from passive participles so the active frame is not imposed on passive complements.",
+  "evidence": [
+    "Samuel had appeared most bicycles.",
+    "George hasn't respected."
+  ],
+  "operations": [
+    [
+      "source_edit",
+      "en",
+      "    return dict(rules)",
+      "    add(\"ADJUNCTS\", \"\", \"PP ADJUNCTS\", \"END_ADVERBS\")\n    add(\"ACTIVE_PARTICIPLE\", \"@V_PART_FREE TAIL\", \"@V_PART_INTR ADJUNCTS\",\n        \"@V_PART_TRANS OBJECT TAIL\", \"@BE_PART BCOMP\")\n    rules[\"PERFECT\"] = [(\"ACTIVE_PARTICIPLE\",), (\"@ADVERB\", \"PERFECT\")]\n    for head, alternatives in rules.items():\n        for rhs in alternatives.copy():\n            if len(rhs) == 2 and rhs[0] in (\"@V_BASE\", \"@V_SG\", \"@V_PAST\", \"@V_ING\") and rhs[1] == \"TAIL\":\n                alternatives.extend([\n                    (rhs[0] + \"_INTR\", \"ADJUNCTS\"),\n                    (rhs[0] + \"_TRANS\", \"OBJECT\", \"TAIL\"),\n                ])\n    return dict(rules)"
+    ],
+    [
+      "source_edit",
+      "en",
+      "        self.rules = build_rules()",
+      "        self.rules = build_rules()\n        from .storage import past_form, plural, progressive_form\n\n        self.frames = {}\n        for kind, lemmas in {\n            \"INTR\": \"appear arrive die exist fall happen occur vanish\",\n            \"TRANS\": \"admire describe interrogate resemble respect repair replace\",\n        }.items():\n            for root in lemmas.split():\n                for word in (root, plural(root), past_form(root), progressive_form(root)):\n                    self.frames[word] = kind"
+    ],
+    [
+      "source_edit",
+      "en",
+      "            for label in self.categories(token, i):\n                lexicon[label].add(symbol)",
+      "            frame = self.frames.get(token.lower())\n            for label in self.categories(token, i):\n                if label == \"V_PART\":\n                    lexicon[label].add(symbol)\n                    lexicon[f\"{label}_{frame or 'FREE'}\"].add(symbol)\n                elif frame and label in {\"V_BASE\", \"V_SG\", \"V_PAST\", \"V_ING\"}:\n                    lexicon[f\"{label}_{frame}\"].add(symbol)\n                else:\n                    lexicon[label].add(symbol)"
+    ]
+  ]
+}

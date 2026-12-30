@@ -1,0 +1,124 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 81,
+      "test_repair_bytes": 1108,
+      "mdl_bytes": 85982.621286,
+      "patched_sha256": "debdd87320f4bfde09c22984a81136c36d03ea7b4f234b7620756ff003981b8e"
+    },
+    "revision": {
+      "correct": 81,
+      "test_repair_bytes": 1108,
+      "mdl_bytes": 85982.621286,
+      "patched_sha256": "debdd87320f4bfde09c22984a81136c36d03ea7b4f234b7620756ff003981b8e"
+    },
+    "literal": {
+      "correct": 81,
+      "test_repair_bytes": 1108,
+      "mdl_bytes": 85994.621286,
+      "patched_sha256": "a60b647ef23ef765b420e524662400f9d4b34f0f9356d1ba01bcbcad704532ad"
+    }
+  },
+  "choice": "new_direction",
+  "training_mdl_delta_bytes": -12.0,
+  "removed_literal_keys": 28,
+  "introduced_literal_keys": 16,
+  "adopted_errors": [
+    {
+      "text": "Michael chuckles Anne.",
+      "phenomenon": "causative",
+      "expected": false
+    },
+    {
+      "text": "Only these companies ever hope to dislike Elaine.",
+      "phenomenon": "only_npi_licensor_present",
+      "expected": true
+    },
+    {
+      "text": "Laurie thinks about herself cured some ladies.",
+      "phenomenon": "principle_A_case_2",
+      "expected": false
+    },
+    {
+      "text": "Heidi isn't exploring Harvard University.",
+      "phenomenon": "regular_plural_subject_verb_agreement_1",
+      "expected": true
+    },
+    {
+      "text": "Vanessa forgot all offspring that had investigated Raymond.",
+      "phenomenon": "wh_questions_subject_gap",
+      "expected": true
+    },
+    {
+      "text": "Every hypothesis bore Marla.",
+      "phenomenon": "irregular_plural_subject_verb_agreement_1",
+      "expected": true
+    },
+    {
+      "text": "A blouse has scared.",
+      "phenomenon": "intransitive",
+      "expected": false
+    },
+    {
+      "text": "Who did the man's healing hurt Melinda.",
+      "phenomenon": "sentential_subject_island",
+      "expected": false
+    },
+    {
+      "text": "This diagnosis alarm a lot of governments.",
+      "phenomenon": "irregular_plural_subject_verb_agreement_1",
+      "expected": false
+    },
+    {
+      "text": "The icicles had impressed this women.",
+      "phenomenon": "determiner_noun_agreement_irregular_2",
+      "expected": false
+    },
+    {
+      "text": "Dawn sounded like this determined child.",
+      "phenomenon": "determiner_noun_agreement_with_adj_irregular_2",
+      "expected": true
+    },
+    {
+      "text": "Ella might conceal that the hospitals might like.",
+      "phenomenon": "wh_vs_that_with_gap",
+      "expected": false
+    },
+    {
+      "text": "Who had the driver revealed Claire after distracting?",
+      "phenomenon": "adjunct_island",
+      "expected": false
+    },
+    {
+      "text": "Most teachers' grandson is curing.",
+      "phenomenon": "intransitive",
+      "expected": true
+    },
+    {
+      "text": "宏は美智子を悩んだ。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "山田さんが書いたそうな手紙が来た。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "太郎が花子が買ったと新しい服を思った。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ニューヨークが高層建築がたくさん建っている。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "山田さんは、新しい仕事を始めるために、事務所を改造した。",
+      "phenomenon": "jcola",
+      "expected": true
+    }
+  ]
+}

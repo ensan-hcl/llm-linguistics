@@ -1,0 +1,94 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 87,
+      "test_repair_bytes": 898,
+      "mdl_bytes": 84564.621286,
+      "patched_sha256": "2a76326d7e0e1de240b10f0975be9ed64083439ed901a89cc9001dfaf2cb8aa6"
+    },
+    "revision": {
+      "correct": 87,
+      "test_repair_bytes": 898,
+      "mdl_bytes": 84631.621286,
+      "patched_sha256": "c960b21c7f9d4b9ccfbbf19475cb6a4516b38cb90b6db2df33e6ef45da19ff57"
+    },
+    "literal": {
+      "correct": 87,
+      "test_repair_bytes": 898,
+      "mdl_bytes": 84564.621286,
+      "patched_sha256": "2a76326d7e0e1de240b10f0975be9ed64083439ed901a89cc9001dfaf2cb8aa6"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "Only these pants would ever warp.",
+      "phenomenon": "only_npi_licensor_present",
+      "expected": true
+    },
+    {
+      "text": "Some guests whisper Rachelle's teachers.",
+      "phenomenon": "causative",
+      "expected": false
+    },
+    {
+      "text": "The universities were replied by a lot of actors.",
+      "phenomenon": "passive_1",
+      "expected": false
+    },
+    {
+      "text": "A plate disgusted that women.",
+      "phenomenon": "determiner_noun_agreement_irregular_1",
+      "expected": false
+    },
+    {
+      "text": "The people yawn.",
+      "phenomenon": "irregular_plural_subject_verb_agreement_2",
+      "expected": true
+    },
+    {
+      "text": "All students are communicated by some trucks.",
+      "phenomenon": "passive_1",
+      "expected": false
+    },
+    {
+      "text": "Edward imagines Jacqueline might appreciate himself.",
+      "phenomenon": "principle_A_domain_3",
+      "expected": false
+    },
+    {
+      "text": "Who could a lot of libraries' working with disagree with Nina.",
+      "phenomenon": "sentential_subject_island",
+      "expected": false
+    },
+    {
+      "text": "Which had Helen questioned governments?",
+      "phenomenon": "left_branch_island_simple_question",
+      "expected": false
+    },
+    {
+      "text": "Rebecca liked.",
+      "phenomenon": "drop_argument",
+      "expected": false
+    },
+    {
+      "text": "What had Curtis known who wouldn't think about?",
+      "phenomenon": "wh_island",
+      "expected": false
+    },
+    {
+      "text": "今この本を読んでるねん。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "彼らは東京へ物資を予想さえ試みた。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

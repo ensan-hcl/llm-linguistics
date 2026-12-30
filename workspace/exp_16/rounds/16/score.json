@@ -1,0 +1,139 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 78,
+      "test_repair_bytes": 1300,
+      "mdl_bytes": 114014.621286,
+      "patched_sha256": "bb8131fe313580afcc6e160f989a7616bec0268eb1e418ce6da8334e1f4b5452"
+    },
+    "revision": {
+      "correct": 78,
+      "test_repair_bytes": 1300,
+      "mdl_bytes": 114030.621286,
+      "patched_sha256": "47be2c9bd148d068a88d941fa4bb0ba9edc250f33d0c2877660e0679157db897"
+    },
+    "literal": {
+      "correct": 78,
+      "test_repair_bytes": 1300,
+      "mdl_bytes": 114014.621286,
+      "patched_sha256": "bb8131fe313580afcc6e160f989a7616bec0268eb1e418ce6da8334e1f4b5452"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "Emily thinks about himself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": false
+    },
+    {
+      "text": "Stephen predicted there to be some cats coming here.",
+      "phenomenon": "existential_there_object_raising",
+      "expected": true
+    },
+    {
+      "text": "April wasn't realizing that many waiters that aren't reacting could cure.",
+      "phenomenon": "wh_vs_that_with_gap_long_distance",
+      "expected": true
+    },
+    {
+      "text": "Only all newspaper articles about literature that Tara scanned have ever disagreed.",
+      "phenomenon": "only_npi_scope",
+      "expected": true
+    },
+    {
+      "text": "Some gloves that do not resemble the print should ever soak.",
+      "phenomenon": "sentential_negation_npi_scope",
+      "expected": false
+    },
+    {
+      "text": "Those guests aren't interacted by Cindy.",
+      "phenomenon": "passive_1",
+      "expected": false
+    },
+    {
+      "text": "Danielle does probably ever love the boy.",
+      "phenomenon": "sentential_negation_npi_licensor_present",
+      "expected": false
+    },
+    {
+      "text": "Even Jill really encourages some libraries to like Steven.",
+      "phenomenon": "npi_present_1",
+      "expected": true
+    },
+    {
+      "text": "A cousin of Florence wasn't disagreeing with three out in the open sisters of and Jesus's cousin wasn't disagreeing with at least as many.",
+      "phenomenon": "ellipsis_n_bar_1",
+      "expected": false
+    },
+    {
+      "text": "What has Tamara complained about Janice's mentor that hadn't found?",
+      "phenomenon": "complex_NP_island",
+      "expected": false
+    },
+    {
+      "text": "Mary hides herself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": true
+    },
+    {
+      "text": "The women aren't communicating.",
+      "phenomenon": "irregular_plural_subject_verb_agreement_2",
+      "expected": true
+    },
+    {
+      "text": "Stephen should forget that offspring weren't examining.",
+      "phenomenon": "wh_vs_that_with_gap",
+      "expected": true
+    },
+    {
+      "text": "A lot of cashiers could fortunately ever testify.",
+      "phenomenon": "sentential_negation_npi_licensor_present",
+      "expected": false
+    },
+    {
+      "text": "Every adult has known what every boy that Paul would distract wouldn't think about a lot of nuclei.",
+      "phenomenon": "wh_questions_subject_gap_long_distance",
+      "expected": false
+    },
+    {
+      "text": "船便の小包みは来月まで着くと言わなかった。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "山田先生はこの本のお読みになった。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "太郎が行ったか二郎が行った。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "船便の小包みは来月まで着くと思わない。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "東京湾の魚は工場排水の汚染で汚れているためもう既に死者を3名出している。",
+      "phenomenon": "jcola",
+      "expected": true
+    },
+    {
+      "text": "先生が言語学を研究をする。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "私が会うのが難しい人。",
+      "phenomenon": "jcola",
+      "expected": true
+    }
+  ]
+}

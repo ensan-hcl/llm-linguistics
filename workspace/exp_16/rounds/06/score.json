@@ -1,0 +1,199 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 66,
+      "test_repair_bytes": 1445,
+      "mdl_bytes": 111479.621286,
+      "patched_sha256": "63d7c94856f8acd7559e60328b2e97e7c063dd4fc05407a993f5c782aecf4bab"
+    },
+    "revision": {
+      "correct": 66,
+      "test_repair_bytes": 1445,
+      "mdl_bytes": 111479.621286,
+      "patched_sha256": "63d7c94856f8acd7559e60328b2e97e7c063dd4fc05407a993f5c782aecf4bab"
+    },
+    "literal": {
+      "correct": 66,
+      "test_repair_bytes": 1445,
+      "mdl_bytes": 111567.621286,
+      "patched_sha256": "792296b29467ec5cd35001b4a7492c1129cb4f80be072f3bde1ac981e2c29f05"
+    }
+  },
+  "choice": "syntax",
+  "training_mdl_delta_bytes": -88.0,
+  "removed_literal_keys": 12,
+  "introduced_literal_keys": 6,
+  "adopted_errors": [
+    {
+      "text": "Lisa wasn't investigating who Nicole should hate the customer.",
+      "phenomenon": "wh_questions_object_gap",
+      "expected": false
+    },
+    {
+      "text": "Naomi cried.",
+      "phenomenon": "intransitive",
+      "expected": true
+    },
+    {
+      "text": "Brian was messing up those movie theater.",
+      "phenomenon": "determiner_noun_agreement_2",
+      "expected": false
+    },
+    {
+      "text": "Monet also references Robert.",
+      "phenomenon": "npi_present_2",
+      "expected": true
+    },
+    {
+      "text": "Jill isn't lied by Veronica.",
+      "phenomenon": "passive_1",
+      "expected": false
+    },
+    {
+      "text": "What had Monet skated around while talking about some hill?",
+      "phenomenon": "adjunct_island",
+      "expected": true
+    },
+    {
+      "text": "Jeffrey hadn't said Jessica is helping herself.",
+      "phenomenon": "principle_A_domain_2",
+      "expected": true
+    },
+    {
+      "text": "Rhonda discovered who every driver appreciates Joel.",
+      "phenomenon": "wh_questions_subject_gap",
+      "expected": false
+    },
+    {
+      "text": "Larry was saying that Stephanie describes himself.",
+      "phenomenon": "principle_A_domain_1",
+      "expected": false
+    },
+    {
+      "text": "Only every sock that Margaret hides ever crumples.",
+      "phenomenon": "only_npi_scope",
+      "expected": true
+    },
+    {
+      "text": "Gregory was scanning whose analysis?",
+      "phenomenon": "left_branch_island_echo_question",
+      "expected": true
+    },
+    {
+      "text": "Only Monet ever concurred.",
+      "phenomenon": "only_npi_licensor_present",
+      "expected": true
+    },
+    {
+      "text": "Chad should notice this glove that Lisa liked that disgusted some customers.",
+      "phenomenon": "wh_questions_subject_gap_long_distance",
+      "expected": true
+    },
+    {
+      "text": "Janet hasn't existed some eye.",
+      "phenomenon": "causative",
+      "expected": false
+    },
+    {
+      "text": "Melissa is interesting to reveal.",
+      "phenomenon": "tough_vs_raising_1",
+      "expected": true
+    },
+    {
+      "text": "Bill is likely to cure.",
+      "phenomenon": "tough_vs_raising_1",
+      "expected": true
+    },
+    {
+      "text": "This hospital wasn't bound to induce Dennis's classmate to love Jacqueline.",
+      "phenomenon": "tough_vs_raising_2",
+      "expected": true
+    },
+    {
+      "text": "Andrew hasn't messed up these cafes.",
+      "phenomenon": "determiner_noun_agreement_2",
+      "expected": true
+    },
+    {
+      "text": "There fails to be a closet wasting away.",
+      "phenomenon": "existential_there_subject_raising",
+      "expected": true
+    },
+    {
+      "text": "Dan's boyfriend predicted there to be fewer than three grocery stores wasting away.",
+      "phenomenon": "existential_there_object_raising",
+      "expected": false
+    },
+    {
+      "text": "What is Jason remembering he bikes to?",
+      "phenomenon": "wh_island",
+      "expected": true
+    },
+    {
+      "text": "There will threaten to be a story about politics distracting Russell.",
+      "phenomenon": "existential_there_subject_raising",
+      "expected": true
+    },
+    {
+      "text": "Gregory wasn't interesting to compromise.",
+      "phenomenon": "tough_vs_raising_2",
+      "expected": true
+    },
+    {
+      "text": "William is disgusting those women.",
+      "phenomenon": "determiner_noun_agreement_irregular_2",
+      "expected": true
+    },
+    {
+      "text": "これは本だか？",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "その客が1時間の間ホテルに着いた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ニューヨークが学生が大勢行った。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "健が直美を慰めたので富雄も真理恵をそうした。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンが物理学を研究をする。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "その人が僕を助けてやった。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "この花はおいくら？",
+      "phenomenon": "jcola",
+      "expected": true
+    },
+    {
+      "text": "誰が何を持ってくるの？",
+      "phenomenon": "jcola",
+      "expected": true
+    },
+    {
+      "text": "太郎は買い金を持っている。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "太郎が花子を追いかけたのは逃げていくのをだった。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

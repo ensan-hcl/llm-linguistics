@@ -1,0 +1,19 @@
+{
+  "previous_cycle": 43,
+  "name": "selective_causative_and_experiencer_slots",
+  "family": "syntax",
+  "hypothesis": "Use stricter roles only with lexical frames whose morphology and participants are recognizable: an overt causal experiencer frame, the duplicate nominal causee in the same causative, and conflicting adjacent nominative/additive marking. Leave unknown frames and ordinary locative slots open.",
+  "evidence": [
+    "英語がジョンがわかる。",
+    "山田さんがも猿を飼っている。",
+    "富雄がスーザンにスーザンに裁判所に出頭させた。"
+  ],
+  "operations": [
+    [
+      "source_edit",
+      "ja",
+      "        if text.endswith(\"な\") and any(text[:-1].endswith(stem) for stem in self.na):",
+      "        # Only unambiguous predicate frames receive hard case checks.\n        duplicate_causee = r\"([一-龯ァ-ヿー]{2,12})に\\1に[^、。]{0,18}(?:させ|せ)(?:た|る|ない)$\"\n        reversed_experiencer = r\"[一-龯ァ-ヿー]{1,8}語が[一-龯ァ-ヿー]{2,10}が(?:よく)?(?:わかる|分かる|分かった)$\"\n        if re.search(duplicate_causee, text) or re.search(reversed_experiencer, text):\n            return False\n        if re.search(r\"[一-龯ァ-ヿー]がも(?=[一-龯ァ-ヿ])\", text):\n            return False\n        if text.endswith(\"な\") and any(text[:-1].endswith(stem) for stem in self.na):"
+    ]
+  ]
+}

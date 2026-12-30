@@ -1,0 +1,114 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 83,
+      "test_repair_bytes": 1041,
+      "mdl_bytes": 83471.621286,
+      "patched_sha256": "fd81fc69e22131fa04ec5210b3c5cf78ee587e4515e2cde0b6ddc245efde57af"
+    },
+    "revision": {
+      "correct": 83,
+      "test_repair_bytes": 1041,
+      "mdl_bytes": 83480.621286,
+      "patched_sha256": "73ffe7ec0697bc45e6ec4d7674c00cb6518c25463176eb7cd1851e1c4a0aec81"
+    },
+    "literal": {
+      "correct": 83,
+      "test_repair_bytes": 1041,
+      "mdl_bytes": 83471.621286,
+      "patched_sha256": "fd81fc69e22131fa04ec5210b3c5cf78ee587e4515e2cde0b6ddc245efde57af"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "The school haven't criticized George.",
+      "phenomenon": "regular_plural_subject_verb_agreement_2",
+      "expected": true
+    },
+    {
+      "text": "Jessica had fired themselves.",
+      "phenomenon": "anaphor_number_agreement",
+      "expected": false
+    },
+    {
+      "text": "Most museums that do criticize April will not ever declare Sally to shrug.",
+      "phenomenon": "sentential_negation_npi_scope",
+      "expected": false
+    },
+    {
+      "text": "A government doesn't negotiate dancers.",
+      "phenomenon": "transitive",
+      "expected": false
+    },
+    {
+      "text": "David had learned who all actresses that escaped conceal George.",
+      "phenomenon": "wh_vs_that_no_gap_long_distance",
+      "expected": false
+    },
+    {
+      "text": "Some glove looked like.",
+      "phenomenon": "intransitive",
+      "expected": false
+    },
+    {
+      "text": "Phillip clearly testifies.",
+      "phenomenon": "npi_present_2",
+      "expected": true
+    },
+    {
+      "text": "Bill hasn't concealed who every drawing that isn't worrying Theodore is looking like.",
+      "phenomenon": "wh_vs_that_with_gap_long_distance",
+      "expected": true
+    },
+    {
+      "text": "Who will the eyes' embarrassing Travis disgust.",
+      "phenomenon": "sentential_subject_island",
+      "expected": true
+    },
+    {
+      "text": "What has Judy broken while concealing a window?",
+      "phenomenon": "adjunct_island",
+      "expected": true
+    },
+    {
+      "text": "Lissa wouldn't clean two popular eyes and Kayla wouldn't clean three.",
+      "phenomenon": "ellipsis_n_bar_1",
+      "expected": true
+    },
+    {
+      "text": "Whose can Dennis run around movie theaters?",
+      "phenomenon": "left_branch_island_echo_question",
+      "expected": false
+    },
+    {
+      "text": "Colleen learned who all boys listen to.",
+      "phenomenon": "wh_vs_that_with_gap",
+      "expected": true
+    },
+    {
+      "text": "Frank has clearly trained.",
+      "phenomenon": "npi_present_2",
+      "expected": true
+    },
+    {
+      "text": "この貝は、食べれますか？",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンが山に登ったメアリーは素敵だ。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "正男が指折ったのは花子をだ。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

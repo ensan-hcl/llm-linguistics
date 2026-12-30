@@ -1,0 +1,124 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 81,
+      "test_repair_bytes": 1115,
+      "mdl_bytes": 81371.621286,
+      "patched_sha256": "e88a272bf8f16ee6fe22da539015be2e41e0785cb206c6d6d092a0e3a631f94a"
+    },
+    "revision": {
+      "correct": 81,
+      "test_repair_bytes": 1115,
+      "mdl_bytes": 81371.621286,
+      "patched_sha256": "e88a272bf8f16ee6fe22da539015be2e41e0785cb206c6d6d092a0e3a631f94a"
+    },
+    "literal": {
+      "correct": 83,
+      "test_repair_bytes": 1061,
+      "mdl_bytes": 114071.621286,
+      "patched_sha256": "41d55d1e2e14de092fbaa95088cd7dc3db0a127221c6165d72a00f94b7ad94ed"
+    }
+  },
+  "choice": "resources_defaults_productive",
+  "training_mdl_delta_bytes": -32754.0,
+  "removed_literal_keys": 186,
+  "introduced_literal_keys": 121,
+  "adopted_errors": [
+    {
+      "text": "Who don't a lot of associations reveal who are observing?",
+      "phenomenon": "wh_island",
+      "expected": false
+    },
+    {
+      "text": "Which had Monica biked to rivers and the man found?",
+      "phenomenon": "coordinate_structure_constraint_complex_left_branch",
+      "expected": false
+    },
+    {
+      "text": "Brad remembered many senators that scanned some documentaries.",
+      "phenomenon": "wh_questions_subject_gap",
+      "expected": true
+    },
+    {
+      "text": "This child weeps some woman's students.",
+      "phenomenon": "transitive",
+      "expected": false
+    },
+    {
+      "text": "The actors forget who every teacher that didn't investigate Diana should boast about the doctor.",
+      "phenomenon": "wh_vs_that_no_gap_long_distance",
+      "expected": false
+    },
+    {
+      "text": "The Clintons weren't remembered by the slopes.",
+      "phenomenon": "animate_subject_passive",
+      "expected": true
+    },
+    {
+      "text": "Michael has imagined Meredith talks about himself.",
+      "phenomenon": "principle_A_domain_2",
+      "expected": false
+    },
+    {
+      "text": "The Lutherans were forgotten.",
+      "phenomenon": "passive_2",
+      "expected": true
+    },
+    {
+      "text": "That waitress hasn't persuaded there to be a child pushing Candice to respect many doctors.",
+      "phenomenon": "existential_there_object_raising",
+      "expected": false
+    },
+    {
+      "text": "There was a rug confusing the patients.",
+      "phenomenon": "existential_there_quantifiers_1",
+      "expected": true
+    },
+    {
+      "text": "A daughter of the Impressionists whispers.",
+      "phenomenon": "distractor_agreement_relational_noun",
+      "expected": true
+    },
+    {
+      "text": "Karen did praise what offspring?",
+      "phenomenon": "left_branch_island_echo_question",
+      "expected": true
+    },
+    {
+      "text": "Some dancer's classmates are admired by Naomi.",
+      "phenomenon": "passive_1",
+      "expected": true
+    },
+    {
+      "text": "Every light was concealing.",
+      "phenomenon": "inchoative",
+      "expected": false
+    },
+    {
+      "text": "Only these scarves that Brad has have ever loosened.",
+      "phenomenon": "only_npi_scope",
+      "expected": true
+    },
+    {
+      "text": "Holly has known Rose.",
+      "phenomenon": "regular_plural_subject_verb_agreement_1",
+      "expected": true
+    },
+    {
+      "text": "ニューヨークが学生が行った。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "メアリーが一緒に勉強したジョン。",
+      "phenomenon": "jcola",
+      "expected": true
+    },
+    {
+      "text": "友達の車が3人故障した。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

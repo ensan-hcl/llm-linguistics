@@ -1,0 +1,154 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 75,
+      "test_repair_bytes": 1264,
+      "mdl_bytes": 110785.621286,
+      "patched_sha256": "ccfc17b8d1f39e5c30ff3564fcbcaa0c7d50669f4f1882dd5b8396ed11ecf9ba"
+    },
+    "revision": {
+      "correct": 76,
+      "test_repair_bytes": 1238,
+      "mdl_bytes": 110767.621286,
+      "patched_sha256": "c322ef371e3b9679377c7f51d7a4979b19ea377f49281b8bccf7f4a88e6138a2"
+    },
+    "literal": {
+      "correct": 75,
+      "test_repair_bytes": 1264,
+      "mdl_bytes": 110785.621286,
+      "patched_sha256": "ccfc17b8d1f39e5c30ff3564fcbcaa0c7d50669f4f1882dd5b8396ed11ecf9ba"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "The fork gets fired John.",
+      "phenomenon": "causative",
+      "expected": false
+    },
+    {
+      "text": "Even these actors would ever respect Christopher.",
+      "phenomenon": "only_npi_licensor_present",
+      "expected": false
+    },
+    {
+      "text": "Who could these dresses' upsetting Barbara shock.",
+      "phenomenon": "sentential_subject_island",
+      "expected": true
+    },
+    {
+      "text": "Elaine had appeared all bikes.",
+      "phenomenon": "causative",
+      "expected": false
+    },
+    {
+      "text": "Ellen is unlikely to wave.",
+      "phenomenon": "tough_vs_raising_2",
+      "expected": true
+    },
+    {
+      "text": "What has Kayla biked to the museums after fleeing from?",
+      "phenomenon": "adjunct_island",
+      "expected": false
+    },
+    {
+      "text": "Leslie was finding there to be no documentaries irritating Denise.",
+      "phenomenon": "existential_there_object_raising",
+      "expected": true
+    },
+    {
+      "text": "Many actresses who did find Lori surrender.",
+      "phenomenon": "distractor_agreement_relative_clause",
+      "expected": true
+    },
+    {
+      "text": "Tina knew who the teacher isn't appreciating this teacher.",
+      "phenomenon": "wh_questions_object_gap",
+      "expected": false
+    },
+    {
+      "text": "The waitress that wasn't leaving Randolf leaves herself.",
+      "phenomenon": "principle_A_c_command",
+      "expected": true
+    },
+    {
+      "text": "There were all snakes coming here.",
+      "phenomenon": "existential_there_quantifiers_2",
+      "expected": true
+    },
+    {
+      "text": "Edward's nieces can't worry.",
+      "phenomenon": "inchoative",
+      "expected": true
+    },
+    {
+      "text": "Who has every eggplant's distracting Dawn sounded like.",
+      "phenomenon": "sentential_subject_island",
+      "expected": true
+    },
+    {
+      "text": "Who was every commentary alarming and that organization?",
+      "phenomenon": "coordinate_structure_constraint_object_extraction",
+      "expected": false
+    },
+    {
+      "text": "What banks do all cakes confuse and Jill arrive at?",
+      "phenomenon": "coordinate_structure_constraint_complex_left_branch",
+      "expected": true
+    },
+    {
+      "text": "The Impressionists certainly badger Donna to get fired.",
+      "phenomenon": "npi_present_2",
+      "expected": true
+    },
+    {
+      "text": "Ruth irritated herself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": true
+    },
+    {
+      "text": "Timothy observes that good woman.",
+      "phenomenon": "determiner_noun_agreement_with_adj_irregular_2",
+      "expected": true
+    },
+    {
+      "text": "Sandra hasn't forgotten what Brad praises every documentary.",
+      "phenomenon": "wh_questions_object_gap",
+      "expected": false
+    },
+    {
+      "text": "Only that adult who Bruce healed ever admires Leslie.",
+      "phenomenon": "only_npi_scope",
+      "expected": true
+    },
+    {
+      "text": "Even Helen could ever approach Judy.",
+      "phenomenon": "npi_present_1",
+      "expected": false
+    },
+    {
+      "text": "This student could drive to what malls?",
+      "phenomenon": "left_branch_island_echo_question",
+      "expected": true
+    },
+    {
+      "text": "母親が二郎を寿司を作らせた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "地震が発生の際は、係員の指示に従ってください。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンは時の経つと共にメアリーのことを忘れていった。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

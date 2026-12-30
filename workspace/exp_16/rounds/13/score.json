@@ -1,0 +1,139 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 78,
+      "test_repair_bytes": 1172,
+      "mdl_bytes": 113268.621286,
+      "patched_sha256": "e686f31767c7883a54b4b9f2c70e7a22e5e0e920642b2258c09a514a3c900078"
+    },
+    "revision": {
+      "correct": 78,
+      "test_repair_bytes": 1172,
+      "mdl_bytes": 113386.621286,
+      "patched_sha256": "7273cdc5ece46beb770eb838851c7f48ba43c5e6daaaf1153cb43edf49cd6706"
+    },
+    "literal": {
+      "correct": 78,
+      "test_repair_bytes": 1172,
+      "mdl_bytes": 113268.621286,
+      "patched_sha256": "e686f31767c7883a54b4b9f2c70e7a22e5e0e920642b2258c09a514a3c900078"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "The waiter should ever have that slope.",
+      "phenomenon": "matrix_question_npi_licensor_present",
+      "expected": false
+    },
+    {
+      "text": "That rug isn't worrying this bad organizations.",
+      "phenomenon": "determiner_noun_agreement_with_adj_2",
+      "expected": false
+    },
+    {
+      "text": "What hasn't Alan forgotten he was running around?",
+      "phenomenon": "wh_island",
+      "expected": true
+    },
+    {
+      "text": "Clyde isn't hard to flee from.",
+      "phenomenon": "tough_vs_raising_1",
+      "expected": true
+    },
+    {
+      "text": "Winston Churchill wrote.",
+      "phenomenon": "irregular_past_participle_verbs",
+      "expected": true
+    },
+    {
+      "text": "Elizabeth is exciting to reveal.",
+      "phenomenon": "tough_vs_raising_1",
+      "expected": true
+    },
+    {
+      "text": "Alexander has compromised Emily.",
+      "phenomenon": "causative",
+      "expected": true
+    },
+    {
+      "text": "Liam's classmates boast about.",
+      "phenomenon": "drop_argument",
+      "expected": false
+    },
+    {
+      "text": "Chad wasn't forgotten by the teacher.",
+      "phenomenon": "animate_subject_passive",
+      "expected": true
+    },
+    {
+      "text": "Erin can't heal these hamsters.",
+      "phenomenon": "determiner_noun_agreement_2",
+      "expected": true
+    },
+    {
+      "text": "Grace should break these cups.",
+      "phenomenon": "determiner_noun_agreement_1",
+      "expected": true
+    },
+    {
+      "text": "Rebecca should notice this foot.",
+      "phenomenon": "determiner_noun_agreement_irregular_2",
+      "expected": true
+    },
+    {
+      "text": "The daughter of Emily is murmured by Vincent's doctor.",
+      "phenomenon": "passive_1",
+      "expected": true
+    },
+    {
+      "text": "A lot of girls weren't lifting one picture of and the grandfather of Karen wasn't lifting several small picture of.",
+      "phenomenon": "ellipsis_n_bar_2",
+      "expected": false
+    },
+    {
+      "text": "Laurie discovered who those trucks stun Carrie.",
+      "phenomenon": "wh_questions_subject_gap",
+      "expected": false
+    },
+    {
+      "text": "Carol didn't return to that boy.",
+      "phenomenon": "determiner_noun_agreement_1",
+      "expected": true
+    },
+    {
+      "text": "Tracy knew Kathleen.",
+      "phenomenon": "irregular_past_participle_verbs",
+      "expected": true
+    },
+    {
+      "text": "私は誰も味方になってくれたことを忘れなかった。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "英語が太郎がよく分かる。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンが頭を殴ったのは花子をだ。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "アメリカを中曽根さん訪問の際、太郎は中国を訪問する。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "今年はアメリカ人にとってはヨーロッパが安く行ける。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

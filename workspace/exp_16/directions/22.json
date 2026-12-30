@@ -1,0 +1,18 @@
+{
+  "previous_cycle": 21,
+  "name": "negative_auxiliary_inversion",
+  "family": "syntax",
+  "hypothesis": "Derive negative inversion uniformly from the finite auxiliary question productions. The tokenizer already expands contractions, so the same lexical negation can precede or follow the inverted subject without teaching a separate rule for each wh word.",
+  "evidence": [
+    "Who couldn't Tiffany forget she had annoyed?",
+    "Who wasn't Joel learning he had argued about?"
+  ],
+  "operations": [
+    [
+      "source_edit",
+      "en",
+      "    return dict(rules)",
+      "    finite = ('@BE_', '@DO_', '@HAVE_', '@MODAL')\n    for auxiliary, subject, *predicate in list(rules['QUESTION']):\n        if auxiliary.startswith(finite) and subject.startswith('SUBJ_') and predicate:\n            rules['QUESTION'].extend([\n                (auxiliary, '@NEG', subject, *predicate),\n                (auxiliary, subject, '@NEG', *predicate),\n            ])\n    return dict(rules)"
+    ]
+  ]
+}

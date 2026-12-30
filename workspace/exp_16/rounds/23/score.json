@@ -1,0 +1,169 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 72,
+      "test_repair_bytes": 1329,
+      "mdl_bytes": 83134.621286,
+      "patched_sha256": "4482c1b68e35835518db205a94ac6596d27e90d849d812d8e1b6df620dbc3d74"
+    },
+    "revision": {
+      "correct": 72,
+      "test_repair_bytes": 1329,
+      "mdl_bytes": 83134.621286,
+      "patched_sha256": "4482c1b68e35835518db205a94ac6596d27e90d849d812d8e1b6df620dbc3d74"
+    },
+    "literal": {
+      "correct": 71,
+      "test_repair_bytes": 1359,
+      "mdl_bytes": 83185.621286,
+      "patched_sha256": "613171d6e8ac97a0dda87f93330cf1698be4d64d3575fc9cae30274a7a40cea6"
+    }
+  },
+  "choice": "syntax_alternate",
+  "training_mdl_delta_bytes": -21.0,
+  "removed_literal_keys": 22,
+  "introduced_literal_keys": 18,
+  "adopted_errors": [
+    {
+      "text": "Whose had Andrew walked through movie theaters and John remembered?",
+      "phenomenon": "coordinate_structure_constraint_complex_left_branch",
+      "expected": false
+    },
+    {
+      "text": "Brett wouldn't imagine Sherry might investigate herself.",
+      "phenomenon": "principle_A_domain_3",
+      "expected": true
+    },
+    {
+      "text": "Those students imagine a print disgusted themselves.",
+      "phenomenon": "principle_A_domain_2",
+      "expected": false
+    },
+    {
+      "text": "A lot of drivers have really ever climbed down a slope.",
+      "phenomenon": "sentential_negation_npi_licensor_present",
+      "expected": false
+    },
+    {
+      "text": "Tiffany's mentee wasn't about to examine.",
+      "phenomenon": "tough_vs_raising_1",
+      "expected": false
+    },
+    {
+      "text": "There is a teenager watching Wayne.",
+      "phenomenon": "existential_there_quantifiers_1",
+      "expected": true
+    },
+    {
+      "text": "James complained about these commentaries.",
+      "phenomenon": "determiner_noun_agreement_1",
+      "expected": true
+    },
+    {
+      "text": "Waiters have left that driver.",
+      "phenomenon": "determiner_noun_agreement_1",
+      "expected": true
+    },
+    {
+      "text": "Samuel had appeared most bicycles.",
+      "phenomenon": "causative",
+      "expected": false
+    },
+    {
+      "text": "Sarah's contractors are confused.",
+      "phenomenon": "passive_2",
+      "expected": true
+    },
+    {
+      "text": "George hasn't respected.",
+      "phenomenon": "inchoative",
+      "expected": false
+    },
+    {
+      "text": "Thomas fires the waitresses.",
+      "phenomenon": "animate_subject_trans",
+      "expected": true
+    },
+    {
+      "text": "There aren't unable to be a lot of jackets fraying.",
+      "phenomenon": "existential_there_subject_raising",
+      "expected": false
+    },
+    {
+      "text": "Museums praise a few good stories about and Raymond's electricians praise several.",
+      "phenomenon": "ellipsis_n_bar_1",
+      "expected": true
+    },
+    {
+      "text": "Every school would know that that woman respected.",
+      "phenomenon": "wh_vs_that_with_gap",
+      "expected": false
+    },
+    {
+      "text": "Even these actors should ever boast about some pedestrians.",
+      "phenomenon": "only_npi_licensor_present",
+      "expected": false
+    },
+    {
+      "text": "What had Jason dropped by before selling those schools?",
+      "phenomenon": "adjunct_island",
+      "expected": true
+    },
+    {
+      "text": "Carol might complain about herself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": true
+    },
+    {
+      "text": "A lot of schools forgot that every doctor that isn't training arrives at.",
+      "phenomenon": "wh_vs_that_with_gap_long_distance",
+      "expected": false
+    },
+    {
+      "text": "These dancers weren't tough to reveal.",
+      "phenomenon": "tough_vs_raising_1",
+      "expected": true
+    },
+    {
+      "text": "What were the drivers and Cynthia returning to?",
+      "phenomenon": "coordinate_structure_constraint_object_extraction",
+      "expected": true
+    },
+    {
+      "text": "That story about the Clintons wasn't bound to stun Tanya.",
+      "phenomenon": "tough_vs_raising_2",
+      "expected": true
+    },
+    {
+      "text": "Frank finds out who every teenager that learned cures Jerry.",
+      "phenomenon": "wh_vs_that_no_gap_long_distance",
+      "expected": false
+    },
+    {
+      "text": "Some ladies reveal Colleen's mentee.",
+      "phenomenon": "transitive",
+      "expected": true
+    },
+    {
+      "text": "ジョンは子供によって死なれた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "太郎は花子がちょうど外出したところを彼女のオフィスを訪ねた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンがメアリーを追いついた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンは本が読んでいる。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

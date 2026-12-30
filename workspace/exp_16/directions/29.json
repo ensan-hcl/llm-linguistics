@@ -1,0 +1,17 @@
+{
+  "previous_cycle": 28,
+  "name": "politeness_at_the_prenominal_boundary",
+  "family": "morphology",
+  "hypothesis": "Encode a single Japanese form-selection boundary: a polite finite predicate can close a clause, but directly modifying a nominal head selects a plain form. Apply the restriction across the polite tense and polarity suffixes.",
+  "evidence": [
+    "私は水玉模様のあります紙が欲しいと思います。"
+  ],
+  "operations": [
+    [
+      "source_edit",
+      "ja",
+      "        if not ASSERTION_END.search(text):",
+      "        # Polite finite forms do not directly head a prenominal modifier.\n        if re.search(r\"(?:です|でした|ます|ました|ません)(?=[一-龯ァ-ヿ])\", text):\n            return False\n        if not ASSERTION_END.search(text):"
+    ]
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 85,
+      "test_repair_bytes": 1070,
+      "mdl_bytes": 84568.621286,
+      "patched_sha256": "a393bb0a6b4e866e4d4818ddb93c1aa34ac3d9fc38511299660c762309cf34cc"
+    },
+    "revision": {
+      "correct": 85,
+      "test_repair_bytes": 1070,
+      "mdl_bytes": 84577.621286,
+      "patched_sha256": "9a8e313abfdee1e55db5b0e13bca432037182d37c649ce604cc48db83e7ed9da"
+    },
+    "literal": {
+      "correct": 85,
+      "test_repair_bytes": 1070,
+      "mdl_bytes": 84568.621286,
+      "patched_sha256": "a393bb0a6b4e866e4d4818ddb93c1aa34ac3d9fc38511299660c762309cf34cc"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "Those doctors implored it to be expected that a guy brought a lot of grocery stores.",
+      "phenomenon": "expletive_it_object_raising",
+      "expected": false
+    },
+    {
+      "text": "Carolyn should remember that a lot of customers that hide away find.",
+      "phenomenon": "wh_vs_that_with_gap_long_distance",
+      "expected": false
+    },
+    {
+      "text": "Carl's electrician isn't disagreed with.",
+      "phenomenon": "passive_2",
+      "expected": true
+    },
+    {
+      "text": "Jacqueline hadn't concealed itself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": false
+    },
+    {
+      "text": "Alexander wouldn't say Cynthia will scare herself.",
+      "phenomenon": "principle_A_domain_3",
+      "expected": true
+    },
+    {
+      "text": "Robert revealed that all cats that will disappear shouldn't irritate Dana.",
+      "phenomenon": "wh_vs_that_no_gap_long_distance",
+      "expected": true
+    },
+    {
+      "text": "Laurie can't explain that that turtle shocked herself.",
+      "phenomenon": "principle_A_domain_1",
+      "expected": true
+    },
+    {
+      "text": "What is the teachers' lawyer that would notice Sara's hairdresser referencing?",
+      "phenomenon": "complex_NP_island",
+      "expected": true
+    },
+    {
+      "text": "Chad is admiring itself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": false
+    },
+    {
+      "text": "Only that dancer that those boys might praise would ever explain those women remember a hospital.",
+      "phenomenon": "only_npi_scope",
+      "expected": true
+    },
+    {
+      "text": "ジョンは誰が買ったよりたくさん本を買った。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "飲んでいた人に太郎が話しかけた飲み物はこれだ。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンが来なかったとは確かだ。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "日本が心理学者がその会に来た。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "寿司二郎がを食べた。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

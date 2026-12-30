@@ -1,0 +1,139 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 78,
+      "test_repair_bytes": 1236,
+      "mdl_bytes": 84486.621286,
+      "patched_sha256": "142efa8aff926f5a5ad8abe2acc87ae324e03b5156599522ac6a7143d14cf185"
+    },
+    "revision": {
+      "correct": 78,
+      "test_repair_bytes": 1236,
+      "mdl_bytes": 84486.621286,
+      "patched_sha256": "142efa8aff926f5a5ad8abe2acc87ae324e03b5156599522ac6a7143d14cf185"
+    },
+    "literal": {
+      "correct": 78,
+      "test_repair_bytes": 1236,
+      "mdl_bytes": 84510.621286,
+      "patched_sha256": "d521c911f41e94816342ddea9733919455e1aa4116128c110e7f9c29f817a1f1"
+    }
+  },
+  "choice": "new_direction",
+  "training_mdl_delta_bytes": -24.0,
+  "removed_literal_keys": 7,
+  "introduced_literal_keys": 1,
+  "adopted_errors": [
+    {
+      "text": "Most candles find.",
+      "phenomenon": "inchoative",
+      "expected": false
+    },
+    {
+      "text": "The grandmothers of Beverly muttered a grocery store.",
+      "phenomenon": "transitive",
+      "expected": true
+    },
+    {
+      "text": "Most students think about themselves clean that closet.",
+      "phenomenon": "principle_A_case_2",
+      "expected": false
+    },
+    {
+      "text": "It's herself that Brenda hasn't talked about.",
+      "phenomenon": "principle_A_reconstruction",
+      "expected": false
+    },
+    {
+      "text": "What had Derek attacked boys?",
+      "phenomenon": "left_branch_island_simple_question",
+      "expected": false
+    },
+    {
+      "text": "Grace could imagine Bruce's husband questions himself.",
+      "phenomenon": "principle_A_domain_3",
+      "expected": true
+    },
+    {
+      "text": "Who isn't Gina learning she appreciated?",
+      "phenomenon": "wh_island",
+      "expected": true
+    },
+    {
+      "text": "A lot of guys forgot most dancers that Melissa worked with that stuns all senators.",
+      "phenomenon": "wh_questions_subject_gap_long_distance",
+      "expected": false
+    },
+    {
+      "text": "Russell knows that most students shouldn't conceal Aaron.",
+      "phenomenon": "wh_vs_that_no_gap",
+      "expected": true
+    },
+    {
+      "text": "Bill noticed this concealed jackets.",
+      "phenomenon": "determiner_noun_agreement_with_adj_2",
+      "expected": true
+    },
+    {
+      "text": "All movies about the Clintons stun one big brother and many granddaughters of Michael stun two.",
+      "phenomenon": "ellipsis_n_bar_1",
+      "expected": true
+    },
+    {
+      "text": "Who has Theodore found out he disagrees with?",
+      "phenomenon": "wh_island",
+      "expected": true
+    },
+    {
+      "text": "Who can Sherry flee from while kissing Rose?",
+      "phenomenon": "adjunct_island",
+      "expected": true
+    },
+    {
+      "text": "The drivers that had embarrassed Donald doesn't advise Carol to appear.",
+      "phenomenon": "distractor_agreement_relative_clause",
+      "expected": false
+    },
+    {
+      "text": "Marie helped himself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": false
+    },
+    {
+      "text": "All museums know who some alumnus that hasn't upset Jesus had fired.",
+      "phenomenon": "wh_vs_that_with_gap_long_distance",
+      "expected": true
+    },
+    {
+      "text": "Those women imagine Amanda praised herself.",
+      "phenomenon": "principle_A_domain_2",
+      "expected": true
+    },
+    {
+      "text": "Raymond wasn't pleasant to talk to.",
+      "phenomenon": "tough_vs_raising_1",
+      "expected": true
+    },
+    {
+      "text": "太郎は悲しくなくてもらった。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ニューヨークが郊外にジョンが住んでいる。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "正男があの門を通したのはあの馬をだ。",
+      "phenomenon": "jcola",
+      "expected": true
+    },
+    {
+      "text": "田中は恋人が自分を裏切ったことを憤慨した。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

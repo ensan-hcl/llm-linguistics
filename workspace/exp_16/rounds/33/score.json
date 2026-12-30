@@ -1,0 +1,144 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 77,
+      "test_repair_bytes": 1249,
+      "mdl_bytes": 83876.621286,
+      "patched_sha256": "1dbaee19bb9bf6e99f1ab32866a94b34bb4f05634bb39ed659fef719cf7a430c"
+    },
+    "revision": {
+      "correct": 77,
+      "test_repair_bytes": 1249,
+      "mdl_bytes": 83876.621286,
+      "patched_sha256": "1dbaee19bb9bf6e99f1ab32866a94b34bb4f05634bb39ed659fef719cf7a430c"
+    },
+    "literal": {
+      "correct": 77,
+      "test_repair_bytes": 1249,
+      "mdl_bytes": 83948.621286,
+      "patched_sha256": "2861588c46dfe9395a06feade47e9c47c256da7b9ef3c6560c4cd17af4550ff3"
+    }
+  },
+  "choice": "new_direction",
+  "training_mdl_delta_bytes": -72.0,
+  "removed_literal_keys": 12,
+  "introduced_literal_keys": 2,
+  "adopted_errors": [
+    {
+      "text": "That print distracts one hopeful lady and this lamp distracts several.",
+      "phenomenon": "ellipsis_n_bar_1",
+      "expected": true
+    },
+    {
+      "text": "Many governments might react Melinda.",
+      "phenomenon": "transitive",
+      "expected": false
+    },
+    {
+      "text": "Only every cashier who Lori is watching ever shrugged.",
+      "phenomenon": "only_npi_scope",
+      "expected": true
+    },
+    {
+      "text": "A window that only the Borgias think about has ever flung open.",
+      "phenomenon": "only_npi_scope",
+      "expected": false
+    },
+    {
+      "text": "A student has concurred Deanna's nieces.",
+      "phenomenon": "causative",
+      "expected": false
+    },
+    {
+      "text": "Who are a lot of dancers' noticing Dan aggravating.",
+      "phenomenon": "sentential_subject_island",
+      "expected": false
+    },
+    {
+      "text": "Renee's wife isn't upset by many newspaper articles.",
+      "phenomenon": "passive_1",
+      "expected": true
+    },
+    {
+      "text": "Only this sock ever crumples.",
+      "phenomenon": "only_npi_licensor_present",
+      "expected": true
+    },
+    {
+      "text": "Tanya wasn't watching those women.",
+      "phenomenon": "determiner_noun_agreement_irregular_2",
+      "expected": true
+    },
+    {
+      "text": "There wasn't a nose looking like some print.",
+      "phenomenon": "existential_there_quantifiers_1",
+      "expected": true
+    },
+    {
+      "text": "Colleen isn't questioning what an alumnus that Carolyn disliked was climbing up this ladder.",
+      "phenomenon": "wh_questions_subject_gap_long_distance",
+      "expected": true
+    },
+    {
+      "text": "Margaret couldn't motivate it to be boring that the boxes haven't shut.",
+      "phenomenon": "expletive_it_object_raising",
+      "expected": false
+    },
+    {
+      "text": "There are many eggplants charring.",
+      "phenomenon": "existential_there_quantifiers_1",
+      "expected": true
+    },
+    {
+      "text": "Who should every art gallery worry without irritating Danielle?",
+      "phenomenon": "adjunct_island",
+      "expected": true
+    },
+    {
+      "text": "This government knows who these actresses care for Carlos.",
+      "phenomenon": "wh_questions_subject_gap",
+      "expected": false
+    },
+    {
+      "text": "Lisa's mentors were discussed.",
+      "phenomenon": "passive_2",
+      "expected": true
+    },
+    {
+      "text": "Benjamin had returned to which oases?",
+      "phenomenon": "left_branch_island_echo_question",
+      "expected": true
+    },
+    {
+      "text": "ジョンには日本語が苦手だ。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "あの医者は児童の目を30人調べた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンの手が金庫の鍵と触れた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "山田先生が学生の髪を3人切った。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "部屋にテーブルがいる。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンは村人にオオカミが来るとのした。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "previous_cycle": 37,
+  "name": "preposition_frames_shared_across_constructions",
+  "family": "architecture",
+  "hypothesis": "Use a small lemma-level preposition frame table for overt active complements, interrogative or relative gaps, and stranded prepositions in passives. Leave ordinary prepositional adjuncts available in their existing phrase rule.",
+  "evidence": [
+    "Raymond wasn't pleasant to talk to.",
+    "Who can Sherry flee from while kissing Rose?"
+  ],
+  "earlier_observation_examples": [
+    "Some waiters were disagreed with by Michelle's sons.",
+    "All planes are thought about by the doctors."
+  ],
+  "constructed_controls": [
+    "They listened to Ruth.",
+    "Who did they listen to?",
+    "Ruth was listened to.",
+    "They listened in the studio."
+  ],
+  "operations": [
+    [
+      "source_edit",
+      "en",
+      "        self.rules = build_rules()",
+      "        self.rules = build_rules()\n        from .storage import past_form, plural, progressive_form\n\n        self.selected_prepositions = defaultdict(set)\n        frames = {\n            \"listen\": \"to\", \"care\": \"for about\", \"complain\": \"about of\", \"disagree\": \"with\",\n            \"think\": \"about of\", \"talk\": \"to with about\", \"work\": \"with on for\",\n            \"look\": \"at for like\", \"flee\": \"from\", \"arrive\": \"at in\", \"return\": \"to\",\n            \"speak\": \"to with about\", \"hear\": \"of about\", \"run\": \"at for\",\n        }\n        for root, prepositions in frames.items():\n            forms = (root, plural(root), past_form(root), progressive_form(root))\n            for form in forms:\n                self.selected_prepositions[form].update(prepositions.split())\n        for form, root in {\"thought\": \"think\", \"fled\": \"flee\", \"spoke\": \"speak\",\n                            \"spoken\": \"speak\", \"heard\": \"hear\", \"ran\": \"run\"}.items():\n            self.selected_prepositions[form].update(frames[root].split())"
+    ],
+    [
+      "source_edit",
+      "en",
+      "            categories = self.categories(token, i)",
+      "            categories = self.categories(token, i)\n            if i and token.lower() in self.selected_prepositions.get(tokens[i - 1].lower(), ()):\n                categories = categories | {\"SELECTED_P\"}"
+    ],
+    [
+      "source_edit",
+      "en",
+      "    add(\"GAP_TAIL\", \"\", \"@PREP\", \"PP GAP_TAIL\", \"END_ADVERBS\")",
+      "    add(\"GAP_TAIL\", \"\", \"@SELECTED_P\", \"PP GAP_TAIL\", \"END_ADVERBS\")"
+    ],
+    [
+      "source_edit",
+      "en",
+      "    add(\"PREPOSITIONAL_PASSIVE\", \"@V_PART @PREP\", \"@V_PART @PREP @BY OBJECT\")",
+      "    add(\"PREPOSITIONAL_PASSIVE\", \"@V_PART @SELECTED_P\", \"@V_PART @SELECTED_P @BY OBJECT\")"
+    ],
+    [
+      "source_edit",
+      "en",
+      "    add(\"TAIL\", \"\", \"OBJECT TAIL\", \"PP TAIL\", \"END_ADVERBS\", \"@TIME @TIME_UNIT TAIL\")",
+      "    add(\"TAIL\", \"\", \"OBJECT TAIL\", \"PP TAIL\", \"END_ADVERBS\", \"@TIME @TIME_UNIT TAIL\")\n    add(\"TAIL\", \"SELECTED_COMPLEMENT TAIL\")\n    add(\"SELECTED_COMPLEMENT\", \"@SELECTED_P OBJECT\")"
+    ]
+  ]
+}

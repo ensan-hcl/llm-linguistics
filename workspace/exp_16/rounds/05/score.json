@@ -1,0 +1,169 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 72,
+      "test_repair_bytes": 1329,
+      "mdl_bytes": 111138.621286,
+      "patched_sha256": "5f17ed004312791c4e232bbed66b6c1078dc2bb93731326e0da1e257212ccd62"
+    },
+    "revision": {
+      "correct": 73,
+      "test_repair_bytes": 1315,
+      "mdl_bytes": 111190.621286,
+      "patched_sha256": "6f07319b2ef598e70c51af9403a06576f04d979d09d96bcfa61f55cf5e335b78"
+    },
+    "literal": {
+      "correct": 72,
+      "test_repair_bytes": 1329,
+      "mdl_bytes": 111138.621286,
+      "patched_sha256": "5f17ed004312791c4e232bbed66b6c1078dc2bb93731326e0da1e257212ccd62"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "It's themselves that all pedestrians disagreed with.",
+      "phenomenon": "principle_A_reconstruction",
+      "expected": true
+    },
+    {
+      "text": "Chad wasn't describing those uncertain patients.",
+      "phenomenon": "determiner_noun_agreement_with_adjective_1",
+      "expected": true
+    },
+    {
+      "text": "Lucille's mentors are appreciated.",
+      "phenomenon": "passive_2",
+      "expected": true
+    },
+    {
+      "text": "Rodney investigates what some customers go to.",
+      "phenomenon": "wh_vs_that_with_gap",
+      "expected": true
+    },
+    {
+      "text": "All men ever find out who haven't walked through that hospital.",
+      "phenomenon": "npi_present_2",
+      "expected": false
+    },
+    {
+      "text": "The doctor arrive at most museums.",
+      "phenomenon": "regular_plural_subject_verb_agreement_2",
+      "expected": false
+    },
+    {
+      "text": "Regina disturbs Matt's guests.",
+      "phenomenon": "transitive",
+      "expected": true
+    },
+    {
+      "text": "Ronald thinks Jessica discusses himself.",
+      "phenomenon": "principle_A_domain_3",
+      "expected": false
+    },
+    {
+      "text": "Some mother of Diane wasn't coming here a lot of students' ex-girlfriends.",
+      "phenomenon": "transitive",
+      "expected": false
+    },
+    {
+      "text": "There appears to be a bike steering.",
+      "phenomenon": "existential_there_subject_raising",
+      "expected": true
+    },
+    {
+      "text": "Victoria is hugged.",
+      "phenomenon": "passive_2",
+      "expected": true
+    },
+    {
+      "text": "Even every museum should ever meet.",
+      "phenomenon": "npi_present_1",
+      "expected": false
+    },
+    {
+      "text": "A door clearly opened.",
+      "phenomenon": "npi_present_2",
+      "expected": true
+    },
+    {
+      "text": "Timothy often hates the Lutherans.",
+      "phenomenon": "npi_present_2",
+      "expected": true
+    },
+    {
+      "text": "Gregory was running around.",
+      "phenomenon": "drop_argument",
+      "expected": true
+    },
+    {
+      "text": "Ann isn't grinned by Carolyn.",
+      "phenomenon": "passive_1",
+      "expected": false
+    },
+    {
+      "text": "Those cafes impressed a few upset mentees and Eric impressed several.",
+      "phenomenon": "ellipsis_n_bar_1",
+      "expected": true
+    },
+    {
+      "text": "Edward hasn't swayed there to be a mirror falling.",
+      "phenomenon": "existential_there_object_raising",
+      "expected": false
+    },
+    {
+      "text": "Catherine has also refused to swallow.",
+      "phenomenon": "npi_present_2",
+      "expected": true
+    },
+    {
+      "text": "Andrea's ex-husbands aren't shocked.",
+      "phenomenon": "passive_2",
+      "expected": true
+    },
+    {
+      "text": "Denise was bound to reveal.",
+      "phenomenon": "tough_vs_raising_1",
+      "expected": false
+    },
+    {
+      "text": "直美がそれが1番得意なケーキはチョコレートケーキのはずだった。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "私が知っているメアリー。",
+      "phenomenon": "jcola",
+      "expected": true
+    },
+    {
+      "text": "太郎は教え先生になった。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ニューヨークが高層建築がたくさんある。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンがお泣き申し上げる。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "太郎は正午まで部屋から出た。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "日本人をもっと背を低くする計画について話した。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

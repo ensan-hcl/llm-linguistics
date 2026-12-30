@@ -1,0 +1,124 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 81,
+      "test_repair_bytes": 1147,
+      "mdl_bytes": 112165.621286,
+      "patched_sha256": "84a432019bda4ae762adee7438c20c4be4560fd50b11b57fa6310c1d9ea2f1a5"
+    },
+    "revision": {
+      "correct": 82,
+      "test_repair_bytes": 1120,
+      "mdl_bytes": 112195.621286,
+      "patched_sha256": "b41073fc74cbca2aa98b4bd333ecf5b5e9902da6ce79fda6ab49ff1724a326f9"
+    },
+    "literal": {
+      "correct": 81,
+      "test_repair_bytes": 1147,
+      "mdl_bytes": 112165.621286,
+      "patched_sha256": "84a432019bda4ae762adee7438c20c4be4560fd50b11b57fa6310c1d9ea2f1a5"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "Mark approached.",
+      "phenomenon": "drop_argument",
+      "expected": true
+    },
+    {
+      "text": "That child wasn't complained about by the student.",
+      "phenomenon": "animate_subject_passive",
+      "expected": true
+    },
+    {
+      "text": "Even Donna does ever like to help Janice.",
+      "phenomenon": "npi_present_1",
+      "expected": false
+    },
+    {
+      "text": "These fish are ascending which stairs?",
+      "phenomenon": "left_branch_island_echo_question",
+      "expected": true
+    },
+    {
+      "text": "Benjamin was describing Charles.",
+      "phenomenon": "animate_subject_trans",
+      "expected": true
+    },
+    {
+      "text": "What is Angela buying pictures?",
+      "phenomenon": "left_branch_island_echo_question",
+      "expected": false
+    },
+    {
+      "text": "Who hasn't Janet found out she can observe?",
+      "phenomenon": "wh_island",
+      "expected": true
+    },
+    {
+      "text": "Which was Kevin hugging teachers?",
+      "phenomenon": "left_branch_island_simple_question",
+      "expected": false
+    },
+    {
+      "text": "The essays about Harvard University do astound Phillip.",
+      "phenomenon": "distractor_agreement_relational_noun",
+      "expected": true
+    },
+    {
+      "text": "Whose cafes has Carlos passed and these pedestrians left?",
+      "phenomenon": "coordinate_structure_constraint_complex_left_branch",
+      "expected": true
+    },
+    {
+      "text": "Some screen would ever disappear.",
+      "phenomenon": "matrix_question_npi_licensor_present",
+      "expected": false
+    },
+    {
+      "text": "The Impressionists are likely to attack Karen.",
+      "phenomenon": "tough_vs_raising_2",
+      "expected": true
+    },
+    {
+      "text": "私はジョンがメアリーをぶつことを見た。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "僕は弟がある。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "留守中に何も食べてもいいです。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "昨日太郎は、風呂に入る後で、床に就いた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "自分がメアリーに揶揄われたことジョンを絶望へ追いやった。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "山田先生が学生の机を3人蹴った。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "2、3台の並んで走っていた数台のトラックがガードレールにぶつかった。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

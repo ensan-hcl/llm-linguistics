@@ -1,0 +1,64 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 93,
+      "test_repair_bytes": 735,
+      "mdl_bytes": 85419.621286,
+      "patched_sha256": "4223bc3eef7eb7b3f1b543538e51faf41e085c1d232d827b5f18356accce1d61"
+    },
+    "revision": {
+      "correct": 93,
+      "test_repair_bytes": 735,
+      "mdl_bytes": 85428.621286,
+      "patched_sha256": "de3c8aa1724bd11323c863197bb275155c110fae753ed715175ad8d8ca8505a8"
+    },
+    "literal": {
+      "correct": 93,
+      "test_repair_bytes": 735,
+      "mdl_bytes": 85419.621286,
+      "patched_sha256": "4223bc3eef7eb7b3f1b543538e51faf41e085c1d232d827b5f18356accce1d61"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "Melinda concealed themselves.",
+      "phenomenon": "anaphor_number_agreement",
+      "expected": false
+    },
+    {
+      "text": "Drivers who embarrass Clyde don't buy the light.",
+      "phenomenon": "distractor_agreement_relative_clause",
+      "expected": true
+    },
+    {
+      "text": "Julie can't upset herself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": true
+    },
+    {
+      "text": "Who had Laura talked about before hurting Renee?",
+      "phenomenon": "adjunct_island",
+      "expected": true
+    },
+    {
+      "text": "Many patients will visit himself.",
+      "phenomenon": "anaphor_number_agreement",
+      "expected": false
+    },
+    {
+      "text": "What will Elaine boycott and Kristen?",
+      "phenomenon": "coordinate_structure_constraint_object_extraction",
+      "expected": true
+    },
+    {
+      "text": "その人は、死んだので、みんなが悲しんだ。",
+      "phenomenon": "jcola",
+      "expected": true
+    }
+  ]
+}

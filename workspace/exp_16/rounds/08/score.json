@@ -1,0 +1,129 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 80,
+      "test_repair_bytes": 1231,
+      "mdl_bytes": 111961.621286,
+      "patched_sha256": "e94751c0f4fff407ce5c49982b8441273b611ac930131b5120689a67d755e985"
+    },
+    "revision": {
+      "correct": 80,
+      "test_repair_bytes": 1231,
+      "mdl_bytes": 112026.621286,
+      "patched_sha256": "8133d0bafc7247731ce56f6dc389ee31ba167bcfceed09ef67f3413cf1f07a0a"
+    },
+    "literal": {
+      "correct": 80,
+      "test_repair_bytes": 1231,
+      "mdl_bytes": 111961.621286,
+      "patched_sha256": "e94751c0f4fff407ce5c49982b8441273b611ac930131b5120689a67d755e985"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "Kristen did figure out what these waitresses biked to every high school.",
+      "phenomenon": "wh_vs_that_no_gap",
+      "expected": true
+    },
+    {
+      "text": "Many sons of Daniel won't examine few old hairdressers and Amy won't examine many out in the open.",
+      "phenomenon": "ellipsis_n_bar_2",
+      "expected": true
+    },
+    {
+      "text": "All offspring entice it to be unfortunate that every cart does slow.",
+      "phenomenon": "expletive_it_object_raising",
+      "expected": false
+    },
+    {
+      "text": "Tiffany's friends love one lost classmate and some sisters of Marcus love a lot fast.",
+      "phenomenon": "ellipsis_n_bar_2",
+      "expected": true
+    },
+    {
+      "text": "Dennis hasn't forgotten about himself scaring Paula.",
+      "phenomenon": "principle_A_case_2",
+      "expected": true
+    },
+    {
+      "text": "Maria explained that those guys won't respect her.",
+      "phenomenon": "principle_A_domain_1",
+      "expected": true
+    },
+    {
+      "text": "An adult's ex-husbands had disagreed with Brett's brother.",
+      "phenomenon": "transitive",
+      "expected": true
+    },
+    {
+      "text": "Some daughter of Ronald won't admire.",
+      "phenomenon": "drop_argument",
+      "expected": false
+    },
+    {
+      "text": "Vanessa hasn't described those synopses.",
+      "phenomenon": "determiner_noun_agreement_irregular_1",
+      "expected": true
+    },
+    {
+      "text": "Ruth will dislike these fast dancers.",
+      "phenomenon": "determiner_noun_agreement_with_adj_2",
+      "expected": true
+    },
+    {
+      "text": "Renee's lawyers sell many hospitals.",
+      "phenomenon": "transitive",
+      "expected": true
+    },
+    {
+      "text": "Kevin could reveal what a woman that wasn't messing up a car hadn't passed a lot of closets.",
+      "phenomenon": "wh_vs_that_no_gap_long_distance",
+      "expected": false
+    },
+    {
+      "text": "Todd has thought about himself dropped by that hill.",
+      "phenomenon": "principle_A_case_2",
+      "expected": true
+    },
+    {
+      "text": "The Clintons hadn't discovered who that scarf embarrasses Mark.",
+      "phenomenon": "wh_questions_subject_gap",
+      "expected": false
+    },
+    {
+      "text": "It's herself that Karen could see.",
+      "phenomenon": "principle_A_reconstruction",
+      "expected": true
+    },
+    {
+      "text": "Drivers are likely to negotiate.",
+      "phenomenon": "tough_vs_raising_2",
+      "expected": true
+    },
+    {
+      "text": "That patient who hides the Impressionists discusses Ann.",
+      "phenomenon": "distractor_agreement_relative_clause",
+      "expected": true
+    },
+    {
+      "text": "車掌が乗客をすべやく降りさせた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "太郎は腕を健を叩いた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "メアリーがスーザンを押し倒して、ジョンもビルをそうし倒した。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

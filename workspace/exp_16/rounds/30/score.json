@@ -1,0 +1,164 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 73,
+      "test_repair_bytes": 1257,
+      "mdl_bytes": 83754.621286,
+      "patched_sha256": "98d46809a28a10b4b2104501aed3c24e6d229c8e3c977aea1dbc51af8462eefa"
+    },
+    "revision": {
+      "correct": 73,
+      "test_repair_bytes": 1257,
+      "mdl_bytes": 83754.621286,
+      "patched_sha256": "98d46809a28a10b4b2104501aed3c24e6d229c8e3c977aea1dbc51af8462eefa"
+    },
+    "literal": {
+      "correct": 73,
+      "test_repair_bytes": 1257,
+      "mdl_bytes": 83795.621286,
+      "patched_sha256": "09d6992d6af00bdd6591ddd5c5e6d749c4610890f01510feb68570a8e4025dbd"
+    }
+  },
+  "choice": "new_direction",
+  "training_mdl_delta_bytes": -41.0,
+  "removed_literal_keys": 12,
+  "introduced_literal_keys": 3,
+  "adopted_errors": [
+    {
+      "text": "Julia does investigate this out in the open doctors.",
+      "phenomenon": "determiner_noun_agreement_with_adj_2",
+      "expected": false
+    },
+    {
+      "text": "Which people had Rachelle cared for and Deanna discovered?",
+      "phenomenon": "coordinate_structure_constraint_complex_left_branch",
+      "expected": true
+    },
+    {
+      "text": "Most actors are escaping from what high school?",
+      "phenomenon": "left_branch_island_echo_question",
+      "expected": true
+    },
+    {
+      "text": "There wasn't an adult falling.",
+      "phenomenon": "existential_there_quantifiers_1",
+      "expected": true
+    },
+    {
+      "text": "The mothers of Leslie talked about.",
+      "phenomenon": "drop_argument",
+      "expected": false
+    },
+    {
+      "text": "Sally discovered that those students couldn't drive to the mountain.",
+      "phenomenon": "wh_vs_that_no_gap",
+      "expected": true
+    },
+    {
+      "text": "Most teenagers haven't disliked.",
+      "phenomenon": "drop_argument",
+      "expected": false
+    },
+    {
+      "text": "Valerie drops by.",
+      "phenomenon": "drop_argument",
+      "expected": true
+    },
+    {
+      "text": "Who has a girl's concealing Debra aggravated.",
+      "phenomenon": "sentential_subject_island",
+      "expected": true
+    },
+    {
+      "text": "The brochures about Winston Churchill don't win.",
+      "phenomenon": "distractor_agreement_relational_noun",
+      "expected": true
+    },
+    {
+      "text": "Renee drove to the art gallery.",
+      "phenomenon": "irregular_past_participle_verbs",
+      "expected": true
+    },
+    {
+      "text": "Who could these doctors shock some guests who talked to?",
+      "phenomenon": "complex_NP_island",
+      "expected": false
+    },
+    {
+      "text": "Those eyes revealed.",
+      "phenomenon": "inchoative",
+      "expected": false
+    },
+    {
+      "text": "All waitresses imagine that Derek has thought about themselves.",
+      "phenomenon": "principle_A_domain_1",
+      "expected": false
+    },
+    {
+      "text": "Brett says Julia notices himself.",
+      "phenomenon": "principle_A_domain_3",
+      "expected": false
+    },
+    {
+      "text": "Which boy have those books disagreed with?",
+      "phenomenon": "left_branch_island_simple_question",
+      "expected": true
+    },
+    {
+      "text": "This museum that helps Lawrence concealed himself.",
+      "phenomenon": "principle_A_c_command",
+      "expected": false
+    },
+    {
+      "text": "Kenneth messed up that lost teeth.",
+      "phenomenon": "determiner_noun_agreement_with_adj_irregular_2",
+      "expected": false
+    },
+    {
+      "text": "What has Mitchell alarmed and Alan?",
+      "phenomenon": "coordinate_structure_constraint_object_extraction",
+      "expected": false
+    },
+    {
+      "text": "Who would Jerry flee from the teenagers that fired?",
+      "phenomenon": "complex_NP_island",
+      "expected": false
+    },
+    {
+      "text": "Who is every projector's scaring Amelia embarrassing.",
+      "phenomenon": "sentential_subject_island",
+      "expected": true
+    },
+    {
+      "text": "Becky is wasting away the dress.",
+      "phenomenon": "causative",
+      "expected": false
+    },
+    {
+      "text": "Who had most boys escaped from Bill without boring?",
+      "phenomenon": "adjunct_island",
+      "expected": false
+    },
+    {
+      "text": "妻がジョンに死んだ。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "アメリカがみんなが1度行ってみたいと思っている。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "僕は山田にそれをすることを説得した。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "スーザンが直美に妹に会わせた。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

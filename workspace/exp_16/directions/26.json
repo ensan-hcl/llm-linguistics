@@ -1,0 +1,17 @@
+{
+  "previous_cycle": 25,
+  "name": "article_onset_from_productive_prefixes",
+  "family": "morphology",
+  "hypothesis": "Predict a/an from onset classes at the phonology–morphology interface. The uni- family, eu- and long-u families can share a glide onset instead of listing university and unit separately.",
+  "evidence": [
+    "A unicycle rolls."
+  ],
+  "operations": [
+    [
+      "source_edit",
+      "en",
+      "    if word.startswith((\"one\", \"once\", \"univ\", \"unit\", \"usual\", \"euro\", \"use\")):\n        return False",
+      "    yod = (\n        word.startswith((\"eu\", \"ew\", \"one\", \"once\"))\n        or re.match(r\"uni(?:c|f|l|q|t|v)\", word)\n        or re.match(r\"u(?:s[aeiou]|ke|re|ten)\", word)\n    )\n    if yod:\n        return False"
+    ]
+  ]
+}

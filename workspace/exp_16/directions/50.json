@@ -1,0 +1,21 @@
+{
+  "previous_cycle": 49,
+  "name": "floating_classifier_agreement_with_object_head",
+  "family": "syntax",
+  "hypothesis": "Bind a floating person classifier to the head of its overt object NP. An animate possessor cannot satisfy the classifier when the expressed core object is an inanimate body part.",
+  "evidence": [
+    "ジョンが子供たちの指を10人折った。"
+  ],
+  "earlier_observation_examples": [
+    "山田先生が学生の髪を3人切った。",
+    "あの医者は児童の目を30人調べた。"
+  ],
+  "operations": [
+    [
+      "source_edit",
+      "ja",
+      "        if text.endswith(\"な\") and any(text[:-1].endswith(stem) for stem in self.na):",
+      "        # A floating person classifier agrees with the object head, not its possessor.\n        parts = r\"(?:指|頭|目|髪|足|耳|肩|腕|唇|背中|胸|膝|手|歯|お腹|顔)\"\n        persons = r\"[0-9０-９一二三四五六七八九十百千数]+(?:人|名)\"\n        if re.search(parts + r\"を、?(?:約|およそ)?\" + persons, text):\n            return False\n        if text.endswith(\"な\") and any(text[:-1].endswith(stem) for stem in self.na):"
+    ]
+  ]
+}

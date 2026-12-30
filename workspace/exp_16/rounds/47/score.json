@@ -1,0 +1,144 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 77,
+      "test_repair_bytes": 1248,
+      "mdl_bytes": 86326.621286,
+      "patched_sha256": "c848530948c2723cc3394bf3b5d65ffe079f16796f7833021f4c0374293d2ee9"
+    },
+    "revision": {
+      "correct": 77,
+      "test_repair_bytes": 1248,
+      "mdl_bytes": 86372.621286,
+      "patched_sha256": "35b43e48ba2fe085caab09b66ab7c54bd9a5323ff18d49f213c740d12f73492a"
+    },
+    "literal": {
+      "correct": 77,
+      "test_repair_bytes": 1248,
+      "mdl_bytes": 86326.621286,
+      "patched_sha256": "c848530948c2723cc3394bf3b5d65ffe079f16796f7833021f4c0374293d2ee9"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "Stephen's oncologist can't approach few ill ex-husbands and the friends of Julie can't approach many.",
+      "phenomenon": "ellipsis_n_bar_1",
+      "expected": true
+    },
+    {
+      "text": "Natalie forgets about herself scares Victoria.",
+      "phenomenon": "principle_A_case_2",
+      "expected": false
+    },
+    {
+      "text": "Only Kirsten ever cleans some bank.",
+      "phenomenon": "only_npi_licensor_present",
+      "expected": true
+    },
+    {
+      "text": "The Impressionists question these doctors that Tonya couldn't hire that notice some spinach.",
+      "phenomenon": "wh_questions_subject_gap_long_distance",
+      "expected": true
+    },
+    {
+      "text": "Who might these waitresses' driving to disturb Harvard University.",
+      "phenomenon": "sentential_subject_island",
+      "expected": false
+    },
+    {
+      "text": "Which is every glass worrying people?",
+      "phenomenon": "left_branch_island_echo_question",
+      "expected": true
+    },
+    {
+      "text": "Who wouldn't a guest who should impress Claire conceal?",
+      "phenomenon": "complex_NP_island",
+      "expected": true
+    },
+    {
+      "text": "It's herself who Lucille is worrying.",
+      "phenomenon": "principle_A_reconstruction",
+      "expected": true
+    },
+    {
+      "text": "Who wasn't Sarah forgetting she aggravated?",
+      "phenomenon": "wh_island",
+      "expected": true
+    },
+    {
+      "text": "Who was Keith finding out he hadn't listened to?",
+      "phenomenon": "wh_island",
+      "expected": true
+    },
+    {
+      "text": "Regina wasn't attacking himself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": false
+    },
+    {
+      "text": "Most teenagers weren't escaped from by the adult's bosses.",
+      "phenomenon": "passive_1",
+      "expected": true
+    },
+    {
+      "text": "Some nose that aggravated Rebecca hadn't bored herself.",
+      "phenomenon": "principle_A_c_command",
+      "expected": false
+    },
+    {
+      "text": "Most tomatoes hurt several adults and many women hurt a few ill adults.",
+      "phenomenon": "ellipsis_n_bar_2",
+      "expected": true
+    },
+    {
+      "text": "Steven has hurt themselves.",
+      "phenomenon": "anaphor_number_agreement",
+      "expected": true
+    },
+    {
+      "text": "Melissa flees from that women.",
+      "phenomenon": "determiner_noun_agreement_irregular_2",
+      "expected": false
+    },
+    {
+      "text": "ジョンはメアリーが一緒に勉強した。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "水流る。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "今この本読んでるねん。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "聞いた、あの噂？",
+      "phenomenon": "jcola",
+      "expected": true
+    },
+    {
+      "text": "水曜日までにレポートを提出のこと。",
+      "phenomenon": "jcola",
+      "expected": true
+    },
+    {
+      "text": "太郎は花子のいつも優秀なのか知らなかった。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "その人は、解けない問題を、私が解いた。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "previous_cycle": 45,
+  "name": "gap_infinitives_selected_by_tough_adjectives",
+  "family": "syntax",
+  "hypothesis": "Separate tough adjectives, whose infinitival complement carries an argument gap linked to the matrix subject, from raising adjectives, whose infinitive retains an ordinary argument frame. Reuse the established gap-tail and preposition-stranding mechanism.",
+  "evidence": [
+    "That ice is easy to lift.",
+    "Lakes are hard to bike to.",
+    "Russell's piano teachers were irritating to listen to."
+  ],
+  "operations": [
+    [
+      "source_edit",
+      "en",
+      "    add(\"BCOMP\", \"PREPOSITIONAL_PASSIVE\")",
+      "    add(\"BCOMP\", \"PREPOSITIONAL_PASSIVE\")\n    add(\"BCOMP\", \"@TOUGH_ADJ @TO GAP_BARE\", \"@RAISING_ADJ INFINITIVE\")"
+    ],
+    [
+      "source_edit",
+      "en",
+      "        \"NEG\": \"not\",",
+      "        \"NEG\": \"not\",\n        \"TOUGH_ADJ\": \"easy hard difficult impossible pleasant unpleasant interesting irritating fun dangerous safe\",\n        \"RAISING_ADJ\": \"likely unlikely certain uncertain bound apt supposed\","
+    ]
+  ]
+}

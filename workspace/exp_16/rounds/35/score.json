@@ -1,0 +1,114 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 83,
+      "test_repair_bytes": 1055,
+      "mdl_bytes": 83961.621286,
+      "patched_sha256": "510493af8211d626c8586bdad0924bc584233bc46edd8e1d7f88edd376d61a82"
+    },
+    "revision": {
+      "correct": 83,
+      "test_repair_bytes": 1055,
+      "mdl_bytes": 83980.621286,
+      "patched_sha256": "9d15dbbcc56dc8c1a4aa680a74646dbeefcf545a01b3a9d713ba809492876f17"
+    },
+    "literal": {
+      "correct": 83,
+      "test_repair_bytes": 1055,
+      "mdl_bytes": 83961.621286,
+      "patched_sha256": "510493af8211d626c8586bdad0924bc584233bc46edd8e1d7f88edd376d61a82"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "Beth can imagine Rodney shouldn't research herself.",
+      "phenomenon": "principle_A_domain_3",
+      "expected": true
+    },
+    {
+      "text": "What had Melinda's podiatrist that hasn't complained about Marcus's dentists praised?",
+      "phenomenon": "complex_NP_island",
+      "expected": true
+    },
+    {
+      "text": "That doctor who did admire most adults have telephoned.",
+      "phenomenon": "distractor_agreement_relative_clause",
+      "expected": false
+    },
+    {
+      "text": "The known offspring are troubled.",
+      "phenomenon": "irregular_past_participle_adjectives",
+      "expected": true
+    },
+    {
+      "text": "Some teachers' husband has approached.",
+      "phenomenon": "inchoative",
+      "expected": true
+    },
+    {
+      "text": "Some spotlights looked like.",
+      "phenomenon": "inchoative",
+      "expected": false
+    },
+    {
+      "text": "What have those eyes annoyed actresses and the steps annoyed?",
+      "phenomenon": "coordinate_structure_constraint_complex_left_branch",
+      "expected": false
+    },
+    {
+      "text": "The pedestrian's electricians aren't hurt by Mary.",
+      "phenomenon": "passive_1",
+      "expected": true
+    },
+    {
+      "text": "Kayla hates this women.",
+      "phenomenon": "determiner_noun_agreement_irregular_1",
+      "expected": false
+    },
+    {
+      "text": "Jeffrey remembered what most students have sold some cafes.",
+      "phenomenon": "wh_vs_that_no_gap",
+      "expected": true
+    },
+    {
+      "text": "Edward couldn't praise themselves.",
+      "phenomenon": "anaphor_number_agreement",
+      "expected": false
+    },
+    {
+      "text": "Sherry's boyfriend is compromising.",
+      "phenomenon": "intransitive",
+      "expected": true
+    },
+    {
+      "text": "A lot of dancers' French teacher escapes from three brothers of and Eric escapes from at least as many lost brothers of.",
+      "phenomenon": "ellipsis_n_bar_2",
+      "expected": false
+    },
+    {
+      "text": "It's herself who the dancer wasn't distracting.",
+      "phenomenon": "principle_A_reconstruction",
+      "expected": true
+    },
+    {
+      "text": "Carlos hadn't questioned those universities.",
+      "phenomenon": "determiner_noun_agreement_2",
+      "expected": true
+    },
+    {
+      "text": "自分がメアリーをぶった子供。",
+      "phenomenon": "jcola",
+      "expected": true
+    },
+    {
+      "text": "誰かが誰もに愛されている。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 80,
+      "test_repair_bytes": 1127,
+      "mdl_bytes": 81607.621286,
+      "patched_sha256": "b821ed95624607cc897790673d9ccb93856f6067d1d396b98833ef4a77203faa"
+    },
+    "revision": {
+      "correct": 80,
+      "test_repair_bytes": 1127,
+      "mdl_bytes": 81616.621286,
+      "patched_sha256": "a8e8b11e78e7b78b327e2206e640e457b233fbfab794def7d3c454c7d0f44d54"
+    },
+    "literal": {
+      "correct": 80,
+      "test_repair_bytes": 1127,
+      "mdl_bytes": 81607.621286,
+      "patched_sha256": "b821ed95624607cc897790673d9ccb93856f6067d1d396b98833ef4a77203faa"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "There are unlikely to be high schools disturbing Randolf.",
+      "phenomenon": "existential_there_subject_raising",
+      "expected": true
+    },
+    {
+      "text": "There have looked to be some jackets bothering Monica.",
+      "phenomenon": "existential_there_subject_raising",
+      "expected": true
+    },
+    {
+      "text": "A lot of teachers ever react.",
+      "phenomenon": "npi_present_2",
+      "expected": false
+    },
+    {
+      "text": "What was Peter climbing down slopes?",
+      "phenomenon": "left_branch_island_simple_question",
+      "expected": false
+    },
+    {
+      "text": "The women appreciates Jessica.",
+      "phenomenon": "irregular_plural_subject_verb_agreement_2",
+      "expected": false
+    },
+    {
+      "text": "What people was Carl hurting and pictures looking like?",
+      "phenomenon": "coordinate_structure_constraint_complex_left_branch",
+      "expected": false
+    },
+    {
+      "text": "The screens found.",
+      "phenomenon": "inchoative",
+      "expected": false
+    },
+    {
+      "text": "Whose oases will Liam appreciate and Rose discover?",
+      "phenomenon": "coordinate_structure_constraint_complex_left_branch",
+      "expected": true
+    },
+    {
+      "text": "Those drivers motivated there to be fewer than three universities insulting Carmen.",
+      "phenomenon": "existential_there_object_raising",
+      "expected": false
+    },
+    {
+      "text": "Timothy's student is littered.",
+      "phenomenon": "passive_2",
+      "expected": true
+    },
+    {
+      "text": "Sherry didn't know who Brian was hurting all ladies.",
+      "phenomenon": "wh_questions_object_gap",
+      "expected": false
+    },
+    {
+      "text": "What weren't the Borgias learning they hadn't bought?",
+      "phenomenon": "wh_island",
+      "expected": true
+    },
+    {
+      "text": "The Impressionists answered Beverly's friends.",
+      "phenomenon": "causative",
+      "expected": true
+    },
+    {
+      "text": "Gary does learn who every student that was hiding watches Heather.",
+      "phenomenon": "wh_vs_that_no_gap_long_distance",
+      "expected": false
+    },
+    {
+      "text": "Ellen could imagine that Monet didn't disgust herself.",
+      "phenomenon": "principle_A_domain_1",
+      "expected": true
+    },
+    {
+      "text": "Kathleen was revealing what this actress that can sit down was skated around this museum.",
+      "phenomenon": "wh_vs_that_no_gap_long_distance",
+      "expected": false
+    },
+    {
+      "text": "Who wouldn't that father of Stephen who concealed many grandsons of Monet attack?",
+      "phenomenon": "complex_NP_island",
+      "expected": true
+    },
+    {
+      "text": "Randolf could probably ever investigate a lot of waitresses.",
+      "phenomenon": "sentential_negation_npi_licensor_present",
+      "expected": false
+    },
+    {
+      "text": "Kayla might probably ever reference Clyde.",
+      "phenomenon": "sentential_negation_npi_licensor_present",
+      "expected": false
+    },
+    {
+      "text": "正男が頬ぶったのは花子をだ。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

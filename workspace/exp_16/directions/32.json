@@ -1,0 +1,17 @@
+{
+  "previous_cycle": 31,
+  "name": "animacy_selects_existential_paradigm",
+  "family": "lexicon",
+  "hypothesis": "Separate animate and inanimate existential predicates by the semantic class of the subject head, and apply that selection to plain and polite forms across the same locative frame.",
+  "evidence": [
+    "新聞を読みたい人が、ここにあります。"
+  ],
+  "operations": [
+    [
+      "source_edit",
+      "ja",
+      "        if not ASSERTION_END.search(text):",
+      "        locative = r\"(?:が|は)、?(?:[一-龯ぁ-んァ-ヿ]{1,10}に)?\"\n        existential = (\n            (r\"(?:人|子供|学生|先生|男|女|犬|猫|鳥|魚)\", r\"(?:ある|あります|あった|ありました)\"),\n            (r\"(?:本|机|椅子|建物|荷物)\", r\"(?:いる|います|いた|いました)\"),\n        )\n        if any(re.search(head + locative + wrong + r\"(?:か|よ|ね)?$\", text)\n               for head, wrong in existential):\n            return False\n        if not ASSERTION_END.search(text):"
+    ]
+  ]
+}

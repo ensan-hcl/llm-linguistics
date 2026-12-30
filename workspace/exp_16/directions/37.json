@@ -1,0 +1,20 @@
+{
+  "previous_cycle": 36,
+  "name": "prepositional_passive_argument_projection",
+  "family": "syntax",
+  "hypothesis": "A passive can promote the object of a selected preposition, leaving the preposition stranded before an optional by-agent. Locate this construction under passive BE complements, rather than treating adjacent prepositions as an unrestricted verb tail.",
+  "evidence": [
+    "Some waiters were disagreed with by Michelle's sons."
+  ],
+  "earlier_observation_examples": [
+    "All planes are thought about by the doctors."
+  ],
+  "operations": [
+    [
+      "source_edit",
+      "en",
+      "    add(\"BCOMP\", \"@ADJ\", \"@STATE_ADJ\", \"OBJECT\", \"LOC_PP\", \"PROGRESSIVE\", \"PARTICIPLE\")",
+      "    add(\"BCOMP\", \"@ADJ\", \"@STATE_ADJ\", \"OBJECT\", \"LOC_PP\", \"PROGRESSIVE\", \"PARTICIPLE\")\n    add(\"BCOMP\", \"PREPOSITIONAL_PASSIVE\")\n    add(\"PREPOSITIONAL_PASSIVE\", \"@V_PART @PREP\", \"@V_PART @PREP @BY OBJECT\")"
+    ]
+  ]
+}

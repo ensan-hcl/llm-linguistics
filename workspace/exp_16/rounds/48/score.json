@@ -1,0 +1,124 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 81,
+      "test_repair_bytes": 1168,
+      "mdl_bytes": 86494.621286,
+      "patched_sha256": "bf22b7951136598b4e941e5c3490e6c85d4fe7475a07c2175f341e9982b1c090"
+    },
+    "revision": {
+      "correct": 81,
+      "test_repair_bytes": 1168,
+      "mdl_bytes": 86503.621286,
+      "patched_sha256": "73a23a5ff17a6c83213a760649ba17a556c69f9f42dccb7ceb9bded7fb493b6e"
+    },
+    "literal": {
+      "correct": 81,
+      "test_repair_bytes": 1168,
+      "mdl_bytes": 86494.621286,
+      "patched_sha256": "bf22b7951136598b4e941e5c3490e6c85d4fe7475a07c2175f341e9982b1c090"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "Connie wasn't remembering that many theses look like.",
+      "phenomenon": "wh_vs_that_with_gap",
+      "expected": false
+    },
+    {
+      "text": "Some actors know who people leave Vincent.",
+      "phenomenon": "wh_questions_subject_gap",
+      "expected": true
+    },
+    {
+      "text": "Eric thought Deborah can respect himself.",
+      "phenomenon": "principle_A_domain_2",
+      "expected": false
+    },
+    {
+      "text": "Grace's ex-girlfriend went to several good cafes and Amelia went to a few out in the open.",
+      "phenomenon": "ellipsis_n_bar_2",
+      "expected": true
+    },
+    {
+      "text": "Bill had clearly hoped to cook.",
+      "phenomenon": "npi_present_2",
+      "expected": true
+    },
+    {
+      "text": "Angela should discuss what movies?",
+      "phenomenon": "left_branch_island_echo_question",
+      "expected": true
+    },
+    {
+      "text": "These trucks weren't looking like.",
+      "phenomenon": "intransitive",
+      "expected": false
+    },
+    {
+      "text": "Galileo hasn't fixed those hard forks.",
+      "phenomenon": "determiner_noun_agreement_with_adj_2",
+      "expected": true
+    },
+    {
+      "text": "Actresses hadn't hidden themselves.",
+      "phenomenon": "anaphor_number_agreement",
+      "expected": true
+    },
+    {
+      "text": "Some legislature that can't distract a lot of universities do think about who sang.",
+      "phenomenon": "distractor_agreement_relative_clause",
+      "expected": false
+    },
+    {
+      "text": "Those schools weren't bound to drop by.",
+      "phenomenon": "tough_vs_raising_1",
+      "expected": true
+    },
+    {
+      "text": "Donald's supervisor wasn't sure to mutter.",
+      "phenomenon": "tough_vs_raising_2",
+      "expected": true
+    },
+    {
+      "text": "Jane skates around three public parks and Brian skates around at least as many hidden.",
+      "phenomenon": "ellipsis_n_bar_1",
+      "expected": false
+    },
+    {
+      "text": "Many students think Rachel hasn't sounded like themselves.",
+      "phenomenon": "principle_A_domain_2",
+      "expected": true
+    },
+    {
+      "text": "母親が先生に子供の会った。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンとメアリーをお互いが見た。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "子供たちにとってはこの会場ではヴァイオリンがソナタが弾きやすい。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "太郎は学業の辛さを苦しむために、病気になった。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンがメアリーを踊り飽きた。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

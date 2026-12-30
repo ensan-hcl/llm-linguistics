@@ -1,0 +1,25 @@
+{
+  "previous_cycle": 26,
+  "name": "embedded_gap_propagation",
+  "family": "syntax",
+  "hypothesis": "Use a separate gap-carrying clause family in embedded object questions. Following a wh argument, license a missing complement or stranded preposition without simultaneously consuming a direct object; adjunct interrogatives can retain ordinary clauses.",
+  "evidence": [
+    "Colleen learned who all boys listen to.",
+    "Bill hasn't concealed who every drawing that isn't worrying Theodore is looking like.",
+    "David had learned who all actresses that escaped conceal George."
+  ],
+  "operations": [
+    [
+      "source_edit",
+      "en",
+      "    add(\"EMBED\", \"@WH SIMPLE\")",
+      "    add(\"EMBED\", \"@WH_GAP GAP_CLAUSE\", \"@WH_ADJUNCT SIMPLE\")\n    add(\"GAP_TAIL\", \"\", \"@PREP\", \"PP GAP_TAIL\", \"END_ADVERBS\")\n    add(\"GAP_BARE\", \"@V_BASE GAP_TAIL\")\n    add(\"GAP_PART\", \"@V_PART GAP_TAIL\")\n    add(\"GAP_PROGRESSIVE\", \"@V_ING GAP_TAIL\")\n    for group in AGREEMENT:\n        predicate = f\"GAP_PRED_{group}\"\n        suffix = \"SG\" if group == \"third\" else \"BASE\"\n        add(\"GAP_CLAUSE\", f\"SUBJ_{group} {predicate}\")\n        add(\"EMBED\", f\"@WH_GAP {predicate}\")\n        add(predicate, f\"@V_{suffix} GAP_TAIL\", \"@V_PAST GAP_TAIL\",\n            f\"@DO_{group} GAP_BARE\", f\"@DO_{group} @NEG GAP_BARE\",\n            f\"@BE_{group} GAP_PROGRESSIVE\", f\"@BE_{group} @NEG GAP_PROGRESSIVE\",\n            f\"@HAVE_{group} GAP_PART\", f\"@HAVE_{group} @NEG GAP_PART\",\n            \"@MODAL GAP_BARE\", \"@MODAL @NEG GAP_BARE\", f\"@PREVERBAL {predicate}\")"
+    ],
+    [
+      "source_edit",
+      "en",
+      "        \"WHDET\": \"what which whose\",",
+      "        \"WHDET\": \"what which whose\",\n        \"WH_GAP\": \"who whom what which\",\n        \"WH_ADJUNCT\": \"where when why how\","
+    ]
+  ]
+}

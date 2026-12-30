@@ -1,0 +1,94 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 87,
+      "test_repair_bytes": 1017,
+      "mdl_bytes": 85569.621286,
+      "patched_sha256": "721490bd0aa402886e4cdcb61f88b8d3546209ee1be20bd270044c062468a536"
+    },
+    "revision": {
+      "correct": 87,
+      "test_repair_bytes": 1017,
+      "mdl_bytes": 85609.621286,
+      "patched_sha256": "1452799564717d782535bb93b6baca3324a66d641730cb652fe590ad769a3dee"
+    },
+    "literal": {
+      "correct": 87,
+      "test_repair_bytes": 1017,
+      "mdl_bytes": 85569.621286,
+      "patched_sha256": "721490bd0aa402886e4cdcb61f88b8d3546209ee1be20bd270044c062468a536"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "Caroline says that Russell wasn't distracting her.",
+      "phenomenon": "principle_A_domain_1",
+      "expected": true
+    },
+    {
+      "text": "What patients should Thomas boast about and Travis scare?",
+      "phenomenon": "coordinate_structure_constraint_complex_left_branch",
+      "expected": true
+    },
+    {
+      "text": "Even Valerie would often dare that synopsis to embarrass the Impressionists.",
+      "phenomenon": "npi_present_1",
+      "expected": true
+    },
+    {
+      "text": "Curtis didn't leave few mentors and James didn't leave many displeased mentors.",
+      "phenomenon": "ellipsis_n_bar_2",
+      "expected": true
+    },
+    {
+      "text": "Douglas's dermatologists fought.",
+      "phenomenon": "intransitive",
+      "expected": true
+    },
+    {
+      "text": "Some library has forgotten who a man that is moving can't work with.",
+      "phenomenon": "wh_vs_that_with_gap_long_distance",
+      "expected": true
+    },
+    {
+      "text": "The nephews of Edward aren't running around a grocery store.",
+      "phenomenon": "distractor_agreement_relational_noun",
+      "expected": true
+    },
+    {
+      "text": "That waiter's dermatologists are watched by Sharon's mentee.",
+      "phenomenon": "passive_1",
+      "expected": true
+    },
+    {
+      "text": "英語がジョンがわかる。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "私は山田先生の甥にお当たりします。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "富雄がスーザンにスーザンに裁判所に出頭させた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "とてもよくジョンの日本語のできる。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "山田さんがも猿を飼っている。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

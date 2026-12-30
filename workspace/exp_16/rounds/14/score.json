@@ -1,0 +1,129 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 80,
+      "test_repair_bytes": 1146,
+      "mdl_bytes": 113490.621286,
+      "patched_sha256": "d6e099225f9a9623379ba161fdc21d49487c2abf1adb2e95dc8467f321f2abdd"
+    },
+    "revision": {
+      "correct": 78,
+      "test_repair_bytes": 1196,
+      "mdl_bytes": 113611.621286,
+      "patched_sha256": "5206a2b54d15edbb5b0fb7a32913ac819b737fffb8d8f8d8deb5ff800efeda7d"
+    },
+    "literal": {
+      "correct": 80,
+      "test_repair_bytes": 1146,
+      "mdl_bytes": 113490.621286,
+      "patched_sha256": "d6e099225f9a9623379ba161fdc21d49487c2abf1adb2e95dc8467f321f2abdd"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "This actress who fired adults is touring the bank.",
+      "phenomenon": "distractor_agreement_relative_clause",
+      "expected": true
+    },
+    {
+      "text": "Brad imagined that he returned to Tara.",
+      "phenomenon": "principle_A_case_1",
+      "expected": true
+    },
+    {
+      "text": "All grocery stores didn't shock these adults.",
+      "phenomenon": "determiner_noun_agreement_2",
+      "expected": true
+    },
+    {
+      "text": "Every lady who should tour a lake praises itself.",
+      "phenomenon": "principle_A_c_command",
+      "expected": false
+    },
+    {
+      "text": "Nancy realizes that every senator boasted about.",
+      "phenomenon": "wh_vs_that_with_gap",
+      "expected": false
+    },
+    {
+      "text": "Most waiters who astounded Dawn have kissed Robert.",
+      "phenomenon": "distractor_agreement_relative_clause",
+      "expected": true
+    },
+    {
+      "text": "The actors hadn't concealed himself.",
+      "phenomenon": "anaphor_number_agreement",
+      "expected": false
+    },
+    {
+      "text": "Steven hasn't helped itself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": false
+    },
+    {
+      "text": "Teresa remembers three determined teachers and Tara remembers at least as many troubled.",
+      "phenomenon": "ellipsis_n_bar_2",
+      "expected": false
+    },
+    {
+      "text": "Rodney is imagining Jane remembered herself.",
+      "phenomenon": "principle_A_domain_2",
+      "expected": true
+    },
+    {
+      "text": "A man wasn't shocking one determined boy and Donna's nephew wasn't shocking some.",
+      "phenomenon": "ellipsis_n_bar_1",
+      "expected": true
+    },
+    {
+      "text": "There are some patients cooperating.",
+      "phenomenon": "existential_there_quantifiers_1",
+      "expected": true
+    },
+    {
+      "text": "Some people skate around that hidden oasis.",
+      "phenomenon": "determiner_noun_agreement_with_adj_irregular_1",
+      "expected": true
+    },
+    {
+      "text": "All guests aren't discovering this senator that politics was aggravating that wasn't noticing that thesis.",
+      "phenomenon": "wh_questions_subject_gap_long_distance",
+      "expected": true
+    },
+    {
+      "text": "Those boys should forget who a doctor hates Beverly.",
+      "phenomenon": "wh_vs_that_no_gap",
+      "expected": false
+    },
+    {
+      "text": "Sally won't question Judy.",
+      "phenomenon": "animate_subject_trans",
+      "expected": true
+    },
+    {
+      "text": "太郎が花子に気絶させた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "そのナイフはメアリーがジョンを刺した。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "本をは、もう買った。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "学生が提出したよ論文は上出来だ。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

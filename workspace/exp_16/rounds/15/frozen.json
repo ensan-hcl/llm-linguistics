@@ -1,0 +1,3229 @@
+{
+  "training_texts": 11767,
+  "training_judgments": 12959,
+  "training_sha256": "e6b73fc7560e90cea4962897735c1c7317df4bb9ba36d71704d7f0b4b5577b35",
+  "feedback_sha256": "95bbc9def7eeac54543dac9ec502663cf4774fa05c4310766ab150ed7149f256",
+  "choice": "syntax_alternate",
+  "best_revision": "syntax_alternate",
+  "analysis": {
+    "previous_prediction_errors": [
+      [
+        "This actress who fired adults is touring the bank.",
+        true
+      ],
+      [
+        "Brad imagined that he returned to Tara.",
+        true
+      ],
+      [
+        "All grocery stores didn't shock these adults.",
+        true
+      ],
+      [
+        "Every lady who should tour a lake praises itself.",
+        false
+      ],
+      [
+        "Nancy realizes that every senator boasted about.",
+        false
+      ],
+      [
+        "Most waiters who astounded Dawn have kissed Robert.",
+        true
+      ],
+      [
+        "The actors hadn't concealed himself.",
+        false
+      ],
+      [
+        "Steven hasn't helped itself.",
+        false
+      ],
+      [
+        "Teresa remembers three determined teachers and Tara remembers at least as many troubled.",
+        false
+      ],
+      [
+        "Rodney is imagining Jane remembered herself.",
+        true
+      ],
+      [
+        "A man wasn't shocking one determined boy and Donna's nephew wasn't shocking some.",
+        true
+      ],
+      [
+        "There are some patients cooperating.",
+        true
+      ],
+      [
+        "Some people skate around that hidden oasis.",
+        true
+      ],
+      [
+        "All guests aren't discovering this senator that politics was aggravating that wasn't noticing that thesis.",
+        true
+      ],
+      [
+        "Those boys should forget who a doctor hates Beverly.",
+        false
+      ],
+      [
+        "Sally won't question Judy.",
+        true
+      ],
+      [
+        "太郎が花子に気絶させた。",
+        false
+      ],
+      [
+        "そのナイフはメアリーがジョンを刺した。",
+        false
+      ],
+      [
+        "本をは、もう買った。",
+        false
+      ],
+      [
+        "学生が提出したよ論文は上出来だ。",
+        false
+      ]
+    ],
+    "structural_errors_on_previous_batch": [
+      [
+        "This actress who fired adults is touring the bank.",
+        true
+      ],
+      [
+        "Brad imagined that he returned to Tara.",
+        true
+      ],
+      [
+        "All grocery stores didn't shock these adults.",
+        true
+      ],
+      [
+        "Every lady who should tour a lake praises itself.",
+        false
+      ],
+      [
+        "Nancy realizes that every senator boasted about.",
+        false
+      ],
+      [
+        "Most waiters who astounded Dawn have kissed Robert.",
+        true
+      ],
+      [
+        "The actors hadn't concealed himself.",
+        false
+      ],
+      [
+        "Steven hasn't helped itself.",
+        false
+      ],
+      [
+        "Teresa remembers three determined teachers and Tara remembers at least as many troubled.",
+        false
+      ],
+      [
+        "Rodney is imagining Jane remembered herself.",
+        true
+      ],
+      [
+        "A man wasn't shocking one determined boy and Donna's nephew wasn't shocking some.",
+        true
+      ],
+      [
+        "There are some patients cooperating.",
+        true
+      ],
+      [
+        "Some people skate around that hidden oasis.",
+        true
+      ],
+      [
+        "All guests aren't discovering this senator that politics was aggravating that wasn't noticing that thesis.",
+        true
+      ],
+      [
+        "Those boys should forget who a doctor hates Beverly.",
+        false
+      ],
+      [
+        "Sally won't question Judy.",
+        true
+      ],
+      [
+        "太郎が花子に気絶させた。",
+        false
+      ],
+      [
+        "そのナイフはメアリーがジョンを刺した。",
+        false
+      ],
+      [
+        "本をは、もう買った。",
+        false
+      ],
+      [
+        "学生が提出したよ論文は上出来だ。",
+        false
+      ]
+    ],
+    "historical_structural_errors_sampled": 128,
+    "screening_texts": 298,
+    "screening": [
+      {
+        "family": "syntax",
+        "name": "free_relative",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "gerund_object",
+        "fixed": 5,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "gerund_subject",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "left_adverbial_clause",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "left_temporal_frame",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "comparative_complement",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "plural_existential_lower_agreement",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "non_finite_subject",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "clausal_subject",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "nominal_apposition",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "postposed_finite_subject",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "unmarked_infinitival_complement",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "require_overt_complementizer",
+        "fixed": 2,
+        "broken": 2
+      },
+      {
+        "family": "syntax",
+        "name": "restrict_two_adjacent_objects",
+        "fixed": 13,
+        "broken": 9
+      },
+      {
+        "family": "syntax",
+        "name": "restrict_clausal_inversion_fragments",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "adjacent_case_particles",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "duplicated_topic_marker",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "object_before_predicative_copula",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "genitive_before_direct_object",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "bare_case_at_end",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "stacked_subject_object",
+        "fixed": 1,
+        "broken": 1
+      },
+      {
+        "family": "syntax",
+        "name": "case_before_clause_ending",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "finite_before_past_copula",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "consonant_before_polite_past",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "past_before_polite_imperative",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "adjective_before_plain_copula",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "double_negative_affix",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "nonfinite_polite_collision",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "double_causative_affix",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "productive_ed",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "productive_ing",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "productive_s",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "morphology",
+        "name": "productive_ly",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "comparative_word",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "predicative_only_adjectives",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "common_mass_senses",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/emily/ADVERB",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/emily/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/imagining/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/man/ADJ",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_untag/broke/ADJ",
+        "fixed": 2,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_untag/forget/V_BASE",
+        "fixed": 1,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/actress/ADJ",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/apt/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/around/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/artist/ADJ",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/associations/V_SG",
+        "fixed": 1,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/benjamin/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/borgias/ADJ",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/boy/ADJ",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/daughter/ADJ",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/discovering/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/disgusting/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/dislike/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/finding/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/grocery/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/guest/ADJ",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/guests/V_SG",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/guy/ADJ",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/heal/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/hiring/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/intern/ADJ",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/jane/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/judy/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/kenneth/ADJ",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "en_tag/known/V_PAST",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "lexicon",
+        "name": "recurrent_lexical_categories",
+        "fixed": 3,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "remove/adjective_object_modifier",
+        "fixed": 1,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "remove/relative_subject",
+        "fixed": 1,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "remove/relative_object",
+        "fixed": 0,
+        "broken": 0
+      },
+      {
+        "family": "syntax",
+        "name": "remove/object_after_adverb",
+        "fixed": 1,
+        "broken": 0
+      }
+    ]
+  },
+  "candidates": {
+    "literal": {
+      "theory_bytes": 112558,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 112564.621286,
+      "literal_keys": 2797,
+      "program": [
+        {
+          "name": "adjective_object_modifier",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "OBJECT @ADJ"
+            ]
+          ]
+        },
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        },
+        {
+          "name": "relative_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD SIMPLE"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD SIMPLE"
+            ]
+          ]
+        },
+        {
+          "name": "object_after_adverb",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "TAIL",
+              "@ADVERB OBJECT TAIL"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "271d33204f9fb79e74be929378409f8957eb37960d1b8f3aa03af5502626f2c3"
+    },
+    "syntax": {
+      "theory_bytes": 115678,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 115684.621286,
+      "literal_keys": 3106,
+      "program": [
+        {
+          "name": "adjective_object_modifier",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "OBJECT @ADJ"
+            ]
+          ]
+        },
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        },
+        {
+          "name": "relative_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD SIMPLE"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD SIMPLE"
+            ]
+          ]
+        },
+        {
+          "name": "object_after_adverb",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "TAIL",
+              "@ADVERB OBJECT TAIL"
+            ]
+          ]
+        },
+        {
+          "name": "restrict_two_adjacent_objects",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_remove",
+              "TAIL",
+              "OBJECT TAIL"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "ed1962b66bfe6a330f8f8ef7a6e8074ab4d117b918ca14040979beb97bd3fd4d",
+      "family": "syntax",
+      "removed_literal_keys": 217,
+      "introduced_literal_keys": 526,
+      "removed_keys": [
+        "A bank that worried Travis works with himself.",
+        "Alice has discovered who most children can appreciate Leslie.",
+        "All banks forget that many steps that couldn't irritate Carrie resemble.",
+        "All grandfathers of Kevin were annoying to hide this bicycle.",
+        "All guests had disappeared some couch.",
+        "Allison boycotts this good legislatures.",
+        "Angela couldn't think Vincent does distract himself.",
+        "Any editor read the letter.",
+        "Any student read any report.",
+        "Anyone reviewed the report.",
+        "Becky reveals who the doctors did hug Douglas.",
+        "Bethany hasn't remembered what Thomas could embarrass some museum.",
+        "Boys notice what every sketch that Heidi researched aggravated this university.",
+        "Brett says Bethany does cure himself.",
+        "Brian can't investigate who these children can't admire Sarah.",
+        "Brian does explain that Rachel dislikes himself.",
+        "Candice references that women.",
+        "Carl wouldn't investigate what an organization that Debra wouldn't boycott appreciated some theses.",
+        "Carol does heal that lost octopi.",
+        "Christina hasn't remembered who Irene had watched that doctor.",
+        "Christina will ever try to observe Dawn.",
+        "Connie had learned what every bird that hasn't disturbed the people climbs up some ladder.",
+        "Craig forgets about himself returns to Daniel.",
+        "Craig says that Eva would worry himself.",
+        "Dancers reveal what every girl did scan this story.",
+        "Deanna can't scan that small brochures.",
+        "Deanna could ever see a girl.",
+        "Deborah fled from that standing children.",
+        "Debra admires this blue octopi.",
+        "Denise has fallen Marie's grandsons.",
+        "Denise has remembered what the octopi broke every screen.",
+        "Did the teacher have read the letter?",
+        "Did the teacher saw the children running?",
+        "Doctors see who this book that all adults took is irritating this waitress.",
+        "Donald might research what Jessica can't sell the picture.",
+        "Donald should think Lisa could help himself.",
+        "Ellen had probably ever cured Sarah.",
+        "Even Charles would ever praise Joel.",
+        "Even Christine ever messes up a high school.",
+        "Even Donna does ever like to help Janice.",
+        "Even Helen could ever approach Judy.",
+        "Even Laurie ever questions every actress.",
+        "Even Liam might ever like every school.",
+        "Even Nicole ever respects that cashier.",
+        "Even Renee ever visits Christopher.",
+        "Even Roger ever hopes to care for Thomas.",
+        "Even Susan could ever clean this screen.",
+        "Even the coat ever shrinks.",
+        "Even these actors would ever respect Christopher.",
+        "Every bird embarrassed this unemployed men.",
+        "Every editor read any reports.",
+        "Every editor read the article that contained any labels.",
+        "Every face irritates that unemployed alumni.",
+        "Every icicle could embarrass this good universities.",
+        "Every nurse greeted any patients.",
+        "Every teacher doesn't sigh Bruce.",
+        "Have the detectives find the report?",
+        "He washed herself clean.",
+        "Janet hasn't existed some eye.",
+        "Janet was falling these dancers.",
+        "Jennifer vanished the spotlight.",
+        "Jodi was irritating to research a sketch.",
+        "Judy isn't taking that standing oxen.",
+        "Kathleen might lift this fungi.",
+        "Kayla isn't questioning what Candice has described that library.",
+        "Keith realized that the museums that worried Patricia could dislike.",
+        "Kendra shouts the patient.",
+        "Kristin was appearing the convertible.",
+        "Larry was saying that Stephanie describes himself.",
+        "Laurie discovered who those trucks stun Carrie.",
+        "Liam forgot about himself thinks about Rose.",
+        "Liam wouldn't think about himself confused Natalie.",
+        "Linda does ever insult Sheila.",
+        "Linda visited those unsure men.",
+        "Linda weeps some ladies.",
+        "Lisa wasn't investigating who Nicole should hate the customer.",
+        "Lisa wouldn't investigate what every pepper impresses some government.",
+        "Many cats scare that lost pedestrians.",
+        "Many editors have ever read the report.",
+        "Many girls find this nice men.",
+        "Marcus investigated what these drivers resemble a picture.",
+        "Marie didn't grin the glaciers.",
+        "Marie isn't realizing that the alumnus approached the Lutherans.",
+        "Mark researches what this ellipsis is impressing some association.",
+        "Martha hasn't forgotten about herself escapes from that child.",
+        "Men investigate that good museums.",
+        "Most banks will help this content senators.",
+        "Most turtles annoy that unemployed women.",
+        "Natalie questions that upset women.",
+        "Nicole can't notice what this customer does boycott those legislatures.",
+        "Nicole loves that unemployed children.",
+        "Omar can't say Anne can discuss himself.",
+        "Paralyses disturbs the school.",
+        "Patients had this out in the open pamphlets.",
+        "Phillip hadn't forgotten who a bank hasn't fired Timothy.",
+        "Raymond wasn't explaining that Tamara insults himself.",
+        "Rhonda discovered who every driver appreciates Joel.",
+        "Ronald thinks Jessica discusses himself.",
+        "Sandra hadn't waved Becca.",
+        "Sandra hasn't forgotten what Brad praises every documentary.",
+        "Sharon hasn't noticed what Robert hasn't admired the icicles.",
+        "She saw himself.",
+        "She wiped herself dries.",
+        "Some bank likes himself.",
+        "Some cashier hadn't appeared that pasta.",
+        "Some child exists a cucumber.",
+        "Some company wasn't competed by Chad's classmates.",
+        "Some fish that upset Richard upset himself.",
+        "Some girl was annoying to question Christina.",
+        "Some waiters think about themselves disgusted that woman.",
+        "Sonia is thinking about herself drops by a hospital.",
+        "Steve had remembered what some people took the computer.",
+        "Steven can ever tour the mall.",
+        "Steven wasn't saying Catherine can't kiss himself.",
+        "Stories stun this old patients.",
+        "Tanya couldn't conceal himself.",
+        "Tanya forgets who all actors that Angela loved weren't embarrassing some guys.",
+        "That rug isn't worrying this bad organizations.",
+        "That teenager shouldn't question who libraries that that dog is disgusting didn't fire a pedestrian.",
+        "That woman that hated Scott hadn't talked about himself.",
+        "The Borgias come here the teenager's granddaughters.",
+        "The Borgias would fall many unicycles.",
+        "The Clintons discover what all men conceal some pamphlet.",
+        "The Clintons hadn't discovered who that scarf embarrasses Mark.",
+        "The Lutherans had messed up that lost feet.",
+        "The Lutherans know who Nina attacks the senator.",
+        "The Lutherans will ever describe Chad.",
+        "The actors discover what some forks that had tipped over annoy these libraries.",
+        "The actors hadn't concealed himself.",
+        "The assistant found an information.",
+        "The assistant put the label the box.",
+        "The assistant reviewed any letters.",
+        "The assistant reviewed the letters that contained any labels.",
+        "The doctor arrived the garden.",
+        "The doctor wondered that the nurses checked the labels.",
+        "The drivers watch this nice dancers.",
+        "The editor checked and repairs the printer.",
+        "The editor checked any labels.",
+        "The editor enjoyed to read the report.",
+        "The editor has inspected any cameras.",
+        "The editor has read any letters.",
+        "The editor made the intern to read the letter.",
+        "The editor near no cabinets read any letters.",
+        "The editor persuaded to read the report.",
+        "The editor read a report that contained any letters.",
+        "The editor read any report.",
+        "The editor read the report that contained any letters.",
+        "The editor saw the intern reads the book.",
+        "The fork gets fired John.",
+        "The grandson of Valerie wasn't shouting Stephanie.",
+        "The intern found a glasses.",
+        "The intern near the printer read any letters.",
+        "The intern was sent the editor a letter.",
+        "The interns have has the labels.",
+        "The interns hope to reads the report.",
+        "The interns were too tired to reviews the letters.",
+        "The ladies reveal who these drawings shock Colleen.",
+        "The letter was put the cabinet.",
+        "The librarian believes that the teachers have read any books.",
+        "The librarian managed to read any manuscript.",
+        "The men that distracts Samuel helped himself.",
+        "The nurse avoided to open the window.",
+        "The nurse checked any labels.",
+        "The nurse inspected to read the letter.",
+        "The nurse made the bottles cleans.",
+        "The nurse never has reads any letters.",
+        "The nurse saw the assistants leaves.",
+        "The nurse told the intern that was the door open.",
+        "The nurses wanted to review any reports.",
+        "The organization shouldn't reference that men.",
+        "The people wasn't kissing Mark.",
+        "The reviewer believes that the intern read any letters.",
+        "The reviewer can ever read the letters.",
+        "The reviewer read any letters.",
+        "The reviewer said that the intern read any letters.",
+        "The rugs that astound Keith aggravated himself.",
+        "The students arrived the path to the garden.",
+        "The teacher let they review the reports.",
+        "The teacher opened the cabinet that contained any reports.",
+        "The waiter should ever have that slope.",
+        "These actors think about themselves bores most customers.",
+        "These carts that haven't confused Daniel have stunned himself.",
+        "These children interacted Helen.",
+        "These drivers concealed this gray oxen.",
+        "These students reveal who this dress that is upsetting ladies annoys Victoria.",
+        "They washed himself clean.",
+        "This documentary won't disagree with this good customers.",
+        "This grandson of Brenda isn't chuckling the restaurant.",
+        "This lady thinks about herself lifted some door.",
+        "This legislature investigated that many teachers discussed Brian.",
+        "This sketch could ever distract April.",
+        "Those boys should forget who a doctor hates Beverly.",
+        "Those drivers know that some guy that was praising Allison would examine.",
+        "Those guys that questioned Peter might see himself.",
+        "Those senators conceal this hard shoes.",
+        "Those students discover that gray oxen.",
+        "Tina knew who the teacher isn't appreciating this teacher.",
+        "Vincent had investigated who Theresa wouldn't disturb this offspring.",
+        "Vincent knew that determined women.",
+        "What did the editor fix the camera?",
+        "What does Andrea lift schools?",
+        "What had Brett bored and a nose?",
+        "What has Claire approached students?",
+        "What is Angela buying pictures?",
+        "What should Erin know doctors?",
+        "What was Mary breaking wheelbarrows and that print looking like?",
+        "Which does John hate customers?",
+        "Which had Julia described libraries?",
+        "Which has Mary loved pedestrians?",
+        "Which is Michael hurting ladies?",
+        "Which report did the teacher read the letter that the editor reviewed?",
+        "Which was Kevin hugging teachers?",
+        "Which was Natalie exiting lakes?",
+        "Which was Tina researching glaciers and this guest concealing?",
+        "Who did the editor think that the intern greeted him?",
+        "Who was Beth watching every teacher that disliked?",
+        "William hasn't imagined that Elaine left himself."
+      ],
+      "introduced_keys": [
+        "A boy investigated many men that those children bother.",
+        "A cousin of these guys fails to break this skateboard.",
+        "A dancer that will admire those rabbits wakes up.",
+        "A drawing annoys this pedestrian.",
+        "A face stunned this cashier.",
+        "A granddaughter of the Impressionists wasn't lifting a convertible.",
+        "A hypothesis hasn't shocked Beth.",
+        "A lady thinks that these libraries have disliked her.",
+        "A nephew of that woman does approach three granddaughters and Sharon's husband does approach almost as many concealed granddaughters.",
+        "A painting of all guys hasn't aggravated Matt.",
+        "A picture of those mouths irritates some organizations.",
+        "A quiet nurse checked the label.",
+        "A reviewer checked the report.",
+        "A sister of all girls doesn't implore Diana to fall asleep.",
+        "A story observed Christina.",
+        "Actors can heal Travis.",
+        "Alan hadn't hidden this nose.",
+        "Alan has cured these small actors.",
+        "Alan hasn't seen some women that Tracy helped.",
+        "Alan wasn't admiring that ox.",
+        "Alice shouldn't take this purple foot.",
+        "Alicia was saying that she did scare Larry.",
+        "All doctors didn't admire screens.",
+        "All doctors discover some louse that Barbara cured that shouldn't find some chairs.",
+        "All drivers weren't there compelling some governments to disgust the Impressionists.",
+        "All essays aren't there bothering Natalie.",
+        "All jackets aren't there alarming these waitresses.",
+        "All ladies have those octopi.",
+        "All mountains weren't there upsetting a company.",
+        "All pictures aren't there impressing Mark.",
+        "All screens shock that uncertain cashier.",
+        "All students are there finding these eggplants.",
+        "All turtles weren't there upsetting Anna.",
+        "Allison doesn't watch this actor.",
+        "An artist borrowed an article.",
+        "An editor reviewed the letter.",
+        "An honest assistant opened the door.",
+        "An intern opened the cabinet.",
+        "Andrea forgets Becca.",
+        "Andrea says that she hadn't hidden the coat.",
+        "Angela watched this pedestrian.",
+        "Ann brought these geese.",
+        "Ann hugged this alumnus.",
+        "Anne criticized these confident alumni.",
+        "Any editor can read the letter.",
+        "Any student may read any report.",
+        "Anyone can review the report.",
+        "Barbara could research this hidden picture.",
+        "Barbara thinks that she isn't boring every adult.",
+        "Becca has said that Monet referenced her.",
+        "Becca hasn't brought every tomato.",
+        "Beverly did say Robert does shock himself.",
+        "Beverly hadn't passed these yellow oases.",
+        "Beverly hasn't disgusted these schools.",
+        "Beverly steers the convertible.",
+        "Bill hires himself.",
+        "Can the reviewer ever read the letters?",
+        "Candice had imagined that she wasn't admiring Joel.",
+        "Carl disliked three waiters and the waiter disliked almost as many hidden waiters.",
+        "Carla isn't investigating these waiters that have examined every movie.",
+        "Carrie knows the actor that Rachel criticized that resembles this print.",
+        "Cashiers describe these fast children.",
+        "Cheryl shouldn't help Stacey.",
+        "Cheryl was praising Larry.",
+        "Cindy wouldn't clean those museums.",
+        "Could Elizabeth ever implore every nephew of Karen to disgust that pedestrian?",
+        "Could Patrick ever investigate Bruce?",
+        "Customers think that Bruce healed them.",
+        "Danielle could annoy that confident man.",
+        "Deanna broke the cart.",
+        "Deanna did exit this old oasis.",
+        "Deanna knows that the men had known Edward.",
+        "Deborah hasn't explained that she brought that mouth.",
+        "Denise does hide these popular birds.",
+        "Denise is describing these students.",
+        "Dennis isn't breaking five carts and Becca isn't breaking four purple carts.",
+        "Dennis scares patients.",
+        "Diane has these mice.",
+        "Diane hasn't said that Carl hires her.",
+        "Did the assistants check the labels?",
+        "Did the reviewer ever check the labels?",
+        "Did the reviewer read any letters?",
+        "Did the teacher persuade the intern to leave?",
+        "Did the teacher read the letter?",
+        "Did the teacher see the children running?",
+        "Did the teacher send them the books?",
+        "Did the teacher use to read the letters?",
+        "Did you open the window?",
+        "Doctors know that those companies that retaliate are alarming Ruth.",
+        "Does the editor review the letters?",
+        "Donald hired himself.",
+        "Each photograph was there stunning Amelia.",
+        "Each shirt was there boring Linda.",
+        "Each student read the book.",
+        "Elaine couldn't examine these synopses.",
+        "Elaine hasn't explored that cheap hospital.",
+        "Ella fired Michelle.",
+        "Ella wouldn't imagine that she shocked Lori.",
+        "Ellen discovered these scarves.",
+        "Emily broke these white forks.",
+        "Emily explores those oases.",
+        "Emily is thinking that Samuel will love her.",
+        "Eric admired himself.",
+        "Eric hid Jeffrey.",
+        "Eva fixed the carts.",
+        "Eva has shocked James's grandsons.",
+        "Eva wasn't hiding one happy niece and every grandson of Ruth wasn't hiding a lot.",
+        "Even Carol also criticizes this waiter.",
+        "Even Deanna did also require Rodney to disappear.",
+        "Even Mark might often irritate the pedestrians.",
+        "Even Mary really cures Alice.",
+        "Even every glass really falls apart.",
+        "Even some convertible really steers.",
+        "Every actress was there compelling George's senators to conceal this cup.",
+        "Every adult hadn't embarrassed these banks.",
+        "Every bird is there finding some water.",
+        "Every book isn't there disturbing Brenda.",
+        "Every carriage irritates three mentors and that sock irritates more hidden mentors.",
+        "Every dancer had disliked himself.",
+        "Every guy that hasn't upset the girls wasn't describing Ronald.",
+        "Every high school breaks this screen.",
+        "Every hypothesis upsets Mark.",
+        "Every ladder might fix this dish.",
+        "Every man insulted himself.",
+        "Every muffin wasn't there hurting drivers.",
+        "Every nucleus was aggravating Theodore.",
+        "Every oasis astounds Donald.",
+        "Every play about the Great Lakes isn't there impressing Elaine.",
+        "Every report won't kiss Lori.",
+        "Every skateboard isn't there disturbing those teenagers.",
+        "Every story bothers that bad company.",
+        "Every synthesis has annoyed that government.",
+        "Few editors have ever read the report.",
+        "Few students have read any books.",
+        "Gerald observes this man.",
+        "Gina could dislike that person.",
+        "Girls question every driver that the girls conceal.",
+        "Grace skates around those libraries.",
+        "Guests discover that a government that knew Bruce was referencing Jerry.",
+        "Had Edward ever referenced Tanya?",
+        "Has Charles ever needed to cure Julie?",
+        "Has the intern ever read the book?",
+        "Has the quiet intern read the nurse a report?",
+        "Have the detectives found the report?",
+        "He washed himself clean.",
+        "He will wash the cups.",
+        "Helen would say this man hires himself.",
+        "Homer cleans many banks.",
+        "I am rinsing this cup.",
+        "I called myself.",
+        "I have already eaten lunch.",
+        "I want to buy some bread.",
+        "Irene hasn't said that she scares Raymond.",
+        "Janet could hurt that actor.",
+        "Janet discovers Lissa.",
+        "Janet learned that some cashiers that disgusted Todd might lift.",
+        "Janice has hated this alumnus.",
+        "Jennifer distracted those alumni.",
+        "Jennifer has discussed that commentary.",
+        "Jessica doesn't forget that those ladies that might sound like these public parks hide some wheelbarrow.",
+        "Jill had seen the louse that did astound Anna.",
+        "Jodi had revealed that brown snake.",
+        "Jodi has often insulted Charles.",
+        "Jodi hasn't closed that eye.",
+        "Julie wrinkled every shawl.",
+        "Karla discovered that dancers attacked Claire.",
+        "Karla imagined herself returning to Michael.",
+        "Katherine fixes one plate and Paula fixes a lot out in the open.",
+        "Katherine hugs this big teacher.",
+        "Kathleen explains Homer will visit himself.",
+        "Kathleen hasn't married the Lutherans.",
+        "Kayla couldn't vaporize this icicle.",
+        "Kayla has disgusted the waiter.",
+        "Kayla isn't breaking those small teeth.",
+        "Kayla praised that alumnus.",
+        "Keith could respect himself.",
+        "Kenneth discovers that organization.",
+        "Kenneth hadn't seen himself.",
+        "Kenneth insulted himself.",
+        "Kevin hadn't concealed himself.",
+        "Kirsten discovered that ellipsis.",
+        "Ladies hadn't fixed these couches.",
+        "Larry is thinking that Kristen is hiding him.",
+        "Laura hasn't known those displeased drivers.",
+        "Linda discussed these teachers.",
+        "Linda saw all hospitals that Gary discussed that had aggravated drivers.",
+        "Lori might explain Timothy might dislike himself.",
+        "Lori should explain that she wasn't criticizing Martha.",
+        "Many boys that haven't hidden Teresa weren't wishing to work with this adult.",
+        "Many children remember that many lakes did confuse Monet.",
+        "Many committees that have disliked Robert haven't enticed some organizations to argue.",
+        "Many customers forget that those senators that grinned weren't insulting Naomi.",
+        "Many ladders are stunning this old doctor.",
+        "Many men appreciate that synthesis.",
+        "Many mouths stunned this nice person.",
+        "Many museums criticize this bad analysis.",
+        "Many oxen have embarrassed Dana.",
+        "Many patients realized that a government that debated had criticized Carla.",
+        "Many phenomena are boring those students.",
+        "Many rabbits shock Tina.",
+        "Many radii irritate Irene.",
+        "Many reports aggravate these young senators.",
+        "Many schools that worry William aren't managing to compete.",
+        "Many students describe these concealed high schools.",
+        "Marcus says that he praises Meredith.",
+        "Marie cured Linda.",
+        "Marie doesn't take these axes.",
+        "Marie will research that messy library.",
+        "Marla has praised those content men.",
+        "Michelle is researching an essay.",
+        "Michelle observes Gregory.",
+        "Michelle researched the sketches that some actresses have that were scaring some committee.",
+        "Might Gregory ever hate Victoria?",
+        "Monica didn't explain Peter couldn't hurt himself.",
+        "Most adults discover the universities that Ellen investigated that haven't talked about all documentaries.",
+        "Most cashiers haven't seen this print that was astounding Dana.",
+        "Most commentaries have worried those smooth banks.",
+        "Most dogs that disturbed Vincent do fall asleep.",
+        "Most guys did notice rugs that Nancy likes.",
+        "Most hamsters find that red tooth.",
+        "Most organizations worry Sally.",
+        "Most patients hadn't thought that Leslie hasn't forgotten them.",
+        "Most rugs were there hurting Andrew.",
+        "Most senators concealed those young guys.",
+        "Most senators that love Melinda come here.",
+        "Most turtles annoy that unemployed woman.",
+        "Most waiters often conceal Andrea.",
+        "Museums fire Elaine.",
+        "My uncle gave me a scarf.",
+        "Natalie hadn't said that that screen hasn't irritated her.",
+        "Neither nurse greeted any patients.",
+        "Nicole cures Cindy.",
+        "No editor near the cabinets read any letters.",
+        "No editor read any reports.",
+        "No editor read the article that contained any labels.",
+        "Omar might insult this ill patient.",
+        "Omar should lift this bad report.",
+        "Organizations embarrass four associates and the Great Lakes embarrass five content associates.",
+        "Pamela liked that oasis.",
+        "Pamela remembers that actors fix those planes.",
+        "Patricia hasn't forgotten a lady that Thomas praised.",
+        "Phillip hadn't concealed that woman.",
+        "Phillip has seen these screens that haven't disgusted every driver.",
+        "Phillip questions this young child.",
+        "Rachelle knew that concealed woman.",
+        "Randolf rolls this bike.",
+        "Rarely do the reviewers visit the garden.",
+        "Rhonda hasn't cleaned that coat.",
+        "Richard hadn't darkened some candle.",
+        "Rodney flattens some sweater.",
+        "Sabrina reveals that the banks embarrass Renee.",
+        "Sabrina twists some dress.",
+        "Samantha says Andrew shouldn't irritate himself.",
+        "Samantha stunned this bad hospital.",
+        "Samantha wouldn't explain Liam could confuse himself.",
+        "Sandra wouldn't know who many waitresses find a waitress.",
+        "Sara breaks these concealed couches.",
+        "Sara frayed the blouses.",
+        "Sara was discovering every pepper that most organizations like.",
+        "She wiped herself dry.",
+        "Some association also urged Richard to yell.",
+        "Some cakes embarrass those actresses.",
+        "Some candle isn't hiring Joel.",
+        "Some candles aren't boring those displeased men.",
+        "Some children had helped these guests.",
+        "Some convertible upset this upset woman.",
+        "Some customers discovered couches that those guys fix that can scare the waitress.",
+        "Some ellipses are annoying Meredith.",
+        "Some ellipsis upsets Heidi.",
+        "Some gate was lifting this glove.",
+        "Some girl hides the lady.",
+        "Some glaciers can heal Travis.",
+        "Some governments had remembered the offspring that had helped Tracy.",
+        "Some man likes that louse.",
+        "Some oasis alarms Brett.",
+        "Some pedestrians did know that some man did heal Sabrina.",
+        "Some stairs would bore these men.",
+        "Some student wasn't healing that guy.",
+        "Some teenager crumpled every scarf.",
+        "Some waitress is healing Carmen.",
+        "Some window knew Mary.",
+        "Sonia hadn't imagined Carlos revealed himself.",
+        "Sonia isn't questioning every alumnus that has hugged Laura.",
+        "Steve scanned this good synopsis.",
+        "Steven healed those octopi.",
+        "Students sell that rug.",
+        "Susan isn't researching that synthesis.",
+        "Susan won't break these forks.",
+        "Suzanne should lift many stairs.",
+        "Tanya can't insult those old men.",
+        "Tanya scares Deanna.",
+        "That adult has brought that purple octopus.",
+        "That axis wasn't bound to embarrass Paul.",
+        "That commentary aggravates the ladies.",
+        "That company should think about itself worrying Becky.",
+        "That couch respects Jeffrey.",
+        "That door had cleaned those public parks.",
+        "That girl can't say that Jesus hires her.",
+        "That glacier investigates Michelle.",
+        "That man doesn't explain Stacey doesn't help himself.",
+        "That organization remembers many synopses that Beth hadn't hated.",
+        "That person has clearly tried to clean the closet.",
+        "That story disgusts those new banks.",
+        "That university isn't thinking about itself astounded some company.",
+        "That waiter saw most rivers that Valerie hadn't walked through that had shocked students.",
+        "The Borgias have loved these bad synopses.",
+        "The Borgias pass that exposed mall.",
+        "The Clintons are concealing that most parentheses will astound Steve.",
+        "The Clintons attack those ladies.",
+        "The Clintons worry libraries.",
+        "The Impressionists don't see the pie that wasn't annoying some girls.",
+        "The Impressionists impress those hospitals.",
+        "The Impressionists leave that unconvinced waiter.",
+        "The Impressionists notice those tomatoes that the Impressionists cleaned that will look like this photograph.",
+        "The Lutherans sell those white paintings.",
+        "The adult has worn some coats.",
+        "The alumni examine the documentaries.",
+        "The artist opened the window with a key.",
+        "The assistant considers the letters safe.",
+        "The assistant did not review the letters that contained any labels.",
+        "The assistant didn't check any labels.",
+        "The assistant found some information.",
+        "The assistant had the report.",
+        "The assistant put the label on the box.",
+        "The assistant repaired the camera and the intern the printer.",
+        "The assistants may have reviewed the letters.",
+        "The assistants waited three hours near the window.",
+        "The assistants were sent a report.",
+        "The banks admire Raymond.",
+        "The cactus disturbs some women.",
+        "The cake should lift many stairs.",
+        "The carriage scares those senators.",
+        "The cashiers hire that dancer.",
+        "The child has taken every icicle.",
+        "The child investigates Bruce.",
+        "The children reference Erin.",
+        "The coach thanked the players.",
+        "The company shouldn't dislike Valerie.",
+        "The cup buys a book.",
+        "The cups alarm Angela.",
+        "The customers hide these mice.",
+        "The cyclists crossed the bridge.",
+        "The doctor asked the nurses to check the labels.",
+        "The doctor did not use to check the labels.",
+        "The doctor greeted the nurse and me.",
+        "The doctor has the keys.",
+        "The doctor knows if the assistants have ever checked the reports.",
+        "The doctor understood the report.",
+        "The doctors have to inspect the bottles.",
+        "The dress has aggravated Marie.",
+        "The drivers dry some pants.",
+        "The editor can read any report.",
+        "The editor checked and repaired the printer.",
+        "The editor did not check any labels.",
+        "The editor did not read a report that contained any letters.",
+        "The editor did not want to inspect any cabinets.",
+        "The editor did not want to read any reports.",
+        "The editor expected him to review the reports.",
+        "The editor handed the report to the assistant.",
+        "The editor has hardly read any letters.",
+        "The editor has never inspected any cameras.",
+        "The editor hoped to have reviewed the letters.",
+        "The editor looks as if she has read the letter.",
+        "The editor made the intern read the letter.",
+        "The editor persuaded the assistant to read the report.",
+        "The editor reviewed the report and checked the labels.",
+        "The editor seems to have read the letters.",
+        "The editor sent the assistant a report.",
+        "The editor tried to review the manuscript.",
+        "The editor wanted to read any reports.",
+        "The editor was made to read the manuscript.",
+        "The editor was sent a report by the assistant.",
+        "The editor was too tired to read the report.",
+        "The essays disturb that person.",
+        "The fish is bringing many scarves.",
+        "The gates haven't bothered these exposed waiters.",
+        "The girl will know that patients will shock Karen.",
+        "The girls conceal the mouth.",
+        "The goose has resembled this photograph.",
+        "The government can't bother Gregory's dentists.",
+        "The grandmother of most customers was commissioning Veronica to disgust all patients.",
+        "The grandmothers of Peter weren't imagining that adult hugged Mary.",
+        "The guest investigates Andrea.",
+        "The guy can't notice the cat that Ella might discover that was aggravating those pedestrians.",
+        "The guy heals the person.",
+        "The intern can't read the manuscript.",
+        "The intern found some glasses.",
+        "The intern has been reading the book.",
+        "The intern is reading the letter and checks the labels.",
+        "The intern seemed to check the reports.",
+        "The intern was sent a letter.",
+        "The interns have had the labels.",
+        "The interns hope to read the report.",
+        "The interns never check any labels.",
+        "The interns were too tired to review the letters.",
+        "The journalist read her a manuscript.",
+        "The journalist sent her a manuscript.",
+        "The journalist wondered whether the doctor had read any reports.",
+        "The lady had concealed this exposed mall.",
+        "The lamps shock those hidden alumni.",
+        "The librarian believes that the teachers have not read any books.",
+        "The librarian knows him.",
+        "The librarian wanted to read any manuscript.",
+        "The lice are disturbing Marie.",
+        "The little duck followed its mother.",
+        "The man hasn't seen that cake.",
+        "The man isn't insulting Amanda.",
+        "The man was concealing Joel.",
+        "The mechanic lent the nurse the camera.",
+        "The medium hasn't alarmed Gina.",
+        "The men aren't criticizing Gerald.",
+        "The men have forgotten Keith.",
+        "The nurse asked him to check the label.",
+        "The nurse did not want the intern to read any letters.",
+        "The nurse has to check the reports.",
+        "The nurse heard them speaking.",
+        "The nurse never read any letters.",
+        "The nurse read an honest letter.",
+        "The nurse told the intern that the door was open.",
+        "The nurse wanted to read the letter.",
+        "The nurse was read a manuscript.",
+        "The nurse was sent a manuscript.",
+        "The nurse wrote him a letter.",
+        "The nurses have read the article and review the report.",
+        "The nurses have read the article and reviewed the report.",
+        "The nurses ran the road near the garden.",
+        "The nurses will inspect and repair the camera.",
+        "The octopi are disgusting Galileo.",
+        "The octopus astounds the teenagers.",
+        "The organization that has shocked these ladies motivates Katherine to forfeit.",
+        "The oxen find Stacey.",
+        "The paintings of Ruth do disgust some university.",
+        "The pasta hadn't astounded this library.",
+        "The reviewer did not believe that the intern read any letters.",
+        "The reviewer did not inspect the printer that contained any labels.",
+        "The reviewer said that the intern did not read any letters.",
+        "The reviewer wondered when the editor had reviewed the manuscript.",
+        "The schools forget that most offspring that should clean many carriages cure.",
+        "The senator cures Denise.",
+        "The senators notice these windows that Melissa hadn't cleaned.",
+        "The show about the Great Lakes doesn't upset Anna.",
+        "The students walked the path to the garden.",
+        "The synthesis astounds Tiffany.",
+        "The teacher checked two labels.",
+        "The teacher did not open the cabinet that contained any reports.",
+        "The teacher gave the intern a manuscript.",
+        "The teacher has written the report.",
+        "The teacher is said to have reviewed the report.",
+        "The teacher let them review the reports.",
+        "The teacher wants the interns to write the report.",
+        "The teacher will smile if the assistant reads any letters.",
+        "The teachers have checked and repaired the cabinet.",
+        "The tooth wasn't boring some driver.",
+        "The universities forget some story that the Impressionists describe.",
+        "The waiter approaches these cashiers.",
+        "The waitress fires Rodney.",
+        "The waitresses attack the girl.",
+        "Theodore has healed these hamsters.",
+        "These adults notice the ladies that Beth found.",
+        "These children that discovered Renee haven't scanned some play.",
+        "These dancers should investigate Caroline.",
+        "These doctors investigate what these horses that annoy some school climb up the hill.",
+        "These guests wore some coat.",
+        "These oxen descend this hill.",
+        "These phenomena scare Patricia.",
+        "They helped us move the sofa.",
+        "They washed themselves clean.",
+        "This actor should remember every woman that that sketch looked like.",
+        "This bird hadn't irritated those doctors.",
+        "This box has a lid.",
+        "This cashier can fire that good woman.",
+        "This dancer that has scared Todd knows himself.",
+        "This drawing embarrassed these nice drivers.",
+        "This girl that has shocked senators hasn't baked.",
+        "This ice shouldn't attack the boys.",
+        "This man has noticed many doctors that most governments dislike.",
+        "This pie isn't admiring those actors.",
+        "This spotlight hasn't disgusted that employed child.",
+        "This teacher praises Edward.",
+        "This tooth hasn't shocked Karla.",
+        "This truck fires Russell.",
+        "This woman sees these eyes.",
+        "Those associations know this driver that Linda watched.",
+        "Those boys should forget that a doctor hates Beverly.",
+        "Those cafes confuse this old man.",
+        "Those children are drawing pictures.",
+        "Those children turn these skateboards.",
+        "Those diagnoses disturb Travis.",
+        "Those guys know that those banks wouldn't sell every shawl.",
+        "Those men disturbed three contractors and some bird disturbed fewer unemployed contractors.",
+        "Those men disturbed three smart contractors and some bird disturbed fewer unemployed.",
+        "Those oxen astound Elizabeth.",
+        "Those syntheses have distracted Robert.",
+        "Those trucks were hurting this small man.",
+        "Those waitresses say Curtis hadn't alarmed himself.",
+        "Tiffany doesn't explain Gary will hug himself.",
+        "Tiffany fired Lissa.",
+        "Tina did admire these delighted children.",
+        "Tina often discovered some cucumbers to resemble those prints.",
+        "Tonya is annoyed by Mitchell's friends.",
+        "Tonya is thinking about herself alarming Meredith.",
+        "Tonya was distracting the Borgias.",
+        "Travis approached himself.",
+        "Valerie wasn't noticing that association.",
+        "Vincent explained that Sabrina was embarrassing him.",
+        "Waitresses think that they aren't describing those libraries.",
+        "We bought a round mirror.",
+        "We can hear the rain.",
+        "Wendy does know these good customers.",
+        "Wendy stunned that child.",
+        "What had Samantha fixed and Veronica?",
+        "When have the assistants read the letters?",
+        "Where did the assistant repair the camera?",
+        "Where did the nurse leave the report?",
+        "Where did you put the towels?",
+        "Which article did the intern expect the doctor to try to read?",
+        "Which cats has Kevin brought and Liam brought?",
+        "Which guests had Galileo forgotten and Kevin distracted?",
+        "Which report did the nurse ask the editor to read?",
+        "Which report did the teacher want the intern to review?",
+        "Which were the Borgias breaking bicycles?",
+        "Who called the doctor?",
+        "Who did the editor expect him to greet?",
+        "Who were many nephews of Adam praising Winston Churchill's supervisors that aren't worrying?",
+        "Who will that actress that appreciated that man observe?",
+        "You and I can carry the table."
+      ]
+    },
+    "syntax_alternate": {
+      "theory_bytes": 112408,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 112414.621286,
+      "literal_keys": 2784,
+      "program": [
+        {
+          "name": "adjective_object_modifier",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "OBJECT @ADJ"
+            ]
+          ]
+        },
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        },
+        {
+          "name": "relative_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD SIMPLE"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD SIMPLE"
+            ]
+          ]
+        },
+        {
+          "name": "object_after_adverb",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "TAIL",
+              "@ADVERB OBJECT TAIL"
+            ]
+          ]
+        },
+        {
+          "name": "gerund_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "PROGRESSIVE"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "911a9c9fea9c01749afb920e62dff5ca5bf2b347a38bcf8929a66e19627bc2b1",
+      "family": "syntax",
+      "removed_literal_keys": 43,
+      "introduced_literal_keys": 30,
+      "removed_keys": [
+        "Carmen forgets about herself discussing Kenneth.",
+        "Dennis hasn't forgotten about himself scaring Paula.",
+        "Marcus imagines himself lifting the water.",
+        "Marla doesn't think about herself talking about Marcus.",
+        "Michelle imagined herself cleaning the rug.",
+        "Some teenagers imagine themselves investigating Travis.",
+        "Stacey forgets about herself visiting Julie.",
+        "The Lutherans think about themselves talking to the Clintons.",
+        "The assistant has finished reviewing the letters.",
+        "The assistant worked by checking the labels.",
+        "The editor enjoyed reading the report.",
+        "The editor left without reading any letters.",
+        "The editor saw the intern reading the book.",
+        "The intern is reading the letter and checking the labels.",
+        "The nurse avoided opening the window.",
+        "The nurse smiled after reading the book.",
+        "The sons of Scott have prevented every ladder from boring Sara.",
+        "These banks weren't thinking about themselves hurting those patients.",
+        "They called themselves after reading the report.",
+        "What are most actors climbing down most hills without climbing up?",
+        "What had Ronald sold without discovering the rugs?",
+        "What has Diane researched after disgusting those hospitals?",
+        "What have the boys worn without hiding the shoes?",
+        "What was Monica examining before insulting all essays?",
+        "What will Alan bring before discussing the river?",
+        "What will Candice resemble without concealing the print?",
+        "Which guys was every pepper aggravating and Amy annoying?",
+        "Which men were some banks helping and Jill irritating?",
+        "Who did Emily leave Alan without curing?",
+        "Who had Rachel concealed Mark without disgusting?",
+        "Who has Brad referenced before discussing Deborah?",
+        "Who is Gerald attacking without arguing about Wendy?",
+        "Who is Nina hiring after astounding Rose?",
+        "Who should that sketch confuse before astounding Kendra?",
+        "Who was Brett worrying without firing Peter?",
+        "Who was Eric impressing without admiring Christina?",
+        "Who was Jessica astounding Margaret after referencing?",
+        "Who was a wheelbarrow disturbing after impressing Ann?",
+        "Who was every rug boring before confusing Rachel?",
+        "Who will that screen annoy after scaring some drivers?",
+        "Who would Ann leave Sabrina without confusing?",
+        "Who would Jesus hug without discovering Bradley?",
+        "Whose hills is that guest ascending and Adam walking through?"
+      ],
+      "introduced_keys": [
+        "All socks were looking like.",
+        "The Borgias are going fishing Eric.",
+        "They called herself after reading the report.",
+        "What are these boys noticing all turtles without finding?",
+        "What does Joseph fix most screens without finding?",
+        "What does Travis fix every carriage after breaking?",
+        "What had Travis arrived at many cafes after discussing?",
+        "What has Cindy run around all closets after walking through?",
+        "What is Dennis hugging pedestrian?",
+        "What is Sharon criticizing and Aaron?",
+        "What might Anna lift bicycles before selling?",
+        "What might Karla take every sweater without wearing?",
+        "What was Bradley shocking alumni and Becca watching?",
+        "What was Colleen noticing and Ronald?",
+        "What was Kayla taking the dress after admiring?",
+        "What was Melanie going to those rivers after taking?",
+        "Which was Jacqueline examining movies and Susan scanning?",
+        "Who are all girls breaking and Donald?",
+        "Who had Galileo complained about Wayne after stunning?",
+        "Who had Matt remembered Jason after shocking?",
+        "Who had some window's bothering stunned Carmen.",
+        "Who has Erin embarrassed Martha without hurting?",
+        "Who has Suzanne admired Connie after scaring?",
+        "Who have the people's hurting Daniel bothered.",
+        "Who is Rodney concealing Stephen after bothering?",
+        "Who is Sonia concealing Katherine before annoying?",
+        "Who was James escaping from Valerie before healing?",
+        "Who was some boy hugging the Borgias after disgusting?",
+        "Who were all pedestrians hugging most actors after aggravating?",
+        "Who were many women's discussing Debra hurting."
+      ]
+    },
+    "morphology": {
+      "theory_bytes": 112689,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 112695.621286,
+      "literal_keys": 2802,
+      "program": [
+        {
+          "name": "adjective_object_modifier",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "OBJECT @ADJ"
+            ]
+          ]
+        },
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        },
+        {
+          "name": "relative_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD SIMPLE"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD SIMPLE"
+            ]
+          ]
+        },
+        {
+          "name": "object_after_adverb",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "TAIL",
+              "@ADVERB OBJECT TAIL"
+            ]
+          ]
+        },
+        {
+          "name": "finite_before_past_copula",
+          "family": "morphology",
+          "operations": [
+            [
+              "ja_morphology",
+              "(?:ました|ません)でし(?:た|ょう)$"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "f191e1895beb99259b354fd2f088fcc89fbf2cfb7b3d7bd8033aa76a23652168",
+      "family": "morphology",
+      "removed_literal_keys": 1,
+      "introduced_literal_keys": 6,
+      "removed_keys": [
+        "私がその時書きました本は全く売れませんでした。"
+      ],
+      "introduced_keys": [
+        "それが味噌をする時の音だとは気づきませんでした。",
+        "それが味噌をする音だと気がつきませんでした。",
+        "山田先生はこの本をお読みにはなりませんでした。",
+        "父は弟に店で買い物をさせませんでした。",
+        "私が家を出る前には、誰も訪ねて来ませんでした。",
+        "私が知っている人はパーティーに来ませんでした。"
+      ]
+    },
+    "lexicon": {
+      "theory_bytes": 112744,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 112750.621286,
+      "literal_keys": 2797,
+      "program": [
+        {
+          "name": "adjective_object_modifier",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "OBJECT @ADJ"
+            ]
+          ]
+        },
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        },
+        {
+          "name": "relative_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD SIMPLE"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD SIMPLE"
+            ]
+          ]
+        },
+        {
+          "name": "object_after_adverb",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "TAIL",
+              "@ADVERB OBJECT TAIL"
+            ]
+          ]
+        },
+        {
+          "name": "recurrent_lexical_categories",
+          "family": "lexicon",
+          "operations": [
+            [
+              "en_tag",
+              "emily",
+              "ADVERB"
+            ],
+            [
+              "en_tag",
+              "emily",
+              "V_PAST"
+            ],
+            [
+              "en_tag",
+              "imagining",
+              "V_PAST"
+            ],
+            [
+              "en_tag",
+              "man",
+              "ADJ"
+            ],
+            [
+              "en_untag",
+              "broke",
+              "ADJ"
+            ],
+            [
+              "en_untag",
+              "forget",
+              "V_BASE"
+            ],
+            [
+              "en_tag",
+              "actress",
+              "ADJ"
+            ],
+            [
+              "en_tag",
+              "apt",
+              "V_PAST"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "fcb0943f5cb5128fdfcd5478696f781db304897bfa7d562b845da3d9a81a5fa1",
+      "family": "lexicon",
+      "removed_literal_keys": 9,
+      "introduced_literal_keys": 9,
+      "removed_keys": [
+        "All banks forget that many steps that couldn't irritate Carrie resemble.",
+        "The broke bicycles aren't cheap.",
+        "The broke carriages weren't yellow.",
+        "The broke convertibles weren't concealed.",
+        "The broke couch wasn't lost.",
+        "The broke dishes weren't red.",
+        "The broke vase was broken.",
+        "The broke vase was green.",
+        "Those boys should forget who a doctor hates Beverly."
+      ],
+      "introduced_keys": [
+        "Jessica doesn't forget that those ladies that might sound like these public parks hide some wheelbarrow.",
+        "Many customers forget that those senators that grinned weren't insulting Naomi.",
+        "The broke skateboards aren't bad.",
+        "The broke windows weren't concealed.",
+        "The schools forget that most offspring that should clean many carriages cure.",
+        "The universities forget some story that the Impressionists describe.",
+        "Those boys should forget that a doctor hates Beverly.",
+        "Which offspring will Bruce forget?",
+        "Who would Richard forget he admired?"
+      ]
+    },
+    "lexicon_alternate": {
+      "theory_bytes": 112593,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 112599.621286,
+      "literal_keys": 2792,
+      "program": [
+        {
+          "name": "adjective_object_modifier",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "OBJECT @ADJ"
+            ]
+          ]
+        },
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        },
+        {
+          "name": "relative_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD SIMPLE"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD SIMPLE"
+            ]
+          ]
+        },
+        {
+          "name": "object_after_adverb",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "TAIL",
+              "@ADVERB OBJECT TAIL"
+            ]
+          ]
+        },
+        {
+          "name": "en_untag/broke/ADJ",
+          "family": "lexicon",
+          "operations": [
+            [
+              "en_untag",
+              "broke",
+              "ADJ"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "6bd1c68a8d314121ace5156069fb700753c17959952854442431be2666ec5287",
+      "family": "lexicon",
+      "removed_literal_keys": 7,
+      "introduced_literal_keys": 2,
+      "removed_keys": [
+        "The broke bicycles aren't cheap.",
+        "The broke carriages weren't yellow.",
+        "The broke convertibles weren't concealed.",
+        "The broke couch wasn't lost.",
+        "The broke dishes weren't red.",
+        "The broke vase was broken.",
+        "The broke vase was green."
+      ],
+      "introduced_keys": [
+        "The broke skateboards aren't bad.",
+        "The broke windows weren't concealed."
+      ]
+    },
+    "combined": {
+      "theory_bytes": 115899,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 115905.621286,
+      "literal_keys": 3108,
+      "program": [
+        {
+          "name": "adjective_object_modifier",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "OBJECT @ADJ"
+            ]
+          ]
+        },
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        },
+        {
+          "name": "relative_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD SIMPLE"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD SIMPLE"
+            ]
+          ]
+        },
+        {
+          "name": "object_after_adverb",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "TAIL",
+              "@ADVERB OBJECT TAIL"
+            ]
+          ]
+        },
+        {
+          "name": "restrict_two_adjacent_objects",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_remove",
+              "TAIL",
+              "OBJECT TAIL"
+            ]
+          ]
+        },
+        {
+          "name": "finite_before_past_copula",
+          "family": "morphology",
+          "operations": [
+            [
+              "ja_morphology",
+              "(?:ました|ません)でし(?:た|ょう)$"
+            ]
+          ]
+        },
+        {
+          "name": "recurrent_lexical_categories",
+          "family": "lexicon",
+          "operations": [
+            [
+              "en_tag",
+              "emily",
+              "ADVERB"
+            ],
+            [
+              "en_tag",
+              "emily",
+              "V_PAST"
+            ],
+            [
+              "en_tag",
+              "imagining",
+              "V_PAST"
+            ],
+            [
+              "en_tag",
+              "man",
+              "ADJ"
+            ],
+            [
+              "en_untag",
+              "broke",
+              "ADJ"
+            ],
+            [
+              "en_untag",
+              "forget",
+              "V_BASE"
+            ],
+            [
+              "en_tag",
+              "actress",
+              "ADJ"
+            ],
+            [
+              "en_tag",
+              "apt",
+              "V_PAST"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "8878a93233edc948334ce8a70dc04518f93190a2ce492c8d411cad109c45380d",
+      "family": "combined",
+      "removed_literal_keys": 225,
+      "introduced_literal_keys": 536,
+      "removed_keys": [
+        "A bank that worried Travis works with himself.",
+        "Alice has discovered who most children can appreciate Leslie.",
+        "All banks forget that many steps that couldn't irritate Carrie resemble.",
+        "All grandfathers of Kevin were annoying to hide this bicycle.",
+        "All guests had disappeared some couch.",
+        "Allison boycotts this good legislatures.",
+        "Angela couldn't think Vincent does distract himself.",
+        "Any editor read the letter.",
+        "Any student read any report.",
+        "Anyone reviewed the report.",
+        "Becky reveals who the doctors did hug Douglas.",
+        "Bethany hasn't remembered what Thomas could embarrass some museum.",
+        "Boys notice what every sketch that Heidi researched aggravated this university.",
+        "Brett says Bethany does cure himself.",
+        "Brian can't investigate who these children can't admire Sarah.",
+        "Brian does explain that Rachel dislikes himself.",
+        "Candice references that women.",
+        "Carl wouldn't investigate what an organization that Debra wouldn't boycott appreciated some theses.",
+        "Carol does heal that lost octopi.",
+        "Christina hasn't remembered who Irene had watched that doctor.",
+        "Christina will ever try to observe Dawn.",
+        "Connie had learned what every bird that hasn't disturbed the people climbs up some ladder.",
+        "Craig forgets about himself returns to Daniel.",
+        "Craig says that Eva would worry himself.",
+        "Dancers reveal what every girl did scan this story.",
+        "Deanna can't scan that small brochures.",
+        "Deanna could ever see a girl.",
+        "Deborah fled from that standing children.",
+        "Debra admires this blue octopi.",
+        "Denise has fallen Marie's grandsons.",
+        "Denise has remembered what the octopi broke every screen.",
+        "Did the teacher have read the letter?",
+        "Did the teacher saw the children running?",
+        "Doctors see who this book that all adults took is irritating this waitress.",
+        "Donald might research what Jessica can't sell the picture.",
+        "Donald should think Lisa could help himself.",
+        "Ellen had probably ever cured Sarah.",
+        "Even Charles would ever praise Joel.",
+        "Even Christine ever messes up a high school.",
+        "Even Donna does ever like to help Janice.",
+        "Even Helen could ever approach Judy.",
+        "Even Laurie ever questions every actress.",
+        "Even Liam might ever like every school.",
+        "Even Nicole ever respects that cashier.",
+        "Even Renee ever visits Christopher.",
+        "Even Roger ever hopes to care for Thomas.",
+        "Even Susan could ever clean this screen.",
+        "Even the coat ever shrinks.",
+        "Even these actors would ever respect Christopher.",
+        "Every bird embarrassed this unemployed men.",
+        "Every editor read any reports.",
+        "Every editor read the article that contained any labels.",
+        "Every face irritates that unemployed alumni.",
+        "Every icicle could embarrass this good universities.",
+        "Every nurse greeted any patients.",
+        "Every teacher doesn't sigh Bruce.",
+        "Have the detectives find the report?",
+        "He washed herself clean.",
+        "Janet hasn't existed some eye.",
+        "Janet was falling these dancers.",
+        "Jennifer vanished the spotlight.",
+        "Jodi was irritating to research a sketch.",
+        "Judy isn't taking that standing oxen.",
+        "Kathleen might lift this fungi.",
+        "Kayla isn't questioning what Candice has described that library.",
+        "Keith realized that the museums that worried Patricia could dislike.",
+        "Kendra shouts the patient.",
+        "Kristin was appearing the convertible.",
+        "Larry was saying that Stephanie describes himself.",
+        "Laurie discovered who those trucks stun Carrie.",
+        "Liam forgot about himself thinks about Rose.",
+        "Liam wouldn't think about himself confused Natalie.",
+        "Linda does ever insult Sheila.",
+        "Linda visited those unsure men.",
+        "Linda weeps some ladies.",
+        "Lisa wasn't investigating who Nicole should hate the customer.",
+        "Lisa wouldn't investigate what every pepper impresses some government.",
+        "Many cats scare that lost pedestrians.",
+        "Many editors have ever read the report.",
+        "Many girls find this nice men.",
+        "Marcus investigated what these drivers resemble a picture.",
+        "Marie didn't grin the glaciers.",
+        "Marie isn't realizing that the alumnus approached the Lutherans.",
+        "Mark researches what this ellipsis is impressing some association.",
+        "Martha hasn't forgotten about herself escapes from that child.",
+        "Men investigate that good museums.",
+        "Most banks will help this content senators.",
+        "Most turtles annoy that unemployed women.",
+        "Natalie questions that upset women.",
+        "Nicole can't notice what this customer does boycott those legislatures.",
+        "Nicole loves that unemployed children.",
+        "Omar can't say Anne can discuss himself.",
+        "Paralyses disturbs the school.",
+        "Patients had this out in the open pamphlets.",
+        "Phillip hadn't forgotten who a bank hasn't fired Timothy.",
+        "Raymond wasn't explaining that Tamara insults himself.",
+        "Rhonda discovered who every driver appreciates Joel.",
+        "Ronald thinks Jessica discusses himself.",
+        "Sandra hadn't waved Becca.",
+        "Sandra hasn't forgotten what Brad praises every documentary.",
+        "Sharon hasn't noticed what Robert hasn't admired the icicles.",
+        "She saw himself.",
+        "She wiped herself dries.",
+        "Some bank likes himself.",
+        "Some cashier hadn't appeared that pasta.",
+        "Some child exists a cucumber.",
+        "Some company wasn't competed by Chad's classmates.",
+        "Some fish that upset Richard upset himself.",
+        "Some girl was annoying to question Christina.",
+        "Some waiters think about themselves disgusted that woman.",
+        "Sonia is thinking about herself drops by a hospital.",
+        "Steve had remembered what some people took the computer.",
+        "Steven can ever tour the mall.",
+        "Steven wasn't saying Catherine can't kiss himself.",
+        "Stories stun this old patients.",
+        "Tanya couldn't conceal himself.",
+        "Tanya forgets who all actors that Angela loved weren't embarrassing some guys.",
+        "That rug isn't worrying this bad organizations.",
+        "That teenager shouldn't question who libraries that that dog is disgusting didn't fire a pedestrian.",
+        "That woman that hated Scott hadn't talked about himself.",
+        "The Borgias come here the teenager's granddaughters.",
+        "The Borgias would fall many unicycles.",
+        "The Clintons discover what all men conceal some pamphlet.",
+        "The Clintons hadn't discovered who that scarf embarrasses Mark.",
+        "The Lutherans had messed up that lost feet.",
+        "The Lutherans know who Nina attacks the senator.",
+        "The Lutherans will ever describe Chad.",
+        "The actors discover what some forks that had tipped over annoy these libraries.",
+        "The actors hadn't concealed himself.",
+        "The assistant found an information.",
+        "The assistant put the label the box.",
+        "The assistant reviewed any letters.",
+        "The assistant reviewed the letters that contained any labels.",
+        "The broke bicycles aren't cheap.",
+        "The broke carriages weren't yellow.",
+        "The broke convertibles weren't concealed.",
+        "The broke couch wasn't lost.",
+        "The broke dishes weren't red.",
+        "The broke vase was broken.",
+        "The broke vase was green.",
+        "The doctor arrived the garden.",
+        "The doctor wondered that the nurses checked the labels.",
+        "The drivers watch this nice dancers.",
+        "The editor checked and repairs the printer.",
+        "The editor checked any labels.",
+        "The editor enjoyed to read the report.",
+        "The editor has inspected any cameras.",
+        "The editor has read any letters.",
+        "The editor made the intern to read the letter.",
+        "The editor near no cabinets read any letters.",
+        "The editor persuaded to read the report.",
+        "The editor read a report that contained any letters.",
+        "The editor read any report.",
+        "The editor read the report that contained any letters.",
+        "The editor saw the intern reads the book.",
+        "The fork gets fired John.",
+        "The grandson of Valerie wasn't shouting Stephanie.",
+        "The intern found a glasses.",
+        "The intern near the printer read any letters.",
+        "The intern was sent the editor a letter.",
+        "The interns have has the labels.",
+        "The interns hope to reads the report.",
+        "The interns were too tired to reviews the letters.",
+        "The ladies reveal who these drawings shock Colleen.",
+        "The letter was put the cabinet.",
+        "The librarian believes that the teachers have read any books.",
+        "The librarian managed to read any manuscript.",
+        "The men that distracts Samuel helped himself.",
+        "The nurse avoided to open the window.",
+        "The nurse checked any labels.",
+        "The nurse inspected to read the letter.",
+        "The nurse made the bottles cleans.",
+        "The nurse never has reads any letters.",
+        "The nurse saw the assistants leaves.",
+        "The nurse told the intern that was the door open.",
+        "The nurses wanted to review any reports.",
+        "The organization shouldn't reference that men.",
+        "The people wasn't kissing Mark.",
+        "The reviewer believes that the intern read any letters.",
+        "The reviewer can ever read the letters.",
+        "The reviewer read any letters.",
+        "The reviewer said that the intern read any letters.",
+        "The rugs that astound Keith aggravated himself.",
+        "The students arrived the path to the garden.",
+        "The teacher let they review the reports.",
+        "The teacher opened the cabinet that contained any reports.",
+        "The waiter should ever have that slope.",
+        "These actors think about themselves bores most customers.",
+        "These carts that haven't confused Daniel have stunned himself.",
+        "These children interacted Helen.",
+        "These drivers concealed this gray oxen.",
+        "These students reveal who this dress that is upsetting ladies annoys Victoria.",
+        "They washed himself clean.",
+        "This documentary won't disagree with this good customers.",
+        "This grandson of Brenda isn't chuckling the restaurant.",
+        "This lady thinks about herself lifted some door.",
+        "This legislature investigated that many teachers discussed Brian.",
+        "This sketch could ever distract April.",
+        "Those boys should forget who a doctor hates Beverly.",
+        "Those drivers know that some guy that was praising Allison would examine.",
+        "Those guys that questioned Peter might see himself.",
+        "Those senators conceal this hard shoes.",
+        "Those students discover that gray oxen.",
+        "Tina knew who the teacher isn't appreciating this teacher.",
+        "Vincent had investigated who Theresa wouldn't disturb this offspring.",
+        "Vincent knew that determined women.",
+        "What did the editor fix the camera?",
+        "What does Andrea lift schools?",
+        "What had Brett bored and a nose?",
+        "What has Claire approached students?",
+        "What is Angela buying pictures?",
+        "What should Erin know doctors?",
+        "What was Mary breaking wheelbarrows and that print looking like?",
+        "Which does John hate customers?",
+        "Which had Julia described libraries?",
+        "Which has Mary loved pedestrians?",
+        "Which is Michael hurting ladies?",
+        "Which report did the teacher read the letter that the editor reviewed?",
+        "Which was Kevin hugging teachers?",
+        "Which was Natalie exiting lakes?",
+        "Which was Tina researching glaciers and this guest concealing?",
+        "Who did the editor think that the intern greeted him?",
+        "Who was Beth watching every teacher that disliked?",
+        "William hasn't imagined that Elaine left himself.",
+        "私がその時書きました本は全く売れませんでした。"
+      ],
+      "introduced_keys": [
+        "A boy investigated many men that those children bother.",
+        "A cousin of these guys fails to break this skateboard.",
+        "A dancer that will admire those rabbits wakes up.",
+        "A drawing annoys this pedestrian.",
+        "A face stunned this cashier.",
+        "A granddaughter of the Impressionists wasn't lifting a convertible.",
+        "A hypothesis hasn't shocked Beth.",
+        "A lady thinks that these libraries have disliked her.",
+        "A nephew of that woman does approach three granddaughters and Sharon's husband does approach almost as many concealed granddaughters.",
+        "A painting of all guys hasn't aggravated Matt.",
+        "A picture of those mouths irritates some organizations.",
+        "A quiet nurse checked the label.",
+        "A reviewer checked the report.",
+        "A sister of all girls doesn't implore Diana to fall asleep.",
+        "A story observed Christina.",
+        "Actors can heal Travis.",
+        "Alan hadn't hidden this nose.",
+        "Alan has cured these small actors.",
+        "Alan hasn't seen some women that Tracy helped.",
+        "Alan wasn't admiring that ox.",
+        "Alice shouldn't take this purple foot.",
+        "Alicia was saying that she did scare Larry.",
+        "All doctors didn't admire screens.",
+        "All doctors discover some louse that Barbara cured that shouldn't find some chairs.",
+        "All drivers weren't there compelling some governments to disgust the Impressionists.",
+        "All essays aren't there bothering Natalie.",
+        "All jackets aren't there alarming these waitresses.",
+        "All ladies have those octopi.",
+        "All mountains weren't there upsetting a company.",
+        "All pictures aren't there impressing Mark.",
+        "All screens shock that uncertain cashier.",
+        "All students are there finding these eggplants.",
+        "All turtles weren't there upsetting Anna.",
+        "Allison doesn't watch this actor.",
+        "An artist borrowed an article.",
+        "An editor reviewed the letter.",
+        "An honest assistant opened the door.",
+        "An intern opened the cabinet.",
+        "Andrea forgets Becca.",
+        "Andrea says that she hadn't hidden the coat.",
+        "Angela watched this pedestrian.",
+        "Ann brought these geese.",
+        "Ann hugged this alumnus.",
+        "Anne criticized these confident alumni.",
+        "Any editor can read the letter.",
+        "Any student may read any report.",
+        "Anyone can review the report.",
+        "Barbara could research this hidden picture.",
+        "Barbara thinks that she isn't boring every adult.",
+        "Becca has said that Monet referenced her.",
+        "Becca hasn't brought every tomato.",
+        "Beverly did say Robert does shock himself.",
+        "Beverly hadn't passed these yellow oases.",
+        "Beverly hasn't disgusted these schools.",
+        "Beverly steers the convertible.",
+        "Bill hires himself.",
+        "Can the reviewer ever read the letters?",
+        "Candice had imagined that she wasn't admiring Joel.",
+        "Carl disliked three waiters and the waiter disliked almost as many hidden waiters.",
+        "Carla isn't investigating these waiters that have examined every movie.",
+        "Carrie knows the actor that Rachel criticized that resembles this print.",
+        "Cashiers describe these fast children.",
+        "Cheryl shouldn't help Stacey.",
+        "Cheryl was praising Larry.",
+        "Cindy wouldn't clean those museums.",
+        "Could Elizabeth ever implore every nephew of Karen to disgust that pedestrian?",
+        "Could Patrick ever investigate Bruce?",
+        "Customers think that Bruce healed them.",
+        "Danielle could annoy that confident man.",
+        "Deanna broke the cart.",
+        "Deanna did exit this old oasis.",
+        "Deanna knows that the men had known Edward.",
+        "Deborah hasn't explained that she brought that mouth.",
+        "Denise does hide these popular birds.",
+        "Denise is describing these students.",
+        "Dennis isn't breaking five carts and Becca isn't breaking four purple carts.",
+        "Dennis scares patients.",
+        "Diane has these mice.",
+        "Diane hasn't said that Carl hires her.",
+        "Did the assistants check the labels?",
+        "Did the reviewer ever check the labels?",
+        "Did the reviewer read any letters?",
+        "Did the teacher persuade the intern to leave?",
+        "Did the teacher read the letter?",
+        "Did the teacher see the children running?",
+        "Did the teacher send them the books?",
+        "Did the teacher use to read the letters?",
+        "Did you open the window?",
+        "Doctors know that those companies that retaliate are alarming Ruth.",
+        "Does the editor review the letters?",
+        "Donald hired himself.",
+        "Each photograph was there stunning Amelia.",
+        "Each shirt was there boring Linda.",
+        "Each student read the book.",
+        "Elaine couldn't examine these synopses.",
+        "Elaine hasn't explored that cheap hospital.",
+        "Ella fired Michelle.",
+        "Ella wouldn't imagine that she shocked Lori.",
+        "Ellen discovered these scarves.",
+        "Emily broke these white forks.",
+        "Emily explores those oases.",
+        "Emily is thinking that Samuel will love her.",
+        "Eric admired himself.",
+        "Eric hid Jeffrey.",
+        "Eva fixed the carts.",
+        "Eva has shocked James's grandsons.",
+        "Eva wasn't hiding one happy niece and every grandson of Ruth wasn't hiding a lot.",
+        "Even Carol also criticizes this waiter.",
+        "Even Deanna did also require Rodney to disappear.",
+        "Even Mark might often irritate the pedestrians.",
+        "Even Mary really cures Alice.",
+        "Even every glass really falls apart.",
+        "Even some convertible really steers.",
+        "Every actress was there compelling George's senators to conceal this cup.",
+        "Every adult hadn't embarrassed these banks.",
+        "Every bird is there finding some water.",
+        "Every book isn't there disturbing Brenda.",
+        "Every carriage irritates three mentors and that sock irritates more hidden mentors.",
+        "Every dancer had disliked himself.",
+        "Every guy that hasn't upset the girls wasn't describing Ronald.",
+        "Every high school breaks this screen.",
+        "Every hypothesis upsets Mark.",
+        "Every ladder might fix this dish.",
+        "Every man insulted himself.",
+        "Every muffin wasn't there hurting drivers.",
+        "Every nucleus was aggravating Theodore.",
+        "Every oasis astounds Donald.",
+        "Every play about the Great Lakes isn't there impressing Elaine.",
+        "Every report won't kiss Lori.",
+        "Every skateboard isn't there disturbing those teenagers.",
+        "Every story bothers that bad company.",
+        "Every synthesis has annoyed that government.",
+        "Few editors have ever read the report.",
+        "Few students have read any books.",
+        "Gerald observes this man.",
+        "Gina could dislike that person.",
+        "Girls question every driver that the girls conceal.",
+        "Grace skates around those libraries.",
+        "Guests discover that a government that knew Bruce was referencing Jerry.",
+        "Had Edward ever referenced Tanya?",
+        "Has Charles ever needed to cure Julie?",
+        "Has the intern ever read the book?",
+        "Has the quiet intern read the nurse a report?",
+        "Have the detectives found the report?",
+        "He washed himself clean.",
+        "He will wash the cups.",
+        "Helen would say this man hires himself.",
+        "Homer cleans many banks.",
+        "I am rinsing this cup.",
+        "I called myself.",
+        "I have already eaten lunch.",
+        "I want to buy some bread.",
+        "Irene hasn't said that she scares Raymond.",
+        "Janet could hurt that actor.",
+        "Janet discovers Lissa.",
+        "Janet learned that some cashiers that disgusted Todd might lift.",
+        "Janice has hated this alumnus.",
+        "Jennifer distracted those alumni.",
+        "Jennifer has discussed that commentary.",
+        "Jessica doesn't forget that those ladies that might sound like these public parks hide some wheelbarrow.",
+        "Jill had seen the louse that did astound Anna.",
+        "Jodi had revealed that brown snake.",
+        "Jodi has often insulted Charles.",
+        "Jodi hasn't closed that eye.",
+        "Julie wrinkled every shawl.",
+        "Karla discovered that dancers attacked Claire.",
+        "Karla imagined herself returning to Michael.",
+        "Katherine fixes one plate and Paula fixes a lot out in the open.",
+        "Katherine hugs this big teacher.",
+        "Kathleen explains Homer will visit himself.",
+        "Kathleen hasn't married the Lutherans.",
+        "Kayla couldn't vaporize this icicle.",
+        "Kayla has disgusted the waiter.",
+        "Kayla isn't breaking those small teeth.",
+        "Kayla praised that alumnus.",
+        "Keith could respect himself.",
+        "Kenneth discovers that organization.",
+        "Kenneth hadn't seen himself.",
+        "Kenneth insulted himself.",
+        "Kevin hadn't concealed himself.",
+        "Kirsten discovered that ellipsis.",
+        "Ladies hadn't fixed these couches.",
+        "Larry is thinking that Kristen is hiding him.",
+        "Laura hasn't known those displeased drivers.",
+        "Linda discussed these teachers.",
+        "Linda saw all hospitals that Gary discussed that had aggravated drivers.",
+        "Lori might explain Timothy might dislike himself.",
+        "Lori should explain that she wasn't criticizing Martha.",
+        "Many boys that haven't hidden Teresa weren't wishing to work with this adult.",
+        "Many children remember that many lakes did confuse Monet.",
+        "Many committees that have disliked Robert haven't enticed some organizations to argue.",
+        "Many customers forget that those senators that grinned weren't insulting Naomi.",
+        "Many ladders are stunning this old doctor.",
+        "Many men appreciate that synthesis.",
+        "Many mouths stunned this nice person.",
+        "Many museums criticize this bad analysis.",
+        "Many oxen have embarrassed Dana.",
+        "Many patients realized that a government that debated had criticized Carla.",
+        "Many phenomena are boring those students.",
+        "Many rabbits shock Tina.",
+        "Many radii irritate Irene.",
+        "Many reports aggravate these young senators.",
+        "Many schools that worry William aren't managing to compete.",
+        "Many students describe these concealed high schools.",
+        "Marcus says that he praises Meredith.",
+        "Marie cured Linda.",
+        "Marie doesn't take these axes.",
+        "Marie will research that messy library.",
+        "Marla has praised those content men.",
+        "Michelle is researching an essay.",
+        "Michelle observes Gregory.",
+        "Michelle researched the sketches that some actresses have that were scaring some committee.",
+        "Might Gregory ever hate Victoria?",
+        "Monica didn't explain Peter couldn't hurt himself.",
+        "Most adults discover the universities that Ellen investigated that haven't talked about all documentaries.",
+        "Most cashiers haven't seen this print that was astounding Dana.",
+        "Most commentaries have worried those smooth banks.",
+        "Most dogs that disturbed Vincent do fall asleep.",
+        "Most guys did notice rugs that Nancy likes.",
+        "Most hamsters find that red tooth.",
+        "Most organizations worry Sally.",
+        "Most patients hadn't thought that Leslie hasn't forgotten them.",
+        "Most rugs were there hurting Andrew.",
+        "Most senators concealed those young guys.",
+        "Most senators that love Melinda come here.",
+        "Most turtles annoy that unemployed woman.",
+        "Most waiters often conceal Andrea.",
+        "Museums fire Elaine.",
+        "My uncle gave me a scarf.",
+        "Natalie hadn't said that that screen hasn't irritated her.",
+        "Neither nurse greeted any patients.",
+        "Nicole cures Cindy.",
+        "No editor near the cabinets read any letters.",
+        "No editor read any reports.",
+        "No editor read the article that contained any labels.",
+        "Omar might insult this ill patient.",
+        "Omar should lift this bad report.",
+        "Organizations embarrass four associates and the Great Lakes embarrass five content associates.",
+        "Pamela liked that oasis.",
+        "Pamela remembers that actors fix those planes.",
+        "Patricia hasn't forgotten a lady that Thomas praised.",
+        "Phillip hadn't concealed that woman.",
+        "Phillip has seen these screens that haven't disgusted every driver.",
+        "Phillip questions this young child.",
+        "Rachelle knew that concealed woman.",
+        "Randolf rolls this bike.",
+        "Rarely do the reviewers visit the garden.",
+        "Rhonda hasn't cleaned that coat.",
+        "Richard hadn't darkened some candle.",
+        "Rodney flattens some sweater.",
+        "Sabrina reveals that the banks embarrass Renee.",
+        "Sabrina twists some dress.",
+        "Samantha says Andrew shouldn't irritate himself.",
+        "Samantha stunned this bad hospital.",
+        "Samantha wouldn't explain Liam could confuse himself.",
+        "Sandra wouldn't know who many waitresses find a waitress.",
+        "Sara breaks these concealed couches.",
+        "Sara frayed the blouses.",
+        "Sara was discovering every pepper that most organizations like.",
+        "She wiped herself dry.",
+        "Some association also urged Richard to yell.",
+        "Some cakes embarrass those actresses.",
+        "Some candle isn't hiring Joel.",
+        "Some candles aren't boring those displeased men.",
+        "Some children had helped these guests.",
+        "Some convertible upset this upset woman.",
+        "Some customers discovered couches that those guys fix that can scare the waitress.",
+        "Some ellipses are annoying Meredith.",
+        "Some ellipsis upsets Heidi.",
+        "Some gate was lifting this glove.",
+        "Some girl hides the lady.",
+        "Some glaciers can heal Travis.",
+        "Some governments had remembered the offspring that had helped Tracy.",
+        "Some man likes that louse.",
+        "Some oasis alarms Brett.",
+        "Some pedestrians did know that some man did heal Sabrina.",
+        "Some stairs would bore these men.",
+        "Some student wasn't healing that guy.",
+        "Some teenager crumpled every scarf.",
+        "Some waitress is healing Carmen.",
+        "Some window knew Mary.",
+        "Sonia hadn't imagined Carlos revealed himself.",
+        "Sonia isn't questioning every alumnus that has hugged Laura.",
+        "Steve scanned this good synopsis.",
+        "Steven healed those octopi.",
+        "Students sell that rug.",
+        "Susan isn't researching that synthesis.",
+        "Susan won't break these forks.",
+        "Suzanne should lift many stairs.",
+        "Tanya can't insult those old men.",
+        "Tanya scares Deanna.",
+        "That adult has brought that purple octopus.",
+        "That axis wasn't bound to embarrass Paul.",
+        "That commentary aggravates the ladies.",
+        "That company should think about itself worrying Becky.",
+        "That couch respects Jeffrey.",
+        "That door had cleaned those public parks.",
+        "That girl can't say that Jesus hires her.",
+        "That glacier investigates Michelle.",
+        "That man doesn't explain Stacey doesn't help himself.",
+        "That organization remembers many synopses that Beth hadn't hated.",
+        "That person has clearly tried to clean the closet.",
+        "That story disgusts those new banks.",
+        "That university isn't thinking about itself astounded some company.",
+        "That waiter saw most rivers that Valerie hadn't walked through that had shocked students.",
+        "The Borgias have loved these bad synopses.",
+        "The Borgias pass that exposed mall.",
+        "The Clintons are concealing that most parentheses will astound Steve.",
+        "The Clintons attack those ladies.",
+        "The Clintons worry libraries.",
+        "The Impressionists don't see the pie that wasn't annoying some girls.",
+        "The Impressionists impress those hospitals.",
+        "The Impressionists leave that unconvinced waiter.",
+        "The Impressionists notice those tomatoes that the Impressionists cleaned that will look like this photograph.",
+        "The Lutherans sell those white paintings.",
+        "The adult has worn some coats.",
+        "The alumni examine the documentaries.",
+        "The artist opened the window with a key.",
+        "The assistant considers the letters safe.",
+        "The assistant did not review the letters that contained any labels.",
+        "The assistant didn't check any labels.",
+        "The assistant found some information.",
+        "The assistant had the report.",
+        "The assistant put the label on the box.",
+        "The assistant repaired the camera and the intern the printer.",
+        "The assistants may have reviewed the letters.",
+        "The assistants waited three hours near the window.",
+        "The assistants were sent a report.",
+        "The banks admire Raymond.",
+        "The broke skateboards aren't bad.",
+        "The broke windows weren't concealed.",
+        "The cactus disturbs some women.",
+        "The cake should lift many stairs.",
+        "The carriage scares those senators.",
+        "The cashiers hire that dancer.",
+        "The child has taken every icicle.",
+        "The child investigates Bruce.",
+        "The children reference Erin.",
+        "The coach thanked the players.",
+        "The company shouldn't dislike Valerie.",
+        "The cup buys a book.",
+        "The cups alarm Angela.",
+        "The customers hide these mice.",
+        "The cyclists crossed the bridge.",
+        "The doctor asked the nurses to check the labels.",
+        "The doctor did not use to check the labels.",
+        "The doctor greeted the nurse and me.",
+        "The doctor has the keys.",
+        "The doctor knows if the assistants have ever checked the reports.",
+        "The doctor understood the report.",
+        "The doctors have to inspect the bottles.",
+        "The dress has aggravated Marie.",
+        "The drivers dry some pants.",
+        "The editor can read any report.",
+        "The editor checked and repaired the printer.",
+        "The editor did not check any labels.",
+        "The editor did not read a report that contained any letters.",
+        "The editor did not want to inspect any cabinets.",
+        "The editor did not want to read any reports.",
+        "The editor expected him to review the reports.",
+        "The editor handed the report to the assistant.",
+        "The editor has hardly read any letters.",
+        "The editor has never inspected any cameras.",
+        "The editor hoped to have reviewed the letters.",
+        "The editor looks as if she has read the letter.",
+        "The editor made the intern read the letter.",
+        "The editor persuaded the assistant to read the report.",
+        "The editor reviewed the report and checked the labels.",
+        "The editor seems to have read the letters.",
+        "The editor sent the assistant a report.",
+        "The editor tried to review the manuscript.",
+        "The editor wanted to read any reports.",
+        "The editor was made to read the manuscript.",
+        "The editor was sent a report by the assistant.",
+        "The editor was too tired to read the report.",
+        "The essays disturb that person.",
+        "The fish is bringing many scarves.",
+        "The gates haven't bothered these exposed waiters.",
+        "The girl will know that patients will shock Karen.",
+        "The girls conceal the mouth.",
+        "The goose has resembled this photograph.",
+        "The government can't bother Gregory's dentists.",
+        "The grandmother of most customers was commissioning Veronica to disgust all patients.",
+        "The grandmothers of Peter weren't imagining that adult hugged Mary.",
+        "The guest investigates Andrea.",
+        "The guy can't notice the cat that Ella might discover that was aggravating those pedestrians.",
+        "The guy heals the person.",
+        "The intern can't read the manuscript.",
+        "The intern found some glasses.",
+        "The intern has been reading the book.",
+        "The intern is reading the letter and checks the labels.",
+        "The intern seemed to check the reports.",
+        "The intern was sent a letter.",
+        "The interns have had the labels.",
+        "The interns hope to read the report.",
+        "The interns never check any labels.",
+        "The interns were too tired to review the letters.",
+        "The journalist read her a manuscript.",
+        "The journalist sent her a manuscript.",
+        "The journalist wondered whether the doctor had read any reports.",
+        "The lady had concealed this exposed mall.",
+        "The lamps shock those hidden alumni.",
+        "The librarian believes that the teachers have not read any books.",
+        "The librarian knows him.",
+        "The librarian wanted to read any manuscript.",
+        "The lice are disturbing Marie.",
+        "The little duck followed its mother.",
+        "The man hasn't seen that cake.",
+        "The man isn't insulting Amanda.",
+        "The man was concealing Joel.",
+        "The mechanic lent the nurse the camera.",
+        "The medium hasn't alarmed Gina.",
+        "The men aren't criticizing Gerald.",
+        "The men have forgotten Keith.",
+        "The nurse asked him to check the label.",
+        "The nurse did not want the intern to read any letters.",
+        "The nurse has to check the reports.",
+        "The nurse heard them speaking.",
+        "The nurse never read any letters.",
+        "The nurse read an honest letter.",
+        "The nurse told the intern that the door was open.",
+        "The nurse wanted to read the letter.",
+        "The nurse was read a manuscript.",
+        "The nurse was sent a manuscript.",
+        "The nurse wrote him a letter.",
+        "The nurses have read the article and review the report.",
+        "The nurses have read the article and reviewed the report.",
+        "The nurses ran the road near the garden.",
+        "The nurses will inspect and repair the camera.",
+        "The octopi are disgusting Galileo.",
+        "The octopus astounds the teenagers.",
+        "The organization that has shocked these ladies motivates Katherine to forfeit.",
+        "The oxen find Stacey.",
+        "The paintings of Ruth do disgust some university.",
+        "The pasta hadn't astounded this library.",
+        "The reviewer did not believe that the intern read any letters.",
+        "The reviewer did not inspect the printer that contained any labels.",
+        "The reviewer said that the intern did not read any letters.",
+        "The reviewer wondered when the editor had reviewed the manuscript.",
+        "The schools forget that most offspring that should clean many carriages cure.",
+        "The senator cures Denise.",
+        "The senators notice these windows that Melissa hadn't cleaned.",
+        "The show about the Great Lakes doesn't upset Anna.",
+        "The students walked the path to the garden.",
+        "The synthesis astounds Tiffany.",
+        "The teacher checked two labels.",
+        "The teacher did not open the cabinet that contained any reports.",
+        "The teacher gave the intern a manuscript.",
+        "The teacher has written the report.",
+        "The teacher is said to have reviewed the report.",
+        "The teacher let them review the reports.",
+        "The teacher wants the interns to write the report.",
+        "The teacher will smile if the assistant reads any letters.",
+        "The teachers have checked and repaired the cabinet.",
+        "The tooth wasn't boring some driver.",
+        "The universities forget some story that the Impressionists describe.",
+        "The waiter approaches these cashiers.",
+        "The waitress fires Rodney.",
+        "The waitresses attack the girl.",
+        "Theodore has healed these hamsters.",
+        "These adults notice the ladies that Beth found.",
+        "These children that discovered Renee haven't scanned some play.",
+        "These dancers should investigate Caroline.",
+        "These doctors investigate what these horses that annoy some school climb up the hill.",
+        "These guests wore some coat.",
+        "These oxen descend this hill.",
+        "These phenomena scare Patricia.",
+        "They helped us move the sofa.",
+        "They washed themselves clean.",
+        "This actor should remember every woman that that sketch looked like.",
+        "This bird hadn't irritated those doctors.",
+        "This box has a lid.",
+        "This cashier can fire that good woman.",
+        "This dancer that has scared Todd knows himself.",
+        "This drawing embarrassed these nice drivers.",
+        "This girl that has shocked senators hasn't baked.",
+        "This ice shouldn't attack the boys.",
+        "This man has noticed many doctors that most governments dislike.",
+        "This pie isn't admiring those actors.",
+        "This spotlight hasn't disgusted that employed child.",
+        "This teacher praises Edward.",
+        "This tooth hasn't shocked Karla.",
+        "This truck fires Russell.",
+        "This woman sees these eyes.",
+        "Those associations know this driver that Linda watched.",
+        "Those boys should forget that a doctor hates Beverly.",
+        "Those cafes confuse this old man.",
+        "Those children are drawing pictures.",
+        "Those children turn these skateboards.",
+        "Those diagnoses disturb Travis.",
+        "Those guys know that those banks wouldn't sell every shawl.",
+        "Those men disturbed three contractors and some bird disturbed fewer unemployed contractors.",
+        "Those men disturbed three smart contractors and some bird disturbed fewer unemployed.",
+        "Those oxen astound Elizabeth.",
+        "Those syntheses have distracted Robert.",
+        "Those trucks were hurting this small man.",
+        "Those waitresses say Curtis hadn't alarmed himself.",
+        "Tiffany doesn't explain Gary will hug himself.",
+        "Tiffany fired Lissa.",
+        "Tina did admire these delighted children.",
+        "Tina often discovered some cucumbers to resemble those prints.",
+        "Tonya is annoyed by Mitchell's friends.",
+        "Tonya is thinking about herself alarming Meredith.",
+        "Tonya was distracting the Borgias.",
+        "Travis approached himself.",
+        "Valerie wasn't noticing that association.",
+        "Vincent explained that Sabrina was embarrassing him.",
+        "Waitresses think that they aren't describing those libraries.",
+        "We bought a round mirror.",
+        "We can hear the rain.",
+        "Wendy does know these good customers.",
+        "Wendy stunned that child.",
+        "What had Samantha fixed and Veronica?",
+        "When have the assistants read the letters?",
+        "Where did the assistant repair the camera?",
+        "Where did the nurse leave the report?",
+        "Where did you put the towels?",
+        "Which article did the intern expect the doctor to try to read?",
+        "Which cats has Kevin brought and Liam brought?",
+        "Which guests had Galileo forgotten and Kevin distracted?",
+        "Which offspring will Bruce forget?",
+        "Which report did the nurse ask the editor to read?",
+        "Which report did the teacher want the intern to review?",
+        "Which were the Borgias breaking bicycles?",
+        "Who called the doctor?",
+        "Who did the editor expect him to greet?",
+        "Who were many nephews of Adam praising Winston Churchill's supervisors that aren't worrying?",
+        "Who will that actress that appreciated that man observe?",
+        "Who would Richard forget he admired?",
+        "You and I can carry the table.",
+        "それが味噌をする時の音だとは気づきませんでした。",
+        "それが味噌をする音だと気がつきませんでした。",
+        "山田先生はこの本をお読みにはなりませんでした。",
+        "父は弟に店で買い物をさせませんでした。",
+        "私が家を出る前には、誰も訪ねて来ませんでした。",
+        "私が知っている人はパーティーに来ませんでした。"
+      ]
+    }
+  },
+  "models": {
+    "adopted": {
+      "theory_bytes": 112408,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 112414.621286,
+      "literal_keys": 2784,
+      "program": [
+        {
+          "name": "adjective_object_modifier",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "OBJECT @ADJ"
+            ]
+          ]
+        },
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        },
+        {
+          "name": "relative_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD SIMPLE"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD SIMPLE"
+            ]
+          ]
+        },
+        {
+          "name": "object_after_adverb",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "TAIL",
+              "@ADVERB OBJECT TAIL"
+            ]
+          ]
+        },
+        {
+          "name": "gerund_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "PROGRESSIVE"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "911a9c9fea9c01749afb920e62dff5ca5bf2b347a38bcf8929a66e19627bc2b1",
+      "family": "syntax",
+      "removed_literal_keys": 43,
+      "introduced_literal_keys": 30,
+      "removed_keys": [
+        "Carmen forgets about herself discussing Kenneth.",
+        "Dennis hasn't forgotten about himself scaring Paula.",
+        "Marcus imagines himself lifting the water.",
+        "Marla doesn't think about herself talking about Marcus.",
+        "Michelle imagined herself cleaning the rug.",
+        "Some teenagers imagine themselves investigating Travis.",
+        "Stacey forgets about herself visiting Julie.",
+        "The Lutherans think about themselves talking to the Clintons.",
+        "The assistant has finished reviewing the letters.",
+        "The assistant worked by checking the labels.",
+        "The editor enjoyed reading the report.",
+        "The editor left without reading any letters.",
+        "The editor saw the intern reading the book.",
+        "The intern is reading the letter and checking the labels.",
+        "The nurse avoided opening the window.",
+        "The nurse smiled after reading the book.",
+        "The sons of Scott have prevented every ladder from boring Sara.",
+        "These banks weren't thinking about themselves hurting those patients.",
+        "They called themselves after reading the report.",
+        "What are most actors climbing down most hills without climbing up?",
+        "What had Ronald sold without discovering the rugs?",
+        "What has Diane researched after disgusting those hospitals?",
+        "What have the boys worn without hiding the shoes?",
+        "What was Monica examining before insulting all essays?",
+        "What will Alan bring before discussing the river?",
+        "What will Candice resemble without concealing the print?",
+        "Which guys was every pepper aggravating and Amy annoying?",
+        "Which men were some banks helping and Jill irritating?",
+        "Who did Emily leave Alan without curing?",
+        "Who had Rachel concealed Mark without disgusting?",
+        "Who has Brad referenced before discussing Deborah?",
+        "Who is Gerald attacking without arguing about Wendy?",
+        "Who is Nina hiring after astounding Rose?",
+        "Who should that sketch confuse before astounding Kendra?",
+        "Who was Brett worrying without firing Peter?",
+        "Who was Eric impressing without admiring Christina?",
+        "Who was Jessica astounding Margaret after referencing?",
+        "Who was a wheelbarrow disturbing after impressing Ann?",
+        "Who was every rug boring before confusing Rachel?",
+        "Who will that screen annoy after scaring some drivers?",
+        "Who would Ann leave Sabrina without confusing?",
+        "Who would Jesus hug without discovering Bradley?",
+        "Whose hills is that guest ascending and Adam walking through?"
+      ],
+      "introduced_keys": [
+        "All socks were looking like.",
+        "The Borgias are going fishing Eric.",
+        "They called herself after reading the report.",
+        "What are these boys noticing all turtles without finding?",
+        "What does Joseph fix most screens without finding?",
+        "What does Travis fix every carriage after breaking?",
+        "What had Travis arrived at many cafes after discussing?",
+        "What has Cindy run around all closets after walking through?",
+        "What is Dennis hugging pedestrian?",
+        "What is Sharon criticizing and Aaron?",
+        "What might Anna lift bicycles before selling?",
+        "What might Karla take every sweater without wearing?",
+        "What was Bradley shocking alumni and Becca watching?",
+        "What was Colleen noticing and Ronald?",
+        "What was Kayla taking the dress after admiring?",
+        "What was Melanie going to those rivers after taking?",
+        "Which was Jacqueline examining movies and Susan scanning?",
+        "Who are all girls breaking and Donald?",
+        "Who had Galileo complained about Wayne after stunning?",
+        "Who had Matt remembered Jason after shocking?",
+        "Who had some window's bothering stunned Carmen.",
+        "Who has Erin embarrassed Martha without hurting?",
+        "Who has Suzanne admired Connie after scaring?",
+        "Who have the people's hurting Daniel bothered.",
+        "Who is Rodney concealing Stephen after bothering?",
+        "Who is Sonia concealing Katherine before annoying?",
+        "Who was James escaping from Valerie before healing?",
+        "Who was some boy hugging the Borgias after disgusting?",
+        "Who were all pedestrians hugging most actors after aggravating?",
+        "Who were many women's discussing Debra hurting."
+      ]
+    },
+    "revision": {
+      "theory_bytes": 112408,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 112414.621286,
+      "literal_keys": 2784,
+      "program": [
+        {
+          "name": "adjective_object_modifier",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "OBJECT @ADJ"
+            ]
+          ]
+        },
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        },
+        {
+          "name": "relative_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD SIMPLE"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD SIMPLE"
+            ]
+          ]
+        },
+        {
+          "name": "object_after_adverb",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "TAIL",
+              "@ADVERB OBJECT TAIL"
+            ]
+          ]
+        },
+        {
+          "name": "gerund_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "PROGRESSIVE"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "911a9c9fea9c01749afb920e62dff5ca5bf2b347a38bcf8929a66e19627bc2b1",
+      "family": "syntax",
+      "removed_literal_keys": 43,
+      "introduced_literal_keys": 30,
+      "removed_keys": [
+        "Carmen forgets about herself discussing Kenneth.",
+        "Dennis hasn't forgotten about himself scaring Paula.",
+        "Marcus imagines himself lifting the water.",
+        "Marla doesn't think about herself talking about Marcus.",
+        "Michelle imagined herself cleaning the rug.",
+        "Some teenagers imagine themselves investigating Travis.",
+        "Stacey forgets about herself visiting Julie.",
+        "The Lutherans think about themselves talking to the Clintons.",
+        "The assistant has finished reviewing the letters.",
+        "The assistant worked by checking the labels.",
+        "The editor enjoyed reading the report.",
+        "The editor left without reading any letters.",
+        "The editor saw the intern reading the book.",
+        "The intern is reading the letter and checking the labels.",
+        "The nurse avoided opening the window.",
+        "The nurse smiled after reading the book.",
+        "The sons of Scott have prevented every ladder from boring Sara.",
+        "These banks weren't thinking about themselves hurting those patients.",
+        "They called themselves after reading the report.",
+        "What are most actors climbing down most hills without climbing up?",
+        "What had Ronald sold without discovering the rugs?",
+        "What has Diane researched after disgusting those hospitals?",
+        "What have the boys worn without hiding the shoes?",
+        "What was Monica examining before insulting all essays?",
+        "What will Alan bring before discussing the river?",
+        "What will Candice resemble without concealing the print?",
+        "Which guys was every pepper aggravating and Amy annoying?",
+        "Which men were some banks helping and Jill irritating?",
+        "Who did Emily leave Alan without curing?",
+        "Who had Rachel concealed Mark without disgusting?",
+        "Who has Brad referenced before discussing Deborah?",
+        "Who is Gerald attacking without arguing about Wendy?",
+        "Who is Nina hiring after astounding Rose?",
+        "Who should that sketch confuse before astounding Kendra?",
+        "Who was Brett worrying without firing Peter?",
+        "Who was Eric impressing without admiring Christina?",
+        "Who was Jessica astounding Margaret after referencing?",
+        "Who was a wheelbarrow disturbing after impressing Ann?",
+        "Who was every rug boring before confusing Rachel?",
+        "Who will that screen annoy after scaring some drivers?",
+        "Who would Ann leave Sabrina without confusing?",
+        "Who would Jesus hug without discovering Bradley?",
+        "Whose hills is that guest ascending and Adam walking through?"
+      ],
+      "introduced_keys": [
+        "All socks were looking like.",
+        "The Borgias are going fishing Eric.",
+        "They called herself after reading the report.",
+        "What are these boys noticing all turtles without finding?",
+        "What does Joseph fix most screens without finding?",
+        "What does Travis fix every carriage after breaking?",
+        "What had Travis arrived at many cafes after discussing?",
+        "What has Cindy run around all closets after walking through?",
+        "What is Dennis hugging pedestrian?",
+        "What is Sharon criticizing and Aaron?",
+        "What might Anna lift bicycles before selling?",
+        "What might Karla take every sweater without wearing?",
+        "What was Bradley shocking alumni and Becca watching?",
+        "What was Colleen noticing and Ronald?",
+        "What was Kayla taking the dress after admiring?",
+        "What was Melanie going to those rivers after taking?",
+        "Which was Jacqueline examining movies and Susan scanning?",
+        "Who are all girls breaking and Donald?",
+        "Who had Galileo complained about Wayne after stunning?",
+        "Who had Matt remembered Jason after shocking?",
+        "Who had some window's bothering stunned Carmen.",
+        "Who has Erin embarrassed Martha without hurting?",
+        "Who has Suzanne admired Connie after scaring?",
+        "Who have the people's hurting Daniel bothered.",
+        "Who is Rodney concealing Stephen after bothering?",
+        "Who is Sonia concealing Katherine before annoying?",
+        "Who was James escaping from Valerie before healing?",
+        "Who was some boy hugging the Borgias after disgusting?",
+        "Who were all pedestrians hugging most actors after aggravating?",
+        "Who were many women's discussing Debra hurting."
+      ]
+    },
+    "literal": {
+      "theory_bytes": 112558,
+      "mixed_bits": 52.970286,
+      "training_mdl_bytes": 112564.621286,
+      "literal_keys": 2797,
+      "program": [
+        {
+          "name": "adjective_object_modifier",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "OBJECT",
+              "OBJECT @ADJ"
+            ]
+          ]
+        },
+        {
+          "name": "relative_subject",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD PRED_third"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD PRED_plural"
+            ]
+          ]
+        },
+        {
+          "name": "relative_object",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "NP_SG",
+              "NP_SG @SUBORD SIMPLE"
+            ],
+            [
+              "cfg_add",
+              "NP_PL",
+              "NP_PL @SUBORD SIMPLE"
+            ]
+          ]
+        },
+        {
+          "name": "object_after_adverb",
+          "family": "syntax",
+          "operations": [
+            [
+              "cfg_add",
+              "TAIL",
+              "@ADVERB OBJECT TAIL"
+            ]
+          ]
+        }
+      ],
+      "archive_sha256": "271d33204f9fb79e74be929378409f8957eb37960d1b8f3aa03af5502626f2c3"
+    }
+  }
+}

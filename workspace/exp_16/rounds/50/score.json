@@ -1,0 +1,109 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 84,
+      "test_repair_bytes": 1096,
+      "mdl_bytes": 86773.621286,
+      "patched_sha256": "01d25bfaa9ae32cc1faa5cb7e59cb84dae1774b463f821ca790b74f5b36764a0"
+    },
+    "revision": {
+      "correct": 84,
+      "test_repair_bytes": 1096,
+      "mdl_bytes": 86782.621286,
+      "patched_sha256": "1d8f0099df9b57e129f3b4375d1b3ab6c0edb28cb8fb0da7e4839be10683a7b8"
+    },
+    "literal": {
+      "correct": 84,
+      "test_repair_bytes": 1096,
+      "mdl_bytes": 86773.621286,
+      "patched_sha256": "01d25bfaa9ae32cc1faa5cb7e59cb84dae1774b463f821ca790b74f5b36764a0"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "Brian investigated that some guests that did play have brought some college campus.",
+      "phenomenon": "wh_vs_that_no_gap_long_distance",
+      "expected": false
+    },
+    {
+      "text": "Charles should question many committees that every doctor irritated.",
+      "phenomenon": "wh_questions_object_gap",
+      "expected": true
+    },
+    {
+      "text": "Those students had swayed it to be too bad that these committees push the teenager's teachers to sneeze.",
+      "phenomenon": "expletive_it_object_raising",
+      "expected": false
+    },
+    {
+      "text": "Actors who discover every legislature have responded.",
+      "phenomenon": "distractor_agreement_relative_clause",
+      "expected": true
+    },
+    {
+      "text": "The senators that did scare every legislature proposes to get a job.",
+      "phenomenon": "distractor_agreement_relative_clause",
+      "expected": false
+    },
+    {
+      "text": "Stephen impressed itself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": false
+    },
+    {
+      "text": "Some women are trained by documentaries.",
+      "phenomenon": "passive_1",
+      "expected": true
+    },
+    {
+      "text": "Samuel isn't littered by a lot of women's hairdresser.",
+      "phenomenon": "passive_1",
+      "expected": false
+    },
+    {
+      "text": "The waitresses' granddaughters are passing.",
+      "phenomenon": "drop_argument",
+      "expected": true
+    },
+    {
+      "text": "Sheila's doctor isn't hiding one out in the open nose and that senator isn't hiding at least as many lost.",
+      "phenomenon": "ellipsis_n_bar_2",
+      "expected": false
+    },
+    {
+      "text": "All newspaper articles aren't there impressing Veronica.",
+      "phenomenon": "existential_there_quantifiers_2",
+      "expected": true
+    },
+    {
+      "text": "A lot of ladies watches Steve.",
+      "phenomenon": "regular_plural_subject_verb_agreement_1",
+      "expected": false
+    },
+    {
+      "text": "Emily couldn't admire this oxen.",
+      "phenomenon": "determiner_noun_agreement_irregular_2",
+      "expected": false
+    },
+    {
+      "text": "ジョンが日本語が話すことができる。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンはメアリーが何を買ったと思っているの？",
+      "phenomenon": "jcola",
+      "expected": true
+    },
+    {
+      "text": "山田は田中をバカに違いないと思った。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

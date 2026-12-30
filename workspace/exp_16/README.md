@@ -35,7 +35,8 @@ observations. Its prospective score is recorded in cycle 50 before
 that refit.
 
 [Protocol](protocol.json) · [Results](results.json) · [Rounds](rounds/) ·
-[Final training fit](final/frozen.json) · [Final comparison](final/comparison.json)
+[Final training fit](final/frozen.json) · [Final comparison](final/comparison.json) ·
+[Fixed pre-redesign control](final/prospective_resource_control.json)
 
 ```sh
 PYTHONPATH=src uv run --no-sync python -m workspace.exp_16.cycle BLiMP.zip in_domain_train-v1.0.json

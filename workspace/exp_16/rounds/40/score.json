@@ -1,0 +1,144 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 77,
+      "test_repair_bytes": 1280,
+      "mdl_bytes": 85090.621286,
+      "patched_sha256": "81fb4e3ee5b8692ccda2f09d442cc91d8242570ce9e872e93e34ba0dc6ea182b"
+    },
+    "revision": {
+      "correct": 77,
+      "test_repair_bytes": 1280,
+      "mdl_bytes": 85099.621286,
+      "patched_sha256": "a2003f79bbeb2be6431e1f7de9f9e107f424de2f85059ad5f3ed813668bd059d"
+    },
+    "literal": {
+      "correct": 77,
+      "test_repair_bytes": 1280,
+      "mdl_bytes": 85090.621286,
+      "patched_sha256": "81fb4e3ee5b8692ccda2f09d442cc91d8242570ce9e872e93e34ba0dc6ea182b"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "The Borgias fall a lot of bananas.",
+      "phenomenon": "causative",
+      "expected": false
+    },
+    {
+      "text": "Rhonda's ex-girlfriends aren't certain to happen to know Janet.",
+      "phenomenon": "tough_vs_raising_2",
+      "expected": true
+    },
+    {
+      "text": "Those children that were descending the slope didn't think about itself.",
+      "phenomenon": "principle_A_c_command",
+      "expected": false
+    },
+    {
+      "text": "Dan could say all boys have known himself.",
+      "phenomenon": "principle_A_domain_2",
+      "expected": false
+    },
+    {
+      "text": "There will happen to be some dresses stretching.",
+      "phenomenon": "existential_there_subject_raising",
+      "expected": true
+    },
+    {
+      "text": "What shouldn't David reveal he is buying?",
+      "phenomenon": "wh_island",
+      "expected": true
+    },
+    {
+      "text": "Alexander does figure out that a lot of children that are embarrassing Martin don't disagree with.",
+      "phenomenon": "wh_vs_that_with_gap_long_distance",
+      "expected": false
+    },
+    {
+      "text": "Guy thinks Anna complains about herself.",
+      "phenomenon": "principle_A_domain_3",
+      "expected": true
+    },
+    {
+      "text": "Edward had said that Carolyn respected himself.",
+      "phenomenon": "principle_A_domain_1",
+      "expected": false
+    },
+    {
+      "text": "Thomas isn't hugging those scared teenagers.",
+      "phenomenon": "determiner_noun_agreement_with_adj_2",
+      "expected": true
+    },
+    {
+      "text": "George complained about those paralysis.",
+      "phenomenon": "determiner_noun_agreement_irregular_1",
+      "expected": false
+    },
+    {
+      "text": "Which slopes could Leslie descend and Tiffany conceal?",
+      "phenomenon": "coordinate_structure_constraint_complex_left_branch",
+      "expected": true
+    },
+    {
+      "text": "Grace wasn't hugged by the actor.",
+      "phenomenon": "animate_subject_passive",
+      "expected": true
+    },
+    {
+      "text": "Who shouldn't Steven's ex-husbands who had worked with Noah sound like?",
+      "phenomenon": "complex_NP_island",
+      "expected": true
+    },
+    {
+      "text": "Who weren't Janice's bosses that can investigate some drivers visiting?",
+      "phenomenon": "complex_NP_island",
+      "expected": true
+    },
+    {
+      "text": "Many guests learn that most mountains confused Naomi.",
+      "phenomenon": "wh_vs_that_no_gap",
+      "expected": true
+    },
+    {
+      "text": "日本海に住んでいる鯨。",
+      "phenomenon": "jcola",
+      "expected": true
+    },
+    {
+      "text": "山田は泳ぐのことができる。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンが読んで、メアリーが編み物をした本はこれだ。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "誰も行くものか。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンがリンゴを3つとビルがバナナを2本自分自身に買った。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "太郎が泣き叫び、花子もそうし叫ぶ。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "あの人は静かな。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

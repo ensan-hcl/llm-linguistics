@@ -1,0 +1,18 @@
+{
+  "previous_cycle": 27,
+  "name": "demonstrative_agreement_across_modifiers",
+  "family": "syntax",
+  "hypothesis": "Check the demonstrative's number feature at the nominal head through a run of adjective modifiers. The head's noun category supplies agreement even if a homograph also has a verbal analysis.",
+  "evidence": [
+    "Eric isn't buying that brown geese.",
+    "Many teachers should appreciate that bad plays."
+  ],
+  "operations": [
+    [
+      "source_edit",
+      "en",
+      "        for article, following in pairwise(tokens):",
+      "        demonstrative = {\"this\": \"N_SG\", \"that\": \"N_SG\", \"these\": \"N_PL\", \"those\": \"N_PL\"}\n        for i, word in enumerate(tokens[:-2]):\n            number = demonstrative.get(word.lower())\n            if not number:\n                continue\n            head = i + 1\n            while head < len(tokens) and \"ADJ\" in self.categories(tokens[head], head):\n                head += 1\n            if i + 1 < head < len(tokens):\n                tags = self.categories(tokens[head], head)\n                if tags & {\"N_SG\", \"N_PL\"} and number not in tags:\n                    return False\n        for article, following in pairwise(tokens):"
+    ]
+  ]
+}

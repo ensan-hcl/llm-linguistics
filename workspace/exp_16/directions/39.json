@@ -1,0 +1,41 @@
+{
+  "previous_cycle": 38,
+  "name": "remove_japanese_unconditional_acceptance_layer",
+  "family": "architecture",
+  "hypothesis": "A positive substring override can bypass an otherwise rejecting local case grammar. Delete the entire Japanese positive override layer and retain only constraints that veto a parse; refit exact repairs and compare the loss in coverage against the cheaper architecture.",
+  "evidence": [
+    "寿司二郎がを食べた。",
+    "ジョンが来なかったとは確かだ。"
+  ],
+  "operations": [
+    [
+      "patterns_subset",
+      "ja",
+      "7",
+      "9",
+      "11",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "26",
+      "27",
+      "28",
+      "29",
+      "37",
+      "41",
+      "42",
+      "46",
+      "47",
+      "49",
+      "51",
+      "54",
+      "55",
+      "57",
+      "58",
+      "60",
+      "63"
+    ]
+  ]
+}

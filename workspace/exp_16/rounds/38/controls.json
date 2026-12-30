@@ -1,0 +1,42 @@
+{
+  "texts": [
+    "They listened to Ruth.",
+    "Who did they listen to?",
+    "Ruth was listened to.",
+    "They listened in the studio.",
+    "They listened to Ruth in the studio.",
+    "Who did they listen to in the studio?",
+    "Ruth was listened to by the other students.",
+    "He spoke to Mary in the hall."
+  ],
+  "models": {
+    "literal": {
+      "predictions_before_exact_repairs": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "training_mdl_bytes": 83498.621286
+    },
+    "new_direction": {
+      "predictions_before_exact_repairs": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "training_mdl_bytes": 84055.621286
+    }
+  },
+  "removed_literal_keys": 1,
+  "introduced_literal_keys": 14
+}

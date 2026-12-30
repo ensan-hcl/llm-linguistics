@@ -1,0 +1,19 @@
+{
+  "previous_cycle": 40,
+  "name": "japanese_nominal_and_finite_root_types",
+  "family": "architecture",
+  "hypothesis": "Distinguish a finite clause from a modified noun phrase used as a standalone fragment. A plain relative may close on its noun, whereas adnominal na without a head and a redundant no before verb-selecting koto-dekiru do not supply a complete root.",
+  "evidence": [
+    "あの人は静かな。",
+    "山田は泳ぐのことができる。",
+    "日本海に住んでいる鯨。"
+  ],
+  "operations": [
+    [
+      "source_edit",
+      "ja",
+      "        if not ASSERTION_END.search(text):\n            return False",
+      "        if text.endswith(\"な\") and any(text[:-1].endswith(stem) for stem in self.na):\n            return False\n        if re.search(r\"[るうくぐすつぬぶむ]のことができ\", text):\n            return False\n        nominal_fragment = re.search(r\"(?:[るうくぐすつぬぶむた]|ない)[一-龯ァ-ヿ][一-龯ァ-ヿー]*$\", text)\n        if not nominal_fragment and not ASSERTION_END.search(text):\n            return False"
+    ]
+  ]
+}

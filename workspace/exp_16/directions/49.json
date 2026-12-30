@@ -1,0 +1,39 @@
+{
+  "previous_cycle": 48,
+  "name": "nominal_head_recovery_across_conjuncts",
+  "family": "syntax",
+  "hypothesis": "License a bare determiner or cardinal as an elliptical NP when an overt quantified nominal in the preceding conjunct supplies its head. Postnominal locatives can attach to the elliptical NP, while a trailing adjective receives no automatic eligibility.",
+  "evidence": [
+    "Grace's ex-girlfriend went to several good cafes and Amelia went to a few out in the open.",
+    "Jane skates around three public parks and Brian skates around at least as many hidden."
+  ],
+  "earlier_observation_examples": [
+    "Stephen's oncologist can't approach few ill ex-husbands and the friends of Julie can't approach many."
+  ],
+  "operations": [
+    [
+      "source_edit",
+      "en",
+      "    add(\"OBJECT\", \"NP_SG\", \"NP_PL\", \"@OBJ\", \"OBJECT PP\", \"OBJECT @COORD OBJECT\")",
+      "    add(\"OBJECT\", \"NP_SG\", \"NP_PL\", \"@OBJ\", \"OBJECT PP\", \"OBJECT @COORD OBJECT\")\n    add(\"OBJECT\", \"@ELLIPTIC_NP\", \"@ELLIPTIC_ARTICLE @ELLIPTIC_NP\")"
+    ],
+    [
+      "source_edit",
+      "en",
+      "        surface = []",
+      "        surface = []\n        coordinator = max((i for i, word in enumerate(words) if word in {\"and\", \"but\", \"or\"}), default=-1)\n        eligible = {\"one\", \"two\", \"three\", \"some\", \"few\", \"several\", \"many\"}\n        ellipsis = next((i for i in range(coordinator + 1, len(words)) if words[i] in eligible\n                         and (i == len(words)-1 or words[i+1] in {\"in\", \"on\", \"out\", \"near\", \"by\"})), -1)\n        prior = [self.categories(token, i) for i, token in enumerate(tokens[:max(0, coordinator)])]\n        quantifier = {\"DET_SG\", \"DET_PL\", \"CARD_PL\", \"DET_ANY\"}\n        if not any(classes & quantifier and any(t & {\"N_SG\", \"N_PL\"} for t in prior[i+1:i+5])\n                   for i, classes in enumerate(prior)):\n            ellipsis = -1"
+    ],
+    [
+      "source_edit",
+      "en",
+      "            for label in categories:",
+      "            if i == ellipsis:\n                categories = categories | {\"ELLIPTIC_NP\"}\n            if ellipsis > 0 and i == ellipsis - 1 and words[i] == \"a\" and words[ellipsis] == \"few\":\n                categories = categories | {\"ELLIPTIC_ARTICLE\"}\n            if words[i] == \"out\":\n                categories = categories | {\"OUTWARD\"}\n            for label in categories:"
+    ],
+    [
+      "source_edit",
+      "en",
+      "    add(\"PP\", \"@PREP OBJECT\", \"@PREP @BARE_PLACE\", \"@BY @TRANSPORT\")",
+      "    add(\"PP\", \"@PREP OBJECT\", \"@PREP @BARE_PLACE\", \"@BY @TRANSPORT\")\n    add(\"PP\", \"@OUTWARD PP\")"
+    ]
+  ]
+}

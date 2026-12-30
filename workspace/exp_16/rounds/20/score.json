@@ -1,0 +1,179 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 70,
+      "test_repair_bytes": 1401,
+      "mdl_bytes": 82419.621286,
+      "patched_sha256": "c409538de8c9bcf6767fafafcdcc51cc169e27590ad7a6faaafb7d7acb668d6a"
+    },
+    "revision": {
+      "correct": 70,
+      "test_repair_bytes": 1401,
+      "mdl_bytes": 82428.621286,
+      "patched_sha256": "62e33ffd5af64087b0d871daf5f09246633de5c9fc9f9b7d7aca4a7b743d57d9"
+    },
+    "literal": {
+      "correct": 70,
+      "test_repair_bytes": 1401,
+      "mdl_bytes": 82419.621286,
+      "patched_sha256": "c409538de8c9bcf6767fafafcdcc51cc169e27590ad7a6faaafb7d7acb668d6a"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "That driver who is scaring dancers boycotts the organization.",
+      "phenomenon": "distractor_agreement_relative_clause",
+      "expected": true
+    },
+    {
+      "text": "Donna's piano teachers cough.",
+      "phenomenon": "intransitive",
+      "expected": true
+    },
+    {
+      "text": "Mary won't resemble.",
+      "phenomenon": "drop_argument",
+      "expected": false
+    },
+    {
+      "text": "The broke bicycle is black.",
+      "phenomenon": "irregular_past_participle_adjectives",
+      "expected": false
+    },
+    {
+      "text": "Who will the guy's leaving those guys embarrass.",
+      "phenomenon": "sentential_subject_island",
+      "expected": true
+    },
+    {
+      "text": "The Clintons scared itself.",
+      "phenomenon": "anaphor_number_agreement",
+      "expected": false
+    },
+    {
+      "text": "Stacy drunk.",
+      "phenomenon": "irregular_past_participle_verbs",
+      "expected": true
+    },
+    {
+      "text": "Some people buy this lake.",
+      "phenomenon": "transitive",
+      "expected": true
+    },
+    {
+      "text": "Every dancer isn't unlikely to cry.",
+      "phenomenon": "tough_vs_raising_2",
+      "expected": true
+    },
+    {
+      "text": "Only that light that Andrew saw ever dimmed.",
+      "phenomenon": "only_npi_scope",
+      "expected": true
+    },
+    {
+      "text": "The Impressionists aren't admired by the waiters.",
+      "phenomenon": "animate_subject_passive",
+      "expected": true
+    },
+    {
+      "text": "Valerie's daughters distract three small dermatologists and Kayla's contractors distract fewer.",
+      "phenomenon": "ellipsis_n_bar_1",
+      "expected": true
+    },
+    {
+      "text": "There was apt to be a university negotiating.",
+      "phenomenon": "existential_there_subject_raising",
+      "expected": true
+    },
+    {
+      "text": "Mary boycotts no good governments and George's boyfriend boycotts some.",
+      "phenomenon": "ellipsis_n_bar_1",
+      "expected": true
+    },
+    {
+      "text": "Which has this student seen mirrors?",
+      "phenomenon": "left_branch_island_echo_question",
+      "expected": false
+    },
+    {
+      "text": "The men like chicken.",
+      "phenomenon": "irregular_plural_subject_verb_agreement_2",
+      "expected": true
+    },
+    {
+      "text": "Who might Thomas forget Katherine before healing?",
+      "phenomenon": "adjunct_island",
+      "expected": false
+    },
+    {
+      "text": "The documentary about the Balkans hasn't confused April.",
+      "phenomenon": "distractor_agreement_relational_noun",
+      "expected": true
+    },
+    {
+      "text": "An adult was investigating what all people bike to.",
+      "phenomenon": "wh_vs_that_with_gap",
+      "expected": true
+    },
+    {
+      "text": "Marcus remembers that guests work with the Clintons.",
+      "phenomenon": "wh_vs_that_no_gap",
+      "expected": true
+    },
+    {
+      "text": "Angela did probably ever heal Becca.",
+      "phenomenon": "sentential_negation_npi_licensor_present",
+      "expected": false
+    },
+    {
+      "text": "Galileo has ever spurred Vincent to walk through a lot of public parks.",
+      "phenomenon": "matrix_question_npi_licensor_present",
+      "expected": false
+    },
+    {
+      "text": "There were no stories shocking Natalie.",
+      "phenomenon": "existential_there_quantifiers_1",
+      "expected": true
+    },
+    {
+      "text": "Steven has remembered who every essay hadn't disagreed with Brad.",
+      "phenomenon": "wh_questions_subject_gap",
+      "expected": false
+    },
+    {
+      "text": "ジョンにリンゴを2つとボブにバナナを3本メアリーがあげた。",
+      "phenomenon": "jcola",
+      "expected": true
+    },
+    {
+      "text": "風が吹くと桶屋しか儲かるのは面白い。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "船便の小包みは来月まで着く。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "その人が本を書いた学者は優秀だ。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "太郎は食べなくてあげた。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "ジョンが本を買ったかの問題。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 76,
+      "test_repair_bytes": 1253,
+      "mdl_bytes": 112483.621286,
+      "patched_sha256": "0217f96c6086d9de7f0fbb6836faabfeeb6879b7ef6783eec9b4dc3d20128326"
+    },
+    "revision": {
+      "correct": 75,
+      "test_repair_bytes": 1293,
+      "mdl_bytes": 112556.621286,
+      "patched_sha256": "9d467821091622e812591b39d2ecd7ea249b897c7dcbd2106d0c02c2dc726d60"
+    },
+    "literal": {
+      "correct": 76,
+      "test_repair_bytes": 1253,
+      "mdl_bytes": 112483.621286,
+      "patched_sha256": "0217f96c6086d9de7f0fbb6836faabfeeb6879b7ef6783eec9b4dc3d20128326"
+    }
+  },
+  "choice": "literal",
+  "training_mdl_delta_bytes": 0.0,
+  "removed_literal_keys": 0,
+  "introduced_literal_keys": 0,
+  "adopted_errors": [
+    {
+      "text": "Most pedestrians were anticipating there to be a doctor badgering Renee's granddaughters to suffer.",
+      "phenomenon": "existential_there_object_raising",
+      "expected": false
+    },
+    {
+      "text": "What was Mary breaking wheelbarrows and that print looking like?",
+      "phenomenon": "coordinate_structure_constraint_complex_left_branch",
+      "expected": false
+    },
+    {
+      "text": "Laurie has forgotten which thesis?",
+      "phenomenon": "left_branch_island_echo_question",
+      "expected": true
+    },
+    {
+      "text": "Mitchell certainly scared Jill.",
+      "phenomenon": "npi_present_2",
+      "expected": true
+    },
+    {
+      "text": "Larry imagines some actor's granddaughter might disagree with herself.",
+      "phenomenon": "principle_A_domain_3",
+      "expected": true
+    },
+    {
+      "text": "Stephanie is talking to himself.",
+      "phenomenon": "anaphor_gender_agreement",
+      "expected": false
+    },
+    {
+      "text": "Adam is noticing the cars that do distract this hospital.",
+      "phenomenon": "wh_questions_subject_gap",
+      "expected": true
+    },
+    {
+      "text": "Andrea has concealed.",
+      "phenomenon": "intransitive",
+      "expected": false
+    },
+    {
+      "text": "Only Stacey's brothers who Michelle is concealing can ever beg Eric's electrician to break those planes.",
+      "phenomenon": "only_npi_scope",
+      "expected": true
+    },
+    {
+      "text": "John hasn't sounded like Grace.",
+      "phenomenon": "animate_subject_trans",
+      "expected": true
+    },
+    {
+      "text": "Some broccoli reveals.",
+      "phenomenon": "inchoative",
+      "expected": false
+    },
+    {
+      "text": "There wouldn't turn out to be many books about travel upsetting Catherine.",
+      "phenomenon": "existential_there_subject_raising",
+      "expected": true
+    },
+    {
+      "text": "Martha's lawyer wasn't irritating to care for.",
+      "phenomenon": "tough_vs_raising_1",
+      "expected": true
+    },
+    {
+      "text": "Jennifer skates around this public park.",
+      "phenomenon": "determiner_noun_agreement_1",
+      "expected": true
+    },
+    {
+      "text": "Phillip discovered that this museum that wasn't coping respected.",
+      "phenomenon": "wh_vs_that_with_gap_long_distance",
+      "expected": false
+    },
+    {
+      "text": "Even some convertible really steers.",
+      "phenomenon": "npi_present_1",
+      "expected": true
+    },
+    {
+      "text": "The teeth wasn't falling apart.",
+      "phenomenon": "irregular_plural_subject_verb_agreement_2",
+      "expected": false
+    },
+    {
+      "text": "Which has Mary loved pedestrians?",
+      "phenomenon": "left_branch_island_simple_question",
+      "expected": false
+    },
+    {
+      "text": "Who had Pamela and Phillip thought about?",
+      "phenomenon": "coordinate_structure_constraint_object_extraction",
+      "expected": true
+    },
+    {
+      "text": "留守中に誰も来ましたか？",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "山田が自分の家で恋人が自殺してしまった。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "太郎は食べなくて欲しい。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "暗くなるまで、待て。",
+      "phenomenon": "jcola",
+      "expected": true
+    },
+    {
+      "text": "警察は誰が誰を殺したか調べているの？",
+      "phenomenon": "jcola",
+      "expected": true
+    }
+  ]
+}

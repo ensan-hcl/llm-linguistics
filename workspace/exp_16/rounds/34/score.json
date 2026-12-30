@@ -1,0 +1,94 @@
+{
+  "test_texts": 100,
+  "models": {
+    "adopted": {
+      "correct": 87,
+      "test_repair_bytes": 978,
+      "mdl_bytes": 83704.621286,
+      "patched_sha256": "760606ab968aa769c679ae370b9dcf1c3b405a4e2db1570a7c17afa1222b017e"
+    },
+    "revision": {
+      "correct": 87,
+      "test_repair_bytes": 978,
+      "mdl_bytes": 83704.621286,
+      "patched_sha256": "760606ab968aa769c679ae370b9dcf1c3b405a4e2db1570a7c17afa1222b017e"
+    },
+    "literal": {
+      "correct": 87,
+      "test_repair_bytes": 978,
+      "mdl_bytes": 83909.621286,
+      "patched_sha256": "965a95dfaf8da478a1ed68fa22332f41ad514114ecac345605610af084db6325"
+    }
+  },
+  "choice": "new_direction",
+  "training_mdl_delta_bytes": -205.0,
+  "removed_literal_keys": 32,
+  "introduced_literal_keys": 15,
+  "adopted_errors": [
+    {
+      "text": "Alan will imagine Teresa should stun himself.",
+      "phenomenon": "principle_A_domain_3",
+      "expected": false
+    },
+    {
+      "text": "It's herself that Meredith approaches.",
+      "phenomenon": "principle_A_reconstruction",
+      "expected": true
+    },
+    {
+      "text": "Deborah should complain about whose pamphlets?",
+      "phenomenon": "left_branch_island_echo_question",
+      "expected": true
+    },
+    {
+      "text": "Noah wasn't investigating what all actors that investigate all actresses sound like a lot of mountains.",
+      "phenomenon": "wh_vs_that_no_gap_long_distance",
+      "expected": false
+    },
+    {
+      "text": "A company is competed.",
+      "phenomenon": "passive_2",
+      "expected": false
+    },
+    {
+      "text": "The Balkans has distracted Julie.",
+      "phenomenon": "regular_plural_subject_verb_agreement_1",
+      "expected": true
+    },
+    {
+      "text": "Which has Linda noticed apples and Christina concealed?",
+      "phenomenon": "coordinate_structure_constraint_complex_left_branch",
+      "expected": false
+    },
+    {
+      "text": "Even some boxes would certainly annoy the Borgias.",
+      "phenomenon": "npi_present_1",
+      "expected": true
+    },
+    {
+      "text": "A man wasn't interesting to wish to shout.",
+      "phenomenon": "tough_vs_raising_2",
+      "expected": false
+    },
+    {
+      "text": "Elaine isn't escaped from by the mouth.",
+      "phenomenon": "animate_subject_passive",
+      "expected": true
+    },
+    {
+      "text": "居眠りをしている乗客が車内にあった。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "この店にはセブンスターがござった試しがない。",
+      "phenomenon": "jcola",
+      "expected": false
+    },
+    {
+      "text": "誰を批判した誰かを逮捕した警官も罰せられた。",
+      "phenomenon": "jcola",
+      "expected": false
+    }
+  ]
+}
