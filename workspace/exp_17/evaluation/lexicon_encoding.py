@@ -7,20 +7,45 @@ from ..model.storage import HEADER, decode_groups, derived_forms, inflections, r
 from .archive import compact_json, encode_repairs, front_code, replace_member
 
 
-def paradigm_encoding(payload: bytes) -> bytes:
+def indexed_words(payload: bytes) -> tuple[dict[str, int], dict]:
     (words,), metadata = decode_groups(payload)
     size = metadata["index_width"]
     indexes = metadata.pop("indexes")
     masks = metadata["word_masks"]
+    return {
+        word: masks[int.from_bytes(indexes[i * size : (i + 1) * size], "little")]
+        for i, word in enumerate(words)
+    }, metadata
+
+
+def encode_indexed_words(raw: dict[str, int], metadata: dict) -> bytes:
+    retained = sorted(word for word, mask in raw.items() if mask)
+    counts = Counter(raw[word] for word in retained)
+    masks = sorted(counts, key=lambda mask: (-counts[mask], mask))
+    mask_indexes = {mask: i for i, mask in enumerate(masks)}
+    size = max(1, ((len(masks) - 1).bit_length() + 7) // 8)
+    header = compact_json(
+        metadata
+        | {
+            "counts": [len(retained)],
+            "format": ["bz2", 0, 2],
+            "lzma": [],
+            "word_masks": masks,
+            "index_width": size,
+        }
+    )
+    spellings = "\0".join(front_code(retained)).encode()
+    categories = b"".join(mask_indexes[raw[word]].to_bytes(size, "little") for word in retained)
+    return HEADER.pack(len(header)) + header + bz2.compress(spellings + categories)
+
+
+def paradigm_encoding(payload: bytes) -> bytes:
+    raw, metadata = indexed_words(payload)
     tags = metadata["tags"]
     shift = len(tags)
     tag_mask = (1 << shift) - 1
     families = metadata["morph"]
     orthography = metadata.get("orthography", 0)
-    raw = {
-        word: masks[int.from_bytes(indexes[i * size : (i + 1) * size], "little")]
-        for i, word in enumerate(words)
-    }
     roots = raw.copy()
     for word, mask in derived_forms(raw, tags).items():
         roots[word] = roots.get(word, 0) ^ mask
@@ -42,24 +67,7 @@ def paradigm_encoding(payload: bytes) -> bytes:
         if flipped:
             raw[word] = raw.get(word, 0) ^ flipped
 
-    retained = sorted(word for word, mask in raw.items() if mask)
-    counts = Counter(raw[word] for word in retained)
-    masks = sorted(counts, key=lambda mask: (-counts[mask], mask))
-    mask_indexes = {mask: i for i, mask in enumerate(masks)}
-    size = max(1, ((len(masks) - 1).bit_length() + 7) // 8)
-    header = compact_json(
-        metadata
-        | {
-            "counts": [len(retained)],
-            "format": ["bz2", 0, 2],
-            "lzma": [],
-            "word_masks": masks,
-            "index_width": size,
-        }
-    )
-    spellings = "\0".join(front_code(retained)).encode()
-    categories = b"".join(mask_indexes[raw[word]].to_bytes(size, "little") for word in retained)
-    return HEADER.pack(len(header)) + header + bz2.compress(spellings + categories)
+    return encode_indexed_words(raw, metadata)
 
 
 def normalize_packing(archive: bytes, package: str) -> bytes:

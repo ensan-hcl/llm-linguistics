@@ -23,6 +23,7 @@ from .archive import (
     repair_keys,
     replace_member,
 )
+from .lexical_repertoire import Repertoire, scope_archive, surface_vocabulary
 from .lexicon_encoding import normalize_packing
 from .scoring import examples_for, score_batch, score_training, training_cost
 
@@ -105,20 +106,25 @@ def verify_model(probes: list[str], *, require_equivalence: bool = False) -> dic
     }
 
 
-def compare_packing() -> dict:
+def compare_packing(repertoire: Repertoire | None = None) -> dict:
     history = through_exp16()
     final = read_json(REFERENCE / "final" / "frozen.json")
     if history.digest != final["training_sha256"]:
         raise ValueError("The training data changed since exp16 was frozen.")
     examples = [("text", text) for text in history.counts]
+    vocabulary = surface_vocabulary(history.counts) if repertoire is not None else set()
     results = {}
     for name, archive, package in (
         ("exp16", reference_archive(final["model"]), OLD_FLIPS.split("/")[0]),
         ("exp17", pack_model(), PACKAGE),
     ):
+        expected = predict(archive, examples)
+        if repertoire is not None:
+            archive = scope_archive(archive, package, vocabulary, repertoire)
+            if predict(archive, examples) != expected:
+                raise ValueError(f"Changing the lexical repertoire changed a prediction of {name}.")
         bundled = bundle_package(archive, package)
         normalized = normalize_packing(bundled, package)
-        expected = predict(archive, examples)
         sizes = {
             "per_file_mdl_bytes": training_cost(len(archive), history.counts, expected).mdl_bytes
         }

@@ -8,6 +8,7 @@ from .analysis.errors import inspect_sentence
 from .analysis.trees import english_tree
 from .evaluation.archive import PACKAGE, bundle_package, pack_model, parse_candidates
 from .evaluation.candidates import compare_candidates
+from .evaluation.lexical_repertoire import Repertoire
 from .evaluation.replay import compare_packing, verify_model, verify_replay
 from .experiment import cycle
 from .model import Grammar
@@ -27,7 +28,8 @@ def main() -> None:
     coverage_mode = coverage.add_mutually_exclusive_group()
     coverage_mode.add_argument("--structural", action="store_true")
     coverage_mode.add_argument("--rules", action="store_true")
-    commands.add_parser("packing")
+    packing = commands.add_parser("packing")
+    packing.add_argument("--repertoire", choices=list(Repertoire), type=Repertoire)
     compare = commands.add_parser("compare")
     compare.add_argument("candidates", nargs="+", metavar="NAME=MODEL_DIRECTORY")
     compare.add_argument("--output", type=Path)
@@ -59,7 +61,7 @@ def main() -> None:
         else:
             result = compare_coverage(structural=args.structural)
     elif args.command == "packing":
-        result = compare_packing()
+        result = compare_packing(args.repertoire)
     elif args.command == "compare":
         result = compare_candidates(
             parse_candidates(args.candidates), args.output, normalized=args.normalized
