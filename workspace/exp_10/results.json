@@ -1,0 +1,116 @@
+{
+  "corpus": {
+    "runs": 203,
+    "responses": 1195,
+    "judgments": 6199,
+    "distinct_sentences": 5247,
+    "judgments_by_language": {
+      "en": 1490,
+      "ja": 4709
+    },
+    "judgments_by_experiment": {
+      "exp_1": 24,
+      "exp_2": 240,
+      "exp_3": 216,
+      "exp_4": 3503,
+      "exp_7": 716,
+      "exp_9": 1500
+    },
+    "example_slots_sha256": "946568e42622cb4f2c0a797f6a2abacbc3179ccea40a8499e2c7452beb0c56de",
+    "judgments_sha256": "4ba83e53c7a4782df874977119bcfc94e6c981d437c189a68fb54845b020ba53"
+  },
+  "binary_texts": 5206,
+  "mixed_texts": 41,
+  "baselines": {
+    "constant_0": {
+      "repaired_texts": 3268,
+      "rule_bytes_in_zip": 42371,
+      "theory_zip_bytes": 43184,
+      "mixed_residual_bits": 54.332856,
+      "total_bits": 345526.332856,
+      "total_bytes_equivalent": 43190.791607,
+      "theory_zip_sha256": "d2f614ee32cdc576d4566e665acfc0dea94e9912e36b9bef10fdeae8ca5030a1"
+    },
+    "constant_1": {
+      "repaired_texts": 1938,
+      "rule_bytes_in_zip": 26505,
+      "theory_zip_bytes": 27318,
+      "mixed_residual_bits": 49.385323,
+      "total_bits": 218593.385323,
+      "total_bytes_equivalent": 27324.173165,
+      "theory_zip_sha256": "c0cc13637d6c9455265a739e020433cf5b1ae96b1b56703e472e7ca7fe68e388"
+    },
+    "exp9": {
+      "repaired_texts": 1298,
+      "rule_bytes_in_zip": 21186,
+      "theory_zip_bytes": 58362,
+      "mixed_residual_bits": 42.875548,
+      "total_bits": 466938.875548,
+      "total_bytes_equivalent": 58367.359444,
+      "theory_zip_sha256": "e15b42068f2e85db5ac2e7ee48bacfebb379dc8f2ba5b8c894a402e24cc0eacb"
+    }
+  },
+  "selected": "contiguous",
+  "candidates": {
+    "literal": {
+      "theory_zip_bytes": 27581,
+      "rules_compressed_bytes": 26481,
+      "mixed_residual_bits": 49.385323,
+      "total_bits": 220697.385323,
+      "total_bytes_equivalent": 27587.173165,
+      "theory_zip_sha256": "06bd2e4b21ecd41f457c7d017b864fe71e2a7a2c63e4f8064ff9eed0adc12d26",
+      "by_language": {
+        "en": {
+          "default": 1,
+          "general_rules": 0,
+          "sentence_exceptions": 685
+        },
+        "ja": {
+          "default": 1,
+          "general_rules": 0,
+          "sentence_exceptions": 1253
+        }
+      }
+    },
+    "contiguous": {
+      "theory_zip_bytes": 14092,
+      "rules_compressed_bytes": 12992,
+      "mixed_residual_bits": 50.747894,
+      "total_bits": 112786.747894,
+      "total_bytes_equivalent": 14098.343487,
+      "theory_zip_sha256": "0267e6cbab76dc18b8ffd32473eda70d1f6433e358e5a017362f97381131635f",
+      "by_language": {
+        "en": {
+          "default": 1,
+          "general_rules": 194,
+          "sentence_exceptions": 290
+        },
+        "ja": {
+          "default": 1,
+          "general_rules": 308,
+          "sentence_exceptions": 474
+        }
+      }
+    },
+    "ordered": {
+      "theory_zip_bytes": 14341,
+      "rules_compressed_bytes": 13241,
+      "mixed_residual_bits": 50.747894,
+      "total_bits": 114778.747894,
+      "total_bytes_equivalent": 14347.343487,
+      "theory_zip_sha256": "0796c239bdd2dac999eea80dea8dd857147a1d01747a934def2bae24e91e8f42",
+      "by_language": {
+        "en": {
+          "default": 1,
+          "general_rules": 194,
+          "sentence_exceptions": 290
+        },
+        "ja": {
+          "default": 0,
+          "general_rules": 293,
+          "sentence_exceptions": 488
+        }
+      }
+    }
+  }
+}
