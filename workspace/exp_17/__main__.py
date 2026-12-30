@@ -1,0 +1,44 @@
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from .analysis.errors import inspect_sentence
+from .evaluation.archive import pack_model
+from .evaluation.replay import verify_model, verify_replay
+from .experiment import cycle
+from .model import Grammar
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Run or verify the exp17 grammar experiment.")
+    commands = parser.add_subparsers(dest="command", required=True)
+    verify = commands.add_parser("verify")
+    verify.add_argument("--probes", type=Path, help="Additional texts, one per line.")
+    inspect = commands.add_parser("inspect")
+    inspect.add_argument("text")
+    pack = commands.add_parser("pack")
+    pack.add_argument("output", type=Path)
+    pack.add_argument("--source", type=Path)
+    cycle.configure(commands.add_parser("cycle"))
+    args = parser.parse_args()
+    if args.command == "verify":
+        probes = args.probes.read_text(encoding="utf-8").splitlines() if args.probes else []
+        result = {"model": verify_model(probes), "historical_replay": verify_replay()}
+    elif args.command == "inspect":
+        result = inspect_sentence(Grammar(), args.text)
+    elif args.command == "pack":
+        archive = pack_model(args.source) if args.source else pack_model()
+        args.output.write_bytes(archive)
+        return
+    else:
+        cycle.run(args)
+        return
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError) as error:
+        sys.exit(str(error))

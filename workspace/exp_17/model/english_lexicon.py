@@ -1,0 +1,119 @@
+from collections import defaultdict
+
+MASS = {
+    "air",
+    "bread",
+    "cheese",
+    "coffee",
+    "food",
+    "fruit",
+    "furniture",
+    "grass",
+    "information",
+    "juice",
+    "milk",
+    "money",
+    "music",
+    "rain",
+    "rice",
+    "sand",
+    "snow",
+    "tea",
+    "toast",
+    "traffic",
+    "water",
+    "weather",
+    "work",
+    "lunch",
+    "dinner",
+    "breakfast",
+}
+
+
+def vowel_onset(word: str) -> bool | None:
+    if not word.isalpha() or word.isupper():
+        return None
+    word = word.lower()
+    if word.startswith(("honest", "honor", "hour", "heir")):
+        return True
+    if word.startswith(("one", "once", "univ", "unit", "usual", "euro", "use")):
+        return False
+    return word[0] in "aeiou"
+
+
+def closed_classes() -> dict[str, set[str]]:
+    groups = {
+        "SUBJ_first": "i",
+        "SUBJ_third": "he she it",
+        "SUBJ_plural": "you we they",
+        "OBJ": ("me you him her it us them"),
+        "DET_SG": "a an this that each every either neither another one",
+        "DET_PL": "these those many few several both two three four five six seven eight nine ten",
+        "CARD_PL": "two three four five six seven eight nine ten eleven twelve",
+        "DEM_PL": "these those",
+        "DET_ANY": "the some any no my your his her its our their",
+        "COORD": "and or but",
+        "PREP": (
+            "in on at by with without to from into onto under above "
+            "for of beside near about before after like"
+        ),
+        "LOC": "in on at by with under above beside near inside outside behind like",
+        "PREVERBAL": (
+            "always sometimes often usually rarely recently already still never just also only"
+        ),
+        "CLAUSE_ADVERB": (
+            "today yesterday tomorrow sometimes unfortunately fortunately perhaps please"
+        ),
+        "SUBORD": "that if whether because although",
+        "WH": "who whom what which where when why how",
+        "WH_SUBJECT": "who what which",
+        "WHDET": "what which whose",
+        "WH_GAP": "who whom what which",
+        "REL_SUBJECT": "that who which",
+        "REL_OBJECT": "that who whom which",
+        "WH_ADJUNCT": "where when why how",
+        "BE_first": "am was",
+        "BE_third": "is was",
+        "BE_plural": "are were",
+        "BE_BASE": "be",
+        "BE_ING": "being",
+        "BE_PART": "been",
+        "HAVE_first": "have had",
+        "HAVE_third": "has had",
+        "HAVE_plural": "have had",
+        "HAVE_BASE": "have",
+        "DO_first": "do did",
+        "DO_third": "does did",
+        "DO_plural": "do did",
+        "MODAL": "can could may might will would shall should must",
+        "NEG": "not",
+        "TOUGH_ADJ": (
+            "easy hard difficult impossible pleasant unpleasant interesting "
+            "irritating fun dangerous safe"
+        ),
+        "RAISING_ADJ": "likely unlikely certain uncertain bound apt supposed",
+        "TO": "to",
+        "BY": "by",
+        "BARE_PLACE": "school home work church bed hospital college university town prison",
+        "TRANSPORT": "bus train plane car taxi boat bicycle foot",
+        "THERE": "there",
+        "TIME": "last next this every",
+        "TIME_UNIT": "day week month year morning afternoon evening night",
+        "COMMA": ",",
+        "ADVERB": "today yesterday tomorrow soon then here there again too very suddenly",
+    }
+    words: dict[str, set[str]] = defaultdict(set)
+    for label, forms in groups.items():
+        for form in forms.split():
+            words[form].add(label)
+            if label == "PREVERBAL":
+                words[form].add("ADVERB")
+    reflexives = {
+        "first": "myself",
+        "third": "herself himself itself",
+        "plural": "ourselves themselves yourself yourselves",
+    }
+    for group, forms in reflexives.items():
+        for word in forms.split():
+            words[word].add(f"REFLEXIVE_{group}")
+    return dict(words)

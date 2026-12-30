@@ -1,0 +1,22 @@
+# Refactored bilingual grammar
+
+Exp17 starts from the final fitted exp16 model. The executable contains
+only the bilingual grammar, lexicons, surface patterns, and literal
+repairs.
+
+- [model](model/) contains the executable theory.
+- [experiment](experiment/) loads observations, freezes candidates, and collects judgments.
+- [evaluation](evaluation/) packages theories, scores MDL, and replays historical rounds.
+- [analysis](analysis/) compares counterexamples and inspects prediction layers.
+
+```sh
+PYTHONPATH=src uv run python -m workspace.exp_17 verify
+PYTHONPATH=src uv run python -m workspace.exp_17 inspect 'The tea has cooled.'
+PYTHONPATH=src uv run python -m workspace.exp_17 pack exp17.zip
+```
+
+Use `cycle BLiMP.zip in_domain_train-v1.0.json --output RUN --prepare-only`
+to freeze the first pending round. Additional models can be compared
+with `--candidate NAME=MODEL_DIRECTORY`. A model directory uses the
+same layout as [model](model/). Running the same command without
+`--prepare-only` collects or resumes the frozen observations.
