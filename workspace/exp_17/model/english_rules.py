@@ -53,6 +53,11 @@ def build_rules() -> dict[str, list[Rule]]:
         "@WHDET PLURAL INV_GAP",
     )
     add("INV_GAP", "INV_GAP @COORD GAP_CLAUSE")
+    for gapped in ("GAP_BARE", "GAP_PART", "GAP_PROGRESSIVE"):
+        inversion = f"INV_{gapped}"
+        add("INV_GAP", inversion)
+        for agreement in AGREEMENT:
+            add(inversion, f"{inversion} @COORD SUBJ_{agreement} {gapped}")
     add(
         "QUESTION",
         "@WH_SUBJECT PRED_third",
@@ -262,13 +267,14 @@ def add_auxiliary_patterns(add: Callable[..., None], agreement: str) -> None:
             f"{auxiliary} {subject} {phrase}",
             f"{auxiliary} @CONTRACTED_NEG {subject} {phrase}",
         )
+        inversion = f"INV_{gapped}"
         add(
-            "INV_GAP",
+            inversion,
             f"{auxiliary} {subject} {gapped}",
             f"{auxiliary} @CONTRACTED_NEG {subject} {gapped}",
         )
         if verb in {"DO", "HAVE"}:
-            add("INV_GAP", f"{auxiliary} {subject} @NEG {gapped}")
+            add(inversion, f"{auxiliary} {subject} @NEG {gapped}")
 
 
 def typed_subjects(rules: dict[str, list[Rule]]) -> None:

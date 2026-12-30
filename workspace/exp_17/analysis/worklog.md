@@ -640,3 +640,26 @@ case constraints recovered some additional texts but increased
 MDL. A chart-wide English polarity feature recovered two examples
 where a relative clause incorrectly licensed matrix `any`, at a
 cost of about 296 B. These proposals were kept separate.
+
+### Shared auxiliaries in coordinated questions
+
+An inverted auxiliary selects one verbal form across coordinated
+clauses while the wh phrase binds a slot in each clause. For
+example, `has the editor read and the assistant checked` takes
+participles in both clauses. The second subject has its own
+nominal features. Requiring a separate finite predicate in the
+second clause had excluded this construction.
+
+| Model | Separate archive MDL (B) | Matched MDL (B) | Exact repairs |
+| --- | ---: | ---: | ---: |
+| Exp16 | 85,833.621 | 75,471.621 | 3,117 |
+| Compact candidate | 76,425.496 | 71,882.496 | 2,167 |
+| High-coverage candidate | 80,308.694 | 73,968.694 | 1,834 |
+
+The high-coverage variant removes 20 English repairs and adds
+2. The compact variant removes 19 and adds 2. Coordinating every
+bare, progressive, and participial phrase also licensed an
+unfilled conjunct in `What should Laura bike to and Dawn?`. The
+selected grammar applies shared form selection to the inversion
+construction. It preserves all unanimous observations after fitting
+repairs.

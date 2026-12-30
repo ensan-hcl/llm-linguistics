@@ -182,3 +182,9 @@ def test_quotation_marker_cannot_stack_with_matrix_case(grammar: Grammar) -> Non
     assert grammar.parse("母は弟に「本を読んで」と言った。")
     assert not grammar.parse("母は弟に「本を読んで」に言った。")
     assert not grammar.parse("母は弟に「本を読んで」とに言った。")
+
+
+def test_coordinated_questions_inherit_auxiliary_verb_form(grammar: Grammar) -> None:
+    assert grammar.parse("Which labels did the editor check and the assistant print?")
+    assert grammar.parse("Which reports has the editor read and the assistant checked?")
+    assert not grammar.parse("Which reports has the editor read and the assistant checking?")
