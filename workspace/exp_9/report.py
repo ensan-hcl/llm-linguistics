@@ -159,7 +159,9 @@ def random_panel() -> dict:
 
 
 def report() -> dict:
-    examples, observed, summary = corpus(ROOT, read_judgments=True, through=9)
+    examples, observed, summary = corpus(
+        ROOT, read_judgments=True, through=9, exclude=(HERE / "heldout",)
+    )
     old_examples, old_observed, _ = corpus(ROOT, read_judgments=True, through=8)
     old_count = len(old_observed)
     if old_examples != examples[:old_count] or old_observed != observed[:old_count]:

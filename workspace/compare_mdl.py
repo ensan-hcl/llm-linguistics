@@ -98,9 +98,17 @@ THEORIES = {
 
 
 def corpus(
-    root: Path, *, read_judgments: bool, through: int | None = None
+    root: Path,
+    *,
+    read_judgments: bool,
+    through: int | None = None,
+    exclude: tuple[Path, ...] = (),
 ) -> tuple[list[Example], list[bool], dict]:
-    manifests = sorted((root / "workspace").glob("exp_*/**/manifest.json"))
+    manifests = sorted(
+        path
+        for path in (root / "workspace").glob("exp_*/**/manifest.json")
+        if not any(path.is_relative_to(directory) for directory in exclude)
+    )
     examples: list[Example] = []
     observed: list[bool] = []
     responses_count = 0

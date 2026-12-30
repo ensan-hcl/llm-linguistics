@@ -66,6 +66,17 @@ ATTESTED_NAMES = [
     "steven",
     "wendy",
 ]
+SECOND_PANEL_NAMES = [
+    "alicia",
+    "deanna",
+    "emily",
+    "heidi",
+    "lori",
+    "omar",
+    "paula",
+    "sharon",
+    "sonia",
+]
 PREPOSITIONS = {
     "about",
     "above",
@@ -101,8 +112,8 @@ PREPOSITIONS = {
 }
 
 
-def panels(language: str) -> list[str]:
-    return [item.sentence for item in Run.load(HERE / "rounds" / language).items]
+def panel_texts(language: str, directory: str) -> list[str]:
+    return [item.sentence for item in Run.load(HERE / directory / language).items]
 
 
 def index(path: Path) -> set[str]:
@@ -129,10 +140,27 @@ def wordnet_frames(path: Path) -> dict[str, set[int]]:
     return dict(frames)
 
 
-def english_entries(wordnet: Path, unimorph: Path) -> dict:
-    sentences = panels("en")
+def wordnet_person_names(path: Path) -> set[str]:
+    names = set()
+    with path.open(encoding="utf-8") as lines:
+        for line in lines:
+            if line[0].isspace():
+                continue
+            fields = line.split("|", 1)[0].split()
+            if fields[1] != "18":  # WordNet's noun.person lexicographer file
+                continue
+            end = 4 + 2 * int(fields[3], 16)
+            pointer_count = int(fields[end])
+            if "@i" in fields[end + 1 : end + 1 + 4 * pointer_count : 4]:
+                names.update(word for word in fields[4:end:2] if re.fullmatch("[A-Z][a-z]+", word))
+    return names
+
+
+def english_entries(wordnet: Path, unimorph: Path, *, include_heldout: bool) -> dict:
+    original = panel_texts("en", "rounds")
+    added = panel_texts("en", "heldout") if include_heldout else []
     base = Grammar("en", "closed")
-    words = {word for sentence in sentences for word in english_tokens(sentence)}
+    words = {word for sentence in original + added for word in english_tokens(sentence)}
     unknown = {word for word in words if not base.segmentable(word)}
 
     nouns = index(wordnet / "index.noun")
@@ -202,6 +230,8 @@ def english_entries(wordnet: Path, unimorph: Path) -> dict:
         for row in exceptions:
             plural, *_ = row.split()
             add("N_pl", plural)
+            if include_heldout:
+                add("N_pl", "ex-" + plural)
 
     for category, members in DETERMINERS.items():
         for word in members:
@@ -211,11 +241,35 @@ def english_entries(wordnet: Path, unimorph: Path) -> dict:
     add("N_pl", "women")
     for name in ATTESTED_NAMES:
         add("NAME", name)
-    for sentence in sentences:
+    for sentence in original:
         # Ignore the sentence-initial capital when inferring proper-name status.
         for token in re.findall(r"[A-Za-z]+", sentence)[1:]:
             if token.istitle():
                 add("NAME", token.lower())
+    if include_heldout:
+        for name in SECOND_PANEL_NAMES:
+            add("NAME", name)
+        names = wordnet_person_names(wordnet / "data.noun")
+        for sentence in original + added:
+            for token in re.findall(r"[A-Za-z]+", sentence):
+                if token in names and token.lower() + " " not in base.lexicon["NAME"]:
+                    surfaces["NAME"].add(token.lower())
+        for sentence in added:
+            tokens = re.findall(r"[A-Za-z]+", sentence)
+            for i, token in enumerate(tokens[1:], start=1):
+                neighbors = tokens[max(1, i - 1) : i] + tokens[i + 1 : i + 2]
+                if (
+                    token.istitle()
+                    and token.lower() not in adjectives
+                    and not any(word.istitle() for word in neighbors)
+                ):
+                    add("NAME", token.lower())
+        for word in unknown:
+            if word.startswith("ex-") and word.removeprefix("ex-") in nouns:
+                add("N_sg", word)
+            if word.endswith("men") and word[:-3] + "man" in nouns:
+                add("N_pl", word)
+        add("N_pl", "mentees")
     return {"surfaces": {category: sorted(forms) for category, forms in sorted(surfaces.items())}}
 
 
@@ -250,7 +304,7 @@ def kind_for(lemma: str, paradigm: str) -> str | None:
     return None
 
 
-def japanese_entries(jmdict: Path) -> dict:
+def japanese_entries(jmdict: Path, *, include_heldout: bool) -> dict:
     dictionary = import_module("sudachipy.dictionary")
     tokenizer = dictionary.Dictionary(dict="small").tokenizer()
     base = Grammar("ja", "closed")
@@ -259,6 +313,11 @@ def japanese_entries(jmdict: Path) -> dict:
     adjectives: set[str] = set()
     known_verbs = {word for words in inventory.VERB_GROUPS.values() for word in words}
     known_adjectives = set(inventory.WORD_GROUPS["ADJ"]) | set(inventory.WORD_GROUPS["ADJ_STAT"])
+    nominal_prefixes = {"お", "ご", "御"}
+    nominal_suffixes = {"さん", "氏", "君", "様", "たち", "達", "ら"}
+    if include_heldout:
+        nominal_prefixes.update({"不", "非", "無", "未"})
+        nominal_suffixes.update({"物", "長", "団", "省", "隊", "室"})
 
     def add(categories: Iterable[str], *words: str) -> None:
         for category in categories:
@@ -266,7 +325,10 @@ def japanese_entries(jmdict: Path) -> dict:
                 word for word in words if word and word not in base.lexicon.get(category, ())
             )
 
-    for sentence in panels("ja"):
+    sentences = panel_texts("ja", "rounds")
+    if include_heldout:
+        sentences.extend(panel_texts("ja", "heldout"))
+    for sentence in sentences:
         tokens = tokenizer.tokenize(sentence)
         for i, token in enumerate(tokens):
             if token.is_oov():
@@ -296,9 +358,9 @@ def japanese_entries(jmdict: Path) -> dict:
                     if i + 1 < len(tokens) and tokens[i + 1].part_of_speech()[0] == "接尾辞"
                     else ""
                 )
-                if prefix not in {"お", "ご", "御"}:
+                if prefix not in nominal_prefixes:
                     prefix = ""
-                if suffix not in {"さん", "氏", "君", "様", "たち", "達", "ら"}:
+                if suffix not in nominal_suffixes:
                     suffix = ""
                 if prefix or suffix:
                     add(categories, prefix + surface + suffix)
@@ -306,14 +368,24 @@ def japanese_entries(jmdict: Path) -> dict:
                 add(("NA",), lemma)
             elif group in {"副詞", "連体詞"}:
                 add(("ADV" if group == "副詞" else "DET",), lemma, surface)
-            elif group == "形容詞" and lemma.endswith("い") and lemma not in known_adjectives:
-                adjectives.add(lemma)
-            elif (
-                group == "動詞"
-                and lemma not in known_verbs
-                and (inflection := kind_for(lemma, paradigm))
-            ):
-                verbs.add((lemma, inflection))
+            elif group == "形容詞" and lemma.endswith("い"):
+                if lemma not in known_adjectives:
+                    adjectives.add(lemma)
+                if include_heldout and i + 1 < len(tokens):
+                    suffix = tokens[i + 1]
+                    if suffix.part_of_speech()[0] == "接尾辞":
+                        if suffix.dictionary_form() == "さ":
+                            add(("N",), lemma[:-1] + "さ")
+                        elif suffix.dictionary_form() == "がる":
+                            verbs.add((lemma[:-1] + "がる", "godan"))
+            elif group == "動詞":
+                if include_heldout and paradigm == "サ行変格" and lemma.endswith("ずる"):
+                    lemma = lemma[:-2] + "じる"
+                    paradigm = "上一段"
+                elif include_heldout and lemma == "いる" and paradigm.startswith("五段"):
+                    verbs.add((lemma, "godan"))
+                if lemma not in known_verbs and (inflection := kind_for(lemma, paradigm)):
+                    verbs.add((lemma, inflection))
     lemmas = {word for word, _ in verbs}
     frames = jmdict_frames(jmdict, lemmas | {lemma.removesuffix("する") for lemma in lemmas})
     return {
@@ -337,10 +409,13 @@ def main() -> None:
     parser.add_argument("wordnet_dict", type=Path)
     parser.add_argument("unimorph_english", type=Path)
     parser.add_argument("jmdict_gzip", type=Path)
+    parser.add_argument("--include-heldout", action="store_true")
     parser.add_argument("--output", type=Path, default=DIRECTORY)
     args = parser.parse_args()
-    english = english_entries(args.wordnet_dict, args.unimorph_english)
-    japanese = japanese_entries(args.jmdict_gzip)
+    english = english_entries(
+        args.wordnet_dict, args.unimorph_english, include_heldout=args.include_heldout
+    )
+    japanese = japanese_entries(args.jmdict_gzip, include_heldout=args.include_heldout)
     write_json(args.output / "en.json", english)
     write_json(args.output / "ja.json", japanese)
 

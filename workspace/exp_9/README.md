@@ -48,27 +48,42 @@ original exp9 snapshot at commit `5e67f2c`.
 
 ## Expanded vocabulary
 
-The current exp9 grammar adds vocabulary selected from the 500 random-panel
-sentence texts. The builder reads the manifests and lexical sources.
+The first expansion used the original 500 panel sentences. The current
+grammar adds vocabulary from the second 500 sentences as well.
+The builder reads the manifests and lexical sources.
 It uses WordNet for English lexical categories and verb frames, UniMorph
 for English inflections, SudachiDict for Japanese segmentation and
 lexical categories, and JMdict for Japanese verb transitivity. The tables
-include several attested English proper names and Japanese nominal
-compounds with honorific or plural affixes. The grammar ZIP includes both
-tables and the loader. The closed profile remains available through
+include attested English proper names and Japanese derived nouns and verbs.
+The grammar ZIP includes both tables and the loader. The closed profile remains available through
 `Grammar(language, "closed")`.
 
-The extended report compares the current grammar with the archived closed
-snapshot on the same observations. It reports the random panel used to
-select vocabulary separately from the earlier observation corpus.
+The second-expansion report compares the current grammar with the archived
+first expansion. Its second-panel scores use error rates from the preceding
+5,199 judgments. Both expansions are also scored on all 5,699 observations.
 
 ```sh
-PYTHONPATH=src uv run --no-sync python -m workspace.exp_9.vocabulary_report
+PYTHONPATH=src uv run --no-sync python -m workspace.exp_9.vocabulary_report --second-expansion
 
 PYTHONPATH=src uv run --with sudachipy==0.7.0 --with sudachidict-small==20261015 \
   python -m workspace.exp_9.build_vocabulary WORDNET_DICT UNIMORPH_ENG JMDICT_GZIP \
-  --output /tmp/exp9-vocabulary-rebuilt
+  --include-heldout --output /tmp/exp9-vocabulary-rebuilt
 ```
 
-[Expanded-vocabulary results](vocabulary_results.json) ·
+[First expansion results](vocabulary_results.json) ·
+[Second expansion results](second_expansion_results.json) ·
 [Lexical sources and licenses](../../docs/third-party.md)
+
+## Independent vocabulary evaluation
+
+The second panel drew 250 new sentences per language from the same source
+snapshots. It compared the closed and first expansion bundles, with
+predictions frozen before collection and error rates fixed from the
+original 5,199 observations.
+
+```sh
+PYTHONPATH=src uv run --no-sync python -m workspace.exp_9.heldout_report
+```
+
+[Frozen predictions](heldout/predictions.json) ·
+[Independent panel results](heldout/results.json)
