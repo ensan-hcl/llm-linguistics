@@ -5,16 +5,15 @@ from zipfile import ZipFile
 from llm_linguistics.data import read_json
 from llm_linguistics.mdl import predict
 
-from ..analysis.errors import errors_in
 from ..experiment.observations import (
     WORKSPACE,
     Batch,
-    Counts,
     History,
     through_exp15,
     through_exp16,
 )
 from .archive import (
+    FLIPS_MEMBER,
     PACKAGE,
     bundle_package,
     digest,
@@ -25,11 +24,17 @@ from .archive import (
 )
 from .lexical_repertoire import Repertoire, scope_archive, surface_vocabulary
 from .lexicon_encoding import normalize_packing
-from .scoring import examples_for, score_batch, score_training, training_cost
+from .scoring import (
+    consensus_errors,
+    errors_in,
+    examples_for,
+    score_batch,
+    score_training,
+    training_cost,
+)
 
 REFERENCE = WORKSPACE / "exp_16"
 OLD_FLIPS = "exp14/flips.bin"
-NEW_FLIPS = "exp17_model/flips.bin"
 
 
 def reference_archive(metadata: dict) -> bytes:
@@ -38,6 +43,14 @@ def reference_archive(metadata: dict) -> bytes:
     if digest(archive) != checksum:
         raise ValueError(f"Invalid reference archive: {checksum}.")
     return archive
+
+
+def final_reference(history: History) -> tuple[bytes, dict]:
+    final = read_json(REFERENCE / "final" / "frozen.json")
+    if history.digest != final["training_sha256"]:
+        raise ValueError("The training data changed since exp16 was frozen.")
+    model = final["model"]
+    return reference_archive(model), model
 
 
 def structural_archive(archive: bytes) -> bytes:
@@ -50,16 +63,13 @@ def without_repairs(previous: bytes, current: bytes) -> tuple[bytes, bytes]:
     empty = encode_repairs(())
     return (
         replace_member(previous, OLD_FLIPS, empty),
-        replace_member(current, NEW_FLIPS, empty),
+        replace_member(current, FLIPS_MEMBER, empty),
     )
 
 
 def verify_model(probes: list[str], *, require_equivalence: bool = False) -> dict:
     history = through_exp16()
-    final = read_json(REFERENCE / "final" / "frozen.json")
-    if history.digest != final["training_sha256"]:
-        raise ValueError("The training data changed since exp16 was frozen.")
-    previous = reference_archive(final["model"])
+    previous, reference = final_reference(history)
     current = pack_model()
     corpus = [("text", text) for text in dict.fromkeys([*history.counts, *probes])]
     old_base, new_base = without_repairs(previous, current)
@@ -90,7 +100,7 @@ def verify_model(probes: list[str], *, require_equivalence: bool = False) -> dic
         }
     previous_cost = score_training(previous, history.counts)
     current_cost = score_training(current, history.counts)
-    if previous_cost.mdl_bytes != final["model"]["training_mdl_bytes"]:
+    if previous_cost.mdl_bytes != reference["training_mdl_bytes"]:
         raise ValueError("The reference training MDL changed.")
     return {
         "training_texts": history.size[0],
@@ -100,7 +110,7 @@ def verify_model(probes: list[str], *, require_equivalence: bool = False) -> dic
         "reference_mdl_bytes": previous_cost.mdl_bytes,
         "refactored_mdl_bytes": current_cost.mdl_bytes,
         "refactored_zip_bytes": current_cost.theory_bytes,
-        "reference_repair_keys": final["model"]["literal_keys"],
+        "reference_repair_keys": reference["literal_keys"],
         "refactored_repair_keys": len(repair_keys(current)),
         "refactored_sha256": digest(current),
     }
@@ -108,14 +118,12 @@ def verify_model(probes: list[str], *, require_equivalence: bool = False) -> dic
 
 def compare_packing(repertoire: Repertoire | None = None) -> dict:
     history = through_exp16()
-    final = read_json(REFERENCE / "final" / "frozen.json")
-    if history.digest != final["training_sha256"]:
-        raise ValueError("The training data changed since exp16 was frozen.")
+    previous, _ = final_reference(history)
     examples = [("text", text) for text in history.counts]
     vocabulary = surface_vocabulary(history.counts) if repertoire is not None else set()
     results = {}
     for name, archive, package in (
-        ("exp16", reference_archive(final["model"]), OLD_FLIPS.split("/")[0]),
+        ("exp16", previous, OLD_FLIPS.split("/")[0]),
         ("exp17", pack_model(), PACKAGE),
     ):
         expected = predict(archive, examples)
@@ -138,16 +146,6 @@ def compare_packing(repertoire: Repertoire | None = None) -> dict:
             sizes[scheme] = training_cost(len(repacked), history.counts, outputs).mdl_bytes
         results[name] = sizes
     return results
-
-
-def consensus_errors(
-    corpus: list[tuple[str, str]], answers: list[bool], counts: Counts
-) -> set[str]:
-    return {
-        text
-        for (_, text), answer in zip(corpus, answers, strict=True)
-        if text in counts and len(counts[text]) == 1 and not counts[text][answer]
-    }
 
 
 def verify_round(directory: Path, history: History) -> int:

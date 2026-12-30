@@ -3,11 +3,10 @@ from itertools import combinations
 from typing import NamedTuple
 from unicodedata import normalize
 
-from llm_linguistics.data import read_json
 from llm_linguistics.mdl import predict
 
 from ..evaluation.archive import pack_model
-from ..evaluation.replay import REFERENCE, reference_archive, structural_archive, without_repairs
+from ..evaluation.replay import final_reference, structural_archive, without_repairs
 from ..experiment.observations import Counts, through_exp16
 from ..model.english import tokens_for
 from ..model.text import is_japanese
@@ -73,10 +72,8 @@ def compare_contrasts() -> dict:
             sentence for item in contrasts for sentence in (item.accepted, item.rejected)
         )
     ]
-    final = read_json(REFERENCE / "final" / "frozen.json")
-    if history.digest != final["training_sha256"]:
-        raise ValueError("The contrast corpus does not match the exp16 checkpoint.")
-    archives = without_repairs(reference_archive(final["model"]), pack_model())
+    previous, _ = final_reference(history)
+    archives = without_repairs(previous, pack_model())
     texts = [text for _, text in corpus]
     before, after = [
         dict(zip(texts, predict(structural_archive(archive), corpus), strict=True))

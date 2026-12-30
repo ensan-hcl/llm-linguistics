@@ -6,7 +6,7 @@ from pathlib import Path
 from .analysis.ablation import shared_constraint_coverage
 from .analysis.contrasts import compare_contrasts
 from .analysis.coverage import compare_coverage, english_rule_coverage
-from .analysis.errors import inspect_sentence
+from .analysis.inspection import inspect_sentence
 from .analysis.trees import english_tree
 from .evaluation.archive import PACKAGE, bundle_package, pack_model, parse_candidates
 from .evaluation.candidates import compare_candidates

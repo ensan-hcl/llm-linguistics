@@ -3,17 +3,11 @@ from collections import Counter, defaultdict
 from typing import TypedDict
 
 from llm_linguistics.chart import Derivation
-from llm_linguistics.data import read_json
 from llm_linguistics.mdl import predict
 
 from ..evaluation.archive import pack_model
-from ..evaluation.replay import (
-    REFERENCE,
-    consensus_errors,
-    reference_archive,
-    structural_archive,
-    without_repairs,
-)
+from ..evaluation.replay import final_reference, structural_archive, without_repairs
+from ..evaluation.scoring import consensus_errors
 from ..experiment.observations import through_exp16
 from ..model import Grammar
 from ..model.text import is_japanese
@@ -37,10 +31,10 @@ class ConditionCoverage(TypedDict):
 
 def compare_coverage(*, structural: bool = False) -> dict:
     history = through_exp16(include_conditions=True)
-    final = read_json(REFERENCE / "final" / "frozen.json")
-    if history.digest != final["training_sha256"] or history.conditions is None:
-        raise ValueError("The annotated training corpus does not match the exp16 checkpoint.")
-    reference, candidate = without_repairs(reference_archive(final["model"]), pack_model())
+    if history.conditions is None:
+        raise ValueError("Coverage by condition requires annotated observations.")
+    previous, _ = final_reference(history)
+    reference, candidate = without_repairs(previous, pack_model())
     if structural:
         reference = structural_archive(reference)
         candidate = structural_archive(candidate)
