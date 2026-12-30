@@ -63,3 +63,12 @@ and 179 appear. At the structural layer, before inherited surface
 patterns, 653 old errors disappear and 198 appear. All consistent
 observations still reproduce after the exact repairs. The mixed cost is
 included in every size. The measurements are on the fitting corpus.
+
+### Surface rule ablation
+
+Re-scoring the inherited overrides against the new grammar removed five
+English rules. Some granted blanket acceptance to phrases ending in
+`about` or `people`; the grammar now handles enough of those contexts to
+outperform the override. Removing all five made 23 exact repairs
+unnecessary and introduced 11. The fitted archive scores 83,543.621 B
+with 2,688 exact repairs. Its structural predictions are unchanged.
