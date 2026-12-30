@@ -81,3 +81,53 @@ def apply_corrections(predictions: Sequence[bool], corrections: bytes) -> list[b
         predicted ^ bool(mask[index // 8] & (1 << (index % 8)))
         for index, predicted in enumerate(predictions)
     ]
+
+
+Probability = tuple[int, int]
+
+
+def encode_answers(probabilities: Iterable[Probability], observed: Iterable[bool]) -> bytes:
+    """Encode Boolean outcomes in an exact arithmetic interval, rounded to whole bytes."""
+    lower, width, scale = 0, 1, 1
+    for (positive, total), answer in zip(probabilities, observed, strict=True):
+        if not 0 <= positive <= total or total == 0:
+            raise ValueError("Expected a probability as a nonnegative numerator and denominator.")
+        negative = total - positive
+        weight = positive if answer else negative
+        if weight == 0:
+            raise ValueError("The model assigns zero probability to an observed answer.")
+        if weight == total:
+            continue
+        lower = lower * total + (width * negative if answer else 0)
+        width *= weight
+        scale *= total
+
+    size = max(0, (scale.bit_length() - width.bit_length()) // 8)
+    while True:
+        units = 1 << (8 * size)
+        encoded = (lower * units + scale - 1) // scale
+        if (encoded + 1) * scale <= (lower + width) * units:
+            return encoded.to_bytes(size, "big")
+        size += 1
+
+
+def decode_answers(probabilities: Iterable[Probability], encoded: bytes) -> list[bool]:
+    numerator = int.from_bytes(encoded, "big")
+    denominator = 1 << (8 * len(encoded))
+    answers = []
+    for positive, total in probabilities:
+        if not 0 <= positive <= total or total == 0:
+            raise ValueError("Expected a probability as a nonnegative numerator and denominator.")
+        if positive in (0, total):
+            answers.append(positive == total)
+            continue
+        scaled = numerator * total
+        boundary = denominator * (total - positive)
+        answer = scaled >= boundary
+        answers.append(answer)
+        if answer:
+            numerator = scaled - boundary
+            denominator *= positive
+        else:
+            numerator, denominator = scaled, boundary
+    return answers

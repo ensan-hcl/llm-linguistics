@@ -2,7 +2,14 @@ from pathlib import Path
 
 import pytest
 
-from llm_linguistics.mdl import apply_corrections, encode_corrections, pack_theory, predict
+from llm_linguistics.mdl import (
+    apply_corrections,
+    decode_answers,
+    encode_answers,
+    encode_corrections,
+    pack_theory,
+    predict,
+)
 
 
 def test_theory_and_corrections_reconstruct_ordered_judgments(tmp_path: Path) -> None:
@@ -27,3 +34,13 @@ def test_theory_and_corrections_reconstruct_ordered_judgments(tmp_path: Path) ->
     assert apply_corrections(predictions, corrections) == observed
     with pytest.raises(ValueError, match="judgment slots"):
         apply_corrections(predictions[:8], corrections)
+
+
+def test_arithmetic_code_recovers_mixed_and_deterministic_answers() -> None:
+    probabilities = [(0, 1), (1, 3), (1, 1), (3, 5), (1, 2)] * 4
+    observed = [False, True, True, False, False] * 4
+    encoded = encode_answers(probabilities, observed)
+    assert decode_answers(probabilities, encoded) == observed
+    assert encode_answers([(1, 1), (0, 1)], [True, False]) == b""
+    with pytest.raises(ValueError, match="zero probability"):
+        encode_answers([(1, 1)], [False])

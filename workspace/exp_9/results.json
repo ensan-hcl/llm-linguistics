@@ -1,0 +1,97 @@
+{
+  "corpus": {
+    "runs": 199,
+    "responses": 1095,
+    "judgments": 5199,
+    "distinct_sentences": 4247,
+    "judgments_by_language": {
+      "en": 990,
+      "ja": 4209
+    },
+    "judgments_by_experiment": {
+      "exp_1": 24,
+      "exp_2": 240,
+      "exp_3": 216,
+      "exp_4": 3503,
+      "exp_7": 716,
+      "exp_9": 500
+    },
+    "example_slots_sha256": "1e0e664aa3c252b665fb182c098c65fbee2324475fd503c2f32429d25736d631",
+    "judgments_sha256": "c881500cb49b07c7672feeb0bd7b31d05dc8a66174d3b494c109b29291723e5a"
+  },
+  "sample": {
+    "en": {
+      "judgments": 250,
+      "accepted": 128,
+      "sessions": 25,
+      "exp8_matches": 122
+    },
+    "ja": {
+      "judgments": 250,
+      "accepted": 222,
+      "sessions": 25,
+      "exp8_matches": 36
+    }
+  },
+  "grammar_zip": {
+    "exp8": {
+      "bytes": 23826,
+      "sha256": "d5b9803ae00ad1fef92bace8b0c0ad468e51103b92e96d23b497554795a676be",
+      "expanded_correction_bytes": 532,
+      "legacy_correction_bytes": 467,
+      "noise_parameter_bytes": 16
+    },
+    "exp9": {
+      "bytes": 23290,
+      "sha256": "2d8fcd884cc633a5ab5b6ce2d9a13cade81c9fbcc9fba55670d3b4abfe61e08d",
+      "expanded_correction_bytes": 532,
+      "legacy_correction_bytes": 467,
+      "noise_parameter_bytes": 16
+    }
+  },
+  "prediction_disagreements": {
+    "legacy": 0,
+    "new": 0
+  },
+  "point_query": {
+    "dictionary_keys": 4247,
+    "models": {
+      "one_bit": {
+        "model_bytes": 0,
+        "answer_bits": 5199.0,
+        "total_bits": 5199.0,
+        "verified_answer_stream_bytes": 650
+      },
+      "dictionary": {
+        "model_bytes": 46823,
+        "answer_bits": 163.887121,
+        "total_bits": 374747.887121,
+        "verified_answer_stream_bytes": 21
+      },
+      "exp8": {
+        "model_bytes": 23842,
+        "answer_bits": 4498.760945,
+        "total_bits": 195234.760945,
+        "verified_answer_stream_bytes": 563
+      },
+      "exp9": {
+        "model_bytes": 23306,
+        "answer_bits": 4498.760945,
+        "total_bits": 190946.760945,
+        "verified_answer_stream_bytes": 563
+      }
+    }
+  },
+  "batch_direct": {
+    "legacy": {
+      "judgments": 4699,
+      "judgment_bytes": 599,
+      "ordered_example_bytes": 41227
+    },
+    "expanded": {
+      "judgments": 5199,
+      "judgment_bytes": 661,
+      "ordered_example_bytes": 51706
+    }
+  }
+}

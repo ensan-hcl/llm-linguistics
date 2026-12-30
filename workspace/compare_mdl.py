@@ -97,12 +97,20 @@ THEORIES = {
 }
 
 
-def corpus(root: Path, *, read_judgments: bool) -> tuple[list[Example], list[bool], dict]:
+def corpus(
+    root: Path, *, read_judgments: bool, through: int | None = None
+) -> tuple[list[Example], list[bool], dict]:
     manifests = sorted((root / "workspace").glob("exp_*/**/manifest.json"))
     examples: list[Example] = []
     observed: list[bool] = []
     responses_count = 0
     by_experiment: Counter[str] = Counter()
+    if through is not None:
+        manifests = [
+            path
+            for path in manifests
+            if int(path.relative_to(root / "workspace").parts[0].removeprefix("exp_")) <= through
+        ]
     for path in manifests:
         run = Run.load(path.parent)
         sentences = {item.id: item.sentence for item in run.items}
