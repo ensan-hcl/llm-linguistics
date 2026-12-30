@@ -104,3 +104,48 @@ an incorrect past of `待つ`. An intransitive-frame trial also
 confused the arguments of the clauses in `ジョンの試験を受けた日に雨が降った。`.
 These trials are evidence for representing the boundary before widening
 the morphology or case checks.
+
+### Nominal features and predicate projection checkpoint
+
+A shared nominal feature mask now constrains referential dependencies.
+English reflexives use the local subject's person, number, and known
+referent type. Japanese classifiers check the noun they quantify. A
+floating classifier can attach to a compatible nominal earlier in the
+same clause, even across a different overt argument. For instance,
+`本を学生が2冊買った。` can attach the volume counter to `本`.
+The previous nearest-noun variant rejected four such scrambling cases
+and one genitive possessor. A person counter before `の` can introduce
+a possessor and is therefore not forced to count the following noun.
+
+English existential raising preserves the number of the nominal
+associate through the infinitival complement and the higher finite
+auxiliary. The same associate grammar accounts for elementary
+existentials and the contrast between strong and weak quantifiers.
+Four corpus judgments still accept a mismatched English reflexive
+under the grammatical account, and the existential trials found eight
+accepted negated strong-quantifier examples. Those observations retain
+their exact corrections where needed.
+
+The English lexical table was repacked with bzip2 using the existing
+front-coded format. Its outer ZIP contribution fell from 34,983 to
+32,651 B, and decoding produced the same complete word-to-category
+mapping. This 2,332 B reduction leaves nominal and existential
+structure within the original description budget.
+
+| Checkpoint | MDL (B) | Exact repairs |
+| --- | ---: | ---: |
+| Published exp16 | 85,833.621 | 3,117 |
+| Exp17 with nominal features and existential raising | 83,884.621 | 2,517 |
+
+On the same fitting data, structural errors fell from 3,638 to 2,987.
+Before exact repairs, the candidate removes 771 old errors and
+introduces 171. The final archive reproduces all unanimous judgments
+and preserves the exp16 binary outputs on mixed judgments. The
+phenomenon report records changes against the same corpus, including
+English reflexive gender agreement (41 to 21 errors), existential
+subject raising (31 to 13), and Japanese JCoLA overall (435 to 423).
+The anchored Japanese paradigm trial avoided the earlier false
+matches inside `期待した` and recovered 17 net cases, but still cost
+about 2.1 kB and misread the causative `帰した` and one request
+ending in `ください`. It remains a comparison rather than a model
+component.

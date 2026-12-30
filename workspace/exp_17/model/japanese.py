@@ -1,5 +1,72 @@
 import re
 
+from .frames import JA_CASE_BOUNDARY
+from .nominal import PERSON, Nominal, overlaps
+
+JA_NOMINAL_KINDS = {
+    PERSON: [
+        "子供",
+        "子ども",
+        "こども",
+        "学生",
+        "生徒",
+        "先生",
+        "教師",
+        "友達",
+        "友人",
+        "乗客",
+        "弟",
+        "妹",
+        "男",
+        "女",
+        "人",
+        "男性",
+        "女性",
+    ],
+    Nominal.ANIMAL: [
+        "猫",
+        "ネコ",
+        "犬",
+        "イヌ",
+        "魚",
+        "馬",
+        "牛",
+        "鳥",
+        "鹿",
+        "虫",
+        "蝶",
+        "ペット",
+    ],
+    Nominal.VOLUME: ["本", "書籍", "文庫", "雑誌", "漫画", "マンガ", "小説", "教科書", "ノート"],
+}
+JA_COUNTERS = {"人": PERSON, "名": PERSON, "匹": Nominal.ANIMAL, "冊": Nominal.VOLUME}
+JA_HEADS = {noun: kind for kind, nouns in JA_NOMINAL_KINDS.items() for noun in nouns}
+JA_NUMBER = r"[0-9０-９一二三四五六七八九十百千数]+"
+JA_NOUN = "|".join(sorted(JA_HEADS, key=lambda noun: (-len(noun), noun)))
+JA_COUNTER_PHRASE = re.compile(
+    rf"{JA_NUMBER}(?P<counter>[人名匹冊])の(?P<head>{JA_NOUN})(?=[がはをにへとでのも、。！？]|$)"
+)
+JA_CASE_HEAD = re.compile(rf"(?P<head>{JA_NOUN})(?=[がを])")
+JA_FLOATING_COUNTER = re.compile(
+    rf"(?P<head>{JA_NOUN})[がを](?:[一-龯ァ-ヿー]{{1,8}}(?:で|に|から))?"
+    rf"(?P<number>{JA_NUMBER})(?P<counter>[人名匹冊])(?=[一-龯ァ-ヿ]|[、。！？]|$)"
+)
+
+
+def licenses_classifier(text: str) -> bool:
+    for match in JA_COUNTER_PHRASE.finditer(text):
+        counter = JA_COUNTERS[match["counter"]]
+        if counter != PERSON and not overlaps(JA_HEADS[match["head"]], counter):
+            return False
+    for clause in JA_CASE_BOUNDARY.split(text):
+        for match in JA_FLOATING_COUNTER.finditer(clause):
+            counter = JA_COUNTERS[match["counter"]]
+            possible_heads = JA_CASE_HEAD.finditer(clause[: match.start("number")])
+            if not any(overlaps(JA_HEADS[head["head"]], counter) for head in possible_heads):
+                return False
+    return True
+
+
 CASE_COLLISION = re.compile(r"[がをへ][をへ]|[をへにで]が|[にで]を|[をへ]に")
 CASE_BOUNDARY_COLLISION = re.compile(r"(?:がに|をで)(?=[一-龯ァ-ヿ、]|ください|$)")
 DOUBLE_OBJECT = re.compile(r"のを[一-龯ァ-ヿー]+を[^てで、。]*$")
@@ -52,7 +119,8 @@ class Japanese:
         if text.endswith("な") and text[:-1].endswith(self.na_endings):
             return False
         return (
-            not REDUNDANT_NOMINALIZER.search(text)
+            licenses_classifier(text)
+            and not REDUNDANT_NOMINALIZER.search(text)
             and (NOMINAL_FRAGMENT.search(text) or ASSERTION_END.search(text)) is not None
             and not any(rule.search(text) for rule in CLAUSE_CONSTRAINTS)
             and self.licenses_adjective_ending(text)

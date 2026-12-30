@@ -1,13 +1,105 @@
+import json
 from collections import defaultdict
 from itertools import pairwise
 from pathlib import Path
 
 from llm_linguistics.chart import recognize
 
-from .english_lexicon import MASS, closed_classes, vowel_onset
+from .english_lexicon import (
+    EXISTENTIAL_BY_WORD,
+    MASS,
+    closed_classes,
+    existential_categories,
+    vowel_onset,
+)
 from .english_rules import build_rules
+from .nominal import INANIMATE, OPEN, PERSON, REFERENT_KINDS, Nominal
 from .storage import read_groups
 from .text import ENGLISH_TOKEN
+
+EN_REFERENTS = {
+    Nominal.MALE: [
+        "he",
+        "man",
+        "boy",
+        "gentleman",
+        "sir",
+        "uncle",
+        "brother",
+        "father",
+        "husband",
+        "son",
+        "nephew",
+        "grandfather",
+        "grandson",
+        "king",
+        "actor",
+    ],
+    Nominal.FEMALE: [
+        "she",
+        "woman",
+        "girl",
+        "lady",
+        "aunt",
+        "sister",
+        "mother",
+        "wife",
+        "daughter",
+        "niece",
+        "grandmother",
+        "granddaughter",
+        "queen",
+        "actress",
+    ],
+    Nominal.OTHER: [
+        "it",
+        "report",
+        "bicycle",
+        "bike",
+        "building",
+        "school",
+        "drawer",
+        "screen",
+        "chair",
+        "jacket",
+        "hat",
+        "rain",
+        "sweater",
+    ],
+    Nominal.ANIMAL: [
+        "cat",
+        "dog",
+        "bird",
+        "horse",
+        "cow",
+        "rabbit",
+        "mouse",
+        "tiger",
+        "lion",
+        "elephant",
+    ],
+}
+EN_NOUN_KINDS = {noun: kind for kind, nouns in EN_REFERENTS.items() for noun in nouns}
+REFERENT_TAGS = {kind: tag for tag, kind in REFERENT_KINDS.items()}
+NONPERSON_NAMES = frozenset(
+    [
+        "balkans",
+        "borgias",
+        "churchill",
+        "clintons",
+        "do",
+        "french",
+        "great",
+        "harvard",
+        "i",
+        "impressionists",
+        "lakes",
+        "lutherans",
+        "spain",
+        "the",
+        "university",
+    ]
+)
 
 NEGATIVE_AUXILIARIES = {"ca": "can", "wo": "will", "sha": "shall"}
 DEMONSTRATIVE_NUMBER = {"this": "N_SG", "that": "N_SG", "these": "N_PL", "those": "N_PL"}
@@ -45,6 +137,13 @@ class English:
         self.open_words = lexicon
         (names,), _ = read_groups(Path(__file__).with_name("names.bin"))
         self.names = frozenset(names)
+        self.personal_names = self.names - NONPERSON_NAMES
+        with Path(__file__).with_name("name_gender.json").open() as stream:
+            self.name_genders = {
+                word: Nominal.MALE if inflection == "himself" else Nominal.FEMALE
+                for word, inflection in json.load(stream).items()
+                if word in self.names
+            }
         self.closed_words = closed_classes()
         self.rules = build_rules()
 
@@ -52,8 +151,9 @@ class English:
         word = token.lower()
         if word.endswith(("'s", "s'")) and word[:-2] not in {"it", "he", "she", "that", "what"}:
             return {"GENITIVE"}
+        existential = EXISTENTIAL_BY_WORD.get(word, set())
         if word in self.closed_words:
-            tags = self.closed_words[word]
+            tags = self.closed_words[word] | existential
             if word in {"have", "has", "had", "do", "does", "did", "like"}:
                 return tags | set(self.open_words.get(word, ()))
             return tags | ({"N_SG"} if {"TIME_UNIT", "BARE_PLACE", "TRANSPORT"} & tags else set())
@@ -89,7 +189,20 @@ class English:
         }:
             tags.discard("N_SG")
             tags.add("N_PL")
-        return tags
+        return tags | existential | existential_categories(word, tags)
+
+    def nominal_categories(self, token: str, labels: set[str]) -> set[str]:
+        noun_roles = labels & {"N_SG", "NAME", "SUBJ_third"}
+        if not noun_roles:
+            return set()
+        word = token.lower()
+        kind = EN_NOUN_KINDS.get(word, OPEN)
+        if word in self.personal_names and ("NAME" in labels or word not in EN_NOUN_KINDS):
+            kind = self.name_genders.get(word, PERSON)
+        if kind in (Nominal.OTHER, Nominal.VOLUME):
+            kind = INANIMATE
+        name = REFERENT_TAGS[kind]
+        return {f"{role}_{name}" for role in noun_roles}
 
     def demonstratives_agree(self, tokens: list[str], labels: list[set[str]]) -> bool:
         for index, token in enumerate(tokens[:-2]):
@@ -118,7 +231,8 @@ class English:
                     labels[index] = labels[index] | {"ECHO"}
         lexicon: dict[str, set[str]] = defaultdict(set)
         symbols = [f"{index} " for index in range(len(tokens))]
-        for symbol, categories in zip(symbols, labels, strict=True):
+        for symbol, token, categories in zip(symbols, tokens, labels, strict=True):
+            categories = categories | self.nominal_categories(token, categories)
             if {"ADJ", "V_PAST"} <= categories and "V_PART" not in categories:
                 categories = (categories - {"ADJ"}) | {"STATE_ADJ"}
             for category in categories:

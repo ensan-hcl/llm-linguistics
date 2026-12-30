@@ -1,6 +1,9 @@
 from collections import defaultdict
+from collections.abc import Callable
 
 from llm_linguistics.chart import Rule
+
+from .nominal import INANIMATE, NONPERSON, OPEN, REFERENT_KINDS, Nominal, overlaps
 
 AGREEMENT = ("first", "third", "plural")
 
@@ -13,13 +16,7 @@ def build_rules() -> dict[str, list[Rule]]:
 
     add("ROOT", "CLAUSE", "QUESTION", "COMMAND", "@CLAUSE_ADVERB ROOT")
     add("CLAUSE", "SIMPLE", "CLAUSE @COORD SIMPLE", "PP @COMMA SIMPLE")
-    add("SIMPLE", "@THERE @BE_third NP_SG", "@THERE @BE_plural NP_PL")
-    add(
-        "SIMPLE",
-        "@THERE @BE_third NP_SG EXISTENTIAL_STATE",
-        "@THERE @BE_plural NP_PL EXISTENTIAL_STATE",
-    )
-    add("EXISTENTIAL_STATE", "PROGRESSIVE", "PARTICIPLE", "LOC_PP", "@ADJ")
+    add_existentials(add)
     add(
         "QUESTION",
         "@WH_ADJUNCT QUESTION",
@@ -155,8 +152,47 @@ def build_rules() -> dict[str, list[Rule]]:
     add("NP_PL", "@GENITIVE PLURAL", "@DET_ANY @PL_NAME")
     add("OBJECT", "PROGRESSIVE")
     add("TAIL", "@ADVERB OBJECT TAIL")
+    typed_subjects(rules)
     bind_reflexives(rules)
     return dict(rules)
+
+
+REFLEXIVE_KINDS = {
+    "himself": Nominal.MALE | Nominal.ANIMAL,
+    "herself": Nominal.FEMALE | Nominal.ANIMAL,
+    "itself": NONPERSON,
+}
+
+
+def typed_subjects(rules: dict[str, list[Rule]]) -> None:
+    raw_rules = {name: rules[name][:] for name in ("NP_SG", "SINGULAR", "PRED_third")}
+    for nominal, kind in REFERENT_KINDS.items():
+        nominal_symbols = {
+            head: f"{head}_{nominal}"
+            for head in ("NP_SG", "SINGULAR", "PRED_third", "@NAME", "@N_SG", "@SUBJ_third")
+        }
+        for head, alternatives in raw_rules.items():
+            typed = nominal_symbols[head]
+            rules[typed] = [
+                tuple(nominal_symbols.get(symbol, symbol) for symbol in rhs)
+                for rhs in alternatives
+                if "MASS" not in rhs or kind in (INANIMATE, OPEN)
+            ]
+        rules[f"SUBJ_third_{nominal}"] = [
+            (nominal_symbols["@SUBJ_third"],),
+            (nominal_symbols["NP_SG"],),
+        ]
+    for head in ("SIMPLE", "QUESTION"):
+        rules[head] = [
+            tuple(
+                f"{symbol}_{nominal}"
+                if nominal and symbol in {"SUBJ_third", "PRED_third"}
+                else symbol
+                for symbol in rhs
+            )
+            for rhs in rules[head]
+            for nominal in (REFERENT_KINDS if "SUBJ_third" in rhs else ("",))
+        ]
 
 
 def bind_reflexives(rules: dict[str, list[Rule]]) -> None:
@@ -172,13 +208,22 @@ def bind_reflexives(rules: dict[str, list[Rule]]) -> None:
         "PARTICIPLE",
         "PERFECT",
     )
-    for group in AGREEMENT:
+    binders = ("first", "third", "plural", *(f"third_{nominal}" for nominal in REFERENT_KINDS))
+    for group in binders:
         renamed = {head: f"{head}_BOUND_{group}" for head in inherited}
         for head, new_head in renamed.items():
             rules[new_head] = [
                 tuple(renamed.get(symbol, symbol) for symbol in rhs) for rhs in rules[head]
             ]
-        rules[renamed["OBJECT"]].append((f"@REFLEXIVE_{group}",))
+        if group.startswith("third_"):
+            kind = REFERENT_KINDS[group.removeprefix("third_")]
+            rules[renamed["OBJECT"]].extend(
+                (f"@REFLEXIVE_{reflexive}",)
+                for reflexive, required in REFLEXIVE_KINDS.items()
+                if overlaps(kind, required)
+            )
+        else:
+            rules[renamed["OBJECT"]].append((f"@REFLEXIVE_{group}",))
         predicate = f"PRED_{group}"
         rules[predicate] = [
             tuple(renamed.get(symbol, symbol) for symbol in rhs) for rhs in rules[predicate]
@@ -188,3 +233,48 @@ def bind_reflexives(rules: dict[str, list[Rule]]) -> None:
             tuple(renamed.get(symbol, symbol) for symbol in rhs) if subject in rhs else rhs
             for rhs in rules["QUESTION"]
         ]
+
+
+def add_existentials(add: Callable[..., None]) -> None:
+    add("EXIST_STATE", "", "PROGRESSIVE", "PARTICIPLE", "LOC_PP", "@ADJ", "INFINITIVE")
+    add("EXIST_HEAD_SG", "@WEAK_SG SINGULAR", "MASS", "@WEAK_MASS MASS")
+    add("EXIST_HEAD_PL", "PLURAL", "@WEAK_PL PLURAL", "MEASURE PLURAL")
+    add(
+        "MEASURE",
+        "@COMPARATIVE @THAN @CARD_PL",
+        "@AT @BOUND @CARD_PL",
+        "@WEAK_SG @LOT @OF",
+        "@QUANTIFIER @OF",
+    )
+    for number, group in (("SG", "third"), ("PL", "plural")):
+        associate = f"EXIST_ASSOC_{number}"
+        lower = f"EXIST_LOWER_{number}"
+        raising = f"EXIST_RAISING_{number}"
+        bare = f"EXIST_BARE_{number}"
+        part = f"EXIST_PART_{number}"
+        add(associate, f"EXIST_HEAD_{number}", f"{associate} PP")
+        add(lower, f"{associate} EXIST_STATE")
+        add(bare, f"@BE_BASE {lower}", f"@RAISE_BASE {raising}")
+        add(part, f"@BE_PART {lower}", f"@RAISE_PART {raising}")
+        add(raising, f"@TO {bare}", f"@TURN_OUT @TO {bare}")
+        finite = "SG" if group == "third" else "BASE"
+        add(
+            "SIMPLE",
+            f"@THERE @BE_{group} {lower}",
+            f"@THERE @BE_{group} @NEG {lower}",
+            f"@THERE @RAISE_{finite} {raising}",
+            f"@THERE @RAISE_PAST {raising}",
+            f"@THERE @MODAL {bare}",
+            f"@THERE @MODAL @NEG {bare}",
+            f"@THERE @HAVE_{group} {part}",
+            f"@THERE @HAVE_{group} @NEG {part}",
+            f"@THERE @BE_{group} @EXIST_RAISING_ADJ {raising}",
+            f"@THERE @BE_{group} @NEG @EXIST_RAISING_ADJ {raising}",
+        )
+        add("RAISED_EXIST", f"@THERE @TO {bare}")
+    add("BARE", "@RAISE_OBJ_BASE RAISED_EXIST")
+    add("PROGRESSIVE", "@RAISE_OBJ_ING RAISED_EXIST")
+    add("PARTICIPLE", "@RAISE_OBJ_PART RAISED_EXIST")
+    for group in AGREEMENT:
+        finite = "SG" if group == "third" else "BASE"
+        add(f"PRED_{group}", f"@RAISE_OBJ_{finite} RAISED_EXIST", "@RAISE_OBJ_PAST RAISED_EXIST")

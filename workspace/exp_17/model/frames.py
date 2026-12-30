@@ -3,6 +3,7 @@ from collections import Counter
 from enum import StrEnum
 from typing import NamedTuple
 
+from .english_lexicon import inflection_stems
 from .text import is_japanese
 
 
@@ -141,15 +142,7 @@ IRREGULAR = {
 def lemma(word: str) -> str:
     if word in IRREGULAR:
         return IRREGULAR[word]
-    if word in EN_PREDICATES:
-        return word
-    for suffix in ("ing", "ed", "es", "s"):
-        if word.endswith(suffix):
-            stem = word[: -len(suffix)]
-            for root in (stem, stem + "e", stem[:-1] if stem[-2:-1] == stem[-1:] else stem):
-                if root in EN_PREDICATES:
-                    return root
-    return ""
+    return next((stem for stem in inflection_stems(word) if stem in EN_PREDICATES), "")
 
 
 def japanese_frames(text: str) -> bool:

@@ -1,4 +1,5 @@
 from collections import defaultdict
+from collections.abc import Iterator
 
 MASS = {
     "air",
@@ -117,4 +118,66 @@ def closed_classes() -> dict[str, set[str]]:
     for group, forms in reflexives.items():
         for word in forms.split():
             words[word].add(f"REFLEXIVE_{group}")
+            words[word].add(f"REFLEXIVE_{word}")
     return dict(words)
+
+
+EXISTENTIAL_WORDS = {
+    "WEAK_SG": "a an another one some any no",
+    "WEAK_PL": "many few several two three four five six seven eight nine ten some any no",
+    "WEAK_MASS": "some any no",
+    "COMPARATIVE": "more fewer less",
+    "THAN": "than",
+    "AT": "at",
+    "BOUND": "least most",
+    "LOT": "lot",
+    "QUANTIFIER": "lots plenty",
+    "OF": "of",
+    "TURN_OUT": "out",
+    "EXIST_RAISING_ADJ": "likely unlikely certain bound apt supposed",
+}
+EXISTENTIAL_BY_WORD: dict[str, set[str]] = defaultdict(set)
+for label, forms in EXISTENTIAL_WORDS.items():
+    for word in forms.split():
+        EXISTENTIAL_BY_WORD[word].add(label)
+
+EXIST_RAISING = frozenset(
+    ["appear", "seem", "happen", "prove", "turn", "manage", "tend", "continue", "remain", "fail"]
+)
+EXIST_RAISING_OBJECT = frozenset(
+    [
+        "believe",
+        "consider",
+        "declare",
+        "discover",
+        "encourage",
+        "expect",
+        "find",
+        "judge",
+        "know",
+        "report",
+        "suppose",
+        "want",
+        "urge",
+    ]
+)
+
+
+def inflection_stems(word: str) -> Iterator[str]:
+    yield word
+    for ending in ("ing", "ed", "es", "s"):
+        if word.endswith(ending):
+            stem = word[: -len(ending)]
+            yield stem
+            yield stem + "e"
+            if stem[-2:-1] == stem[-1:]:
+                yield stem[:-1]
+
+
+def existential_categories(word: str, tags: set[str]) -> set[str]:
+    roots = set(inflection_stems(word))
+    roles = set()
+    for lexemes, prefix in ((EXIST_RAISING, "RAISE"), (EXIST_RAISING_OBJECT, "RAISE_OBJ")):
+        if roots & lexemes:
+            roles.update(tag.replace("V_", prefix + "_") for tag in tags if tag.startswith("V_"))
+    return roles
