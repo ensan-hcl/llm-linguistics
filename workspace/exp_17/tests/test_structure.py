@@ -288,3 +288,15 @@ def test_japanese_arrival_separates_goal_from_transport(grammar: Grammar) -> Non
 def test_japanese_result_predicate_selects_its_location(grammar: Grammar) -> None:
     assert grammar.parse("壁に名前が鉛筆で書いてある。")
     assert not grammar.parse("壁で名前が鉛筆で書いてある。")
+
+
+def test_extraposed_infinitive_retains_its_object(grammar: Grammar) -> None:
+    assert grammar.parse("It is easy to review the report.")
+    assert grammar.parse("The report is easy to review.")
+    assert not grammar.parse("The report is easy to review the letter.")
+
+
+def test_evaluative_it_is_licensed_by_the_governing_predicate(grammar: Grammar) -> None:
+    assert grammar.parse("They found it to be surprising that the report was late.")
+    assert not grammar.parse("They threatened it to be surprising that the report was late.")
+    assert grammar.parse("It's not obvious that we can leave.")

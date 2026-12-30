@@ -967,3 +967,20 @@ the separate archive.
 and the active constraint matches using the grammar's
 normalization. For example, it identifies the lower theme's
 case in `母は子どもに野菜が食べてほしい`.
+
+### The dummy pronoun in evaluative clauses
+
+An evaluative predicate can take a clause after dummy
+`it` in `It is obvious that the report was late` and
+`They found it to be surprising that the report was late`.
+The second projection is available only to selecting
+governors. With a full infinitive, `It is easy to review
+the report` retains its object, while the corresponding
+`The report is easy to review` uses an object gap.
+
+Removing the blanket `it to` override and adding these
+projections eliminates 21 exact repairs and creates ten,
+leaving 1,569. All ten added repairs concern observed
+acceptances of evaluative objects. The structural error
+count falls from 1,686 to 1,650. Matched MDL is
+73,155.173 B and separate archive MDL is 79,684.173 B.

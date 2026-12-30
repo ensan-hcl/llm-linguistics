@@ -147,6 +147,13 @@ def closed_classes() -> dict[str, set[str]]:
 
 
 CONSTRUCTION_WORDS = {
+    "EVALUATIVE_ADJ": (
+        "good bad nice normal important natural acceptable expected unsurprising noteworthy "
+        "unfortunate lucky unlucky pleasant unpleasant boring weird funny cool odd probable"
+    ),
+    "EVALUATIVE_NOUN": "shame pity surprise relief disappointment pleasure",
+    "EVALUATIVE_DEGREE": "so too very rather especially extremely quite really remarkably",
+    "EVALUATIVE_WORTH": "worth",
     "CLAUSAL_PROPERTY": (
         "obvious clear apparent true false odd strange unusual surprising astonishing "
         "interesting sad disappointing worrying regrettable possible unlikely certain"
@@ -458,6 +465,12 @@ COMPLEMENT_GOVERNORS = {
     "RAISE": (EXIST_RAISING, frozenset()),
     "RAISE_OBJ": (EXIST_RAISING_OBJECT, frozenset()),
     "RAISE_OUT": ({"turn"}, frozenset()),
+    "RAISE_IT": (
+        EXIST_RAISING_OBJECT - {"encourage", "urge", "report"}
+        | {"allow", "ascertain", "need", "prefer", "require"}
+        | {"ask", "induce", "order", "permit", "propose", "predict"},
+        {"found", "known", "knew"},
+    ),
     "BRIDGE": (BRIDGE_STEMS, BRIDGE_IRREGULAR),
     "BRIDGE_OUT": ({"find", "figure"}, {"found"}),
     "DOUBLE": (DOUBLE_OBJECT_GOVERNORS, DOUBLE_OBJECT_IRREGULAR),

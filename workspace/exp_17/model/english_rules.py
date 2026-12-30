@@ -20,6 +20,7 @@ LEXICAL_COMPLEMENTS = {
     "CONTENT": "CONTENT",
     "POLAR": "POLAR_CONTENT",
     "RAISE_OUT": "@OUT INFINITIVE",
+    "RAISE_IT": "RAISED_EVALUATION",
 }
 
 
@@ -161,7 +162,15 @@ def build_rules() -> dict[str, list[Rule]]:
     add("OBJECT_TAIL", "OBJECT AFTER_OBJECT", "@ADVERB OBJECT_TAIL")
     add("TAIL", "OBJECT AFTER_OBJECT", "@ADVERB OBJECT AFTER_OBJECT")
     add("BCOMP", "@ADJ", "@STATE_ADJ", "OBJECT", "LOC_PP", "PROGRESSIVE", "PASSIVE_STATE")
-    add("BCOMP", "@CLAUSAL_PROPERTY @DECLARATIVE_C CLAUSE")
+    add("EVALUATION", "@CLAUSAL_PROPERTY", "@EVALUATIVE_ADJ", "@DET_SG @EVALUATIVE_NOUN")
+    add(
+        "EVALUATION", "@NEG EVALUATION", "@EVALUATIVE_DEGREE EVALUATION", "@EVALUATIVE_WORTH @V_ING"
+    )
+    add("EVALUATIVE_CLAUSE", "EVALUATION @DECLARATIVE_C CLAUSE")
+    add("RAISED_EVALUATION", "@IT @TO @BE_BASE EVALUATIVE_CLAUSE", "@IT EVALUATIVE_CLAUSE")
+    add("SIMPLE", "IT_COPULA IT_COMPLEMENT", "IT_COPULA @NEG IT_COMPLEMENT")
+    add("QUESTION", "@BE_third @IT IT_COMPLEMENT", "@BE_third @CONTRACTED_NEG @IT IT_COMPLEMENT")
+    add("IT_COMPLEMENT", "EVALUATIVE_CLAUSE", "@TOUGH_ADJ INFINITIVE", "TOUGH_NOMINAL INFINITIVE")
     add("SIMPLE", "@IT @BE_third PASSIVE_CONTENT", "@IT @BE_third @NEG PASSIVE_CONTENT")
     add("QUESTION", "@BE_third @IT PASSIVE_CONTENT")
     add(
@@ -259,11 +268,11 @@ def build_rules() -> dict[str, list[Rule]]:
     add("NP_SG", "@ELLIPTIC_SG")
     add("NP_PL", "@ELLIPTIC_PL")
     add("OBJECT", "PROGRESSIVE")
-    add("CLEFT_COPULA", "@IT @BE_third", "@IT_IS")
+    add("IT_COPULA", "@IT @BE_third", "@IT_IS")
     for binder in TYPED_BINDERS:
         agreement = binder.split("_", 1)[0]
         for reflexive in reflexive_forms(binder):
-            add("CLEFT", f"CLEFT_COPULA {reflexive} @REL_OBJECT SUBJ_{binder} GAP_PRED_{agreement}")
+            add("CLEFT", f"IT_COPULA {reflexive} @REL_OBJECT SUBJ_{binder} GAP_PRED_{agreement}")
     typed_subjects(rules)
     bind_reflexives(rules)
     return dict(rules)
