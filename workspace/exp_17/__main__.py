@@ -3,6 +3,7 @@ import json
 import sys
 from pathlib import Path
 
+from .analysis.contrasts import compare_contrasts
 from .analysis.coverage import compare_coverage, english_rule_coverage
 from .analysis.errors import inspect_sentence
 from .analysis.trees import english_tree
@@ -28,6 +29,7 @@ def main() -> None:
     coverage_mode = coverage.add_mutually_exclusive_group()
     coverage_mode.add_argument("--structural", action="store_true")
     coverage_mode.add_argument("--rules", action="store_true")
+    coverage_mode.add_argument("--contrasts", action="store_true")
     packing = commands.add_parser("packing")
     packing.add_argument("--repertoire", choices=list(Repertoire), type=Repertoire)
     compare = commands.add_parser("compare")
@@ -58,6 +60,8 @@ def main() -> None:
     elif args.command == "coverage":
         if args.rules:
             result = english_rule_coverage()
+        elif args.contrasts:
+            result = compare_contrasts()
         else:
             result = compare_coverage(structural=args.structural)
     elif args.command == "packing":
