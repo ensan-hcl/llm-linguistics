@@ -187,10 +187,23 @@ def score(paths: dict[str, Path]) -> None:
             for item, answer in zip(items, answers, strict=True)
             if answer != item["label"]
         ]
+        failed = {entry["id"] for entry in failures}
         scores[name] = {
             "correct": len(items) - len(failures),
             "total": len(items),
             "passed": not failures,
+            "by_language": {
+                language: sum(
+                    item["language"] == language and item["id"] not in failed for item in items
+                )
+                for language in VARIETIES
+            },
+            "by_label": {
+                str(int(label)): sum(
+                    item["label"] == label and item["id"] not in failed for item in items
+                )
+                for label in (False, True)
+            },
             "failures": failures,
         }
     write_json(HERE / "scores.json", scores)
