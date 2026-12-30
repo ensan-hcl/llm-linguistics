@@ -268,3 +268,23 @@ def test_fall_and_fell_have_distinct_argument_frames(grammar: Grammar) -> None:
     assert not grammar.parse("The trees have fallen the fence.")
     assert grammar.parse("The woodworkers have felled the trees.")
     assert not grammar.parse("The woodworkers have felled.")
+
+
+def test_japanese_control_preserves_the_lower_objects_case(grammar: Grammar) -> None:
+    assert grammar.parse("母は子どもに野菜を食べてほしい。")
+    assert not grammar.parse("母は子どもに野菜が食べてほしい。")
+    assert grammar.parse("母は子どもに野菜を食べないでほしい。")
+    assert not grammar.parse("母は子どもに野菜を食べなくてほしい。")
+    assert not grammar.parse("メアリーがジョンに英語が分からせる。")
+
+
+def test_japanese_arrival_separates_goal_from_transport(grammar: Grammar) -> None:
+    assert grammar.parse("車で駅に着いた。")
+    assert not grammar.parse("電車は駅で着いた。")
+    assert grammar.parse("太郎が廊下に走る。")
+    assert not grammar.parse("太郎が道に歩く。")
+
+
+def test_japanese_result_predicate_selects_its_location(grammar: Grammar) -> None:
+    assert grammar.parse("壁に名前が鉛筆で書いてある。")
+    assert not grammar.parse("壁で名前が鉛筆で書いてある。")

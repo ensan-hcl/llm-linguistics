@@ -922,3 +922,33 @@ projection. The structural, surface, and executable
 judgments all agree with the previous checkpoint on every
 observed text. Matched MDL falls to 72,494.694 B and
 separate archive MDL to 78,763.694 B.
+
+### Case selection across Japanese predicate layers
+
+Action predicates keep their accusative theme when a higher
+benefactive or desiderative selects their converb. One
+conjugation table covers affirmative `読んで` and negative
+`読まないで` as well as the other verb families.
+`食べないでほしい` keeps the negative inside the requested
+action. The nominative theme in `英語が分かる` takes
+accusative in the corresponding causative
+`英語を分からせる`.
+
+Motion distinguishes the destination from an instrument or
+a route. In `車で駅に着いた`, `車で` is transport and
+`駅に` is the goal. A corridor can also be a destination,
+which keeps the positive observation `廊下に走る`.
+Resultative constructions distinguish the marked surface
+from the instrument in `壁に名前が鉛筆で書いてある`.
+
+Relative to the unified English projector, the combined
+Japanese candidate removes 35 repairs and adds none.
+All 15,367 texts require 1,581 repairs, including 974 in
+Japanese. Matched MDL is 73,229.173 B and separate archive
+MDL is 79,705.173 B. The Japanese controls alone reached
+1,599 repairs and 72,735.173 B in matched packing. The
+combined model spends the difference on local case and
+resultative distinctions. Three mixed-judgment predictions
+differ from exp16. The score includes the likelihood cost of
+every mixed judgment, and all unanimous executable
+predictions agree.

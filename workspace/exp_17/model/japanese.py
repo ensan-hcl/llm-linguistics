@@ -295,7 +295,74 @@ STATIVE_CASE = re.compile(
 )
 
 
+TRANSITIVE_CONVERB_FAMILIES = (
+    ("読飲頼", "んで", "ま"),
+    ("運", "んで", "ば"),
+    ("書描磨拭", "いて", "か"),
+    ("返貸押消出渡話", "して", "さ"),
+    ("拾買洗使", "って", "わ"),
+    ("送切取", "って", "ら"),
+)
+ICHIDAN_TRANSITIVES = ("開け", "閉め", "見", "食べ", "入れ", "教え", "借り", "捨て", "植え")
+TRANSITIVE_CONVERB = (
+    "|".join(
+        rf"[{stems}](?:{affirmative}|{negative_stem}ないで)"
+        for stems, affirmative, negative_stem in TRANSITIVE_CONVERB_FAMILIES
+    )
+    + rf"|{stem_pattern(ICHIDAN_TRANSITIVES)}(?:て|ないで)"
+)
+CONTROL_AUXILIARY = r"(?:ほし|欲し|もら|貰|いただ|頂|くれ|あげ|や[るっ])"
+CONTROLLED_THEME_CASE = re.compile(
+    r"に(?:は|も)?(?:[一-龯ァ-ヿー]{1,12}の)?[一-龯ァ-ヿー][一-龯ァ-ヿーぁ-ん]{0,16}が"
+    rf"(?:すぐ|ちゃんと|早く|きちんと)?(?:{TRANSITIVE_CONVERB})(?:は|も)?{CONTROL_AUXILIARY}"
+)
+NEGATIVE_CONTROL_CONVERB = re.compile(
+    rf"[一-龯][ぁ-ん]{{0,9}}なくて(?:{CONTROL_AUXILIARY}|い[るた])"
+)
+
+CASE_SELECTION_EDGE = r"(?=$|[、。！？よねか]|こと|ので|から)"
+ARRIVAL_GOAL = r"(?:[一-龯ァ-ヿー]{0,8}(?:駅|学校|大学|病院|図書館|教室|公園|空?港|広場))"
+ROUTE = r"(?:道|坂|橋|窓|門|通り|前|周り)"
+ROUTE_PLACE = r"(?:廊下|通路)"
+LOCATIVE_NOUN = rf"(?:{ARRIVAL_GOAL}|机の上|部屋|バス|電車|車|箱の中)"
+ROUTE_VERB = r"(?:歩(?:いた|く)|走(?:った|る)|通(?:った|る))"
+GOAL_USE = re.compile(
+    rf"{ARRIVAL_GOAL}で(?:着(?:いた|く|かない|きます)|到着し(?:た|て|ない|ます))"
+    + CASE_SELECTION_EDGE
+)
+PATH_USE = re.compile(
+    rf"(?:{ROUTE}に|(?:{ROUTE}|{ROUTE_PLACE})が){ROUTE_VERB}" + CASE_SELECTION_EDGE
+)
+STATIC_LOCUS = re.compile(
+    rf"{LOCATIVE_NOUN}[でがへ][^、。！？]{{0,12}}?"
+    r"(?:本|客|椅子|地図|子供|子ども|公園|住宅地)が(?:あった|ある|いた|いる)" + CASE_SELECTION_EDGE
+)
+
+RESULT_LOCUS = re.compile(
+    r"(?:壁|板|黒板|窓|表紙|地面)で(?:[一-龯ァ-ヿー]{1,12}の)?"
+    r"(?:名前|文字|絵|矢印|数字)が(?:[一-龯ァ-ヿー]{1,5}で)?"
+    r"(?:書いて|描いて|刻んで|彫って|付けて)あ(?:る|った|ります)"
+)
+RESULT_ADJECTIVE = re.compile(rf"{NA_STEM}で(?:して(?:くれ|ください)|し(?:た|ます|たい))")
+
+
+CAUSATIVE_THEME_CASE = re.compile(
+    r"(?:語|意味|理屈|道理|事実|気持ち|状況)が(?:分|わ)からせ(?:る|た|て|よう|たい)"
+    r"|(?:目|眼)が(?:瞑|つぶ)らせ(?:る|た|て|よう|たい)"
+    r"|(?:花|木|草|野菜|苗|種)が(?:植え|ま[かき])させ(?:る|た|て|られ)"
+    r"|(?:果物|野菜|食材|魚|肉)に(?:腐|いた)らせ(?:る|た|て)"
+)
+
+
 CLAUSE_CONSTRAINTS = (
+    CAUSATIVE_THEME_CASE,
+    CONTROLLED_THEME_CASE,
+    NEGATIVE_CONTROL_CONVERB,
+    GOAL_USE,
+    PATH_USE,
+    STATIC_LOCUS,
+    RESULT_LOCUS,
+    RESULT_ADJECTIVE,
     STATIVE_CASE,
     PURPOSE_MORPHOLOGY,
     TEMPORAL_MORPHOLOGY,
