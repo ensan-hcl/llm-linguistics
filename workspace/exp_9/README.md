@@ -99,3 +99,19 @@ PYTHONPATH=src uv run --no-sync python -m workspace.exp_9.heldout_report --panel
 
 [Frozen third-panel predictions](heldout_3/predictions.json) ·
 [Third-panel results](heldout_3/results.json)
+
+## Repaired binary theories
+
+Each theory returns one binary judgment from the sentence text. The ZIP
+includes rules that flip its answer on specific texts so it matches every
+unanimous observation. For each text with mixed judgments, add
+`-log2(1 - abs(T(text) - p))` bits, where `p` is its observed acceptance rate.
+The ZIP and this residual cost form the reported total. With the number of
+trials `n` given, this is a count code up to the common
+`log2((n + 1) / 2)` bits per text.
+
+```sh
+PYTHONPATH=src uv run --no-sync python -m workspace.exp_9.exact_query_report
+```
+
+[Exact recovery results](exact_query_results.json)
