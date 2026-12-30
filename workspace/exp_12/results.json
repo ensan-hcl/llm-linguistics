@@ -1,0 +1,84 @@
+{
+  "corpus": {
+    "runs": 203,
+    "responses": 1195,
+    "judgments": 6199,
+    "distinct_sentences": 5247,
+    "judgments_by_language": {
+      "en": 1490,
+      "ja": 4709
+    },
+    "judgments_by_experiment": {
+      "exp_1": 24,
+      "exp_2": 240,
+      "exp_3": 216,
+      "exp_4": 3503,
+      "exp_7": 716,
+      "exp_9": 1500
+    },
+    "example_slots_sha256": "946568e42622cb4f2c0a797f6a2abacbc3179ccea40a8499e2c7452beb0c56de",
+    "judgments_sha256": "4ba83e53c7a4782df874977119bcfc94e6c981d437c189a68fb54845b020ba53"
+  },
+  "fit": {
+    "width_per_language": 512,
+    "base_validation": [
+      {
+        "width_per_language": 512,
+        "correct": 615
+      },
+      {
+        "width_per_language": 1024,
+        "correct": 610
+      },
+      {
+        "width_per_language": 2048,
+        "correct": 599
+      }
+    ],
+    "base_validation_texts": 1049,
+    "repair_texts": 1488,
+    "fingerprint_bits": 8,
+    "hash_seed": 0,
+    "veto_texts": 8
+  },
+  "model": {
+    "theory_zip_bytes": 5378,
+    "mixed_residual_bits": 39.682903,
+    "total_bytes_equivalent": 5382.960363,
+    "theory_zip_sha256": "14622c00ff3038da24cd8f810e6343276e3b6dc5e82fc4a977fe3ca139933ee6"
+  },
+  "exp10": {
+    "theory_zip_bytes": 14092,
+    "rules_compressed_bytes": 12992,
+    "mixed_residual_bits": 50.747894,
+    "total_bits": 112786.747894,
+    "total_bytes_equivalent": 14098.343487,
+    "theory_zip_sha256": "0267e6cbab76dc18b8ffd32473eda70d1f6433e358e5a017362f97381131635f",
+    "by_language": {
+      "en": {
+        "default": 1,
+        "general_rules": 194,
+        "sentence_exceptions": 290
+      },
+      "ja": {
+        "default": 1,
+        "general_rules": 308,
+        "sentence_exceptions": 474
+      }
+    }
+  },
+  "exp11_indexed": {
+    "encoding": {
+      "width": 5255,
+      "degree": 9,
+      "seed": 0
+    },
+    "theory_zip_bytes": 1480,
+    "rules_bytes": 662,
+    "rules_compressed_bytes": 667,
+    "mixed_residual_bits": 49.385323,
+    "total_bits": 11889.385323,
+    "total_bytes_equivalent": 1486.173165,
+    "theory_zip_sha256": "1f63db2e374e3908ee2ee2d6f4a8999d78ed56e8920abd10b70d1bed0675abb5"
+  }
+}
