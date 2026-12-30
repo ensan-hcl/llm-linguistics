@@ -430,9 +430,18 @@ CAUSATIVE_THEME_CASE = re.compile(
     r"|(?:花|木|草|野菜|苗|種)が(?:植え|ま[かき])させ(?:る|た|て|られ)"
     r"|(?:果物|野菜|食材|魚|肉)に(?:腐|いた)らせ(?:る|た|て)"
 )
+BARE_CLAUSE_CASE = re.compile(
+    r"[一-龯][ぁ-ん]{0,7}(?:(?<![かがば])た|[んい]だ)を(?=[一-龯ァ-ヿー]|でき|ください)"
+)
+GENITIVE_THEME = re.compile(
+    r"(?:ゴミ|ごみ|音楽|羽目|座布団|卵|足|力|芋|本|手紙)の"
+    r"(?:捨て[るた]|運び込(?:む|んだ)|好[むん]|外[すし]|洗(?:う|った)|入れ[るた]|温め[るた]|食べ[るた])"
+)
 
 
 CLAUSE_CONSTRAINTS = (
+    BARE_CLAUSE_CASE,
+    GENITIVE_THEME,
     CAUSATIVE_THEME_CASE,
     CONTROLLED_THEME_CASE,
     NEGATIVE_CONTROL_CONVERB,
@@ -461,7 +470,10 @@ CLAUSE_CONSTRAINTS = (
     ADJECTIVE_COLLISION,
     PREDICATE_CASE,
 )
-NOMINAL_FRAGMENT = re.compile(r"(?:[るうくぐすつぬぶむた]|ない)[一-龯ァ-ヿ][一-龯ァ-ヿー]*$")
+NOMINAL_FRAGMENT = re.compile(
+    rf"(?:[るうくぐすつぬぶむた]|ない|{I_STEM}い)[一-龯ァ-ヿ][一-龯ァ-ヿー]*$"
+)
+QUESTION_NOMINAL_FRAGMENT = re.compile(r"(?:かどうか|か[^、。！？]{3,28}か)の[一-龯ァ-ヿー]+$")
 REDUNDANT_NOMINALIZER = re.compile(r"[るうくぐすつぬぶむ]のことができ")
 
 
@@ -474,6 +486,7 @@ def licenses_utterance(text: str, interrogative: bool) -> bool:
         )
         or IMPERATIVE_END.search(text)
         or NOMINAL_FRAGMENT.search(text)
+        or QUESTION_NOMINAL_FRAGMENT.search(text)
         or (
             interrogative
             and QUESTION_CUE.search(text)

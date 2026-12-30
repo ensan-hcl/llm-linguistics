@@ -316,3 +316,10 @@ def test_japanese_na_properties_keep_distinct_predicative_and_modifier_forms(
     assert not grammar.parse("彼女は元気かった。")
     assert grammar.parse("私は父が好きだった本を買った。")
     assert not grammar.parse("私は父が好きだ本を買った。")
+
+
+def test_japanese_nominalized_clause_can_take_external_case(grammar: Grammar) -> None:
+    assert grammar.parse("母が帰ったことを確かめた。")
+    assert not grammar.parse("母が帰ったを確かめた。")
+    assert grammar.parse("私は書きかたを習った。")
+    assert grammar.parse("ジョンが本を買ったかどうかの問題。")

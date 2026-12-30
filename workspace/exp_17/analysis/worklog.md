@@ -1026,3 +1026,20 @@ exact repairs, with matched MDL 73,178.173 B and separate
 archive MDL 79,833.173 B. The representation-only trial
 preserved every repair and recovered about 270 B under
 matched packing. The adopted model also improves coverage.
+
+### Japanese clause nominalization and relative modifiers
+
+The external accusative in `帰ったことを確かめた` attaches
+to the nominalized clause, while bare `帰ったを` lacks
+a nominal host. The spelling `書きかたを` retains its
+nominal reading. The genitive can mark a relative clause's
+actor, as in `先生の捨てるゴミ`, while a lexical theme
+can need accusative, as in `ゴミを捨てる場所`.
+
+Nominal fragments can contain an adjective or an embedded
+interrogative, as in `私が会うのが難しい人` and
+`本を買ったかどうかの問題`. These projections replace
+five Japanese surface patterns and remove ten exact
+repairs without adding any. The adopted model has 1,544
+repairs and 1,600 structural errors. Matched MDL is
+73,223.173 B and separate archive MDL is 79,945.173 B.
