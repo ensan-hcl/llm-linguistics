@@ -28,3 +28,8 @@ def test_floating_classifier_respects_clause_boundaries(grammar: Grammar) -> Non
     assert grammar.parse("本を学生が三冊買った。")
     assert grammar.parse("学生が本を三人買った。")
     assert not grammar.parse("学生が帰ったので本を三人買った。")
+
+
+def test_matrix_negation_can_license_a_matrix_argument(grammar: Grammar) -> None:
+    assert grammar.parse("誰も花子が来ることを知らなかった。")
+    assert not grammar.parse("私は誰も味方になってくれたことを忘れなかった。")

@@ -65,6 +65,7 @@ JA_STRONG = re.compile(r"(?<![かし])しか(?![けっしりな])|二度と|決�
 JA_NEG = re.compile(
     r"ない|なかっ|なく|ません|ぬ(?:$|[。！？、])|ず(?:$|[。！？、])|まい|無い|ダメ|駄目|禁止|るな(?:と|[。！、]|$)"
 )
+JA_LOWER_SUBJECT = re.compile(r"^(?:[一-龯ァ-ヿー]{1,12}|[ぁ-ん]{1,10})が")
 
 
 def is_licensed(requirements: list[tuple[License, Domain]]) -> bool:
@@ -115,7 +116,11 @@ def japanese_requirements(text: str) -> list[tuple[License, Domain]]:
             tail = text[match.end() :]
             local = JA_CASE_BOUNDARY.split(tail.replace("、", ""), maxsplit=1)[0]
             environment = License(0)
-            if JA_NEG.search(local):
+            # An overt embedded subject leaves room for the item to be a matrix argument.
+            enclosing = re.split(r"[。！？「」]", tail, maxsplit=1)[0]
+            if JA_NEG.search(local) or (
+                pattern is JA_WH and JA_LOWER_SUBJECT.match(local) and JA_NEG.search(enclosing)
+            ):
                 environment |= License.NEGATIVE
             if ("ものか" in local or ("も" in local and "なさい" in local)) and pattern is JA_WH:
                 environment |= License.QUESTION

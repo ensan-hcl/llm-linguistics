@@ -1,6 +1,6 @@
 import re
 
-from .frames import JA_CASE_BOUNDARY
+from .frames import INTRANSITIVE, JA_CASE_BOUNDARY, Role
 from .nominal import PERSON, Nominal, overlaps
 
 JA_NOMINAL_KINDS = {
@@ -67,6 +67,111 @@ def licenses_classifier(text: str) -> bool:
     return True
 
 
+I_PROPERTIES = (
+    "多",
+    "少",
+    "安",
+    "高",
+    "長",
+    "短",
+    "大き",
+    "小さ",
+    "白",
+    "広",
+    "寒",
+    "暑",
+    "青",
+    "強",
+    "弱",
+    "難し",
+    "忙し",
+    "古",
+    "新し",
+    "面白",
+    "悪",
+    "楽し",
+    "明る",
+    "狭",
+    "おいし",
+    "美味し",
+    "良",
+    "よ",
+    "痛",
+    "深",
+    "汚",
+    "赤",
+    "太",
+    "細",
+    "美し",
+    "怖",
+    "遠",
+    "近",
+    "軽",
+    "重",
+    "温か",
+    "暖か",
+    "涼し",
+    "冷た",
+    "熱",
+    "速",
+    "遅",
+    "眠",
+    "うるさ",
+    "優し",
+    "やさし",
+    "嬉し",
+    "悲し",
+)
+NA_PROPERTIES = (
+    "綺麗",
+    "きれい",
+    "静か",
+    "しずか",
+    "賑やか",
+    "にぎやか",
+    "有名",
+    "丈夫",
+    "急",
+)
+
+
+def stem_pattern(stems: tuple[str, ...]) -> str:
+    return "(?:" + "|".join(sorted(stems, key=lambda stem: (-len(stem), stem))) + ")"
+
+
+I_STEM = stem_pattern(I_PROPERTIES)
+NA_STEM = stem_pattern(NA_PROPERTIES)
+BEFORE_PROPERTY = r"(?<![一-龯ァ-ヿー])"
+PROPERTY_COPULA = r"だ(?:った)?(?=$|[、。！？]|[よねか])"
+PROPERTY_BOUNDARY = r"(?=$|[、。！？])"
+PROPERTY_MODIFIER_HEAD = r"(?=[一-龯ァ-ヿー])"
+BAD_PROPERTY_FORM = re.compile(
+    BEFORE_PROPERTY
+    + r"(?:"
+    + I_STEM
+    + rf"(?:(?:い|かった|くない){PROPERTY_COPULA}|い(?:かった|ない|なかった){PROPERTY_BOUNDARY}"
+    + rf"|(?:い|く)な{PROPERTY_MODIFIER_HEAD}|(?:い|かった)の{PROPERTY_MODIFIER_HEAD})"
+    + "|"
+    + NA_STEM
+    + rf"(?:(?:だ|の|なに){PROPERTY_MODIFIER_HEAD}|(?:い|くない){PROPERTY_BOUNDARY}))"
+)
+PROPERTY_PREDICATE = re.compile(
+    BEFORE_PROPERTY + I_STEM + r"(?:い|かった|くない|くなかった)(?:です|でしょう|だろう)?[よねか]?$"
+)
+OBJECT_BEFORE_PROPERTY = re.compile(r"[一-龯ァ-ヿー]を[ぁ-ん]{0,3}$")
+PROPERTY_LINKER = re.compile(r"(?:ても|たら|なら(?:ば)?|れば|ので|とき|時)[、,]?|[、。！？]")
+
+
+def licenses_property(text: str) -> bool:
+    if BAD_PROPERTY_FORM.search(text):
+        return False
+    local = PROPERTY_LINKER.split(text)[-1]
+    predicate = PROPERTY_PREDICATE.search(local)
+    if predicate and OBJECT_BEFORE_PROPERTY.search(local[: predicate.start()]):
+        return INTRANSITIVE.licenses([Role.OBJECT])
+    return True
+
+
 CASE_COLLISION = re.compile(r"[がをへ][をへ]|[をへにで]が|[にで]を|[をへ]に")
 CASE_BOUNDARY_COLLISION = re.compile(r"(?:がに|をで)(?=[一-龯ァ-ヿ、]|ください|$)")
 DOUBLE_OBJECT = re.compile(r"のを[一-龯ァ-ヿー]+を[^てで、。]*$")
@@ -119,7 +224,8 @@ class Japanese:
         if text.endswith("な") and text[:-1].endswith(self.na_endings):
             return False
         return (
-            licenses_classifier(text)
+            licenses_property(text)
+            and licenses_classifier(text)
             and not REDUNDANT_NOMINALIZER.search(text)
             and (NOMINAL_FRAGMENT.search(text) or ASSERTION_END.search(text)) is not None
             and not any(rule.search(text) for rule in CLAUSE_CONSTRAINTS)

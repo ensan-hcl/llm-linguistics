@@ -176,3 +176,32 @@ revision brought the trial to 2,485 before final cleanup. Against
 exp16, the checked-in model removes 797 pre-repair errors and
 introduces 166. The unchanged final predictions are verified over
 all 15,367 texts.
+
+### Japanese predicate types and matrix licensing
+
+Known Japanese property predicates now use two inflectional classes.
+Their nominal modifiers select different forms, and an ordinary
+property predicate cannot discharge a direct object. For example,
+`この家が窓を白い。` requires a repair under a permissive
+predicate analysis, while its nominative counterpart has a legal
+property frame. The broad first trial also excluded legitimate
+nominal uses such as `遠くの山` and `多くの人`. The scoped
+trial recovers 30 observations without changing any unanimous
+judgment the preceding model predicted correctly.
+
+A Japanese causative no longer treats an overt path as an exemption
+from two accusatives in the same clause. This recovers two stored
+contrasts such as `先生が花子を橋を渡らせた。`. The English
+causative surface check recovered no further observations and was
+discarded. For polarity, the presence of an overt embedded subject
+preserves a possible matrix reading for a preceding wh-plus-`mo`
+phrase. Blanket transparency across nominalized clauses was rejected
+because it licensed an embedded polarity item in an otherwise
+unlicensed clause.
+
+The combined archive scores 85,454.621 B with 2,453 corrections.
+This trades 789 B over the preceding checkpoint for 33 fewer
+corrections. Against the published exp16 model, it saves 379 B and
+664 corrections. The 829 recovered and 165 newly mispredicted cases
+are counted before exact repairs. Re-executing the archive restores
+every unanimous judgment.
