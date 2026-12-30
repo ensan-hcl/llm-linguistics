@@ -43,3 +43,25 @@ From the repository root, replay the comparisons against the saved corpora.
 PYTHONPATH=src uv run --no-sync python -m workspace.exp_8.evaluate en workspace/exp_7/rounds --check
 PYTHONPATH=src uv run --no-sync python -m workspace.exp_8.evaluate ja workspace/exp_4 --check
 ```
+
+## Lossless MDL comparison
+
+The score is the size of the theory ZIP plus the size of the compressed
+correction mask. The ZIP includes grammar files, lexicons, morphology,
+implementation code, and entry points. Each file is compressed with
+Deflate at level 9. The baseline ZIP contains both independent language
+packages. Modules that mix rules, vocabulary, and implementation are charged
+as code. The shared Python runtime, repository recognition code, and ordered
+example slots from the run manifests are given to the decoder.
+
+Each set bit in the mask flips one grammar prediction. The mask is packed
+into bytes and compressed with zlib at level 9. Slots follow manifest path,
+request and item order, including repeated judgments. The comparison runs
+each theory from its extracted ZIP and verifies that applying the mask
+recovers every saved Boolean judgment. [Results](mdl_comparison.json).
+
+```sh
+PYTHONPATH=src uv run --no-sync python -m workspace.compare_mdl --bundles /tmp/mdl-bundles
+PYTHONPATH=src uv run --no-sync python -m workspace.compare_mdl --decode \
+  /tmp/mdl-bundles/exp8.zip /tmp/mdl-bundles/exp8.xor.zlib
+```

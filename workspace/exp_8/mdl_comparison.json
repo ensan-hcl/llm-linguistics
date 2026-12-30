@@ -1,0 +1,65 @@
+{
+  "coding": {
+    "theory": "ZIP/Deflate-9",
+    "corrections": "packed XOR/zlib-9",
+    "zlib_version": "1.2.12"
+  },
+  "corpus": {
+    "runs": 197,
+    "responses": 1045,
+    "judgments": 4699,
+    "distinct_sentences": 3747,
+    "judgments_by_language": {
+      "en": 740,
+      "ja": 3959
+    },
+    "judgments_by_experiment": {
+      "exp_1": 24,
+      "exp_2": 240,
+      "exp_3": 216,
+      "exp_4": 3503,
+      "exp_7": 716
+    },
+    "example_slots_sha256": "55f0b7d044d2007e7f0293a8486ec397e0d9bb8ef4cb7fe46bc9cd5a8916f0d5",
+    "judgments_sha256": "2e16fca5d89ebe0cf201d3869df65daa82ac84e999585db3d31a46804af80284"
+  },
+  "theories": {
+    "exp5+exp7": {
+      "theory_components_bytes": {
+        "grammar": 1862,
+        "lexicon": 8161,
+        "code": 17598,
+        "entrypoints": 50,
+        "zip_framing": 2612
+      },
+      "theory_bytes": 30283,
+      "corrections_bytes": 467,
+      "total_bits": 246000,
+      "mismatches_by_language": {
+        "en": 13,
+        "ja": 1240
+      },
+      "theory_sha256": "e1f802f6348ed25ff7c7114a5a879d1c3da121948c012b29184901cf0de31420",
+      "corrections_sha256": "d08b359c117b13c47432dade8c6e05b605ab5de0c15d448c62114ac94e58cc14"
+    },
+    "exp8": {
+      "theory_components_bytes": {
+        "grammar": 3825,
+        "lexicon": 9580,
+        "code": 8535,
+        "entrypoints": 52,
+        "zip_framing": 1834
+      },
+      "theory_bytes": 23826,
+      "corrections_bytes": 467,
+      "total_bits": 194344,
+      "mismatches_by_language": {
+        "en": 13,
+        "ja": 1240
+      },
+      "theory_sha256": "d5b9803ae00ad1fef92bace8b0c0ad468e51103b92e96d23b497554795a676be",
+      "corrections_sha256": "d08b359c117b13c47432dade8c6e05b605ab5de0c15d448c62114ac94e58cc14"
+    }
+  },
+  "prediction_disagreements": 0
+}
