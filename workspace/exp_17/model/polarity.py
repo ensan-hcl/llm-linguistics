@@ -11,9 +11,10 @@ class License(IntFlag):
     QUESTION = 2
     RESTRICTIVE = 4
     IRREALIS = 8
+    NONVERIDICAL = 16
 
 
-STRONG = License.NEGATIVE | License.QUESTION | License.RESTRICTIVE
+STRONG = License.NEGATIVE | License.QUESTION | License.RESTRICTIVE | License.NONVERIDICAL
 WEAK = STRONG | License.IRREALIS
 FINITE = {
     "am",
@@ -57,6 +58,8 @@ IRREALIS = {
     "doubted",
 }
 FREE_CHOICE = {"any", "anybody", "anyone", "anything", "anywhere"}
+EN_SUBORDINATE_LICENSORS = {"if", "unless", "whether", "before"}
+EN_SUBORDINATE_EDGES = {",", ";", "but", "then"}
 JA_WH = re.compile(
     r"(?:(?:誰|だれ|何|なに)(?:に|を|へ|と|から)?|(?:どこ|何処)(?:に|へ|から))も(?![がの])"
 )
@@ -120,6 +123,13 @@ def english_requirements(text: str) -> list[tuple[License, License]]:
             )
             if is_restrictive(prefix[: min(4, boundary)]):
                 environment |= License.RESTRICTIVE
+            clause_start = max(
+                (i + 1 for i, token in enumerate(prefix) if token in EN_SUBORDINATE_EDGES),
+                default=0,
+            )
+            subordinate_licensor = EN_SUBORDINATE_LICENSORS.intersection(prefix[clause_start:])
+            if subordinate_licensor or prefix[-1:] == ["without"]:
+                environment |= License.NONVERIDICAL
             requirements.append((STRONG, environment))
         else:
             if NEGATORS.intersection(scope):

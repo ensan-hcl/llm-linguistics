@@ -60,7 +60,14 @@ def build_rules() -> dict[str, list[Rule]]:
         "@CLAUSE_ADVERB ROOT",
         "@FRONT_NEG QUESTION",
     )
-    add("CLAUSE", "SIMPLE", "CLAUSE @COORD SIMPLE", "PP @COMMA SIMPLE")
+    add(
+        "CLAUSE",
+        "SIMPLE",
+        "CLAUSE @COORD SIMPLE",
+        "PP @COMMA SIMPLE",
+        "CLOSED_ADJUNCT @COMMA SIMPLE",
+        "@ADJUNCTION_C CLAUSE @COMMA SIMPLE",
+    )
     add_existentials(add)
     add(
         "QUESTION",
@@ -184,8 +191,8 @@ def build_rules() -> dict[str, list[Rule]]:
     add("BARE", "@HAVE_BASE PERFECT")
     add("POSSESS_TAIL", "OBJECT AFTER_OBJECT", "@ADVERB POSSESS_TAIL", "INFINITIVE")
     add("INFINITIVE", "@TO BARE")
-    add("PROGRESSIVE", "@BE_ING BCOMP")
-    add("PARTICIPLE", "@BE_PART BCOMP")
+    add("PROGRESSIVE", "@BE_ING BCOMP", "@PREVERBAL PROGRESSIVE")
+    add("PARTICIPLE", "@BE_PART BCOMP", "@PREVERBAL PARTICIPLE")
     add("SCENE", "OBJECT PROGRESSIVE", "OBJECT PASSIVE_STATE")
     add("DOUBLE_TAIL", "OBJECT OBJECT AFTER_OBJECT", "OBJECT @ADJ AFTER_OBJECT")
     for predicate, _, form in NONFINITE_FORMS:

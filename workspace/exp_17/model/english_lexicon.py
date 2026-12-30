@@ -80,7 +80,7 @@ def closed_classes() -> dict[str, set[str]]:
         ),
         "LOC": "in on at by with under above beside near inside outside behind like",
         "PREVERBAL": (
-            "always sometimes often usually rarely recently already still never just also only"
+            "always sometimes often usually rarely recently already still never just also only ever"
         ),
         "CLAUSE_ADVERB": (
             "today yesterday tomorrow sometimes unfortunately fortunately perhaps please"
@@ -488,7 +488,7 @@ CONTENT_IRREGULAR = {
     "told",
 }
 POLAR_ONLY = {"ask", "investigate", "wonder"}
-POLAR_PREDICATES = POLAR_ONLY | {"ascertain", "doubt", "inquire"}
+POLAR_PREDICATES = POLAR_ONLY | {"ascertain", "doubt", "inquire", "know"}
 
 
 def content_categories(word: str, tags: set[str]) -> set[str]:

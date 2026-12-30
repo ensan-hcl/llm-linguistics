@@ -20,7 +20,7 @@ reflexive or polarity item, and misses some finite complements and
 productive inflections. Japanese often accepts an incompatible case or
 inflectional sequence. The starting test for a shared account is whether
 a dependent can be assigned to a compatible governor in its own clause.
-A change must reduce both the scored archive and exact repair inventory.
+Each adopted checkpoint must clear both exp16 thresholds.
 
 A lossless coding comparison held the 3,117 repairs fixed. Deflating
 the existing repair member takes 39,694 B. Front-coded Shift-JIS-2004
@@ -859,3 +859,35 @@ Reusing the classifier's animate nominal types as existential
 subject restrictions fixes two Japanese errors in the narrower
 trial, at an extra 194 B under matched packing before the
 continuative change. This stays a separate candidate.
+
+### Subordinate operators license polarity within their clause
+
+English conditional, interrogative, and temporal clauses can
+license `ever` in their own projection. The grammar parses
+initial adjunct clauses and the polar complement of `know`.
+`Without` can license the adjacent preverbal adverb in
+`waited without ever reading`, while the modifier `without any
+letters` cannot license `ever` in a following main predicate.
+
+The model removes nine repairs without adding any, reaching
+1,651. The separate archive scores 79,250.694 B and matched
+packing scores 72,919.694 B. Allowing a conditional marker to
+license beyond the comma created a false acceptance. Extending
+licensing through negated reporting also introduced an error
+where the negation was inside a relative clause. The new
+Japanese relative-boundary variants recovered at most one net
+structural case and failed to replace both surface filters.
+
+The English VP ellipsis and gapping trial recovers seven
+additional examples without adding repairs, at 73,457.694 B
+under matched packing before the subordinate change. It
+checks the finite auxiliary or transitive frame in the first
+conjunct before admitting a remnant in the second.
+
+At the preceding Japanese morphology checkpoint, 287 of
+396 English and 472 of 921 Japanese observed minimal
+contrasts were both correct structurally. Exp16 had 195 and
+199 respectively. At the current checkpoint, removing
+polarity increases structural errors by 276 in English and
+81 in Japanese. Relaxing English object limits or dropping
+the Japanese case check increases them by 80 and 63.

@@ -251,3 +251,11 @@ def test_japanese_honorific_and_ease_predicates_select_a_continuative_stem(
     assert not grammar.parse("先生がお帰ってになった。")
     assert grammar.parse("この本は子どもにも読みやすい。")
     assert not grammar.parse("この本は子どもにも読んでやすい。")
+
+
+def test_english_ever_is_licensed_inside_its_subordinate_clause(grammar: Grammar) -> None:
+    assert grammar.parse("The reviewer knows whether the intern ever read the letter.")
+    assert grammar.parse("If the nurse has ever read the recipe, the nurse will smile.")
+    assert not grammar.parse("If the nurse reads the manual, the nurse has ever smiled.")
+    assert grammar.parse("The lawyer waited without ever reading any invoices.")
+    assert not grammar.parse("The patient without any letters has ever left.")
