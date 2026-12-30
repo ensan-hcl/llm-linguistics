@@ -1010,3 +1010,19 @@ Before these two changes to English, both members of 295
 English minimal contrasts and 501 Japanese minimal
 contrasts were correct in the structural grammar. The
 exp16 counts are 195 and 199 on the same pairs.
+
+### One Japanese property inventory for lexical forms
+
+The Japanese property inventory moves from its binary
+member to editable lexical entries beside the morphology.
+The same entries identify an unfinished attributive form and
+restrict predicative and adnominal morphology. For example,
+`元気だった` uses the copula, and `好きだった本` keeps its
+past modifier. `元気かった` and `好きだ本` fail the
+corresponding structural checks.
+
+Four Japanese repairs disappear. The model needs 1,554
+exact repairs, with matched MDL 73,178.173 B and separate
+archive MDL 79,833.173 B. The representation-only trial
+preserved every repair and recovered about 270 B under
+matched packing. The adopted model also improves coverage.

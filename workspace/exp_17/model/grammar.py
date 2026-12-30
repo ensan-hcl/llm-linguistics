@@ -15,8 +15,7 @@ ROOT = Path(__file__).resolve().parent
 class Grammar:
     def __init__(self) -> None:
         self.english = English(read_english(ROOT / "en.bin"))
-        (na_adjectives,), _ = read_groups(ROOT / "ja.bin")
-        self.japanese = Japanese(na_adjectives)
+        self.japanese = Japanese()
         self.patterns = [
             (tuple(feature), answer)
             for feature, answer in json.loads((ROOT / "patterns.json").read_bytes())

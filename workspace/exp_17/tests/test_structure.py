@@ -307,3 +307,12 @@ def test_auxiliary_do_preserves_the_gap_in_a_control_complement(grammar: Grammar
     assert grammar.parse("Which book did the nurse try to read?")
     assert not grammar.parse("Which book did the nurse try to read it?")
     assert grammar.parse("Did the nurse do so in the garden?")
+
+
+def test_japanese_na_properties_keep_distinct_predicative_and_modifier_forms(
+    grammar: Grammar,
+) -> None:
+    assert grammar.parse("彼女は元気だった。")
+    assert not grammar.parse("彼女は元気かった。")
+    assert grammar.parse("私は父が好きだった本を買った。")
+    assert not grammar.parse("私は父が好きだ本を買った。")

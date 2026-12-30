@@ -149,6 +149,76 @@ I_PROPERTIES = (
     "嬉し",
     "悲し",
 )
+NA_LEXEMES = (
+    "おだやか",
+    "きれい",
+    "げ",
+    "しずか",
+    "しなやか",
+    "すてき",
+    "そう",
+    "なめらか",
+    "にぎやか",
+    "やか",
+    "丁寧",
+    "丈夫",
+    "上手",
+    "下手",
+    "不便",
+    "不思議",
+    "人気",
+    "便利",
+    "健やか",
+    "元気",
+    "和やか",
+    "変",
+    "大事",
+    "大切",
+    "大好き",
+    "大嫌い",
+    "好き",
+    "嫌い",
+    "安全",
+    "平らか",
+    "幸せ",
+    "強烈",
+    "心配",
+    "性",
+    "明らか",
+    "明瞭",
+    "有名",
+    "柔らか",
+    "消極的",
+    "清潔",
+    "滑らか",
+    "熱心",
+    "特別",
+    "的",
+    "真剣",
+    "真面目",
+    "確か",
+    "積極的",
+    "穏やか",
+    "立派",
+    "簡単",
+    "素敵",
+    "結構",
+    "綺麗",
+    "緩やか",
+    "苦手",
+    "複雑",
+    "親切",
+    "調",
+    "豊か",
+    "賑やか",
+    "軽やか",
+    "静か",
+    "風",
+    "馬鹿",
+    "鮮やか",
+)
+
+
 NA_PROPERTIES = (
     "綺麗",
     "きれい",
@@ -169,6 +239,13 @@ def stem_pattern(stems: tuple[str, ...]) -> str:
 I_STEM = stem_pattern(I_PROPERTIES)
 NA_STEM = stem_pattern(NA_PROPERTIES)
 BEFORE_PROPERTY = r"(?<![一-龯ァ-ヿー])"
+
+BAD_NA_INFLECTION = re.compile(
+    rf"{BEFORE_PROPERTY}{stem_pattern(NA_LEXEMES)}"
+    r"(?:だ(?=[一-龯ァ-ヿー])|かっ[たて](?=$|[、。！？一-龯ァ-ヿ]|です|ので|けれど|ながら|から))"
+)
+
+
 PROPERTY_COPULA = r"だ(?:った)?(?=$|[、。！？]|[よねか]|ので|から)"
 PROPERTY_BOUNDARY = r"(?=$|[、。！？])"
 PROPERTY_MODIFIER_HEAD = r"(?=[一-龯ァ-ヿー])"
@@ -190,7 +267,7 @@ PROPERTY_LINKER = re.compile(r"(?:ても|たら|なら(?:ば)?|れば|ので|と
 
 
 def licenses_property(text: str) -> bool:
-    if BAD_PROPERTY_FORM.search(text):
+    if BAD_PROPERTY_FORM.search(text) or BAD_NA_INFLECTION.search(text):
         return False
     local = PROPERTY_LINKER.split(text)[-1]
     predicate = PROPERTY_PREDICATE.search(local)
@@ -406,15 +483,12 @@ def licenses_utterance(text: str, interrogative: bool) -> bool:
 
 
 class Japanese:
-    def __init__(self, na_adjectives: list[str]) -> None:
-        self.na_endings = tuple(na_adjectives)
-
     def accepts(self, sentence: str) -> bool:
         text = japanese_clause_text(sentence)
         interrogative = sentence.rstrip().endswith(("?", "？"))
         if BAD_ADJECTIVAL_NOMINALIZATION.search(text):
             return False
-        if text.endswith("な") and text[:-1].endswith(self.na_endings):
+        if text.endswith("な") and text[:-1].endswith(NA_LEXEMES):
             return False
         return (
             licenses_property(text)
