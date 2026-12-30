@@ -3,13 +3,19 @@
 The [MIT License](../LICENSE) covers the project's original software and
 documentation. The following external materials retain their upstream licenses.
 
+- **BLiMP** by Alex Warstadt, Alicia Parrish, Haokun Liu, Anhad Mohananey,
+  Wei Peng, Sheng-Fu Wang, and Samuel R. Bowman (2020). Exp9 includes
+  sampled sentences in its English observation prompts.
+  [Source](https://github.com/alexwarstadt/blimp/tree/3e56b06fcabca9b30822fc66435fca6b1aa40bb1) ·
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **JBLiMP** by Taiga Someya and Yohei Oseki (2023). Exp4 includes selected
   benchmark sentences, also reproduced in its prompts and reports.
   [Source](https://github.com/osekilab/JBLiMP/tree/87ea6d2c1b67e5305789f4815f3a06bd1ec37aa2) ·
   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - **JCoLA** by Taiga Someya, Yushi Sugimoto, and Yohei Oseki (2024). Exp4
   includes sampled sentences, prompts and reports that reproduce them, and
-  a lexical inventory derived from the training split.
+  a lexical inventory derived from the training split. Exp9 samples
+  additional training-split sentences for its Japanese observation prompts.
   [Source](https://github.com/osekilab/JCoLA/tree/736d9eef3af04bb17e4cf59adf01325973234ff9) ·
   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - **JMdict** by James William Breen and the Electronic Dictionary Research
