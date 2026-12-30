@@ -336,3 +336,10 @@ def test_adjectival_complement_can_predicate_on_a_plural_object(grammar: Grammar
     assert grammar.parse("The assistant considers the letters safe.")
     assert grammar.parse("The letters were considered safe.")
     assert grammar.parse("The doctor did not get any letters ready.")
+
+
+def test_referent_type_is_inherited_from_the_local_antecedent(grammar: Grammar) -> None:
+    assert grammar.parse("Charles said Nina appreciates herself.")
+    assert not grammar.parse("Charles said Nina appreciates himself.")
+    assert grammar.parse("The print repeated itself.")
+    assert not grammar.parse("The print repeated herself.")

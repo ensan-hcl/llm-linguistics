@@ -1068,3 +1068,23 @@ leaving 1,506. Matched MDL is 73,168.173 B and separate
 archive MDL is 80,001.173 B. The three new repairs record
 rejections of existential object complements that the
 structural lexical frames now admit.
+
+### Referent types in local binding
+
+The existing local binding rule now receives a more
+informative type for ordinary artifacts and mass nouns.
+`The print repeated itself` has an inanimate antecedent.
+The lexical table also adds conventional readings for 74
+name spellings found in the corpus. Where the observed local
+reflexives supported both readings, the trial retained
+ambiguity instead of adding a single reading.
+
+The binary lexicon preserves all other word categories.
+Binding still reads
+the subject of the reflexive's own clause, as in
+`Charles said Nina appreciates herself`. These changes
+remove 25 repairs and add none. The model needs 1,481
+repairs at 73,080.173 B under matched packing and
+79,904.173 B in the separate archive. The source-only
+name inventory gives the same corpus predictions at a
+higher description cost.

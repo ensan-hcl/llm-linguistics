@@ -56,6 +56,22 @@ EN_REFERENTS = {
     Nominal.OTHER: [
         "it",
         "report",
+        "cabinet",
+        "equipment",
+        "furniture",
+        "label",
+        "letter",
+        "memo",
+        "paint",
+        "poster",
+        "print",
+        "receipt",
+        "recipe",
+        "record",
+        "shelf",
+        "sign",
+        "spinach",
+        "broccoli",
         "bicycle",
         "bike",
         "building",
@@ -74,6 +90,7 @@ EN_REFERENTS = {
         "bird",
         "horse",
         "cow",
+        "fish",
         "rabbit",
         "mouse",
         "tiger",
@@ -310,7 +327,7 @@ class English:
         if not noun_roles:
             return set()
         word = token.lower()
-        kind = EN_NOUN_KINDS.get(word, OPEN)
+        kind = EN_NOUN_KINDS.get(word, INANIMATE if "N_MASS" in labels else OPEN)
         if word in self.personal_names and ("NAME" in labels or word not in EN_NOUN_KINDS):
             kind = self.name_genders.get(word, PERSON)
         if kind in (Nominal.OTHER, Nominal.VOLUME):
