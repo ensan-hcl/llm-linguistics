@@ -395,3 +395,22 @@ def test_japanese_measure_terms_project_the_required_case(grammar: Grammar) -> N
     assert not grammar.parse("このビルは10メートルの高さある。")
     assert grammar.parse("もしそのビルの高さが20メートルあるならば、太郎は驚くだろう。")
     assert not grammar.parse("もしそのビルの高さ20メートルあるならば、太郎は驚くだろう。")
+
+
+def test_particle_predicates_keep_their_object_slots(grammar: Grammar) -> None:
+    assert grammar.parse("Valerie drops by.")
+    assert grammar.parse("The patient wasted away.")
+    assert not grammar.parse("The patient wasted away the dress.")
+    assert grammar.parse("The teacher spoke up.")
+    assert not grammar.parse("The teacher was spoken up.")
+
+
+def test_japanese_proform_cannot_split_a_lexical_compound(grammar: Grammar) -> None:
+    assert grammar.parse("太郎が木を押し倒した。")
+    assert not grammar.parse("太郎が木をそうし倒した。")
+    assert grammar.parse("太郎はそうし続けた。")
+
+
+def test_japanese_benefactive_agrees_with_speaker_direction(grammar: Grammar) -> None:
+    assert grammar.parse("太郎は僕に本をくれた。")
+    assert not grammar.parse("僕は太郎に本をくれた。")

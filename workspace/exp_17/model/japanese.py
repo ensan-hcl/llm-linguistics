@@ -507,7 +507,29 @@ ADNOMINAL_DEGREE = re.compile(
 )
 
 
+LEXICAL_COMPOUND_HEAD = (
+    r"(?:倒(?:す|し|さ)|込(?:む|み|ま|ん)|叫(?:ぶ|び|ば|ん)|合(?:う|い|わ|っ)"
+    r"|据え|回(?:す|し|さ)|付け|替え|散ら(?:す|し|さ))"
+)
+COMPOUND_BOUNDARY = re.compile(
+    rf"(?:そうし|お[一-龯][ぁ-ん]{{0,5}}になり){LEXICAL_COMPOUND_HEAD}"
+    r"|[一-龯][ぁ-ん]{0,5}[るうくぐすつぬぶむ](?:続け|始め|終え|損ね|忘れ)[ぁ-ん]"
+)
+
+SPEAKER_REFERRING = r"(?:私|わたし|僕|ぼく|俺|おれ)"
+TOWARD_SPEAKER = r"(?:くれ|下さ|くださ)(?:た|る|っ[たて]|い|り)"
+AWAY_FROM_SPEAKER = r"(?:や(?:る|った|って|ります)|あげ(?:る|た|て|ます))"
+GIFT_PREDICATE = r"(?:[一-龯ァ-ヿー]{1,12}を|[一-龯][ぁ-ん]{0,6}(?:[いきしちみりっん]て|[いん]で))"
+BENEFACTIVE_DIRECTION = re.compile(
+    rf"{SPEAKER_REFERRING}[がは][^、。！？が]{{0,14}}?{GIFT_PREDICATE}{TOWARD_SPEAKER}"
+    rf"|{SPEAKER_REFERRING}を[一-龯][ぁ-ん]{{0,6}}(?:[いきしちみりっん]て|[いん]で)"
+    rf"{AWAY_FROM_SPEAKER}"
+)
+
+
 CLAUSE_CONSTRAINTS = (
+    COMPOUND_BOUNDARY,
+    BENEFACTIVE_DIRECTION,
     MEASURE_PREDICATION,
     ADNOMINAL_DEGREE,
     EVIDENTIAL_SELECTION,

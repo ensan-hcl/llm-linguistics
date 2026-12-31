@@ -15,7 +15,7 @@ from .english_lexicon import (
     vowel_onset,
 )
 from .english_rules import build_rules
-from .frames import predicate_projections
+from .frames import particle_projections, predicate_projections
 from .nominal import INANIMATE, OPEN, PERSON, REFERENT_KINDS, Nominal
 from .storage import adverb_form, plural
 from .text import ENGLISH_TOKEN
@@ -460,7 +460,11 @@ class English:
         ellipses = self.nominal_ellipsis(tokens, labels)
         lexicon: dict[str, set[str]] = defaultdict(set)
         symbols = [f"{index} " for index in range(len(tokens))]
-        for symbol, token, categories in zip(symbols, tokens, labels, strict=True):
+        for position, (symbol, token, categories) in enumerate(
+            zip(symbols, tokens, labels, strict=True)
+        ):
+            following = tokens[position + 1].lower() if position + 1 < len(tokens) else ""
+
             categories = (
                 categories
                 | complement_projections(token.lower(), categories)
@@ -477,6 +481,18 @@ class English:
                 categories = (categories - {"ADVERB"}) | {"DEGREE"}
             if {"N_SG", "N_MASS"} & categories:
                 categories = categories | {"COMPOUND_MODIFIER"}
+
+            compound, bound = particle_projections(token.lower(), following, categories)
+            if compound:
+                span = "".join(symbols[position : position + 2])
+                for category in compound:
+                    lexicon[category].add(span)
+            if bound:
+                categories = {
+                    tag
+                    for tag in categories
+                    if not tag.startswith(("ACTIVE_", "TRANSITIVE_", "PASSIVE_PART", "OPEN_"))
+                }
             for category in categories:
                 lexicon[category].add(symbol)
         for index in range(len(tokens) - 1):

@@ -47,6 +47,20 @@ JA_PERSON_COUNT = re.compile(r"を(?:約|およそ)?[0-9０-９一二三四五�
 EN_PREDICATES = {
     **dict.fromkeys(
         (
+            "flirt",
+            "retaliate",
+            "testify",
+            "correspond",
+            "complain",
+            "whisper",
+            "shout",
+            "scream",
+            "yell",
+        ),
+        INTRANSITIVE,
+    ),
+    **dict.fromkeys(
+        (
             "admire",
             "annoy",
             "amaze",
@@ -153,6 +167,10 @@ EN_PREDICATES = {
     **dict.fromkeys(("boast", "disagree", "rely", "depend", "consist", "apologize"), PREPOSITIONAL),
 }
 PASSIVE_OBLIQUES = {
+    "flirt": {"with"},
+    "retaliate": {"against"},
+    "testify": {"to", "against", "about"},
+    "correspond": {"with", "to"},
     "chat": {"with", "to"},
     "clash": {"with"},
     "collaborate": {"with"},
@@ -349,3 +367,85 @@ def predicate_projections(word: str, categories: set[str]) -> set[str]:
         if not markers and possible_object:
             labels.add("PASSIVE_PART")
     return labels
+
+
+PARTICLE_FRAMES = {
+    "apart": (
+        {"break", "broke", "broken", "come", "came", "fall", "fell", "fallen"},
+        {"break", "broke", "broken", "cut", "pry", "pull", "rip", "tear", "tore", "torn"},
+    ),
+    "away": (
+        {"fade", "pass", "slip", "waste"},
+        {
+            "burn",
+            "call",
+            "chase",
+            "clear",
+            "drive",
+            "drove",
+            "driven",
+            "give",
+            "gave",
+            "given",
+            "put",
+            "scare",
+            "send",
+            "sent",
+            "sweep",
+            "swept",
+            "take",
+            "took",
+            "taken",
+            "throw",
+            "threw",
+            "thrown",
+            "wash",
+        },
+    ),
+    "up": (
+        {
+            "speak",
+            "spoke",
+            "spoken",
+            "stand",
+            "stood",
+            "wake",
+            "woke",
+            "woken",
+            "sit",
+            "sat",
+            "get",
+            "got",
+            "gotten",
+            "show",
+            "showed",
+            "shown",
+        },
+        {"wake", "woke", "woken", "show", "showed", "shown"},
+    ),
+    "by": ({"drop", "stop"}, set()),
+    "asleep": ({"fall", "fell", "fallen"}, set()),
+    "out": ({"die", "fade", "black", "zone"}, {"take", "took", "taken", "put", "call"}),
+}
+BOUND_PARTICLES = {"away", "apart", "up", "asleep", "out"}
+
+
+def particle_projections(word: str, particle: str, categories: set[str]) -> tuple[set[str], bool]:
+    frame = PARTICLE_FRAMES.get(particle)
+    if frame is None:
+        return set(), False
+    forms = {tag[2:] for tag in categories if tag.startswith("V_")}
+    if not forms:
+        return set(), False
+
+    objectless, transitive = frame
+    roots = set(inflection_stems(word))
+    projections = set()
+    if roots & objectless:
+        projections.update(f"OBJECTLESS_{form}" for form in forms)
+    if roots & transitive:
+        for form in forms:
+            projections.update((f"TRANSITIVE_{form}", f"OPEN_{form}"))
+        if "PART" in forms:
+            projections.add("PASSIVE_PART")
+    return projections, bool(roots & objectless and particle in BOUND_PARTICLES)

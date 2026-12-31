@@ -1225,3 +1225,26 @@ removed, structural errors increase by 274 in English and
 81 in Japanese. Relaxing English object capacity adds 127;
 removing the Japanese external case check adds 63. These
 interventions are measured separately on the saved corpus.
+
+### The compound predicate determines the argument structure
+
+English verb-particle combinations project as a single
+predicate. The lexical frame of `waste away` keeps its object
+slot closed, and `speak up` does not have a direct passive.
+The same machinery retains the object slot in `give away`
+and admits the objectless `drop by`. Speech predicates such
+as `complain` retain their clausal and oblique readings, with
+selected obliques available to the passive.
+
+Japanese lexical compounds require a verbal stem within the
+compound. This blocks `そうし倒す`, which would split
+`押し倒す`, and allows the aspectual `そうし続ける`.
+The benefactive trial also keeps the direction toward the
+speaker in the `くれる` frame. A broader restriction on
+`やる` rejected one observed gift construction and was removed.
+
+The two grammars together remove 33 repairs with no new
+ones. The adopted version has 1,365 exact repairs, a matched
+MDL of 74,070.173 B, and a separate archive MDL of
+81,390.173 B. An alternate English speech-message
+projection changed no observed decisions.
