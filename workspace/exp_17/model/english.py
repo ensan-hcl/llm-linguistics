@@ -314,7 +314,12 @@ class English:
             tags.add("ADJ")
             if word.endswith(ADJECTIVAL_OR_NOMINAL_SUFFIXES):
                 tags.add("N_SG")
-        if construction & {"TOUGH_ADJ", "CLAUSAL_PROPERTY", "RAISING_ADJ"} and word not in {
+        if construction & {
+            "TOUGH_ADJ",
+            "CLAUSAL_PROPERTY",
+            "RAISING_ADJ",
+            "CONTROL_ADJ",
+        } and word not in {
             "about",
             "soon",
         }:

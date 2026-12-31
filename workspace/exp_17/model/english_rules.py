@@ -82,7 +82,7 @@ def build_rules() -> dict[str, list[Rule]]:
         "@WHDET PLURAL INV_GAP",
     )
     add("INV_GAP", "INV_GAP @COORD GAP_CLAUSE")
-    for _, gapped, _ in NONFINITE_FORMS:
+    for gapped in dict.fromkeys(gap for _, gap in AUXILIARY_PREDICATES.values()):
         inversion = f"INV_{gapped}"
         add("INV_GAP", inversion)
         for agreement in AGREEMENT:
@@ -100,9 +100,15 @@ def build_rules() -> dict[str, list[Rule]]:
     for determiner in ("@DET_ANY", "@DET_SG", "@DET_PL", "@DEFINITENESS_PL", "@GENITIVE"):
         add("DO_NP", f"{determiner} ACTION_NOMINAL")
     add("ACTION_NOMINAL", "@ACTION_NOUN", "@ADJ ACTION_NOMINAL")
+    add(
+        "ATTRIBUTIVE_PROPERTY",
+        "@ADJ",
+        "@ADVERB ATTRIBUTIVE_PROPERTY",
+        "@EVALUATIVE_DEGREE ATTRIBUTIVE_PROPERTY",
+    )
     for nominal_head, lexical_head in (("SINGULAR", "SG"), ("PLURAL", "PL"), ("MASS", "MASS")):
         noun = f"@N_{lexical_head}"
-        add(nominal_head, noun, f"@ADJ {nominal_head}")
+        add(nominal_head, noun, f"ATTRIBUTIVE_PROPERTY {nominal_head}")
         if nominal_head != "MASS":
             add(nominal_head, f"@MOST @ADJ {nominal_head}")
         add(
@@ -140,7 +146,8 @@ def build_rules() -> dict[str, list[Rule]]:
     )
     add("MEASURE", "@AS @MANY", "@AT @BOUND @AS @MANY", "@A @FEW", "@APPROX @AS @MANY")
     add("SUBJ_first", "@SUBJ_first")
-    add("SUBJ_third", "@SUBJ_third", "NP_SG", "NOMINAL_CLAUSE")
+    add("SUBJ_third", "@SUBJ_third", "NP_SG", "CLAUSAL_SUBJECT")
+    add("CLAUSAL_SUBJECT", "NOMINAL_CLAUSE", "PROGRESSIVE", "INFINITIVE")
     add(
         "NOMINAL_CLAUSE",
         "@GENITIVE PROGRESSIVE",
@@ -210,7 +217,8 @@ def build_rules() -> dict[str, list[Rule]]:
     add("STANDARD", "OBJECT", "@SUBJ_first", "@SUBJ_third", "@SUBJ_plural")
     for group in AGREEMENT:
         add("STANDARD", f"SUBJ_{group} @BE_{group}")
-    add("BCOMP", "DEGREE_PROPERTY")
+    add("BCOMP", "DEGREE_PROPERTY", "RESULT_DEGREE_CLAUSE")
+    add("RESULT_DEGREE_CLAUSE", "@RESULT_DEGREE @ADJ @DECLARATIVE_C CLAUSE")
     add("BCOMP", "@ADJ", "@STATE_ADJ", "OBJECT", "LOC_PP", "PROGRESSIVE", "PASSIVE_STATE")
     add("EVALUATION", "@CLAUSAL_PROPERTY", "@EVALUATIVE_ADJ", "@DET_SG @EVALUATIVE_NOUN")
     add(
@@ -239,7 +247,16 @@ def build_rules() -> dict[str, list[Rule]]:
     add("BCOMP", "@TOUGH_ADJ @TO GAP_BARE", "@RAISING_ADJ INFINITIVE")
     add("BCOMP", "TOUGH_NOMINAL @TO GAP_BARE")
     add("TOUGH_NOMINAL", "@DET_SG @TOUGH_NOMINAL_HEAD", "@TOUGH_ADJ @TOUGH_WORK")
-    add("GAP_BARE", "@POSSESS_BASE GAP_TAIL")
+    add("BCOMP", "@CONTROL_ADJ INFINITIVE")
+    add(
+        "GAP_ADJECTIVAL_COMPLEMENT",
+        "@CONTROL_ADJ @TO GAP_BARE",
+        "@PREVERBAL GAP_ADJECTIVAL_COMPLEMENT",
+    )
+    add("GAP_COPULAR_COMPLEMENT", "GAP_PROGRESSIVE", "GAP_ADJECTIVAL_COMPLEMENT")
+    add("GAP_BARE", "@POSSESS_BASE GAP_TAIL", "@BE_BASE GAP_COPULAR_COMPLEMENT")
+    add("GAP_PROGRESSIVE", "@BE_ING GAP_COPULAR_COMPLEMENT")
+    add("GAP_PART", "@BE_PART GAP_COPULAR_COMPLEMENT")
     add("GAP_PART", "@POSSESS_PART GAP_TAIL")
     add("PREPOSITIONAL_PASSIVE", "@PASSIVE_PART @PREP", "@PASSIVE_PART @PREP @BY OBJECT")
     for marker in sorted(PASSIVE_MARKERS):
@@ -269,8 +286,17 @@ def build_rules() -> dict[str, list[Rule]]:
             add(predicate, f"@BRIDGE_OUT_{form} @OUT {content}")
     add("PERFECT", "PARTICIPLE", "@ADVERB PERFECT")
     add("EMBED", "@WH_GAP GAP_CLAUSE", "@WH_ADJUNCT SIMPLE")
+    add(
+        "EMBED", "@WH_GAP @TO GAP_BARE", "@WH_ADJUNCT INFINITIVE", "@INFINITIVAL_POLAR_C INFINITIVE"
+    )
     for noun, agreement in (("SINGULAR", "third"), ("PLURAL", "plural")):
-        add("EMBED", f"@WHDET {noun} PRED_{agreement}", f"@WHDET {noun} GAP_CLAUSE")
+        interrogative = f"@WHDET {noun}"
+        add(
+            "EMBED",
+            f"{interrogative} PRED_{agreement}",
+            f"{interrogative} GAP_CLAUSE",
+            f"{interrogative} @TO GAP_BARE",
+        )
     add(
         "GAP_TAIL",
         "",
@@ -346,7 +372,7 @@ REFLEXIVE_KINDS = {
 
 TYPED_BINDERS = ("first", "plural", *(f"third_{kind}" for kind in REFERENT_KINDS))
 AUXILIARY_PREDICATES = {
-    "BE": ("BCOMP", "GAP_PROGRESSIVE"),
+    "BE": ("BCOMP", "GAP_COPULAR_COMPLEMENT"),
     "DO": ("BARE", "GAP_BARE"),
     "HAVE": ("PERFECT", "GAP_PART"),
     "MODAL": ("BARE", "GAP_BARE"),
@@ -379,6 +405,8 @@ def add_auxiliary_patterns(add: Callable[..., None], agreement: str) -> None:
             f"{auxiliary} {subject} {gapped}",
             f"{auxiliary} @CONTRACTED_NEG {subject} {gapped}",
         )
+        if verb == "BE":
+            add(inversion, f"{auxiliary} {subject} @NEG GAP_ADJECTIVAL_COMPLEMENT")
         if verb in {"DO", "HAVE"}:
             add(inversion, f"{auxiliary} {subject} @NEG {gapped}")
 
@@ -403,7 +431,7 @@ def typed_subjects(rules: dict[str, list[Rule]]) -> None:
             (nominal_symbols["NP_SG"],),
             ("CORRELATIVE", f"SUBJ_third_{nominal}"),
         ]
-    rules["SUBJ_third_unknown"].append(("NOMINAL_CLAUSE",))
+    rules["SUBJ_third_unknown"].append(("CLAUSAL_SUBJECT",))
     for head in ("SIMPLE", "QUESTION"):
         rules[head] = [
             tuple(

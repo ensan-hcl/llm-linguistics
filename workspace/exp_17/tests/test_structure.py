@@ -24,6 +24,24 @@ def test_extraction_requires_a_slot_in_the_embedded_clause(grammar: Grammar) -> 
     assert grammar.parse("Who did the dentist say that the intern arrived with?")
 
 
+def test_nonfinite_clauses_keep_their_selected_form_and_gap(grammar: Grammar) -> None:
+    assert grammar.parse("Reading the reports was useful.")
+    assert not grammar.parse("Reading the reports were useful.")
+    assert grammar.parse("The reviewer knows whether to inspect the cabinet.")
+    assert not grammar.parse("The reviewer knows if to inspect the cabinet.")
+    assert grammar.parse("Which letter did the editor think the intern was ready to read?")
+    assert not grammar.parse("Which letter did the editor think the intern was ready to read it?")
+    assert not grammar.parse("The teacher thought about to read the letter.")
+
+
+def test_japanese_finite_complements_select_a_clause_marker(grammar: Grammar) -> None:
+    assert grammar.parse("彼女は明日休むと言った。")
+    assert not grammar.parse("彼女は明日休むを言った。")
+    assert grammar.parse("弟が来たかを確かめた。")
+    assert grammar.parse("昨日買った本を読んだ。")
+    assert not grammar.parse("昨日買ったの本を読んだ。")
+
+
 def test_floating_classifier_respects_clause_boundaries(grammar: Grammar) -> None:
     assert grammar.parse("本を学生が三冊買った。")
     assert grammar.parse("学生が本を三人買った。")

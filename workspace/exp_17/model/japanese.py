@@ -360,7 +360,29 @@ BOARDING_NOMINAL = r"(?:バス|電車|車|飛行機|船|列車|自転車|タク�
 ANIMATE_ACTOR = stem_pattern(
     (*JA_NOMINAL_KINDS[PERSON], *JA_NOMINAL_KINDS[Nominal.ANIMAL], "僕", "私")
 )
+
+FINITE_CLAUSE_END = r"(?:[一-龯][ぁ-ん]{0,6}(?:[るうくぐすつぬぶむた]|ない)|(?:した|する|しない))"
+CONTENT_GOVERNOR = r"(?:言|思|考|決|聞|尋|教|知|覚|確か|調べ|伝|説明|頼)"
+CONTINUATIVE_BEFORE_CLAUSE_NOUN = r"(?:泳ぎ|帰り|来り|走り|読み|飲み|書き|話し|待ち)"
+ADNOMINAL_PAST = (
+    r"(?:(?:読|飲|編|頼)んだ|(?:書|描|磨)いた|(?:買|洗|使|切|取)った|"
+    r"(?:起き|食べ|開け|閉め|借り)た)"
+)
+
 CLAUSE_CONSTRAINTS = {
+    "CONTENT_JUNCTION": re.compile(
+        rf"{FINITE_CLAUSE_END}を(?=(?:と)?{CONTENT_GOVERNOR})"
+        r"|かが(?=聞(?:く|いた|かなかった|かない|きます))"
+        rf"|かどう[をが](?={CONTENT_GOVERNOR})"
+    ),
+    "CAUSAL_JUNCTION": re.compile(
+        rf"{FINITE_CLAUSE_END}(?:から|ので|のに)[がをへ](?=[、。！？一-龯ァ-ヿ])"
+    ),
+    "CLAUSE_NOUN_JUNCTION": re.compile(
+        rf"{CONTINUATIVE_BEFORE_CLAUSE_NOUN}(?:のを|こと[をがはに])"
+        r"|[一-龯][ぁ-ん]{0,5}[かがさざたなばまらわ]なく(?:のを|こと[をがはに])"
+    ),
+    "ADNOMINAL_JUNCTION": re.compile(rf"{ADNOMINAL_PAST}の(?=[一-龯ァ-ヿー]{{1,14}}[がをはに])"),
     "ANIMATE_MOTION": re.compile(
         rf"{ANIMATE_ACTOR}を(?:眠(?:った|る|らない|りました)|寝(?:た|る|ていた|ない)"
         r"|歩(?:いた|く|かない)|走(?:った|る|らない)|入(?:った|る|らない))" + CASE_SELECTION_EDGE

@@ -1396,3 +1396,29 @@ The one additional repair compared with the narrowly adjectival
 trial concerns a noun reading of `hopeful`. The preceding
 gerundial checkpoint also reproduced all 15,367 executable
 decisions when shuffled and when invoked once per fresh process.
+
+### Clausal subject, complement, and modifier positions
+
+English gerunds and infinitives can head a third-person singular
+subject. A gerund-selecting preposition still requires a gerund.
+Embedded interrogatives reuse the ordinary infinitival predicate
+and its open object slot, with `whether` licensed before a
+polar infinitive. A control adjective such as `ready` passes
+the open object slot through the copula to `read` in
+`Which letter was the intern ready to read?`. The same
+projection applies under a higher verb and across more than
+one auxiliary. Completing the slot with `it` blocks that parse.
+An attributive adjective can take an adverb, and degree `so`
+can select a result clause.
+
+The Japanese counterpart distinguishes overt finite complements,
+nominalized clauses, relative clauses, and causal adjuncts.
+`休むと言った` preserves the content marker. `来たかを確かめた`
+retains case after the interrogative marker. `買った本` directly
+modifies a noun. The earlier indiscriminate rule wrongly rejected
+the marked interrogative and some adjective nominalizations.
+
+Together these changes remove 32 exact repairs, with no new
+repair. The archive has 1,255 exact repairs and 1,296 structural
+errors. Matched MDL is 72,919.173 B and separate archive MDL is
+81,010.173 B.

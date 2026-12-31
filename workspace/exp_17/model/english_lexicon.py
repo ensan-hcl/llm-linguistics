@@ -223,15 +223,18 @@ CONSTRUCTION_WORDS = {
         "unfortunate lucky unlucky pleasant unpleasant boring weird funny cool odd probable"
     ),
     "EVALUATIVE_NOUN": "shame pity surprise relief disappointment pleasure",
+    "CONTROL_ADJ": (
+        "ready eager reluctant willing unwilling prepared determined anxious afraid happy glad"
+    ),
+    "INFINITIVAL_POLAR_C": "whether",
+    "RESULT_DEGREE": "so",
     "EVALUATIVE_DEGREE": "so too very rather especially extremely quite really remarkably",
     "EVALUATIVE_WORTH": "worth",
     "CLAUSAL_PROPERTY": (
         "obvious clear apparent true false odd strange unusual surprising astonishing "
         "interesting sad disappointing worrying regrettable possible unlikely certain"
     ),
-    "RAISING_ADJ": (
-        "likely unlikely certain uncertain bound apt supposed sure ready prepared eager soon about"
-    ),
+    "RAISING_ADJ": ("likely unlikely certain uncertain bound apt supposed sure soon about"),
     "TOUGH_ADJ": (
         "easy hard difficult tough impossible pleasant unpleasant interesting irritating fun "
         "dangerous ready safe boring exciting annoying enjoyable tricky challenging frustrating "
