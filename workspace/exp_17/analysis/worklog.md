@@ -1369,3 +1369,30 @@ Together the changes remove 24 repairs and introduce
 none. The model has 1,287 exact repairs and 1,328
 structural errors. Matched MDL is 74,673.173 B and
 separate archive MDL is 82,435.173 B.
+
+### Productive lexical roles and Japanese orthography
+
+English adjective suffixes replace 838 explicit adjective-only
+entries. Strongly adjectival endings such as `-ous` and `-less`
+project a modifier. Endings such as `-ful`, `-ive`, and `-ian`
+leave room for an ordinary noun reading. Adverb formation uses
+the same adjective class, and explicit lexical categories still
+take precedence. Treating all these endings as unambiguously
+adjectival reduced the archive further but rejected six observed
+sentences with `librarian` or `electrician`, and lost noun
+readings of examples such as `fable`, `starfish`, and `archive`.
+
+Japanese clause, argument, and polarity checks now share a
+normalized analysis string. Width, spaces, and punctuation are
+handled before checking the clause. Exact repairs still use the
+original text. Changing a saved sentence's terminal punctuation
+to its ASCII equivalent changed 7,701 of 8,836 structural
+decisions before normalization and two after, without supplying
+new judgments.
+
+The archive has 1,287 exact repairs, with matched MDL of
+72,779.173 B and a separate archive of 80,656.173 B.
+The one additional repair compared with the narrowly adjectival
+trial concerns a noun reading of `hopeful`. The preceding
+gerundial checkpoint also reproduced all 15,367 executable
+decisions when shuffled and when invoked once per fresh process.

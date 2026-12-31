@@ -67,6 +67,21 @@ def test_japanese_auxiliary_selects_a_converb(grammar: Grammar) -> None:
     assert not grammar.parse("水を飲むてから映画を見た。")
 
 
+def test_japanese_orthography_preserves_clause_analysis(grammar: Grammar) -> None:
+    assert grammar.parse("水を飲んでから, 映画を見た.")
+    assert grammar.parse("本を３冊買った.")
+    assert grammar.parse("ﾈｺがいる.")
+    assert not grammar.parse("一度も海外へ行ったことがある.")
+
+
+def test_derived_adjective_and_adverb_can_be_unlisted(grammar: Grammar) -> None:
+    assert grammar.parse("The result seems fictitious.")
+    assert grammar.parse("The teacher described it fancifully.")
+    assert grammar.parse("The librarian did not greet anyone.")
+    assert grammar.parse("The teacher read the fable.")
+    assert grammar.parse("She saw a starfish.")
+
+
 def test_have_has_distinct_auxiliary_and_lexical_complements(grammar: Grammar) -> None:
     assert grammar.parse("The interns have the labels.")
     assert grammar.parse("The interns have read the labels.")

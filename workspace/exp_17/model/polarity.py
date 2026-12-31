@@ -3,7 +3,7 @@ from enum import IntFlag
 
 from .english import tokens_for
 from .frames import JA_CASE_BOUNDARY
-from .text import is_japanese
+from .text import is_japanese, japanese_analysis_text
 
 
 class License(IntFlag):
@@ -64,7 +64,7 @@ JA_WH = re.compile(
     r"(?:(?:誰|だれ|何|なに)(?:に|を|へ|と|から)?|(?:どこ|何処)(?:に|へ|から))も(?![がの])"
 )
 JA_STRONG = re.compile(
-    r"(?<![かし])しか(?![けっしりな])|二度と|決して|ちっとも|少しも|[一1１](?:度|回|言|人|つ|個|円|歩|滴|文|枚|本|冊)も(?![がの])"
+    r"(?<![かし])しか(?![けっしりな])|二度と|決して|ちっとも|少しも|[一1](?:度|回|言|人|つ|個|円|歩|滴|文|枚|本|冊)も(?![がの])"
 )
 JA_NEG = re.compile(
     r"ない|なかっ|なく|ません|ぬ(?:$|[。！？、])|ず(?:$|[。！？、])|まい|無い|ダメ|駄目|禁止|るな(?:と|[。！、]|$)"
@@ -143,6 +143,7 @@ def english_requirements(text: str) -> list[tuple[License, License]]:
 
 
 def japanese_requirements(text: str) -> list[tuple[License, License]]:
+    text = japanese_analysis_text(text)
     requirements = []
     for pattern, required in ((JA_WH, STRONG), (JA_STRONG, License.NEGATIVE)):
         for match in pattern.finditer(text):

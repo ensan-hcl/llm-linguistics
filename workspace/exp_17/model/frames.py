@@ -4,7 +4,7 @@ from enum import StrEnum
 from typing import NamedTuple
 
 from .english_lexicon import inflection_stems
-from .text import is_japanese
+from .text import is_japanese, japanese_analysis_text
 
 
 class Role(StrEnum):
@@ -43,7 +43,7 @@ JA_CASE_BOUNDARY = re.compile(
 )
 JA_NOMINAL = re.compile(r"[一-龯ァ-ヿー]{1,11}(?:[いきぎしりみ]{1,2})?$")
 JA_BODY_PART = re.compile(r"(?:指|目|髪|腕|足|頭|歯|手|背中|耳|肩|首)$")
-JA_PERSON_COUNT = re.compile(r"を(?:約|およそ)?[0-9０-９一二三四五六七八九十百千数]+(?:人|名)")
+JA_PERSON_COUNT = re.compile(r"を(?:約|およそ)?[0-9一二三四五六七八九十百千数]+(?:人|名)")
 EN_PREDICATES = {
     **dict.fromkeys(
         (
@@ -271,6 +271,7 @@ JA_DOUBLE_ACTOR = re.compile(
 
 
 def japanese_frames(text: str) -> bool:
+    text = japanese_analysis_text(text)
     clauses = JA_CASE_BOUNDARY.split(text)
     clause_edges = [edge[0] for edge in JA_CASE_BOUNDARY.finditer(text)] + [""]
     for clause, edge in zip(clauses, clause_edges, strict=True):

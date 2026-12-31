@@ -65,7 +65,7 @@ JA_COUNTERS = {
 }
 JA_HEADS = {noun: kind for kind, nouns in JA_NOMINAL_KINDS.items() for noun in nouns}
 JA_COUNTER = "".join(JA_COUNTERS)
-JA_NUMBER = r"[0-9０-９一二三四五六七八九十百千数]+"
+JA_NUMBER = r"[0-9一二三四五六七八九十百千数]+"
 JA_NOUN = "|".join(sorted(JA_HEADS, key=lambda noun: (-len(noun), noun)))
 JA_COUNTER_PHRASE = re.compile(
     rf"{JA_NUMBER}(?P<counter>[{JA_COUNTER}])の(?P<head>{JA_NOUN})(?=[がはをにへとでのも、。！？]|$)"
@@ -335,7 +335,7 @@ NEGATIVE_INFINITIVE_EDGE = r"なくて(?:ください|来(?:た|る)|行(?:っ�
 
 DIMENSION_NOMINAL = r"(?:高さ|低さ|重さ|軽さ|長さ|短さ|深さ|浅さ|厚さ|薄さ|広さ|幅|身長|体重)"
 MEASURE_UNIT = r"(?:ミリメートル|センチメートル|メートル|センチ|ミリ|キログラム|キロ|グラム|トン)"
-DIMENSION_AMOUNT = rf"{JA_NUMBER}(?:[.．][0-9０-９]+)?{MEASURE_UNIT}"
+DIMENSION_AMOUNT = rf"{JA_NUMBER}(?:\.[0-9]+)?{MEASURE_UNIT}"
 
 
 LEXICAL_COMPOUND_HEAD = (
@@ -381,7 +381,7 @@ CLAUSE_CONSTRAINTS = {
         r"[^、。！？]{0,18}?(?:させ|[かがたなばまらわ]せ)(?:る|た|て|たい|ない|ます|ました)"
     ),
     "CAUSATIVE_OBLIQUE_CAPACITY": re.compile(
-        rf"{CAUSATIVE_NOMINAL}に(?:[一二三四五六七八九十0-9０-９]+人)?{CAUSATIVE_NOMINAL}に"
+        rf"{CAUSATIVE_NOMINAL}に(?:[一二三四五六七八九十0-9]+人)?{CAUSATIVE_NOMINAL}に"
         rf"(?:(?:[一-龯ァ-ヿー]{{1,11}}を)?(?:吸わ|会わ)せ|{ARRIVAL_GOAL}に出頭させ)"
         r"(?:る|た|て|たい|ない|ます|ました)"
     ),

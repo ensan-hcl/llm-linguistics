@@ -205,7 +205,19 @@ def articles_agree(tokens: list[str]) -> bool:
     return True
 
 
+ADJECTIVAL_SUFFIXES = ("ous", "less", "istic", "esque", "oidal", "ical")
+ADJECTIVAL_OR_NOMINAL_SUFFIXES = ("ful", "ive", "able", "ible", "ish", "ian")
+
+
 COMPARATIVE_IRREGULAR = {"better", "worse", "farther", "further", "older", "elder"}
+
+
+def is_productive_adjective(word: str) -> bool:
+    return (
+        len(word) >= 5
+        and word.isalpha()
+        and word.endswith(ADJECTIVAL_SUFFIXES + ADJECTIVAL_OR_NOMINAL_SUFFIXES)
+    )
 
 
 def comparative_stems(word: str) -> set[str]:
@@ -254,6 +266,18 @@ class English:
         self.closed_words = closed_classes()
         self.rules = build_rules()
 
+    def is_productive_adverb(self, word: str) -> bool:
+        if not word.endswith("ly"):
+            return False
+        stems = (word[:-2], word[:-2] + "le", word.removesuffix("ally"))
+        return any(
+            is_productive_adjective(stem)
+            and stem not in self.open_words
+            and stem not in self.closed_words
+            and adverb_form(stem) == word
+            for stem in stems
+        )
+
     def categories(self, token: str, position: int) -> set[str]:
         word = token.lower()
         if word.endswith(("'s", "s'")) and word[:-2] not in {"it", "he", "she", "that", "what"}:
@@ -286,12 +310,16 @@ class English:
         if not word[0].isalpha():
             return set()
         tags = set(self.open_words.get(word, ()))
+        if not tags and word not in self.names and is_productive_adjective(word):
+            tags.add("ADJ")
+            if word.endswith(ADJECTIVAL_OR_NOMINAL_SUFFIXES):
+                tags.add("N_SG")
         if construction & {"TOUGH_ADJ", "CLAUSAL_PROPERTY", "RAISING_ADJ"} and word not in {
             "about",
             "soon",
         }:
             tags.add("ADJ")
-        if word in self.derived_adverbs:
+        if word in self.derived_adverbs or self.is_productive_adverb(word):
             tags.add("ADVERB")
         if tags & {"V_BASE", "V_SG"} and not VERB_ONLY_ROOTS.intersection(inflection_stems(word)):
             if "V_BASE" in tags:
@@ -488,7 +516,9 @@ class English:
             if {"ADJ", "V_PAST"} <= categories and "V_PART" not in categories:
                 categories = (categories - {"ADJ"}) | {"STATE_ADJ"}
             if token.lower() in COMPARATIVE_IRREGULAR or any(
-                "ADJ" in self.open_words.get(stem, ()) for stem in comparative_stems(token.lower())
+                "ADJ" in self.open_words.get(stem, ())
+                or (stem not in self.open_words and is_productive_adjective(stem))
+                for stem in comparative_stems(token.lower())
             ):
                 categories = categories | {"COMPARATIVE_ADJ"}
             if token.lower() in {"more", "less"}:
