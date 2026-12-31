@@ -1554,3 +1554,23 @@ collective-only projection removes three and adds none. With
 the lexical referent changes, the model removes 30 exact
 repairs, leaving 1,156. Matched MDL is 74,143.173 B and
 separate archive MDL is 83,485.173 B.
+
+### Structural replacement of the remaining surface overrides
+
+The last ten substring overrides were retired. A relative
+clause with a transitive verb and a separately negated matrix
+event now keeps its own polarity domain. For example,
+`何も食べた学生は眠らなかった` cannot borrow matrix negation
+to license `何も` inside the relative clause. An overt
+demonstrative object can fill the projected relative gap and
+make the second dependency unavailable. Separate rules handle
+the object retained under an auxiliary, distributive quantities
+under demonstratives, and case before the copula in a cleft.
+
+Simply deleting the overrides added 37 repairs and saved
+603 B under separate packing. With the structural replacements,
+the archive instead removes nine prior repairs and adds one.
+The added repair preserves the observed acceptance of an animal
+classifier applied to a person. Structural errors and repair
+keys now both number 1,148. Matched MDL is 74,271.173 B and
+separate archive MDL is 83,664.173 B.

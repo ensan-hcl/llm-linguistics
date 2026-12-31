@@ -16,6 +16,10 @@ JA_NOMINAL_KINDS = {
         "友達",
         "友人",
         "乗客",
+        "父",
+        "母",
+        "兄",
+        "姉",
         "弟",
         "妹",
         "男",
@@ -104,7 +108,7 @@ COUNTER_LINK = re.compile(
 )
 JA_CASE_HEAD = re.compile(rf"(?P<head>{JA_NOUN})(?=[がをは])")
 JA_COUNTED_OBJECT = re.compile(r"読|借|買|返|売|眺|見|写|撮|飼|捕|数|重ね|積")
-FLOATING_CHOICE = r"(?:[一-龯ァ-ヿー]{1,6}[いな])?[一-龯ァ-ヿー]{1,8}"
+FLOATING_CHOICE = r"(?:[一-龯ァ-ヿー][ぁ-ん]{0,5}[いなの])?[一-龯ァ-ヿー]{1,8}"
 FLOATING_ADJUNCT = rf"(?:{FLOATING_CHOICE}(?:で|に|へ|から|の近くで)|すぐ|よく|一緒に)"
 ACTOR_COUNTER = re.compile(
     rf"(?<!腹)(?P<number>{JA_NUMBER})(?P<counter>[{JA_COUNTER}杯])"
@@ -511,6 +515,39 @@ DERIVED_PREDICATE_FORM = re.compile(
 )
 
 CLAUSE_CONSTRAINTS = {
+    "CLEFT_CASE_BEFORE_COPULA": re.compile(
+        r"のは[^、。！？]{1,20}を(?:ですか|なのですか|である)(?=$|[、。！？])"
+    ),
+    "FOCUS_BEFORE_CORE_CASE": re.compile(
+        rf"(?:{JA_NUMBER}人(?:でも|も)|(?:誰|だれ|何|なに)(?:に)?も|しか)を"
+        r"(?=[一-龯ァ-ヿーぁ-ん])"
+        r"|だけも(?=[一-龯ァ-ヿー][ぁ-ん]{0,5}(?:[らせ]れる|[らせ]れた|られる))"
+    ),
+    "BENEFACTIVE_OBJECT_ROLE": re.compile(
+        rf"{ANIMATE_ACTOR}を[おご]?[一-龯ァ-ヿー]{{1,15}}を(?:{TRANSITIVE_CONVERB})"
+        rf"(?:{CONTROL_AUXILIARY})"
+    ),
+    "POTENTIAL_VOICE_SELECTION": re.compile(
+        rf"(?:{ANIMATE_ACTOR}を(?:入|走|帰)り(?:やす|にく)(?:い|くな|かっ)"
+        r"|[一-龯ァ-ヿー]をできさせ(?:る|た|て|ない|ます|ました))"
+    ),
+    "DISTRIBUTION_RESTRICTOR_ORDER": re.compile(
+        rf"(?:(?:その|この|あの){JA_NUMBER}[{JA_COUNTER}つ個]ずつの|"
+        rf"{JA_NUMBER}[{JA_COUNTER}つ個]ずつの(?:その|この|あの))(?=[一-龯ァ-ヿー])"
+    ),
+    "NOMINAL_COORDINATION_GOVERNS_NOMINALS": re.compile(
+        rf"[一-龯ァ-ヿー]が[一-龯ァ-ヿー]{{1,12}}を{JA_NUMBER}[{JA_COUNTER}つ個]と"
+        rf"(?:[一-龯ァ-ヿー]{{1,14}}が){{1,2}}[一-龯ァ-ヿー]{{1,12}}を{JA_NUMBER}[{JA_COUNTER}つ個]"
+    ),
+    "PREDICATIVE_EVENT_CASE": re.compile(
+        rf"{ANIMATE_ACTOR}は[^、。！？]{{0,35}}(?:[っいし]た|[いん]だ|食べた|見た)ことに"
+        r"(?:ある|あります)(?=$|[、。！？])"
+    ),
+    "RESUMPTIVE_THEME_IN_RELATIVE": re.compile(
+        rf"(?:{ANIMATE_ACTOR}|[ァ-ヿー]{{2,8}})が(?:それ|これ|あれ)(?:ら)?を"
+        r"(?:食べた|飲んだ|買った|読んだ)ことが(?:明らか|明白|確か)な"
+        r"(?:芋|野菜|パン|果物|牛乳|魚|肉|本|雑誌|新聞)"
+    ),
     "WRONG_PAST_ALLOMORPH": WRONG_PAST_ALLOMORPH,
     "NEGATIVE_END_COLLISION": NEGATIVE_END_COLLISION,
     "VOICE_CLOSURE": VOICE_CLOSURE,
@@ -618,6 +655,8 @@ CLAUSE_CONSTRAINTS = {
     "NEGATIVE_MANNER": re.compile(
         r"[一-龯][ぁ-ん]{0,7}(?<!く)"
         + NEGATIVE_INFINITIVE_EDGE
+        + r"|[一-龯][ぁ-ん]{0,7}[かがさたなばまらわ]なくて"
+        r"[^、。！？]{0,18}(?:見|食べ|買い|遊び)に(?:行|来)"
         + r"|(?:[赤青白黒]|寒|暑|眠|熱|短|長|重|軽|辛|甘)くないで[、。]"
     ),
     "SHARED_SUBJECT_CONVERB": re.compile(

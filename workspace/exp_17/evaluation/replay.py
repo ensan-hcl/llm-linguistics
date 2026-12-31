@@ -57,7 +57,10 @@ def final_reference(history: History) -> tuple[bytes, dict]:
 
 def structural_archive(archive: bytes) -> bytes:
     with ZipFile(BytesIO(archive)) as source:
-        (patterns,) = [name for name in source.namelist() if name.endswith("/patterns.json")]
+        pattern_members = [name for name in source.namelist() if name.endswith("/patterns.json")]
+    if not pattern_members:
+        return archive
+    (patterns,) = pattern_members
     return replace_member(archive, patterns, b"[]")
 
 
@@ -146,7 +149,38 @@ def verify_model(
     return result
 
 
-def compare_packing(repertoire: Repertoire | None = None) -> dict:
+def archive_components(archive: bytes) -> dict[str, int]:
+    costs = dict.fromkeys(
+        (
+            "source_bytes",
+            "lexicon_bytes",
+            "literal_repair_bytes",
+            "surface_rule_bytes",
+            "other_bytes",
+        ),
+        0,
+    )
+    with ZipFile(BytesIO(archive)) as source:
+        for member in source.infolist():
+            name = Path(member.filename).name
+            if name == "flips.bin":
+                key = "literal_repair_bytes"
+            elif name == "patterns.json":
+                key = "surface_rule_bytes"
+            elif name.endswith(".py") or name == "sources.bz2":
+                key = "source_bytes"
+            elif name.endswith(".bin"):
+                key = "lexicon_bytes"
+            else:
+                key = "other_bytes"
+            costs[key] += member.compress_size
+    costs["zip_overhead_bytes"] = len(archive) - sum(costs.values())
+    return costs
+
+
+def compare_packing(
+    repertoire: Repertoire | None = None, *, include_components: bool = False
+) -> dict:
     history = through_exp16()
     previous, _ = final_reference(history)
     examples = [("text", text) for text in history.counts]
@@ -163,18 +197,23 @@ def compare_packing(repertoire: Repertoire | None = None) -> dict:
                 raise ValueError(f"Changing the lexical repertoire changed a prediction of {name}.")
         bundled = bundle_package(archive, package)
         normalized = normalize_packing(bundled, package)
-        sizes = {
-            "per_file_mdl_bytes": training_cost(len(archive), history.counts, expected).mdl_bytes
-        }
+        sizes = {}
+        components = {}
         for scheme, repacked in (
+            ("per_file_mdl_bytes", archive),
             ("bundled_mdl_bytes", bundled),
             ("normalized_mdl_bytes", normalized),
         ):
-            outputs = predict(repacked, examples)
+            outputs = expected if scheme == "per_file_mdl_bytes" else predict(repacked, examples)
             if outputs != expected:
                 raise ValueError(f"Repacking changed a prediction of {name}.")
-            sizes[scheme] = training_cost(len(repacked), history.counts, outputs).mdl_bytes
-        results[name] = sizes
+            cost = training_cost(len(repacked), history.counts, outputs)
+            sizes[scheme] = cost.mdl_bytes
+            if include_components:
+                components[scheme.removesuffix("_mdl_bytes")] = archive_components(repacked) | {
+                    "mixed_judgment_bytes": round(cost.mixed_bits / 8, 6)
+                }
+        results[name] = sizes | {"components": components} if include_components else sizes
     return results
 
 

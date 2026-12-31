@@ -49,6 +49,13 @@ def test_japanese_finite_complements_select_a_clause_marker(grammar: Grammar) ->
     assert not grammar.parse("昨日買ったの本を読んだ。")
 
 
+def test_japanese_relative_scope_preserves_its_own_arguments(grammar: Grammar) -> None:
+    assert grammar.parse("トムが食べたことが明らかな芋は大きかった。")
+    assert not grammar.parse("トムがそれらを食べたことが明らかな芋は大きかった。")
+    assert grammar.parse("父はその店で昼食を食べたことがある。")
+    assert not grammar.parse("何も食べた学生は眠らなかった。")
+
+
 def test_floating_classifier_respects_clause_boundaries(grammar: Grammar) -> None:
     assert grammar.parse("本を学生が三冊買った。")
     assert grammar.parse("学生が本を三人買った。")

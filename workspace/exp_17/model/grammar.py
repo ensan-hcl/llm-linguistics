@@ -1,10 +1,8 @@
-import json
 from pathlib import Path
 
 from .english import English
 from .frames import licenses_frames
 from .japanese import Japanese
-from .patterns import surface_features
 from .polarity import licenses_polarity
 from .storage import read_english, read_groups
 from .text import is_japanese
@@ -16,10 +14,6 @@ class Grammar:
     def __init__(self) -> None:
         self.english = English(read_english(ROOT / "en.bin"))
         self.japanese = Japanese()
-        self.patterns = [
-            (tuple(feature), answer)
-            for feature, answer in json.loads((ROOT / "patterns.json").read_bytes())
-        ]
         (repairs,), _ = read_groups(ROOT / "flips.bin")
         self.literal_repairs = frozenset(repairs)
 
@@ -33,14 +27,7 @@ class Grammar:
     def parse(self, text: str) -> bool:
         return self.licenses(text) and self._parse(text)
 
-    def base(self, text: str) -> bool:
-        if not self.licenses(text):
-            return False
-        features = surface_features(text)
-        for feature, answer in self.patterns:
-            if feature in features:
-                return answer
-        return self._parse(text)
+    base = parse
 
     def accepts(self, text: str) -> bool:
-        return self.base(text) ^ (text in self.literal_repairs)
+        return self.parse(text) ^ (text in self.literal_repairs)

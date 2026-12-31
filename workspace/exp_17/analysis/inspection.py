@@ -1,6 +1,5 @@
 from ..model import Grammar, japanese
 from ..model.frames import JA_CASE_BOUNDARY, licenses_frames
-from ..model.patterns import surface_features
 from ..model.polarity import licenses_polarity
 from ..model.text import is_japanese, japanese_clause_text
 from .trees import english_tree
@@ -10,8 +9,7 @@ def inspect_sentence(grammar: Grammar, text: str, *, include_tree: bool = False)
     polarity = licenses_polarity(text)
     frame = licenses_frames(text)
     parsed = grammar._parse(text)
-    active_features = surface_features(text)
-    base_prediction = grammar.base(text)
+    structural = polarity and frame and parsed
     literal = text in grammar.literal_repairs
     in_japanese = is_japanese(text)
     result = {
@@ -20,15 +18,11 @@ def inspect_sentence(grammar: Grammar, text: str, *, include_tree: bool = False)
         "raw_parse": parsed,
         "polarity_licensed": polarity,
         "frame_licensed": frame,
-        "structural": polarity and frame and parsed,
-        "matching_surface_patterns": [
-            {"feature": pattern, "answer": answer}
-            for pattern, answer in grammar.patterns
-            if pattern in active_features
-        ],
-        "with_surface_patterns": base_prediction,
+        "structural": structural,
+        "matching_surface_patterns": [],
+        "with_surface_patterns": structural,
         "literal_repair": literal,
-        "prediction": base_prediction ^ literal,
+        "prediction": structural ^ literal,
     }
     if include_tree:
         if in_japanese:

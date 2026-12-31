@@ -65,6 +65,31 @@ JA_EVENT_NOMINAL_NEGATION = re.compile(
 )
 
 
+ADNOMINAL_SCOPE_START = re.compile(
+    r"^(?P<predicate>(?:[一-龯ァ-ヿーぁ-ん]{1,14}[がをにで]){0,2}"
+    r"(?:書|読|聞|見|食べ|作|買|飲|行|話|言|拾|撮|借|描|会)"
+    r"[ぁ-ん]{0,5}(?:た|だ|[るうくぐすつぬぶむ]|ない|なかった))"
+    r"(?:[一-龯ァ-ヿー]{1,12}|子ども|こども)[がは]"
+)
+NEGATIVE_EVENT_MATRIX = re.compile(
+    r"^(?:(?:今朝|昨日|今日|明日|昼|夕方|朝|夜|週末)(?:に|は|まで)?"
+    r"|まだ|すぐ|もう|とうとう|ずっと)?"
+    r"(?:帰|眠|走|寝|行|死|着|来|出発し|休|座|居|い)"
+    r"[ぁ-ん]{0,7}(?:ない|なかった|ません|ませんでした)(?=$|[。！？、よねか])"
+)
+OVERT_PROPOSITION_BOUNDARY = re.compile(
+    r"(?P<finite_end>[るうくぐすつぬぶむた]|ない|なかった)\s*と(?:は|も)?"
+    r"(?=(?:[一-龯ァ-ヿー]{1,12}に(?:言|話|語|伝|述)|喜|悲|驚))"
+)
+
+
+BARE_WH_SUBJECT_OR_GOAL = re.compile(r"(?:誰|だれ)(?:から|が|に|を|へ)(?!(?:も|か|でも|とは))")
+WH_CLAUSE_LICENSOR = re.compile(
+    r"(?:か[をが]?(?=[一-龯ァ-ヿー])|かどうか|(?:て|で)も|たって|と(?:聞|尋|問)|[？?」])"
+)
+NEGATIVE_FOCUS_PREDICATE = re.compile(r"[ぁ-ん一-龯]も(?:していな|しなかっ|しませ|せず)")
+
+
 def is_licensed(requirements: list[tuple[License, License]]) -> bool:
     return all(required & offered for required, offered in requirements)
 
@@ -108,9 +133,23 @@ def english_requirements(text: str) -> list[tuple[License, License]]:
 def japanese_requirements(text: str) -> list[tuple[License, License]]:
     text = japanese_analysis_text(text)
     requirements = []
+    for wh in BARE_WH_SUBJECT_OR_GOAL.finditer(text):
+        remainder = text[wh.end() :]
+        if (
+            NEGATIVE_FOCUS_PREDICATE.search(remainder)
+            and not WH_CLAUSE_LICENSOR.search(remainder)
+            and not re.search(r"[一-龯ァ-ヿー]{1,14}(?:[。！？])?$", remainder)
+        ):
+            requirements.append((License.QUESTION, License(0)))
     for pattern, required in ((JA_WH, STRONG), (JA_STRONG, License.NEGATIVE)):
         for match in pattern.finditer(text):
             tail = JA_ADVERSATIVE_EDGE.split(text[match.end() :], maxsplit=1)[0]
+            if (relative := ADNOMINAL_SCOPE_START.match(tail)) and NEGATIVE_EVENT_MATRIX.match(
+                tail[relative.end() :]
+            ):
+                tail = relative["predicate"]
+            if boundary := OVERT_PROPOSITION_BOUNDARY.search(tail):
+                tail = tail[: boundary.end("finite_end")]
             local = JA_CASE_BOUNDARY.split(tail.replace("、", ""), maxsplit=1)[0]
             environment = License(0)
             if pattern is JA_WH and (question := JA_EMBEDDED_WH.match(local)):

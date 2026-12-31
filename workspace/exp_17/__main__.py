@@ -37,6 +37,7 @@ def main() -> None:
     coverage_mode.add_argument("--ablation", action="store_true")
     packing = commands.add_parser("packing")
     packing.add_argument("--repertoire", choices=list(Repertoire), type=Repertoire)
+    packing.add_argument("--components", action="store_true", help="Show each part of the MDL.")
     compare = commands.add_parser("compare")
     compare.add_argument("candidates", nargs="+", metavar="NAME=MODEL_DIRECTORY")
     compare.add_argument("--output", type=Path)
@@ -69,7 +70,7 @@ def main() -> None:
         else:
             result = compare_coverage(structural=args.structural)
     elif args.command == "packing":
-        result = compare_packing(args.repertoire)
+        result = compare_packing(args.repertoire, include_components=args.components)
     elif args.command == "compare":
         result = compare_candidates(
             parse_candidates(args.candidates), args.output, normalized=args.normalized

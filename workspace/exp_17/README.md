@@ -1,8 +1,7 @@
 # Refactored bilingual grammar
 
 Exp17 starts from the final fitted exp16 model. The executable contains
-only the bilingual grammar, lexicons, surface patterns, and literal
-repairs.
+the bilingual grammar, lexicons, and literal repairs.
 
 - [model](model/) contains the executable theory.
 - [experiment](experiment/) loads observations, freezes candidates, and collects judgments.
@@ -24,6 +23,7 @@ Use `packing --repertoire verbs-and-nouns` to compare a shared lexical scope.
 `compare NAME=MODEL_DIRECTORY` refits the exact repairs for a candidate
 and scores it on the full saved corpus. Add `--normalized` to include
 the matching lexicon and repair encodings.
+Use `packing --components` to see the source, lexicon, and repair costs.
 
 `coverage --rules` profiles one derivation for each unanimously
 judged English text admitted by the structural grammar.
