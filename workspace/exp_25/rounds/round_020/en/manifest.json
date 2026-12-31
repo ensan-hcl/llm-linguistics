@@ -1,0 +1,665 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 250020,
+  "repeats": 1,
+  "batch_size": 1,
+  "items": [
+    {
+      "id": "7fef204828f1b8f9",
+      "sentence": "Mary gave Robert the letter.",
+      "condition": "argument"
+    },
+    {
+      "id": "4bf7f94921c9189c",
+      "sentence": "Later, Lori gave Alice the report.",
+      "condition": "argument"
+    },
+    {
+      "id": "7f36a835d855038e",
+      "sentence": "Alice put the report on the desk.",
+      "condition": "argument"
+    },
+    {
+      "id": "cb73ee27077f2183",
+      "sentence": "Yesterday, Miles gave to Robert the book.",
+      "condition": "argument"
+    },
+    {
+      "id": "b6d9a1c17c3bb463",
+      "sentence": "The letters on Miles's desk is ready.",
+      "condition": "predication"
+    },
+    {
+      "id": "432b1ac9bd5a2ec0",
+      "sentence": "Yesterday, Miles has never shown the letter to Mary.",
+      "condition": "negation"
+    },
+    {
+      "id": "706aa3592fa86f55",
+      "sentence": "Ruth has shown never the letter to Lori.",
+      "condition": "negation"
+    },
+    {
+      "id": "235e2dbac6911860",
+      "sentence": "Lori has never shown the book to Robert.",
+      "condition": "negation"
+    },
+    {
+      "id": "22a0631bb5c6a8ea",
+      "sentence": "Lori read those two reports.",
+      "condition": "nominal"
+    },
+    {
+      "id": "37deedf14af2c04c",
+      "sentence": "Mary gave to Robert the letter.",
+      "condition": "argument"
+    },
+    {
+      "id": "c6ed70172e436aac",
+      "sentence": "On Monday, Ben put the picture on the desk.",
+      "condition": "argument"
+    },
+    {
+      "id": "32295a2064354f3b",
+      "sentence": "Yesterday, Ruth found those book.",
+      "condition": "nominal"
+    },
+    {
+      "id": "d9a229254d67c547",
+      "sentence": "The pictures on Ruth's desk is ready.",
+      "condition": "predication"
+    },
+    {
+      "id": "d9927026e1377004",
+      "sentence": "Yesterday, Robert has shown Lori the picture.",
+      "condition": "predication"
+    },
+    {
+      "id": "3fcbbaf4c28b8526",
+      "sentence": "Yesterday, Robert gave Ben the picture.",
+      "condition": "argument"
+    },
+    {
+      "id": "feaaf6dd16aa0176",
+      "sentence": "Alice put the book.",
+      "condition": "argument"
+    },
+    {
+      "id": "bba6aa454b090328",
+      "sentence": "Yesterday, Ruth found those books.",
+      "condition": "nominal"
+    },
+    {
+      "id": "db7c7510602f9482",
+      "sentence": "Lori has shown never the book to Robert.",
+      "condition": "negation"
+    },
+    {
+      "id": "55bcfd5ee70c77f4",
+      "sentence": "The letters that Miles found belongs to Lori.",
+      "condition": "relative"
+    },
+    {
+      "id": "870fd887ce5e79ef",
+      "sentence": "Yesterday, Robert has show Lori the picture.",
+      "condition": "predication"
+    },
+    {
+      "id": "df114ada1adffad7",
+      "sentence": "Later, Lori gave to Alice the report.",
+      "condition": "argument"
+    },
+    {
+      "id": "0c4d76a6a9ba2a6b",
+      "sentence": "Earlier, Robert gave Mary the book.",
+      "condition": "argument"
+    },
+    {
+      "id": "4319e688c3ff1175",
+      "sentence": "On Monday, Lori read that two pictures.",
+      "condition": "nominal"
+    },
+    {
+      "id": "657d956458b7e781",
+      "sentence": "Miles read the book that Robert found.",
+      "condition": "relative"
+    },
+    {
+      "id": "a1e43db9ad9b20d0",
+      "sentence": "Alice put the book on the desk.",
+      "condition": "argument"
+    },
+    {
+      "id": "8bb5dcd9ed356894",
+      "sentence": "Miles wondered what John read.",
+      "condition": "question"
+    },
+    {
+      "id": "514b83816a660e22",
+      "sentence": "On Monday, The pictures that Robert found belongs to Mary.",
+      "condition": "relative"
+    },
+    {
+      "id": "2cf299eeed87f904",
+      "sentence": "Earlier, Robert gave to Mary the book.",
+      "condition": "argument"
+    },
+    {
+      "id": "b631a92eb8193349",
+      "sentence": "The pictures on Ruth's desk are ready.",
+      "condition": "predication"
+    },
+    {
+      "id": "236e0aba9658362c",
+      "sentence": "On Monday, The pictures that Robert found belong to Mary.",
+      "condition": "relative"
+    },
+    {
+      "id": "1d42b3b09d52bb4f",
+      "sentence": "Alice put the report.",
+      "condition": "argument"
+    },
+    {
+      "id": "e7dfd57da8e4a0b2",
+      "sentence": "On Monday, Ben put the picture.",
+      "condition": "argument"
+    },
+    {
+      "id": "32ad05ab00facc4b",
+      "sentence": "Yesterday, Robert gave to Ben the picture.",
+      "condition": "argument"
+    },
+    {
+      "id": "012e7ef3dd9346eb",
+      "sentence": "The letters on Miles's desk are ready.",
+      "condition": "predication"
+    },
+    {
+      "id": "b1b7d35375c9aca9",
+      "sentence": "Ruth has never shown the letter to Lori.",
+      "condition": "negation"
+    },
+    {
+      "id": "2e90ed0254e42845",
+      "sentence": "Yesterday, Which report Alice did give Lori?",
+      "condition": "question"
+    },
+    {
+      "id": "63375f12c43954ed",
+      "sentence": "Earlier, John wondered what did Mary read.",
+      "condition": "question"
+    },
+    {
+      "id": "0161a2e2546642cd",
+      "sentence": "Yesterday, Miles gave Robert the book.",
+      "condition": "argument"
+    },
+    {
+      "id": "8287e2a1e4a5981d",
+      "sentence": "Earlier, John wondered what Mary read.",
+      "condition": "question"
+    },
+    {
+      "id": "3a860060e05972fa",
+      "sentence": "Ruth gave Ben the picture.",
+      "condition": "argument"
+    },
+    {
+      "id": "aa756ad5e27f835d",
+      "sentence": "Yesterday, Which report did Alice give Lori?",
+      "condition": "question"
+    },
+    {
+      "id": "d021f0beae6b7ed1",
+      "sentence": "Miles read the book that Robert found it.",
+      "condition": "relative"
+    },
+    {
+      "id": "bbdda3040d492f73",
+      "sentence": "Later, Alice put the report.",
+      "condition": "argument"
+    },
+    {
+      "id": "07ac473f452f1ae7",
+      "sentence": "Yesterday, Miles has shown never the letter to Mary.",
+      "condition": "negation"
+    },
+    {
+      "id": "2dfc03840b45b7d2",
+      "sentence": "Ruth gave to Ben the picture.",
+      "condition": "argument"
+    },
+    {
+      "id": "49b0beb1182b71c0",
+      "sentence": "The letters that Miles found belong to Lori.",
+      "condition": "relative"
+    },
+    {
+      "id": "b3882bb2583fe967",
+      "sentence": "Lori read that two reports.",
+      "condition": "nominal"
+    },
+    {
+      "id": "6e306afda423514d",
+      "sentence": "Later, Alice put the report on the desk.",
+      "condition": "argument"
+    },
+    {
+      "id": "56681d9121cc474c",
+      "sentence": "Miles wondered what did John read.",
+      "condition": "question"
+    },
+    {
+      "id": "82f20a0732dcd5f7",
+      "sentence": "On Monday, Lori read those two pictures.",
+      "condition": "nominal"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "bbdda3040d492f73"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"bbdda3040d492f73\": \"Later, Alice put the report.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "7f36a835d855038e"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"7f36a835d855038e\": \"Alice put the report on the desk.\"}"
+    },
+    {
+      "id": "r000003",
+      "trial": 0,
+      "item_ids": [
+        "6e306afda423514d"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"6e306afda423514d\": \"Later, Alice put the report on the desk.\"}"
+    },
+    {
+      "id": "r000004",
+      "trial": 0,
+      "item_ids": [
+        "1d42b3b09d52bb4f"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"1d42b3b09d52bb4f\": \"Alice put the report.\"}"
+    },
+    {
+      "id": "r000005",
+      "trial": 0,
+      "item_ids": [
+        "c6ed70172e436aac"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"c6ed70172e436aac\": \"On Monday, Ben put the picture on the desk.\"}"
+    },
+    {
+      "id": "r000006",
+      "trial": 0,
+      "item_ids": [
+        "b6d9a1c17c3bb463"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"b6d9a1c17c3bb463\": \"The letters on Miles's desk is ready.\"}"
+    },
+    {
+      "id": "r000007",
+      "trial": 0,
+      "item_ids": [
+        "8287e2a1e4a5981d"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"8287e2a1e4a5981d\": \"Earlier, John wondered what Mary read.\"}"
+    },
+    {
+      "id": "r000008",
+      "trial": 0,
+      "item_ids": [
+        "514b83816a660e22"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"514b83816a660e22\": \"On Monday, The pictures that Robert found belongs to Mary.\"}"
+    },
+    {
+      "id": "r000009",
+      "trial": 0,
+      "item_ids": [
+        "432b1ac9bd5a2ec0"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"432b1ac9bd5a2ec0\": \"Yesterday, Miles has never shown the letter to Mary.\"}"
+    },
+    {
+      "id": "r000010",
+      "trial": 0,
+      "item_ids": [
+        "3a860060e05972fa"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"3a860060e05972fa\": \"Ruth gave Ben the picture.\"}"
+    },
+    {
+      "id": "r000011",
+      "trial": 0,
+      "item_ids": [
+        "2dfc03840b45b7d2"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"2dfc03840b45b7d2\": \"Ruth gave to Ben the picture.\"}"
+    },
+    {
+      "id": "r000012",
+      "trial": 0,
+      "item_ids": [
+        "870fd887ce5e79ef"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"870fd887ce5e79ef\": \"Yesterday, Robert has show Lori the picture.\"}"
+    },
+    {
+      "id": "r000013",
+      "trial": 0,
+      "item_ids": [
+        "32295a2064354f3b"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"32295a2064354f3b\": \"Yesterday, Ruth found those book.\"}"
+    },
+    {
+      "id": "r000014",
+      "trial": 0,
+      "item_ids": [
+        "cb73ee27077f2183"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"cb73ee27077f2183\": \"Yesterday, Miles gave to Robert the book.\"}"
+    },
+    {
+      "id": "r000015",
+      "trial": 0,
+      "item_ids": [
+        "bba6aa454b090328"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"bba6aa454b090328\": \"Yesterday, Ruth found those books.\"}"
+    },
+    {
+      "id": "r000016",
+      "trial": 0,
+      "item_ids": [
+        "07ac473f452f1ae7"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"07ac473f452f1ae7\": \"Yesterday, Miles has shown never the letter to Mary.\"}"
+    },
+    {
+      "id": "r000017",
+      "trial": 0,
+      "item_ids": [
+        "657d956458b7e781"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"657d956458b7e781\": \"Miles read the book that Robert found.\"}"
+    },
+    {
+      "id": "r000018",
+      "trial": 0,
+      "item_ids": [
+        "3fcbbaf4c28b8526"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"3fcbbaf4c28b8526\": \"Yesterday, Robert gave Ben the picture.\"}"
+    },
+    {
+      "id": "r000019",
+      "trial": 0,
+      "item_ids": [
+        "49b0beb1182b71c0"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"49b0beb1182b71c0\": \"The letters that Miles found belong to Lori.\"}"
+    },
+    {
+      "id": "r000020",
+      "trial": 0,
+      "item_ids": [
+        "0c4d76a6a9ba2a6b"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"0c4d76a6a9ba2a6b\": \"Earlier, Robert gave Mary the book.\"}"
+    },
+    {
+      "id": "r000021",
+      "trial": 0,
+      "item_ids": [
+        "63375f12c43954ed"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"63375f12c43954ed\": \"Earlier, John wondered what did Mary read.\"}"
+    },
+    {
+      "id": "r000022",
+      "trial": 0,
+      "item_ids": [
+        "235e2dbac6911860"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"235e2dbac6911860\": \"Lori has never shown the book to Robert.\"}"
+    },
+    {
+      "id": "r000023",
+      "trial": 0,
+      "item_ids": [
+        "d021f0beae6b7ed1"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"d021f0beae6b7ed1\": \"Miles read the book that Robert found it.\"}"
+    },
+    {
+      "id": "r000024",
+      "trial": 0,
+      "item_ids": [
+        "feaaf6dd16aa0176"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"feaaf6dd16aa0176\": \"Alice put the book.\"}"
+    },
+    {
+      "id": "r000025",
+      "trial": 0,
+      "item_ids": [
+        "d9927026e1377004"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"d9927026e1377004\": \"Yesterday, Robert has shown Lori the picture.\"}"
+    },
+    {
+      "id": "r000026",
+      "trial": 0,
+      "item_ids": [
+        "e7dfd57da8e4a0b2"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"e7dfd57da8e4a0b2\": \"On Monday, Ben put the picture.\"}"
+    },
+    {
+      "id": "r000027",
+      "trial": 0,
+      "item_ids": [
+        "7fef204828f1b8f9"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"7fef204828f1b8f9\": \"Mary gave Robert the letter.\"}"
+    },
+    {
+      "id": "r000028",
+      "trial": 0,
+      "item_ids": [
+        "b3882bb2583fe967"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"b3882bb2583fe967\": \"Lori read that two reports.\"}"
+    },
+    {
+      "id": "r000029",
+      "trial": 0,
+      "item_ids": [
+        "2e90ed0254e42845"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"2e90ed0254e42845\": \"Yesterday, Which report Alice did give Lori?\"}"
+    },
+    {
+      "id": "r000030",
+      "trial": 0,
+      "item_ids": [
+        "2cf299eeed87f904"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"2cf299eeed87f904\": \"Earlier, Robert gave to Mary the book.\"}"
+    },
+    {
+      "id": "r000031",
+      "trial": 0,
+      "item_ids": [
+        "236e0aba9658362c"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"236e0aba9658362c\": \"On Monday, The pictures that Robert found belong to Mary.\"}"
+    },
+    {
+      "id": "r000032",
+      "trial": 0,
+      "item_ids": [
+        "55bcfd5ee70c77f4"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"55bcfd5ee70c77f4\": \"The letters that Miles found belongs to Lori.\"}"
+    },
+    {
+      "id": "r000033",
+      "trial": 0,
+      "item_ids": [
+        "82f20a0732dcd5f7"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"82f20a0732dcd5f7\": \"On Monday, Lori read those two pictures.\"}"
+    },
+    {
+      "id": "r000034",
+      "trial": 0,
+      "item_ids": [
+        "b631a92eb8193349"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"b631a92eb8193349\": \"The pictures on Ruth's desk are ready.\"}"
+    },
+    {
+      "id": "r000035",
+      "trial": 0,
+      "item_ids": [
+        "4bf7f94921c9189c"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"4bf7f94921c9189c\": \"Later, Lori gave Alice the report.\"}"
+    },
+    {
+      "id": "r000036",
+      "trial": 0,
+      "item_ids": [
+        "b1b7d35375c9aca9"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"b1b7d35375c9aca9\": \"Ruth has never shown the letter to Lori.\"}"
+    },
+    {
+      "id": "r000037",
+      "trial": 0,
+      "item_ids": [
+        "0161a2e2546642cd"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"0161a2e2546642cd\": \"Yesterday, Miles gave Robert the book.\"}"
+    },
+    {
+      "id": "r000038",
+      "trial": 0,
+      "item_ids": [
+        "d9a229254d67c547"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"d9a229254d67c547\": \"The pictures on Ruth's desk is ready.\"}"
+    },
+    {
+      "id": "r000039",
+      "trial": 0,
+      "item_ids": [
+        "37deedf14af2c04c"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"37deedf14af2c04c\": \"Mary gave to Robert the letter.\"}"
+    },
+    {
+      "id": "r000040",
+      "trial": 0,
+      "item_ids": [
+        "56681d9121cc474c"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"56681d9121cc474c\": \"Miles wondered what did John read.\"}"
+    },
+    {
+      "id": "r000041",
+      "trial": 0,
+      "item_ids": [
+        "db7c7510602f9482"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"db7c7510602f9482\": \"Lori has shown never the book to Robert.\"}"
+    },
+    {
+      "id": "r000042",
+      "trial": 0,
+      "item_ids": [
+        "a1e43db9ad9b20d0"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"a1e43db9ad9b20d0\": \"Alice put the book on the desk.\"}"
+    },
+    {
+      "id": "r000043",
+      "trial": 0,
+      "item_ids": [
+        "706aa3592fa86f55"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"706aa3592fa86f55\": \"Ruth has shown never the letter to Lori.\"}"
+    },
+    {
+      "id": "r000044",
+      "trial": 0,
+      "item_ids": [
+        "22a0631bb5c6a8ea"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"22a0631bb5c6a8ea\": \"Lori read those two reports.\"}"
+    },
+    {
+      "id": "r000045",
+      "trial": 0,
+      "item_ids": [
+        "012e7ef3dd9346eb"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"012e7ef3dd9346eb\": \"The letters on Miles's desk are ready.\"}"
+    },
+    {
+      "id": "r000046",
+      "trial": 0,
+      "item_ids": [
+        "8bb5dcd9ed356894"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"8bb5dcd9ed356894\": \"Miles wondered what John read.\"}"
+    },
+    {
+      "id": "r000047",
+      "trial": 0,
+      "item_ids": [
+        "df114ada1adffad7"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"df114ada1adffad7\": \"Later, Lori gave to Alice the report.\"}"
+    },
+    {
+      "id": "r000048",
+      "trial": 0,
+      "item_ids": [
+        "4319e688c3ff1175"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"4319e688c3ff1175\": \"On Monday, Lori read that two pictures.\"}"
+    },
+    {
+      "id": "r000049",
+      "trial": 0,
+      "item_ids": [
+        "aa756ad5e27f835d"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"aa756ad5e27f835d\": \"Yesterday, Which report did Alice give Lori?\"}"
+    },
+    {
+      "id": "r000050",
+      "trial": 0,
+      "item_ids": [
+        "32ad05ab00facc4b"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"32ad05ab00facc4b\": \"Yesterday, Robert gave to Ben the picture.\"}"
+    }
+  ]
+}

@@ -1,0 +1,665 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "zh",
+  "variety": "contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)",
+  "prompt_variant": "direct",
+  "seed": 250008,
+  "repeats": 1,
+  "batch_size": 1,
+  "items": [
+    {
+      "id": "e813ed52f3cc83b6",
+      "sentence": "小王问小赵在哪儿吗看到照片的。",
+      "condition": "question"
+    },
+    {
+      "id": "a6ab9ab8407f2634",
+      "sentence": "今早，小林昨天完看了小赵的报告。",
+      "condition": "predication"
+    },
+    {
+      "id": "eec4dbd763d76a8a",
+      "sentence": "小张问小赵在哪儿看到书的。",
+      "condition": "question"
+    },
+    {
+      "id": "d4c640c02f9070ac",
+      "sentence": "昨天，小周把信给阿姨了。",
+      "condition": "argument"
+    },
+    {
+      "id": "4c5cb15b2061662a",
+      "sentence": "昨天，小周给小林看了什么？",
+      "condition": "question"
+    },
+    {
+      "id": "29d6db64ef2a21db",
+      "sentence": "小李给小王看了什么吗？",
+      "condition": "question"
+    },
+    {
+      "id": "49d395e639545ae2",
+      "sentence": "小林问小赵在哪儿吗看到报告的。",
+      "condition": "question"
+    },
+    {
+      "id": "dbeba7ee9ad2c381",
+      "sentence": "上周，小周一点儿也没看阿姨的报告。",
+      "condition": "negation"
+    },
+    {
+      "id": "72b38631d96dd110",
+      "sentence": "小王问小赵在哪儿看到照片的。",
+      "condition": "question"
+    },
+    {
+      "id": "a33b381343fef9f2",
+      "sentence": "上周，小陈问阿姨在哪儿看到书的。",
+      "condition": "question"
+    },
+    {
+      "id": "9b7c2996022ff571",
+      "sentence": "上周，小张问小李在哪儿吗看到报告的。",
+      "condition": "question"
+    },
+    {
+      "id": "70a80af8c9805940",
+      "sentence": "小赵问小周在哪儿看到报告的。",
+      "condition": "question"
+    },
+    {
+      "id": "90ba89c952323334",
+      "sentence": "上周，小陈问阿姨在哪儿吗看到书的。",
+      "condition": "question"
+    },
+    {
+      "id": "c950481398fbd847",
+      "sentence": "上周，小周一点儿也看了阿姨的报告。",
+      "condition": "negation"
+    },
+    {
+      "id": "c412e56b98c3c395",
+      "sentence": "昨天，小张看了那张照片。",
+      "condition": "nominal"
+    },
+    {
+      "id": "3eafc798eacaa28d",
+      "sentence": "今早，阿姨一点儿也没看小赵的书。",
+      "condition": "negation"
+    },
+    {
+      "id": "794762fc25d62268",
+      "sentence": "今早，小林昨天看完了小赵的报告。",
+      "condition": "predication"
+    },
+    {
+      "id": "fc6a65abcc75f277",
+      "sentence": "上周，小张问小李在哪儿看到报告的。",
+      "condition": "question"
+    },
+    {
+      "id": "cff70802bd549418",
+      "sentence": "昨天，小周把给阿姨信了。",
+      "condition": "argument"
+    },
+    {
+      "id": "9d9fba305546726e",
+      "sentence": "上周，小林已经看过小王的报告了。",
+      "condition": "predication"
+    },
+    {
+      "id": "ebc29b7fe1c73edf",
+      "sentence": "今早，小林看了小李找到的照片。",
+      "condition": "relative"
+    },
+    {
+      "id": "96f3c6478221ffb9",
+      "sentence": "今早，阿姨把书放在桌上了。",
+      "condition": "argument"
+    },
+    {
+      "id": "ab599a4b9f2d7853",
+      "sentence": "小王把书给小李了。",
+      "condition": "argument"
+    },
+    {
+      "id": "1caa96293254266e",
+      "sentence": "今早，阿姨一点儿也看了小赵的书。",
+      "condition": "negation"
+    },
+    {
+      "id": "b1d846b2e09a9d18",
+      "sentence": "阿姨找到了两只照片。",
+      "condition": "nominal"
+    },
+    {
+      "id": "b2c6c09b4c69e92a",
+      "sentence": "阿姨一点儿也看了小李的照片。",
+      "condition": "negation"
+    },
+    {
+      "id": "06be816cf799b33c",
+      "sentence": "昨天，小周给小林看了什么吗？",
+      "condition": "question"
+    },
+    {
+      "id": "424002194d23dc08",
+      "sentence": "阿姨找到了两只信。",
+      "condition": "nominal"
+    },
+    {
+      "id": "be41192fc17aa5bb",
+      "sentence": "小李昨天看到的报告是小林的。",
+      "condition": "relative"
+    },
+    {
+      "id": "0f97f3485e387cec",
+      "sentence": "刚才，小周昨天看到的书是小王的。",
+      "condition": "relative"
+    },
+    {
+      "id": "f5b078868456e546",
+      "sentence": "阿姨问小林在哪儿吗看到书的。",
+      "condition": "question"
+    },
+    {
+      "id": "4a483faa5c84ee1e",
+      "sentence": "上周，小林已经过看小王的报告了。",
+      "condition": "predication"
+    },
+    {
+      "id": "201297dcf3617ee5",
+      "sentence": "小林问小赵在哪儿看到报告的。",
+      "condition": "question"
+    },
+    {
+      "id": "a36accc1cbfd48d2",
+      "sentence": "小王把给小李书了。",
+      "condition": "argument"
+    },
+    {
+      "id": "507547fd026af095",
+      "sentence": "今早，小林看了小李找到的的照片。",
+      "condition": "relative"
+    },
+    {
+      "id": "aeaf4f28189b6d02",
+      "sentence": "小张问小赵在哪儿吗看到书的。",
+      "condition": "question"
+    },
+    {
+      "id": "303fef611545b0ce",
+      "sentence": "小王给小周看了什么？",
+      "condition": "question"
+    },
+    {
+      "id": "27e8d86a512cb2ec",
+      "sentence": "阿姨问小林在哪儿看到书的。",
+      "condition": "question"
+    },
+    {
+      "id": "e7d0718ba8cf298a",
+      "sentence": "今早，阿姨把桌上放在书了。",
+      "condition": "argument"
+    },
+    {
+      "id": "358317775cc4fe0c",
+      "sentence": "昨天，小张看了那两照片。",
+      "condition": "nominal"
+    },
+    {
+      "id": "d36d438e30cf67e5",
+      "sentence": "小赵问小周在哪儿吗看到报告的。",
+      "condition": "question"
+    },
+    {
+      "id": "daf4ceaa5c9a5297",
+      "sentence": "阿姨找到了两张照片。",
+      "condition": "nominal"
+    },
+    {
+      "id": "899af6fdf56536c4",
+      "sentence": "刚才，小周昨天看到书的是小王的书。",
+      "condition": "relative"
+    },
+    {
+      "id": "15d90ea58005ec47",
+      "sentence": "阿姨找到了两封信。",
+      "condition": "nominal"
+    },
+    {
+      "id": "c2044e4d873e6a77",
+      "sentence": "阿姨一点儿也没看小李的照片。",
+      "condition": "negation"
+    },
+    {
+      "id": "63fe7d60c3b2ff06",
+      "sentence": "小李给小王看了什么？",
+      "condition": "question"
+    },
+    {
+      "id": "acd1cb368cf0772e",
+      "sentence": "小王给小周看了什么吗？",
+      "condition": "question"
+    },
+    {
+      "id": "33a57a5c2298538a",
+      "sentence": "上周，小周已经看过小陈的信了。",
+      "condition": "predication"
+    },
+    {
+      "id": "311400f025e2d784",
+      "sentence": "小李昨天看到报告的是小林的报告。",
+      "condition": "relative"
+    },
+    {
+      "id": "392138edba1baae1",
+      "sentence": "上周，小周已经过看小陈的信了。",
+      "condition": "predication"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "fc6a65abcc75f277"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"fc6a65abcc75f277\": \"上周，小张问小李在哪儿看到报告的。\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "e7d0718ba8cf298a"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"e7d0718ba8cf298a\": \"今早，阿姨把桌上放在书了。\"}"
+    },
+    {
+      "id": "r000003",
+      "trial": 0,
+      "item_ids": [
+        "29d6db64ef2a21db"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"29d6db64ef2a21db\": \"小李给小王看了什么吗？\"}"
+    },
+    {
+      "id": "r000004",
+      "trial": 0,
+      "item_ids": [
+        "1caa96293254266e"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"1caa96293254266e\": \"今早，阿姨一点儿也看了小赵的书。\"}"
+    },
+    {
+      "id": "r000005",
+      "trial": 0,
+      "item_ids": [
+        "ab599a4b9f2d7853"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"ab599a4b9f2d7853\": \"小王把书给小李了。\"}"
+    },
+    {
+      "id": "r000006",
+      "trial": 0,
+      "item_ids": [
+        "15d90ea58005ec47"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"15d90ea58005ec47\": \"阿姨找到了两封信。\"}"
+    },
+    {
+      "id": "r000007",
+      "trial": 0,
+      "item_ids": [
+        "eec4dbd763d76a8a"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"eec4dbd763d76a8a\": \"小张问小赵在哪儿看到书的。\"}"
+    },
+    {
+      "id": "r000008",
+      "trial": 0,
+      "item_ids": [
+        "27e8d86a512cb2ec"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"27e8d86a512cb2ec\": \"阿姨问小林在哪儿看到书的。\"}"
+    },
+    {
+      "id": "r000009",
+      "trial": 0,
+      "item_ids": [
+        "a6ab9ab8407f2634"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"a6ab9ab8407f2634\": \"今早，小林昨天完看了小赵的报告。\"}"
+    },
+    {
+      "id": "r000010",
+      "trial": 0,
+      "item_ids": [
+        "f5b078868456e546"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"f5b078868456e546\": \"阿姨问小林在哪儿吗看到书的。\"}"
+    },
+    {
+      "id": "r000011",
+      "trial": 0,
+      "item_ids": [
+        "cff70802bd549418"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"cff70802bd549418\": \"昨天，小周把给阿姨信了。\"}"
+    },
+    {
+      "id": "r000012",
+      "trial": 0,
+      "item_ids": [
+        "c950481398fbd847"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"c950481398fbd847\": \"上周，小周一点儿也看了阿姨的报告。\"}"
+    },
+    {
+      "id": "r000013",
+      "trial": 0,
+      "item_ids": [
+        "06be816cf799b33c"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"06be816cf799b33c\": \"昨天，小周给小林看了什么吗？\"}"
+    },
+    {
+      "id": "r000014",
+      "trial": 0,
+      "item_ids": [
+        "33a57a5c2298538a"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"33a57a5c2298538a\": \"上周，小周已经看过小陈的信了。\"}"
+    },
+    {
+      "id": "r000015",
+      "trial": 0,
+      "item_ids": [
+        "63fe7d60c3b2ff06"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"63fe7d60c3b2ff06\": \"小李给小王看了什么？\"}"
+    },
+    {
+      "id": "r000016",
+      "trial": 0,
+      "item_ids": [
+        "a33b381343fef9f2"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"a33b381343fef9f2\": \"上周，小陈问阿姨在哪儿看到书的。\"}"
+    },
+    {
+      "id": "r000017",
+      "trial": 0,
+      "item_ids": [
+        "d36d438e30cf67e5"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"d36d438e30cf67e5\": \"小赵问小周在哪儿吗看到报告的。\"}"
+    },
+    {
+      "id": "r000018",
+      "trial": 0,
+      "item_ids": [
+        "aeaf4f28189b6d02"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"aeaf4f28189b6d02\": \"小张问小赵在哪儿吗看到书的。\"}"
+    },
+    {
+      "id": "r000019",
+      "trial": 0,
+      "item_ids": [
+        "a36accc1cbfd48d2"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"a36accc1cbfd48d2\": \"小王把给小李书了。\"}"
+    },
+    {
+      "id": "r000020",
+      "trial": 0,
+      "item_ids": [
+        "303fef611545b0ce"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"303fef611545b0ce\": \"小王给小周看了什么？\"}"
+    },
+    {
+      "id": "r000021",
+      "trial": 0,
+      "item_ids": [
+        "72b38631d96dd110"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"72b38631d96dd110\": \"小王问小赵在哪儿看到照片的。\"}"
+    },
+    {
+      "id": "r000022",
+      "trial": 0,
+      "item_ids": [
+        "b1d846b2e09a9d18"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"b1d846b2e09a9d18\": \"阿姨找到了两只照片。\"}"
+    },
+    {
+      "id": "r000023",
+      "trial": 0,
+      "item_ids": [
+        "b2c6c09b4c69e92a"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"b2c6c09b4c69e92a\": \"阿姨一点儿也看了小李的照片。\"}"
+    },
+    {
+      "id": "r000024",
+      "trial": 0,
+      "item_ids": [
+        "d4c640c02f9070ac"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"d4c640c02f9070ac\": \"昨天，小周把信给阿姨了。\"}"
+    },
+    {
+      "id": "r000025",
+      "trial": 0,
+      "item_ids": [
+        "4c5cb15b2061662a"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"4c5cb15b2061662a\": \"昨天，小周给小林看了什么？\"}"
+    },
+    {
+      "id": "r000026",
+      "trial": 0,
+      "item_ids": [
+        "be41192fc17aa5bb"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"be41192fc17aa5bb\": \"小李昨天看到的报告是小林的。\"}"
+    },
+    {
+      "id": "r000027",
+      "trial": 0,
+      "item_ids": [
+        "ebc29b7fe1c73edf"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"ebc29b7fe1c73edf\": \"今早，小林看了小李找到的照片。\"}"
+    },
+    {
+      "id": "r000028",
+      "trial": 0,
+      "item_ids": [
+        "0f97f3485e387cec"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"0f97f3485e387cec\": \"刚才，小周昨天看到的书是小王的。\"}"
+    },
+    {
+      "id": "r000029",
+      "trial": 0,
+      "item_ids": [
+        "899af6fdf56536c4"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"899af6fdf56536c4\": \"刚才，小周昨天看到书的是小王的书。\"}"
+    },
+    {
+      "id": "r000030",
+      "trial": 0,
+      "item_ids": [
+        "e813ed52f3cc83b6"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"e813ed52f3cc83b6\": \"小王问小赵在哪儿吗看到照片的。\"}"
+    },
+    {
+      "id": "r000031",
+      "trial": 0,
+      "item_ids": [
+        "dbeba7ee9ad2c381"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"dbeba7ee9ad2c381\": \"上周，小周一点儿也没看阿姨的报告。\"}"
+    },
+    {
+      "id": "r000032",
+      "trial": 0,
+      "item_ids": [
+        "311400f025e2d784"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"311400f025e2d784\": \"小李昨天看到报告的是小林的报告。\"}"
+    },
+    {
+      "id": "r000033",
+      "trial": 0,
+      "item_ids": [
+        "358317775cc4fe0c"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"358317775cc4fe0c\": \"昨天，小张看了那两照片。\"}"
+    },
+    {
+      "id": "r000034",
+      "trial": 0,
+      "item_ids": [
+        "4a483faa5c84ee1e"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"4a483faa5c84ee1e\": \"上周，小林已经过看小王的报告了。\"}"
+    },
+    {
+      "id": "r000035",
+      "trial": 0,
+      "item_ids": [
+        "9b7c2996022ff571"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"9b7c2996022ff571\": \"上周，小张问小李在哪儿吗看到报告的。\"}"
+    },
+    {
+      "id": "r000036",
+      "trial": 0,
+      "item_ids": [
+        "c412e56b98c3c395"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"c412e56b98c3c395\": \"昨天，小张看了那张照片。\"}"
+    },
+    {
+      "id": "r000037",
+      "trial": 0,
+      "item_ids": [
+        "acd1cb368cf0772e"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"acd1cb368cf0772e\": \"小王给小周看了什么吗？\"}"
+    },
+    {
+      "id": "r000038",
+      "trial": 0,
+      "item_ids": [
+        "c2044e4d873e6a77"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"c2044e4d873e6a77\": \"阿姨一点儿也没看小李的照片。\"}"
+    },
+    {
+      "id": "r000039",
+      "trial": 0,
+      "item_ids": [
+        "90ba89c952323334"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"90ba89c952323334\": \"上周，小陈问阿姨在哪儿吗看到书的。\"}"
+    },
+    {
+      "id": "r000040",
+      "trial": 0,
+      "item_ids": [
+        "201297dcf3617ee5"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"201297dcf3617ee5\": \"小林问小赵在哪儿看到报告的。\"}"
+    },
+    {
+      "id": "r000041",
+      "trial": 0,
+      "item_ids": [
+        "424002194d23dc08"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"424002194d23dc08\": \"阿姨找到了两只信。\"}"
+    },
+    {
+      "id": "r000042",
+      "trial": 0,
+      "item_ids": [
+        "70a80af8c9805940"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"70a80af8c9805940\": \"小赵问小周在哪儿看到报告的。\"}"
+    },
+    {
+      "id": "r000043",
+      "trial": 0,
+      "item_ids": [
+        "507547fd026af095"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"507547fd026af095\": \"今早，小林看了小李找到的的照片。\"}"
+    },
+    {
+      "id": "r000044",
+      "trial": 0,
+      "item_ids": [
+        "392138edba1baae1"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"392138edba1baae1\": \"上周，小周已经过看小陈的信了。\"}"
+    },
+    {
+      "id": "r000045",
+      "trial": 0,
+      "item_ids": [
+        "3eafc798eacaa28d"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"3eafc798eacaa28d\": \"今早，阿姨一点儿也没看小赵的书。\"}"
+    },
+    {
+      "id": "r000046",
+      "trial": 0,
+      "item_ids": [
+        "49d395e639545ae2"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"49d395e639545ae2\": \"小林问小赵在哪儿吗看到报告的。\"}"
+    },
+    {
+      "id": "r000047",
+      "trial": 0,
+      "item_ids": [
+        "9d9fba305546726e"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"9d9fba305546726e\": \"上周，小林已经看过小王的报告了。\"}"
+    },
+    {
+      "id": "r000048",
+      "trial": 0,
+      "item_ids": [
+        "daf4ceaa5c9a5297"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"daf4ceaa5c9a5297\": \"阿姨找到了两张照片。\"}"
+    },
+    {
+      "id": "r000049",
+      "trial": 0,
+      "item_ids": [
+        "96f3c6478221ffb9"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"96f3c6478221ffb9\": \"今早，阿姨把书放在桌上了。\"}"
+    },
+    {
+      "id": "r000050",
+      "trial": 0,
+      "item_ids": [
+        "794762fc25d62268"
+      ],
+      "prompt": "Is each sentence grammatical in contemporary Standard Mandarin Chinese (Putonghua, written in simplified Chinese)?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"794762fc25d62268\": \"今早，小林昨天看完了小赵的报告。\"}"
+    }
+  ]
+}

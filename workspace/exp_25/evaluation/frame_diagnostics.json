@@ -1,0 +1,371 @@
+{
+  "checkpoint": "round_015",
+  "fixed_mandarin_lexical_and_literal_segmentation": {
+    "桌": false,
+    "上": false,
+    "桌上": false,
+    "桌子": true,
+    "教室里": true,
+    "在哪儿": true
+  },
+  "frame_cases": [
+    {
+      "frame": "selection_frame",
+      "language": "en",
+      "text": "John wondered who left.",
+      "prior": true,
+      "productive": true,
+      "compiled": true
+    },
+    {
+      "frame": "selection_frame",
+      "language": "ja",
+      "text": "太郎は花子が何を読んだか尋ねた。",
+      "prior": true,
+      "productive": true,
+      "compiled": true
+    },
+    {
+      "frame": "selection_frame",
+      "language": "ja",
+      "text": "太郎は花子が何をか読んだ尋ねた。",
+      "prior": true,
+      "productive": false,
+      "compiled": false
+    },
+    {
+      "frame": "selection_frame",
+      "language": "zh",
+      "text": "小王问小李在哪儿看到照片的。",
+      "prior": false,
+      "productive": true,
+      "compiled": true
+    },
+    {
+      "frame": "placement_frame",
+      "language": "en",
+      "text": "Which book did John give Mary?",
+      "prior": false,
+      "productive": true,
+      "compiled": true
+    },
+    {
+      "frame": "placement_frame",
+      "language": "ja",
+      "text": "太郎は机の上に本を置いた。",
+      "prior": true,
+      "productive": true,
+      "compiled": true
+    },
+    {
+      "frame": "placement_frame",
+      "language": "zh",
+      "text": "小陈把信放在教室里。",
+      "prior": false,
+      "productive": true,
+      "compiled": true
+    },
+    {
+      "frame": "placement_frame",
+      "language": "zh",
+      "text": "小陈把信放在桌上了。",
+      "prior": false,
+      "productive": false,
+      "compiled": false
+    }
+  ],
+  "trial_comparisons": [
+    {
+      "round": 16,
+      "candidate": "selection_frame",
+      "adopted": false,
+      "fixed": {
+        "exact_mdl_delta_bytes": 228.0,
+        "fingerprint_mdl_delta_bytes": 186.0,
+        "prerepair_changes_vs_incumbent": {
+          "en": {
+            "fixed": 0,
+            "introduced": 0,
+            "changed": 0
+          },
+          "ja": {
+            "fixed": 0,
+            "introduced": 0,
+            "changed": 0
+          },
+          "zh": {
+            "fixed": 0,
+            "introduced": 0,
+            "changed": 0
+          }
+        }
+      },
+      "cumulative": {
+        "exact_mdl_delta_bytes": 228.0,
+        "fingerprint_mdl_delta_bytes": 186.0,
+        "prerepair_changes_vs_incumbent": {
+          "en": {
+            "fixed": 0,
+            "introduced": 0,
+            "changed": 0
+          },
+          "ja": {
+            "fixed": 0,
+            "introduced": 0,
+            "changed": 0
+          },
+          "zh": {
+            "fixed": 0,
+            "introduced": 0,
+            "changed": 0
+          }
+        }
+      }
+    },
+    {
+      "round": 16,
+      "candidate": "selection_frame_productive",
+      "adopted": false,
+      "fixed": {
+        "exact_mdl_delta_bytes": 298.0,
+        "fingerprint_mdl_delta_bytes": 268.0,
+        "prerepair_changes_vs_incumbent": {
+          "en": {
+            "fixed": 4,
+            "introduced": 1,
+            "changed": 5
+          },
+          "ja": {
+            "fixed": 0,
+            "introduced": 0,
+            "changed": 0
+          },
+          "zh": {
+            "fixed": 0,
+            "introduced": 0,
+            "changed": 0
+          }
+        }
+      },
+      "cumulative": {
+        "exact_mdl_delta_bytes": 186.0,
+        "fingerprint_mdl_delta_bytes": 399.0,
+        "prerepair_changes_vs_incumbent": {
+          "en": {
+            "fixed": 4,
+            "introduced": 1,
+            "changed": 5
+          },
+          "ja": {
+            "fixed": 33,
+            "introduced": 0,
+            "changed": 33
+          },
+          "zh": {
+            "fixed": 13,
+            "introduced": 0,
+            "changed": 13
+          }
+        }
+      }
+    },
+    {
+      "round": 16,
+      "candidate": "selection_frame_compiled",
+      "adopted": true,
+      "fixed": {
+        "exact_mdl_delta_bytes": 36.0,
+        "fingerprint_mdl_delta_bytes": 20.0,
+        "prerepair_changes_vs_incumbent": {
+          "en": {
+            "fixed": 4,
+            "introduced": 1,
+            "changed": 5
+          },
+          "ja": {
+            "fixed": 0,
+            "introduced": 0,
+            "changed": 0
+          },
+          "zh": {
+            "fixed": 0,
+            "introduced": 0,
+            "changed": 0
+          }
+        }
+      },
+      "cumulative": {
+        "exact_mdl_delta_bytes": -76.0,
+        "fingerprint_mdl_delta_bytes": 151.0,
+        "prerepair_changes_vs_incumbent": {
+          "en": {
+            "fixed": 4,
+            "introduced": 1,
+            "changed": 5
+          },
+          "ja": {
+            "fixed": 33,
+            "introduced": 0,
+            "changed": 33
+          },
+          "zh": {
+            "fixed": 13,
+            "introduced": 0,
+            "changed": 13
+          }
+        }
+      }
+    },
+    {
+      "round": 20,
+      "candidate": "placement_frame",
+      "adopted": false,
+      "fixed": {
+        "exact_mdl_delta_bytes": 295.0,
+        "fingerprint_mdl_delta_bytes": 286.0,
+        "prerepair_changes_vs_incumbent": {
+          "en": {
+            "fixed": 0,
+            "introduced": 0,
+            "changed": 0
+          },
+          "ja": {
+            "fixed": 0,
+            "introduced": 0,
+            "changed": 0
+          },
+          "zh": {
+            "fixed": 0,
+            "introduced": 0,
+            "changed": 0
+          }
+        }
+      },
+      "cumulative": {
+        "exact_mdl_delta_bytes": 295.0,
+        "fingerprint_mdl_delta_bytes": 286.0,
+        "prerepair_changes_vs_incumbent": {
+          "en": {
+            "fixed": 0,
+            "introduced": 0,
+            "changed": 0
+          },
+          "ja": {
+            "fixed": 0,
+            "introduced": 0,
+            "changed": 0
+          },
+          "zh": {
+            "fixed": 0,
+            "introduced": 0,
+            "changed": 0
+          }
+        }
+      }
+    },
+    {
+      "round": 20,
+      "candidate": "placement_frame_productive",
+      "adopted": false,
+      "fixed": {
+        "exact_mdl_delta_bytes": 673.0,
+        "fingerprint_mdl_delta_bytes": 396.0,
+        "prerepair_changes_vs_incumbent": {
+          "en": {
+            "fixed": 4,
+            "introduced": 22,
+            "changed": 26
+          },
+          "ja": {
+            "fixed": 0,
+            "introduced": 0,
+            "changed": 0
+          },
+          "zh": {
+            "fixed": 0,
+            "introduced": 0,
+            "changed": 0
+          }
+        }
+      },
+      "cumulative": {
+        "exact_mdl_delta_bytes": 606.0,
+        "fingerprint_mdl_delta_bytes": 338.0,
+        "prerepair_changes_vs_incumbent": {
+          "en": {
+            "fixed": 25,
+            "introduced": 22,
+            "changed": 47
+          },
+          "ja": {
+            "fixed": 0,
+            "introduced": 0,
+            "changed": 0
+          },
+          "zh": {
+            "fixed": 0,
+            "introduced": 0,
+            "changed": 0
+          }
+        }
+      }
+    },
+    {
+      "round": 20,
+      "candidate": "placement_frame_compiled",
+      "adopted": false,
+      "fixed": {
+        "exact_mdl_delta_bytes": 382.0,
+        "fingerprint_mdl_delta_bytes": 99.0,
+        "prerepair_changes_vs_incumbent": {
+          "en": {
+            "fixed": 4,
+            "introduced": 22,
+            "changed": 26
+          },
+          "ja": {
+            "fixed": 0,
+            "introduced": 0,
+            "changed": 0
+          },
+          "zh": {
+            "fixed": 0,
+            "introduced": 0,
+            "changed": 0
+          }
+        }
+      },
+      "cumulative": {
+        "exact_mdl_delta_bytes": 315.0,
+        "fingerprint_mdl_delta_bytes": 41.0,
+        "prerepair_changes_vs_incumbent": {
+          "en": {
+            "fixed": 25,
+            "introduced": 22,
+            "changed": 47
+          },
+          "ja": {
+            "fixed": 0,
+            "introduced": 0,
+            "changed": 0
+          },
+          "zh": {
+            "fixed": 0,
+            "introduced": 0,
+            "changed": 0
+          }
+        }
+      }
+    }
+  ],
+  "productive_and_compiled_decisions": {
+    "16": {
+      "fixed_differences": 0,
+      "cumulative_differences": 0
+    },
+    "20": {
+      "fixed_differences": 26,
+      "cumulative_differences": 47
+    }
+  }
+}

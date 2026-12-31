@@ -1,3 +1,4 @@
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -5,6 +6,13 @@ from tempfile import TemporaryDirectory
 from typing import Any
 
 from .data import Request, Run, parse_json
+
+STARTUP_RECONNECT = re.compile(
+    r"Reconnecting\.\.\. \d+/\d+ \(unexpected status 403 Forbidden: Unknown error, "
+    r"url: wss://chatgpt\.com/backend-api/codex/responses, cf-ray: [0-9a-f]+-[A-Z]+\)"
+)
+
+HTTPS_FALLBACK = "Falling back from WebSockets to HTTPS transport."
 
 BUNDLED_CODEX = Path("/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex")
 
@@ -17,10 +25,11 @@ def find_codex() -> str:
     raise FileNotFoundError("Codex CLI not found; pass --executable.")
 
 
-def parse_events(stdout: str) -> tuple[str, str]:
+def parse_events(stdout: str, *, allow_startup_reconnect: bool = False) -> tuple[str, str]:
     thread_id = None
     output = None
     completed = False
+    model_events = False
     for line in stdout.splitlines():
         if not line.strip():
             continue
@@ -34,10 +43,25 @@ def parse_events(stdout: str) -> tuple[str, str]:
             pass
         elif kind in {"item.started", "item.updated", "item.completed"}:
             item = event["item"]
+            if (
+                allow_startup_reconnect
+                and not model_events
+                and item["type"] == "error"
+                and item.get("message", "").startswith(HTTPS_FALLBACK)
+            ):
+                continue
+            model_events = True
             if item["type"] not in {"reasoning", "agent_message"}:
                 raise ValueError(f"Disallowed Codex event: {item['type']}")
             if kind == "item.completed" and item["type"] == "agent_message":
                 output = item["text"]
+        elif (
+            kind == "error"
+            and allow_startup_reconnect
+            and not model_events
+            and STARTUP_RECONNECT.fullmatch(event.get("message", ""))
+        ):
+            continue
         else:
             raise ValueError(f"Unexpected Codex event: {kind}")
     if not completed or not thread_id or output is None:
@@ -51,6 +75,7 @@ def query(
     *,
     executable: str | None = None,
     timeout: float = 120,
+    allow_startup_reconnect: bool = False,
 ) -> tuple[str, str]:
     with TemporaryDirectory(prefix="llm-linguistics-oracle-") as directory:
         result = subprocess.run(
@@ -85,4 +110,4 @@ def query(
         )
     if result.returncode:
         raise RuntimeError(f"Codex CLI failed ({result.returncode}): {result.stderr.strip()}")
-    return parse_events(result.stdout)
+    return parse_events(result.stdout, allow_startup_reconnect=allow_startup_reconnect)

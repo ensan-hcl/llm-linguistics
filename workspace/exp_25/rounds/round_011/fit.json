@@ -1,0 +1,977 @@
+{
+  "round": 11,
+  "focus": "relative",
+  "offered": [
+    "relative_schema",
+    "relative_aspect"
+  ],
+  "prior": [
+    "limited_duration",
+    "possessor_location",
+    "privative_modifier",
+    "recipient_selection",
+    "scope_pipeline"
+  ],
+  "adopted": [
+    "limited_duration",
+    "possessor_location",
+    "privative_modifier",
+    "recipient_selection",
+    "scope_pipeline"
+  ],
+  "candidates": [
+    {
+      "features": [],
+      "cumulative": {
+        "texts": 22085,
+        "judgments": 23277,
+        "zip_bytes": 82603,
+        "mdl_bytes": 82609.173165,
+        "mixed_residual_bytes": 6.173165,
+        "repairs": 2070,
+        "by_language": {
+          "en": {
+            "unanimous": 7107,
+            "overaccept": 205,
+            "underaccept": 314,
+            "repairs": 519,
+            "correct": 6588
+          },
+          "ja": {
+            "unanimous": 9387,
+            "overaccept": 835,
+            "underaccept": 90,
+            "repairs": 925,
+            "correct": 8462
+          },
+          "zh": {
+            "unanimous": 5550,
+            "overaccept": 198,
+            "underaccept": 428,
+            "repairs": 626,
+            "correct": 4924
+          }
+        },
+        "sha256": "5870984bb45fc4d9cdd8ba907ac55c74632d9d11cded01d33090ece8134b99ef"
+      },
+      "fixed": {
+        "texts": 20435,
+        "judgments": 21627,
+        "zip_bytes": 80033,
+        "mdl_bytes": 80039.173165,
+        "mixed_residual_bytes": 6.173165,
+        "repairs": 1534,
+        "by_language": {
+          "en": {
+            "unanimous": 6557,
+            "overaccept": 163,
+            "underaccept": 179,
+            "repairs": 342,
+            "correct": 6215
+          },
+          "ja": {
+            "unanimous": 8837,
+            "overaccept": 737,
+            "underaccept": 53,
+            "repairs": 790,
+            "correct": 8047
+          },
+          "zh": {
+            "unanimous": 5000,
+            "overaccept": 198,
+            "underaccept": 204,
+            "repairs": 402,
+            "correct": 4598
+          }
+        },
+        "sha256": "665571dae087a6a8d6e24738f4fde69876ec809f1e52ebb6fc6963664fd02a8d"
+      },
+      "fixed_vs_reference": {
+        "en": {
+          "fixed": 0,
+          "introduced": 0,
+          "changed": 0
+        },
+        "ja": {
+          "fixed": 0,
+          "introduced": 0,
+          "changed": 0
+        },
+        "zh": {
+          "fixed": 0,
+          "introduced": 0,
+          "changed": 0
+        }
+      },
+      "cumulative_vs_reference": {
+        "en": {
+          "fixed": 0,
+          "introduced": 0,
+          "changed": 0
+        },
+        "ja": {
+          "fixed": 0,
+          "introduced": 0,
+          "changed": 0
+        },
+        "zh": {
+          "fixed": 0,
+          "introduced": 0,
+          "changed": 0
+        }
+      }
+    },
+    {
+      "features": [
+        "limited_duration",
+        "possessor_location",
+        "privative_modifier",
+        "recipient_selection",
+        "scope_pipeline"
+      ],
+      "cumulative": {
+        "texts": 22085,
+        "judgments": 23277,
+        "zip_bytes": 82173,
+        "mdl_bytes": 82179.173165,
+        "mixed_residual_bytes": 6.173165,
+        "repairs": 1949,
+        "by_language": {
+          "en": {
+            "unanimous": 7107,
+            "overaccept": 205,
+            "underaccept": 314,
+            "repairs": 519,
+            "correct": 6588
+          },
+          "ja": {
+            "unanimous": 9387,
+            "overaccept": 835,
+            "underaccept": 90,
+            "repairs": 925,
+            "correct": 8462
+          },
+          "zh": {
+            "unanimous": 5550,
+            "overaccept": 169,
+            "underaccept": 336,
+            "repairs": 505,
+            "correct": 5045
+          }
+        },
+        "sha256": "37ddc1f272b2eb49056c0014814463c8576c3db916cacd46ad96f238f136e717"
+      },
+      "fixed": {
+        "texts": 20435,
+        "judgments": 21627,
+        "zip_bytes": 79642,
+        "mdl_bytes": 79648.173165,
+        "mixed_residual_bytes": 6.173165,
+        "repairs": 1413,
+        "by_language": {
+          "en": {
+            "unanimous": 6557,
+            "overaccept": 163,
+            "underaccept": 179,
+            "repairs": 342,
+            "correct": 6215
+          },
+          "ja": {
+            "unanimous": 8837,
+            "overaccept": 737,
+            "underaccept": 53,
+            "repairs": 790,
+            "correct": 8047
+          },
+          "zh": {
+            "unanimous": 5000,
+            "overaccept": 169,
+            "underaccept": 112,
+            "repairs": 281,
+            "correct": 4719
+          }
+        },
+        "sha256": "926ae29e9df21bb85826bdd49abe1aea4dc7a655196a3a68aa8ba9477b3bcb99"
+      },
+      "fixed_vs_reference": {
+        "en": {
+          "fixed": 0,
+          "introduced": 0,
+          "changed": 0
+        },
+        "ja": {
+          "fixed": 0,
+          "introduced": 0,
+          "changed": 0
+        },
+        "zh": {
+          "fixed": 157,
+          "introduced": 36,
+          "changed": 193
+        }
+      },
+      "cumulative_vs_reference": {
+        "en": {
+          "fixed": 0,
+          "introduced": 0,
+          "changed": 0
+        },
+        "ja": {
+          "fixed": 0,
+          "introduced": 0,
+          "changed": 0
+        },
+        "zh": {
+          "fixed": 157,
+          "introduced": 36,
+          "changed": 193
+        }
+      }
+    },
+    {
+      "features": [
+        "limited_duration",
+        "possessor_location",
+        "privative_modifier",
+        "recipient_selection",
+        "relative_schema",
+        "scope_pipeline"
+      ],
+      "cumulative": {
+        "texts": 22085,
+        "judgments": 23277,
+        "zip_bytes": 82263,
+        "mdl_bytes": 82269.173165,
+        "mixed_residual_bytes": 6.173165,
+        "repairs": 1949,
+        "by_language": {
+          "en": {
+            "unanimous": 7107,
+            "overaccept": 205,
+            "underaccept": 314,
+            "repairs": 519,
+            "correct": 6588
+          },
+          "ja": {
+            "unanimous": 9387,
+            "overaccept": 835,
+            "underaccept": 90,
+            "repairs": 925,
+            "correct": 8462
+          },
+          "zh": {
+            "unanimous": 5550,
+            "overaccept": 169,
+            "underaccept": 336,
+            "repairs": 505,
+            "correct": 5045
+          }
+        },
+        "sha256": "c70bfc3692debb07a0470b741e58dc4a0b663541fe41d89e4d127a27de8f5606"
+      },
+      "fixed": {
+        "texts": 20435,
+        "judgments": 21627,
+        "zip_bytes": 79732,
+        "mdl_bytes": 79738.173165,
+        "mixed_residual_bytes": 6.173165,
+        "repairs": 1413,
+        "by_language": {
+          "en": {
+            "unanimous": 6557,
+            "overaccept": 163,
+            "underaccept": 179,
+            "repairs": 342,
+            "correct": 6215
+          },
+          "ja": {
+            "unanimous": 8837,
+            "overaccept": 737,
+            "underaccept": 53,
+            "repairs": 790,
+            "correct": 8047
+          },
+          "zh": {
+            "unanimous": 5000,
+            "overaccept": 169,
+            "underaccept": 112,
+            "repairs": 281,
+            "correct": 4719
+          }
+        },
+        "sha256": "43b545d71921cc2529d7071092f81f1d2fac54e3ce38bcfea9d818d5f64aab97"
+      },
+      "fixed_vs_reference": {
+        "en": {
+          "fixed": 0,
+          "introduced": 0,
+          "changed": 0
+        },
+        "ja": {
+          "fixed": 0,
+          "introduced": 0,
+          "changed": 0
+        },
+        "zh": {
+          "fixed": 157,
+          "introduced": 36,
+          "changed": 193
+        }
+      },
+      "cumulative_vs_reference": {
+        "en": {
+          "fixed": 0,
+          "introduced": 0,
+          "changed": 0
+        },
+        "ja": {
+          "fixed": 0,
+          "introduced": 0,
+          "changed": 0
+        },
+        "zh": {
+          "fixed": 157,
+          "introduced": 36,
+          "changed": 193
+        }
+      }
+    },
+    {
+      "features": [
+        "limited_duration",
+        "possessor_location",
+        "privative_modifier",
+        "recipient_selection",
+        "relative_aspect",
+        "scope_pipeline"
+      ],
+      "cumulative": {
+        "texts": 22085,
+        "judgments": 23277,
+        "zip_bytes": 82209,
+        "mdl_bytes": 82215.173165,
+        "mixed_residual_bytes": 6.173165,
+        "repairs": 1949,
+        "by_language": {
+          "en": {
+            "unanimous": 7107,
+            "overaccept": 205,
+            "underaccept": 314,
+            "repairs": 519,
+            "correct": 6588
+          },
+          "ja": {
+            "unanimous": 9387,
+            "overaccept": 835,
+            "underaccept": 90,
+            "repairs": 925,
+            "correct": 8462
+          },
+          "zh": {
+            "unanimous": 5550,
+            "overaccept": 169,
+            "underaccept": 336,
+            "repairs": 505,
+            "correct": 5045
+          }
+        },
+        "sha256": "6234f4b8ff84dc0e69a625814a2d3e77bb8beda53df21f5ce915243602072763"
+      },
+      "fixed": {
+        "texts": 20435,
+        "judgments": 21627,
+        "zip_bytes": 79678,
+        "mdl_bytes": 79684.173165,
+        "mixed_residual_bytes": 6.173165,
+        "repairs": 1413,
+        "by_language": {
+          "en": {
+            "unanimous": 6557,
+            "overaccept": 163,
+            "underaccept": 179,
+            "repairs": 342,
+            "correct": 6215
+          },
+          "ja": {
+            "unanimous": 8837,
+            "overaccept": 737,
+            "underaccept": 53,
+            "repairs": 790,
+            "correct": 8047
+          },
+          "zh": {
+            "unanimous": 5000,
+            "overaccept": 169,
+            "underaccept": 112,
+            "repairs": 281,
+            "correct": 4719
+          }
+        },
+        "sha256": "83b8c1e0726aeb18a465d8705513cc25e03a2ff50114fb669ad3228627e680e2"
+      },
+      "fixed_vs_reference": {
+        "en": {
+          "fixed": 0,
+          "introduced": 0,
+          "changed": 0
+        },
+        "ja": {
+          "fixed": 0,
+          "introduced": 0,
+          "changed": 0
+        },
+        "zh": {
+          "fixed": 157,
+          "introduced": 36,
+          "changed": 193
+        }
+      },
+      "cumulative_vs_reference": {
+        "en": {
+          "fixed": 0,
+          "introduced": 0,
+          "changed": 0
+        },
+        "ja": {
+          "fixed": 0,
+          "introduced": 0,
+          "changed": 0
+        },
+        "zh": {
+          "fixed": 157,
+          "introduced": 36,
+          "changed": 193
+        }
+      }
+    },
+    {
+      "features": [
+        "limited_duration",
+        "possessor_location",
+        "privative_modifier",
+        "recipient_selection",
+        "relative_aspect",
+        "relative_schema",
+        "scope_pipeline"
+      ],
+      "cumulative": {
+        "texts": 22085,
+        "judgments": 23277,
+        "zip_bytes": 82277,
+        "mdl_bytes": 82283.173165,
+        "mixed_residual_bytes": 6.173165,
+        "repairs": 1949,
+        "by_language": {
+          "en": {
+            "unanimous": 7107,
+            "overaccept": 205,
+            "underaccept": 314,
+            "repairs": 519,
+            "correct": 6588
+          },
+          "ja": {
+            "unanimous": 9387,
+            "overaccept": 835,
+            "underaccept": 90,
+            "repairs": 925,
+            "correct": 8462
+          },
+          "zh": {
+            "unanimous": 5550,
+            "overaccept": 169,
+            "underaccept": 336,
+            "repairs": 505,
+            "correct": 5045
+          }
+        },
+        "sha256": "76985696c73628d1c2605a2501600039342a57a382a03527429b4d49d6cf0591"
+      },
+      "fixed": {
+        "texts": 20435,
+        "judgments": 21627,
+        "zip_bytes": 79746,
+        "mdl_bytes": 79752.173165,
+        "mixed_residual_bytes": 6.173165,
+        "repairs": 1413,
+        "by_language": {
+          "en": {
+            "unanimous": 6557,
+            "overaccept": 163,
+            "underaccept": 179,
+            "repairs": 342,
+            "correct": 6215
+          },
+          "ja": {
+            "unanimous": 8837,
+            "overaccept": 737,
+            "underaccept": 53,
+            "repairs": 790,
+            "correct": 8047
+          },
+          "zh": {
+            "unanimous": 5000,
+            "overaccept": 169,
+            "underaccept": 112,
+            "repairs": 281,
+            "correct": 4719
+          }
+        },
+        "sha256": "6705619bccb283688420fc4972fcd4ae520676c12567ce9722c9e6ff0103bdbd"
+      },
+      "fixed_vs_reference": {
+        "en": {
+          "fixed": 0,
+          "introduced": 0,
+          "changed": 0
+        },
+        "ja": {
+          "fixed": 0,
+          "introduced": 0,
+          "changed": 0
+        },
+        "zh": {
+          "fixed": 157,
+          "introduced": 36,
+          "changed": 193
+        }
+      },
+      "cumulative_vs_reference": {
+        "en": {
+          "fixed": 0,
+          "introduced": 0,
+          "changed": 0
+        },
+        "ja": {
+          "fixed": 0,
+          "introduced": 0,
+          "changed": 0
+        },
+        "zh": {
+          "fixed": 157,
+          "introduced": 36,
+          "changed": 193
+        }
+      }
+    }
+  ],
+  "fingerprints": [
+    {
+      "features": [],
+      "fixed": {
+        "texts": 20435,
+        "judgments": 21627,
+        "zip_bytes": 65110,
+        "mdl_bytes": 65116.173165,
+        "mixed_residual_bytes": 6.173165,
+        "repairs": 1534,
+        "by_language": {
+          "en": {
+            "unanimous": 6557,
+            "overaccept": 163,
+            "underaccept": 179,
+            "repairs": 342,
+            "correct": 6215
+          },
+          "ja": {
+            "unanimous": 8837,
+            "overaccept": 737,
+            "underaccept": 53,
+            "repairs": 790,
+            "correct": 8047
+          },
+          "zh": {
+            "unanimous": 5000,
+            "overaccept": 198,
+            "underaccept": 204,
+            "repairs": 402,
+            "correct": 4598
+          }
+        },
+        "sha256": "baa0923fba01f95c30da4aec1fc96f23bb69f2c586d91425fd3216201aadf4b0"
+      },
+      "cumulative": {
+        "texts": 22085,
+        "judgments": 23277,
+        "zip_bytes": 65868,
+        "mdl_bytes": 65874.173165,
+        "mixed_residual_bytes": 6.173165,
+        "repairs": 2070,
+        "by_language": {
+          "en": {
+            "unanimous": 7107,
+            "overaccept": 205,
+            "underaccept": 314,
+            "repairs": 519,
+            "correct": 6588
+          },
+          "ja": {
+            "unanimous": 9387,
+            "overaccept": 835,
+            "underaccept": 90,
+            "repairs": 925,
+            "correct": 8462
+          },
+          "zh": {
+            "unanimous": 5550,
+            "overaccept": 198,
+            "underaccept": 428,
+            "repairs": 626,
+            "correct": 4924
+          }
+        },
+        "sha256": "6d263c173e0c3741987a4fd345c4aee5c1fb2a00da53f191536d578de1729b80"
+      }
+    },
+    {
+      "features": [
+        "limited_duration",
+        "possessor_location",
+        "privative_modifier",
+        "recipient_selection",
+        "scope_pipeline"
+      ],
+      "fixed": {
+        "texts": 20435,
+        "judgments": 21627,
+        "zip_bytes": 65119,
+        "mdl_bytes": 65125.173165,
+        "mixed_residual_bytes": 6.173165,
+        "repairs": 1413,
+        "by_language": {
+          "en": {
+            "unanimous": 6557,
+            "overaccept": 163,
+            "underaccept": 179,
+            "repairs": 342,
+            "correct": 6215
+          },
+          "ja": {
+            "unanimous": 8837,
+            "overaccept": 737,
+            "underaccept": 53,
+            "repairs": 790,
+            "correct": 8047
+          },
+          "zh": {
+            "unanimous": 5000,
+            "overaccept": 169,
+            "underaccept": 112,
+            "repairs": 281,
+            "correct": 4719
+          }
+        },
+        "sha256": "08661a75d6b7e875748c262750f41b092919e7ad90d9bc0ff53bd2f15da09c54"
+      },
+      "cumulative": {
+        "texts": 22085,
+        "judgments": 23277,
+        "zip_bytes": 65929,
+        "mdl_bytes": 65935.173165,
+        "mixed_residual_bytes": 6.173165,
+        "repairs": 1949,
+        "by_language": {
+          "en": {
+            "unanimous": 7107,
+            "overaccept": 205,
+            "underaccept": 314,
+            "repairs": 519,
+            "correct": 6588
+          },
+          "ja": {
+            "unanimous": 9387,
+            "overaccept": 835,
+            "underaccept": 90,
+            "repairs": 925,
+            "correct": 8462
+          },
+          "zh": {
+            "unanimous": 5550,
+            "overaccept": 169,
+            "underaccept": 336,
+            "repairs": 505,
+            "correct": 5045
+          }
+        },
+        "sha256": "f30f21b940244d8a7c357327d8d608c73f5c7a75f928e36ded9f5d49ec8d987b"
+      }
+    }
+  ],
+  "prequential": {
+    "en": {
+      "texts": 50,
+      "correct": 35,
+      "reference_correct": 35,
+      "errors_by_family": {
+        "relative": {
+          "overaccept": 2,
+          "underaccept": 3,
+          "examples": [
+            {
+              "text": "Earlier, Mary read the letter that Miles found.",
+              "prediction": false,
+              "judgment": true
+            },
+            {
+              "text": "Later, Alice read the letter that Ruth found.",
+              "prediction": false,
+              "judgment": true
+            },
+            {
+              "text": "On Monday, Robert read the book that Alice found it.",
+              "prediction": true,
+              "judgment": false
+            }
+          ]
+        },
+        "argument": {
+          "overaccept": 0,
+          "underaccept": 5,
+          "examples": [
+            {
+              "text": "Earlier, Ruth gave John the picture.",
+              "prediction": false,
+              "judgment": true
+            },
+            {
+              "text": "Yesterday, Alice put the letter on the desk.",
+              "prediction": false,
+              "judgment": true
+            },
+            {
+              "text": "Earlier, Miles gave to Ben the picture.",
+              "prediction": false,
+              "judgment": true
+            }
+          ]
+        },
+        "question": {
+          "overaccept": 1,
+          "underaccept": 2,
+          "examples": [
+            {
+              "text": "Which report did Alice give Mary?",
+              "prediction": false,
+              "judgment": true
+            },
+            {
+              "text": "Which picture did Ruth give Robert?",
+              "prediction": false,
+              "judgment": true
+            },
+            {
+              "text": "Which report Alice did give Mary?",
+              "prediction": true,
+              "judgment": false
+            }
+          ]
+        },
+        "predication": {
+          "overaccept": 0,
+          "underaccept": 1,
+          "examples": [
+            {
+              "text": "Later, The books on Mary's desk are ready.",
+              "prediction": false,
+              "judgment": true
+            }
+          ]
+        },
+        "negation": {
+          "overaccept": 1,
+          "underaccept": 0,
+          "examples": [
+            {
+              "text": "Robert has shown never the report to Ruth.",
+              "prediction": true,
+              "judgment": false
+            }
+          ]
+        }
+      }
+    },
+    "ja": {
+      "texts": 50,
+      "correct": 41,
+      "reference_correct": 41,
+      "errors_by_family": {
+        "predication": {
+          "overaccept": 3,
+          "underaccept": 0,
+          "examples": [
+            {
+              "text": "花子は直子の手紙を昨日読んだました。",
+              "prediction": true,
+              "judgment": false
+            },
+            {
+              "text": "次郎は健太の写真を昨日読んだました。",
+              "prediction": true,
+              "judgment": false
+            },
+            {
+              "text": "昨日、直子は美咲の手紙を昨日読んだました。",
+              "prediction": true,
+              "judgment": false
+            }
+          ]
+        },
+        "nominal": {
+          "overaccept": 1,
+          "underaccept": 2,
+          "examples": [
+            {
+              "text": "今朝、美咲は二匹の本を見つけた。",
+              "prediction": false,
+              "judgment": true
+            },
+            {
+              "text": "次郎は報告書を二匹見た。",
+              "prediction": true,
+              "judgment": false
+            },
+            {
+              "text": "今朝、次郎は本を二匹見た。",
+              "prediction": false,
+              "judgment": true
+            }
+          ]
+        },
+        "negation": {
+          "overaccept": 1,
+          "underaccept": 0,
+          "examples": [
+            {
+              "text": "昨日、花子は次郎に報告書を一通も見せた。",
+              "prediction": true,
+              "judgment": false
+            }
+          ]
+        },
+        "argument": {
+          "overaccept": 1,
+          "underaccept": 0,
+          "examples": [
+            {
+              "text": "由美が美咲が写真を片づけた。",
+              "prediction": true,
+              "judgment": false
+            }
+          ]
+        },
+        "question": {
+          "overaccept": 1,
+          "underaccept": 0,
+          "examples": [
+            {
+              "text": "次郎は太郎が何をか読んだ尋ねた。",
+              "prediction": true,
+              "judgment": false
+            }
+          ]
+        }
+      }
+    },
+    "zh": {
+      "texts": 50,
+      "correct": 34,
+      "reference_correct": 34,
+      "errors_by_family": {
+        "relative": {
+          "overaccept": 0,
+          "underaccept": 6,
+          "examples": [
+            {
+              "text": "小张昨天看到的照片是小王的。",
+              "prediction": false,
+              "judgment": true
+            },
+            {
+              "text": "上周，小林昨天看到的照片是小赵的。",
+              "prediction": false,
+              "judgment": true
+            },
+            {
+              "text": "今早，小陈看了小周找到的书。",
+              "prediction": false,
+              "judgment": true
+            }
+          ]
+        },
+        "predication": {
+          "overaccept": 0,
+          "underaccept": 2,
+          "examples": [
+            {
+              "text": "昨天，小李已经看过小张的信了。",
+              "prediction": false,
+              "judgment": true
+            },
+            {
+              "text": "昨天，小周昨天看完了小林的信。",
+              "prediction": false,
+              "judgment": true
+            }
+          ]
+        },
+        "argument": {
+          "overaccept": 0,
+          "underaccept": 3,
+          "examples": [
+            {
+              "text": "昨天，小王把信给小林了。",
+              "prediction": false,
+              "judgment": true
+            },
+            {
+              "text": "阿姨把信放在桌上了。",
+              "prediction": false,
+              "judgment": true
+            },
+            {
+              "text": "小林把信给小陈了。",
+              "prediction": false,
+              "judgment": true
+            }
+          ]
+        },
+        "question": {
+          "overaccept": 0,
+          "underaccept": 3,
+          "examples": [
+            {
+              "text": "小王给小张看了什么吗？",
+              "prediction": false,
+              "judgment": true
+            },
+            {
+              "text": "小张给小赵看了什么吗？",
+              "prediction": false,
+              "judgment": true
+            },
+            {
+              "text": "今早，小林给小陈看了什么？",
+              "prediction": false,
+              "judgment": true
+            }
+          ]
+        },
+        "negation": {
+          "overaccept": 0,
+          "underaccept": 2,
+          "examples": [
+            {
+              "text": "昨天，小陈一点儿也没看小周的照片。",
+              "prediction": false,
+              "judgment": true
+            },
+            {
+              "text": "今早，小张没看完小王的书。",
+              "prediction": false,
+              "judgment": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}
