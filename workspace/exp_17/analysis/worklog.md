@@ -1635,3 +1635,27 @@ analysis was adopted. Raw LZMA settings and lexical sorting
 by language were also tried on the final repair keys. The
 best ordering saved 16 B, so the existing repair format
 and canonical encoder were kept.
+
+### Case at the edge of a selected clause
+
+The broad particle-stacking trial removed 13 repairs and
+introduced six. The latter include a coordinated argument
+in `パンと魚とを買った` and a source phrase acting as a focus
+in `正男が小包みを送るのはその郵便局からが良い`. A trial
+that rejected any directional marker on a benefactive
+controller traded one repair for another. The broad trials
+were dropped.
+
+The scoped alternative leaves coordinated and focused
+phrases available. A finite complement before communication
+selects a complement marker. An interrogative argument to
+`聞く` and a conditional dependent before `説明が変わる` are
+distinct. The route of `通る` keeps its case inside a converb,
+and an arrival predicate selects a goal. A source with `から`
+can precede a new argument, with the topic and focus readings
+still available.
+
+The fitted model removes nine repairs and adds none. The
+repair count reaches 1,114, including 334 English and 780
+Japanese. Separate archive MDL is 85,034.173 B and matched
+MDL stays at 75,271.173 B.

@@ -392,7 +392,7 @@ ARRIVAL_GOAL = r"(?:[一-龯ァ-ヿー]{0,8}(?:駅|学校|大学|病院|図書�
 ROUTE = r"(?:道|坂|橋|窓|門|通り|前|周り)"
 ROUTE_PLACE = r"(?:廊下|通路)"
 LOCATIVE_NOUN = rf"(?:{ARRIVAL_GOAL}|机の上|部屋|バス|電車|車|箱の中)"
-ROUTE_VERB = r"(?:歩(?:いた|く)|走(?:った|る)|通(?:った|る))"
+ROUTE_VERB = r"(?:歩(?:いた|く|いて)|走(?:った|る|って)|通(?:った|る|って))"
 
 
 DESIRED_NOMINAL = (
@@ -585,6 +585,8 @@ CLAUSE_CONSTRAINTS = {
     ),
     "CONTENT_JUNCTION": re.compile(
         rf"{FINITE_CLAUSE_END}を(?=(?:と)?{CONTENT_GOVERNOR})"
+        rf"|{FINITE_CLAUSE_END}で(?=(?:伝え|説明し|尋ね|聞(?:く|いた|き|か)))"
+        r"|かで(?=(?:説明し|確かめ|尋ね|聞(?:く|いた|き|か)))"
         r"|かが(?=聞(?:く|いた|かなかった|かない|きます))"
         rf"|かどう[をが](?={CONTENT_GOVERNOR})"
     ),
@@ -710,11 +712,12 @@ CLAUSE_CONSTRAINTS = {
         rf"[一-龯][ぁ-ん]{{0,9}}なくて(?:{CONTROL_AUXILIARY}|い[るた])"
     ),
     "GOAL_USE": re.compile(
-        rf"{ARRIVAL_GOAL}で(?:着(?:いた|く|かない|きます)|到着し(?:た|て|ない|ます))"
+        rf"{ARRIVAL_GOAL}[でとを](?:着(?:いた|く|かない|きます)|到着し(?:た|て|ない|ます))"
         + CASE_SELECTION_EDGE
     ),
     "PATH_USE": re.compile(
-        rf"(?:{ROUTE}に|(?:{ROUTE}|{ROUTE_PLACE})が){ROUTE_VERB}" + CASE_SELECTION_EDGE
+        rf"(?:{ROUTE}に|(?:{ROUTE}|{ROUTE_PLACE})が){ROUTE_VERB}(?:{CASE_SELECTION_EDGE}|(?<=て))"
+        r"|(?:町|公園|道|道路|通り)に(?:散歩し|歩き回っ)(?:た|ます|ている|ない)"
     ),
     "STATIC_LOCUS": re.compile(
         rf"{LOCATIVE_NOUN}[でがへ][^、。！？]{{0,12}}?"
@@ -753,7 +756,7 @@ CLAUSE_CONSTRAINTS = {
     "ADJACENT_CASES": re.compile(
         r"がが|にに(?!おい|や|ぎ)|[がを]は(?=[一-龯ァ-ヿ、。]|$)|をの(?=[一-龯ァ-ヿ、。]|$)"
         r"|(?<![ますい])でに|(?:に|で)へ|(?<![こひ])とへ"
-        r"|(?:に|へ|と|は)から|から(?:へ|まで)(?=[一-龯ァ-ヿ、。]|$)"
+        r"|(?:に|へ|と|は)から|から(?:[にをへ]|まで)(?=[一-龯ァ-ヿ、。]|$)"
         r"|(?:[るた]|ない|[」』])とと(?!も)"
     ),
     "BAD_NOMINAL_LINK": re.compile(
