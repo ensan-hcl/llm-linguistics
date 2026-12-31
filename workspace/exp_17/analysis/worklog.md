@@ -1659,3 +1659,74 @@ The fitted model removes nine repairs and adds none. The
 repair count reaches 1,114, including 334 English and 780
 Japanese. Separate archive MDL is 85,034.173 B and matched
 MDL stays at 75,271.173 B.
+
+### Review of the selected model
+
+| Evaluation on the saved corpus | Exp16 | Exp17 |
+| --- | ---: | ---: |
+| MDL with the full lexicon and separate ZIP members (B) | 85,833.621 | 85,034.173 |
+| MDL with matched full-lexicon packing (B) | 75,471.621 | 75,271.173 |
+| Exact text repairs | 3,117 | 1,114 |
+| Structural errors before surface rules or corrections | 3,638 | 1,114 |
+| English one-token contrasts jointly correct | 195 / 396 | 348 / 396 |
+| Japanese one-character contrasts jointly correct | 199 / 921 | 658 / 921 |
+
+In separate ZIP members, executable source grows from 8,614 to
+42,229 B. Lexicon storage falls from 35,642 to 25,659 B, and
+exact corrections fall from 39,694 to 15,398 B. Exp17 has no
+surface-rule member. After matching the lexicon and repair
+encodings and bundling source, the full-lexicon gain is about
+200 B. The earlier local-controller checkpoint remains smaller
+at 84,281.173 B with 1,136 repairs. The selected model gives
+greater coverage within the full-lexicon budget.
+
+The model ablations remove one mechanism at a time. Disabling
+polarity licensing adds 276 structural errors in English and
+101 in Japanese. Relaxing selected-object limits in English
+adds 141 errors. Turning off the Japanese case-frame check
+adds 87. All counts use the same unanimous saved observations.
+
+Thirty hand-written pair probes were run after fixing the
+model and excluded any exact corpus overlap. They illustrate
+the clause, morphology, and case mechanisms and received no
+new judgments. Remaining limitations include an English
+relative whose embedded auxiliary lacks the adverb projection,
+and a Japanese scrambled classifier whose noun candidates are
+skipped when the actor precedes a counted-object predicate.
+Matching classifiers against known overt themes repairs the
+probe without changing any fitted repair keys. Widening the
+adnominal predicate classes also repairs an unobserved polarity
+probe without changing the corpus score's repair count. The
+selected model retains the existing classifier and negative
+clause boundaries.
+
+Extending restrictive subjects to English gap clauses opened
+a spurious parse of `A sweater that only Judy liked ever warps`.
+The new relative took `ever` as its own final adverb. That
+trial removed one corpus repair and added 21. A global
+restriction on the position of `ever` also rejected ordinary
+examples such as `A lot of legislatures did not ever worry
+Julia.`
+That trial removed three repairs and introduced 87. The
+parse evidence locates the decision at the adverb attachment
+inside the gap clause. Keeping its final adverb position
+outside the licensing projection distinguishes the sweater
+example from `The meter that nobody has ever tested stopped
+working.` and preserves `I have not seen it ever.` The scoped
+trial changes no corpus repair keys. It adds 46 B in separate
+packing and saves 7 B in matched packing. The selected model
+retains the earlier rule set for the release audit.
+
+| Shared English lexical scope, matched packing | Exp16 (B) | Exp17 (B) |
+| --- | ---: | ---: |
+| Observed spellings and their lexical dependencies | 48,279.621 | 53,558.173 |
+| Also retain verbs | 58,561.621 | 64,062.173 |
+| Also retain verbs and nouns | 63,872.621 | 67,219.173 |
+
+Each restriction preserves every fitted binary judgment within
+its own model. The total-size result favors exp17 with the full
+lexicons and exp16 with each restricted scope.
+
+The selected archive was used for the normal `cycle --prepare-only`
+entry point. Two invocations froze the same first batch of 100
+forecasts, and no observations were collected.

@@ -1,7 +1,7 @@
 # Refactored bilingual grammar
 
-Exp17 starts from the final fitted exp16 model. The executable contains
-the bilingual grammar, lexicons, and literal repairs.
+Exp17 contains its own English and Japanese grammar, lexicons, and
+literal repairs. Evaluation uses the saved observations through exp16.
 
 - [model](model/) contains the executable theory.
 - [experiment](experiment/) loads observations, freezes candidates, and collects judgments.
