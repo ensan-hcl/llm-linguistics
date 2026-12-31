@@ -5,6 +5,7 @@ from llm_linguistics.chart import Rule
 
 from .frames import PASSIVE_MARKERS
 from .nominal import INANIMATE, NONPERSON, OPEN, REFERENT_KINDS, Nominal, overlaps
+from .polarity import project_english_polarity
 
 AGREEMENT = ("first", "third", "plural")
 
@@ -50,7 +51,7 @@ def lexical_projections(forms: tuple[str, ...], complements: dict[str, str]) -> 
     )
 
 
-def build_rules() -> dict[str, list[Rule]]:
+def build_rules(*, polarity: bool = False) -> dict[str, list[Rule]]:
     rules: dict[str, list[Rule]] = defaultdict(list)
 
     def add(head: str, *alternatives: str) -> None:
@@ -360,6 +361,8 @@ def build_rules() -> dict[str, list[Rule]]:
             add("CLEFT", f"IT_COPULA {reflexive} @REL_OBJECT SUBJ_{binder} GAP_PRED_{agreement}")
     typed_subjects(rules)
     bind_reflexives(rules)
+    if polarity:
+        project_english_polarity(rules)
     return dict(rules)
 
 

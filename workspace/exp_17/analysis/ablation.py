@@ -30,6 +30,7 @@ def shared_constraint_coverage() -> dict:
     history = through_exp16()
     grammar = Grammar()
     relaxed = without_object_capacity(grammar.english.rules)
+    relaxed_with_scope = without_object_capacity(grammar.english.scoped_rules)
     coverage: dict[str, Counter[str]] = defaultdict(Counter)
 
     for text, votes in history.counts.items():
@@ -42,18 +43,33 @@ def shared_constraint_coverage() -> dict:
         if language == "ja":
             parsed = (polarity or frames) and grammar.japanese.accepts(text)
             without_frames = parsed and polarity
+            without_polarity = parsed and frames
         else:
             chart = grammar.english.chart_input(text)
-            parsed = without_frames = False
+            parsed = without_frames = without_polarity = False
             if chart is not None:
-                surface, _, lexicon = chart
-                parsed = recognize(surface, grammar.english.rules, lexicon)
-                without_frames = polarity and recognize(surface, relaxed, lexicon)
+                surface, tokens, lexicon = chart
+                rules, root = grammar.english.syntax_for(
+                    tokens, interrogative=text.rstrip().endswith("?")
+                )
+                relaxed_rules = relaxed if rules is grammar.english.rules else relaxed_with_scope
+                parsed = recognize(surface, rules, lexicon, root)
+                without_frames = polarity and recognize(surface, relaxed_rules, lexicon, root)
+                if rules is grammar.english.rules:
+                    without_polarity = parsed
+                else:
+                    ordinary_adverbs = {
+                        kind: lexicon.get(f"{kind}_POLAR", set())
+                        for kind in ("ADVERB", "PREVERBAL")
+                    }
+                    without_polarity = recognize(
+                        surface, grammar.english.rules, lexicon | ordinary_adverbs
+                    )
 
         counts = coverage[language]
         counts["texts"] += 1
         counts["structural_errors"] += (parsed and frames and polarity) != expected
-        counts["errors_without_polarity"] += (parsed and frames) != expected
+        counts["errors_without_polarity"] += without_polarity != expected
         label = "errors_without_case_check" if language == "ja" else "errors_without_object_limits"
         counts[label] += without_frames != expected
 

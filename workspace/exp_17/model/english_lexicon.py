@@ -99,8 +99,14 @@ def closed_classes() -> dict[str, set[str]]:
             "for of beside near about before after like"
         ),
         "LOC": "in on at by with under above beside near inside outside behind like",
+        "NEG_ADVERB": "never hardly scarcely rarely seldom",
+        "NONVERIDICAL_C": "if whether unless before",
+        "WITHOUT": "without",
+        "ONLY": "only",
+        "POLARITY_ADVERB": "ever",
+        "NEG_INDEFINITE": "nobody nothing",
         "PREVERBAL": (
-            "always sometimes often usually rarely recently already still never just also only ever"
+            "always sometimes often usually rarely recently already still never just also only"
         ),
         "CLAUSE_ADVERB": (
             "today yesterday tomorrow sometimes unfortunately fortunately perhaps please"

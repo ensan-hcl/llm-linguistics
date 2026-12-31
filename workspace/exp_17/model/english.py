@@ -1,8 +1,9 @@
 import re
 from collections import defaultdict
+from functools import cached_property
 from itertools import pairwise
 
-from llm_linguistics.chart import recognize
+from llm_linguistics.chart import Rule, recognize
 
 from .english_lexicon import (
     BRIDGE_PARTICLES,
@@ -18,7 +19,7 @@ from .english_rules import build_rules
 from .frames import MAKE_FORMS, particle_projections, predicate_projections
 from .nominal import INANIMATE, OPEN, PERSON, REFERENT_KINDS, Nominal
 from .storage import adverb_form, plural
-from .text import ENGLISH_TOKEN
+from .text import tokens_for
 
 EN_REFERENTS = {
     Nominal.MALE: [
@@ -164,7 +165,6 @@ PLURAL_SPELLING_WITH_SINGULAR_READINGS = {
     "works",
 }
 
-NEGATIVE_AUXILIARIES = {"ca": "can", "wo": "will", "sha": "shall"}
 NOMINAL_MEASURES = (
     ("at", "least", "as", "many"),
     ("at", "most", "as", "many"),
@@ -177,23 +177,6 @@ NOMINAL_MEASURES = (
 COMPARATIVE_MARKERS = {"almost": {"APPROX"}, "just": {"APPROX"}, "as": {"AS"}}
 MEASURE_INITIALS = {phrase[0] for phrase in NOMINAL_MEASURES}
 DEMONSTRATIVE_NUMBER = {"this": "N_SG", "that": "N_SG", "these": "N_PL", "those": "N_PL"}
-
-
-def tokens_for(sentence: str, *, keep_contraction: bool = False) -> list[str]:
-    normalized = sentence.strip().rstrip(".?!").replace("’", "'")
-    tokens = []
-    for token in ENGLISH_TOKEN.findall(normalized):
-        word = token.lower()
-        if token == "'" and tokens and tokens[-1].lower().endswith("s"):
-            tokens[-1] += token
-            continue
-        if word.endswith("n't"):
-            stem = word[:-3]
-            negation = "n't" if keep_contraction else "not"
-            tokens.extend((NEGATIVE_AUXILIARIES.get(stem, stem), negation))
-        else:
-            tokens.append(token)
-    return tokens
 
 
 def articles_agree(tokens: list[str]) -> bool:
@@ -302,6 +285,10 @@ class English:
             and stem not in self.closed_words
             for stem in adverb_stems(word)
         )
+
+    @cached_property
+    def scoped_rules(self) -> dict[str, list[Rule]]:
+        return build_rules(polarity=True)
 
     def categories(self, token: str, position: int) -> set[str]:
         word = token.lower()
@@ -524,6 +511,7 @@ class English:
     def chart_input(self, sentence: str) -> tuple[str, list[str], dict[str, set[str]]] | None:
         tokens = tokens_for(sentence, keep_contraction=True)
         labels = [self.categories(token, index) for index, token in enumerate(tokens)]
+        structural_polarity = any(token.lower() == "ever" for token in tokens)
         if not (self.demonstratives_agree(tokens, labels) and articles_agree(tokens)):
             return None
         if sentence.rstrip().endswith("?"):
@@ -582,6 +570,12 @@ class English:
                     for tag in categories
                     if not tag.startswith(("ACTIVE_", "TRANSITIVE_", "PASSIVE_PART", "OPEN_"))
                 }
+            if structural_polarity:
+                categories.update(
+                    f"{kind}_POLAR"
+                    for kind in ("ADVERB", "PREVERBAL")
+                    if kind in categories or token.lower() == "ever"
+                )
             for category in categories:
                 lexicon[category].add(symbol)
         for index in range(len(tokens) - 1):
@@ -604,9 +598,17 @@ class English:
             lexicon[category].add("".join(symbols[start:end]))
         return "".join(symbols), tokens, lexicon
 
+    def syntax_for(
+        self, tokens: list[str], *, interrogative: bool
+    ) -> tuple[dict[str, list[Rule]], str]:
+        if any(token.lower() == "ever" for token in tokens):
+            return self.scoped_rules, "ROOT_POLAR" if interrogative else "ROOT"
+        return self.rules, "ROOT"
+
     def accepts(self, sentence: str) -> bool:
         chart_input = self.chart_input(sentence)
         if chart_input is None:
             return False
-        text, _, lexicon = chart_input
-        return recognize(text, self.rules, lexicon)
+        text, tokens, lexicon = chart_input
+        rules, root = self.syntax_for(tokens, interrogative=sentence.rstrip().endswith("?"))
+        return recognize(text, rules, lexicon, root)

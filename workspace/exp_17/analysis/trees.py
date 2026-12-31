@@ -8,7 +8,8 @@ def english_derivation(grammar: English, text: str) -> tuple[Derivation, list[st
     if chart is None:
         return None
     encoded, tokens, lexicon = chart
-    parsed = derive(encoded, grammar.rules, lexicon)
+    rules, root = grammar.syntax_for(tokens, interrogative=text.rstrip().endswith("?"))
+    parsed = derive(encoded, rules, lexicon, root)
     if parsed is None:
         return None
     return parsed, tokens

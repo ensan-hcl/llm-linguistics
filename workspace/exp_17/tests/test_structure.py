@@ -93,6 +93,14 @@ def test_negative_licensing_stays_in_its_clause(grammar: Grammar) -> None:
     assert not grammar.parse("一度も海外へ行ったことがある。")
 
 
+def test_polarity_can_extend_through_a_selected_complement(grammar: Grammar) -> None:
+    assert grammar.parse("The doctors didn't think the editor had ever visited the museum.")
+    assert not grammar.parse("The doctors said the editor had ever visited the museum.")
+    assert grammar.parse("一度も窓を開けたことが昨日まではなかった。")
+    assert not grammar.parse("一度も挨拶をしたが私は参加しなかった。")
+    assert not grammar.parse("学生は決して危なかった。")
+
+
 def test_japanese_auxiliary_selects_a_converb(grammar: Grammar) -> None:
     assert grammar.parse("水を飲んでから映画を見た。")
     assert not grammar.parse("水を飲むてから映画を見た。")

@@ -1467,3 +1467,31 @@ The reproducible independence audit is now part of
 checkpoint it returned the same answers for all 15,367 texts
 after shuffling and in fresh single-query processes. The
 historical replay verified 50 rounds and 5,000 forecasts.
+
+### Clause scope for polarity-sensitive expressions
+
+English `ever` now has a licensed lexical category in the
+clause grammar. Negation, restrictive subjects, and selected
+nonveridical adjuncts license that category in their own
+projection. A selected complement can inherit the environment,
+as in `The doctors didn't think the editor had ever visited`.
+The license does not come from a negation inside an adjoining
+relative clause. Japanese likewise cuts the domain at a finite
+adversative link, excludes lexical forms such as `危ない` from
+morphological negation, and recognizes a negated event nominal
+with an intervening temporal adjunct.
+
+The earlier English projection treated stored `ever` as an
+ordinary adverb and introduced 248 repairs. After assigning
+it a closed category, the restricted-subject and interrogative
+projections restored seven observed positives. The adopted
+grammar leaves the original 1,221 repairs unchanged. Matched
+MDL is 73,655.173 B and separate archive MDL is 82,651.173 B.
+
+On constructed scope contrasts, the two versions distinguished
+10 and 12 of 13 English pairs, and six and 12 of 12 Japanese
+pairs, respectively. These are structural diagnostics with
+no additional respondent judgments. On the saved observations,
+turning off polarity raises structural errors by 274 in English
+and 80 in Japanese. Relaxing object and case capacities adds
+140 and 80 respectively.

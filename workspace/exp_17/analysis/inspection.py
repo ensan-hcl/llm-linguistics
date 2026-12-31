@@ -11,7 +11,7 @@ def inspect_sentence(grammar: Grammar, text: str, *, include_tree: bool = False)
     frame = licenses_frames(text)
     parsed = grammar._parse(text)
     active_features = surface_features(text)
-    features = grammar.base(text)
+    base_prediction = grammar.base(text)
     literal = text in grammar.literal_repairs
     in_japanese = is_japanese(text)
     result = {
@@ -26,9 +26,9 @@ def inspect_sentence(grammar: Grammar, text: str, *, include_tree: bool = False)
             for pattern, answer in grammar.patterns
             if pattern in active_features
         ],
-        "with_surface_patterns": features,
+        "with_surface_patterns": base_prediction,
         "literal_repair": literal,
-        "prediction": features ^ literal,
+        "prediction": base_prediction ^ literal,
     }
     if include_tree:
         if in_japanese:
