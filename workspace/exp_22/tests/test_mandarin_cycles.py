@@ -50,3 +50,10 @@ def test_relative_modifiers_and_duration_use_predicate_structure() -> None:
     assert structural(("shared-clause-modifiers",), "护士看了画家已经看过的椅子。")
     assert structural(("activity-duration",), "记者休息了三个小时。")
     assert not structural(("activity-duration",), "记者到达了三个小时。")
+
+
+def test_matrix_polar_marking_is_distinct_from_an_embedded_alternative() -> None:
+    features = ("bare-dem", "polar-anot-a", "shared-clause-modifiers", "topic", "wh-no-ma")
+    assert structural(features, "他看不看那本书？")
+    assert not structural(features, "他看不看那本书吗？")
+    assert structural(features, "她问老师看不看那本书吗？")

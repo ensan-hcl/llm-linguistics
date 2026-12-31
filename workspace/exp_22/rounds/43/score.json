@@ -1,0 +1,1404 @@
+{
+  "cycle": 43,
+  "cumulative_texts": 4300,
+  "new_judgments": 100,
+  "prefit_correct": 98,
+  "errors_by_family": {
+    "nominal": {},
+    "relative": {},
+    "word-order": {},
+    "question": {},
+    "ba-bei": {},
+    "aspect": {},
+    "negation": {
+      "underaccept": 2
+    },
+    "complement": {},
+    "adverbial": {}
+  },
+  "error_examples": {
+    "overaccept": [],
+    "underaccept": [
+      {
+        "text": "工人是没小周的老师。",
+        "condition": "negation/6/23"
+      },
+      {
+        "text": "她是没经理的老师。",
+        "condition": "negation/6/33"
+      }
+    ]
+  },
+  "before": {
+    "features": [
+      "activity-duration",
+      "adjunct-stack",
+      "aspect-give",
+      "ba-affected",
+      "ba-path-aspect",
+      "bare-dem",
+      "class-agreement",
+      "classifier-ellipsis",
+      "degree-complement",
+      "nominal-spatial-modifiers",
+      "open-noun",
+      "optional-subject",
+      "progressive",
+      "repeated-predicate",
+      "serial",
+      "shared-clause-modifiers",
+      "topic",
+      "wh-no-ma"
+    ],
+    "archive_bytes": 7627,
+    "structure_bytes": 3844,
+    "repair_bytes_increment": 3783,
+    "repairs": 398,
+    "feature_additions": [],
+    "feature_removals": []
+  },
+  "adopted": [
+    "activity-duration",
+    "adjunct-stack",
+    "aspect-give",
+    "ba-affected",
+    "ba-path-aspect",
+    "bare-dem",
+    "class-agreement",
+    "classifier-ellipsis",
+    "degree-complement",
+    "nominal-spatial-modifiers",
+    "open-noun",
+    "optional-subject",
+    "progressive",
+    "repeated-predicate",
+    "serial",
+    "shared-clause-modifiers",
+    "topic",
+    "wh-no-ma"
+  ],
+  "after": {
+    "features": [
+      "activity-duration",
+      "adjunct-stack",
+      "aspect-give",
+      "ba-affected",
+      "ba-path-aspect",
+      "bare-dem",
+      "class-agreement",
+      "classifier-ellipsis",
+      "degree-complement",
+      "nominal-spatial-modifiers",
+      "open-noun",
+      "optional-subject",
+      "progressive",
+      "repeated-predicate",
+      "serial",
+      "shared-clause-modifiers",
+      "topic",
+      "wh-no-ma"
+    ],
+    "archive_bytes": 7627,
+    "structure_bytes": 3844,
+    "repair_bytes_increment": 3783,
+    "repairs": 398,
+    "feature_additions": [],
+    "feature_removals": []
+  },
+  "removed_repairs": 0,
+  "added_repairs": 0,
+  "archive_sha256": "52fba8f7baf75cf89131bfb8849ddf660598c2b2b9444eae7edaaa358405f37d",
+  "model_source_sha256": "580794d4ecbf00404375858db1e8deacc503e24420ca0a00fadb006bbd34e25b",
+  "candidates": [
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 7627,
+      "structure_bytes": 3844,
+      "repair_bytes_increment": 3783,
+      "repairs": 398,
+      "feature_additions": [],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "neg-modal",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 7651,
+      "structure_bytes": 3863,
+      "repair_bytes_increment": 3788,
+      "repairs": 398,
+      "feature_additions": [
+        "neg-modal"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "negative-predication",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 7631,
+      "structure_bytes": 3882,
+      "repair_bytes_increment": 3749,
+      "repairs": 395,
+      "feature_additions": [
+        "negative-predication"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "negative-existence",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 7660,
+      "structure_bytes": 3870,
+      "repair_bytes_increment": 3790,
+      "repairs": 398,
+      "feature_additions": [
+        "negative-existence"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "negative-movement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 7654,
+      "structure_bytes": 3867,
+      "repair_bytes_increment": 3787,
+      "repairs": 398,
+      "feature_additions": [
+        "negative-movement"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 7925,
+      "structure_bytes": 3810,
+      "repair_bytes_increment": 4115,
+      "repairs": 443,
+      "feature_additions": [],
+      "feature_removals": [
+        "class-agreement"
+      ]
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 9330,
+      "structure_bytes": 3830,
+      "repair_bytes_increment": 5500,
+      "repairs": 737,
+      "feature_additions": [],
+      "feature_removals": [
+        "bare-dem"
+      ]
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 8017,
+      "structure_bytes": 3824,
+      "repair_bytes_increment": 4193,
+      "repairs": 448,
+      "feature_additions": [],
+      "feature_removals": [
+        "open-noun"
+      ]
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "stacked-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 7639,
+      "structure_bytes": 3857,
+      "repair_bytes_increment": 3782,
+      "repairs": 398,
+      "feature_additions": [
+        "stacked-modifiers"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "bare-number",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 8226,
+      "structure_bytes": 3857,
+      "repair_bytes_increment": 4369,
+      "repairs": 522,
+      "feature_additions": [
+        "bare-number"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 7661,
+      "structure_bytes": 3830,
+      "repair_bytes_increment": 3831,
+      "repairs": 409,
+      "feature_additions": [],
+      "feature_removals": [
+        "classifier-ellipsis"
+      ]
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "quantified-genitive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 7659,
+      "structure_bytes": 3869,
+      "repair_bytes_increment": 3790,
+      "repairs": 398,
+      "feature_additions": [
+        "quantified-genitive"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 8085,
+      "structure_bytes": 3781,
+      "repair_bytes_increment": 4304,
+      "repairs": 474,
+      "feature_additions": [],
+      "feature_removals": [
+        "nominal-spatial-modifiers"
+      ]
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "gap-relative",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 7685,
+      "structure_bytes": 3897,
+      "repair_bytes_increment": 3788,
+      "repairs": 398,
+      "feature_additions": [
+        "gap-relative"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "relative-genitive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 7647,
+      "structure_bytes": 3858,
+      "repair_bytes_increment": 3789,
+      "repairs": 398,
+      "feature_additions": [
+        "relative-genitive"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "relative-drop-de",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 8134,
+      "structure_bytes": 3862,
+      "repair_bytes_increment": 4272,
+      "repairs": 495,
+      "feature_additions": [
+        "relative-drop-de"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 9486,
+      "structure_bytes": 3661,
+      "repair_bytes_increment": 5825,
+      "repairs": 705,
+      "feature_additions": [],
+      "feature_removals": [
+        "shared-clause-modifiers"
+      ]
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 7809,
+      "structure_bytes": 3735,
+      "repair_bytes_increment": 4074,
+      "repairs": 443,
+      "feature_additions": [],
+      "feature_removals": [
+        "activity-duration"
+      ]
+    },
+    {
+      "features": [
+        "activity-duration",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 8405,
+      "structure_bytes": 3825,
+      "repair_bytes_increment": 4580,
+      "repairs": 498,
+      "feature_additions": [],
+      "feature_removals": [
+        "adjunct-stack"
+      ]
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 7840,
+      "structure_bytes": 3827,
+      "repair_bytes_increment": 4013,
+      "repairs": 427,
+      "feature_additions": [],
+      "feature_removals": [
+        "aspect-give"
+      ]
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 8375,
+      "structure_bytes": 3802,
+      "repair_bytes_increment": 4573,
+      "repairs": 526,
+      "feature_additions": [],
+      "feature_removals": [
+        "ba-affected"
+      ]
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 7874,
+      "structure_bytes": 3814,
+      "repair_bytes_increment": 4060,
+      "repairs": 431,
+      "feature_additions": [],
+      "feature_removals": [
+        "ba-path-aspect"
+      ]
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 8113,
+      "structure_bytes": 3820,
+      "repair_bytes_increment": 4293,
+      "repairs": 515,
+      "feature_additions": [],
+      "feature_removals": [
+        "degree-complement"
+      ]
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 8029,
+      "structure_bytes": 3830,
+      "repair_bytes_increment": 4199,
+      "repairs": 475,
+      "feature_additions": [],
+      "feature_removals": [
+        "optional-subject"
+      ]
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 8059,
+      "structure_bytes": 3827,
+      "repair_bytes_increment": 4232,
+      "repairs": 480,
+      "feature_additions": [],
+      "feature_removals": [
+        "progressive"
+      ]
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 7793,
+      "structure_bytes": 3752,
+      "repair_bytes_increment": 4041,
+      "repairs": 431,
+      "feature_additions": [],
+      "feature_removals": [
+        "repeated-predicate"
+      ]
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 7954,
+      "structure_bytes": 3826,
+      "repair_bytes_increment": 4128,
+      "repairs": 443,
+      "feature_additions": [],
+      "feature_removals": [
+        "serial"
+      ]
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 8187,
+      "structure_bytes": 3832,
+      "repair_bytes_increment": 4355,
+      "repairs": 503,
+      "feature_additions": [],
+      "feature_removals": [
+        "topic"
+      ]
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic"
+      ],
+      "archive_bytes": 8267,
+      "structure_bytes": 3758,
+      "repair_bytes_increment": 4509,
+      "repairs": 520,
+      "feature_additions": [],
+      "feature_removals": [
+        "wh-no-ma"
+      ]
+    },
+    {
+      "features": [
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 8562,
+      "structure_bytes": 3717,
+      "repair_bytes_increment": 4845,
+      "repairs": 543,
+      "feature_additions": [],
+      "feature_removals": [
+        "activity-duration",
+        "adjunct-stack"
+      ]
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 8026,
+      "structure_bytes": 3719,
+      "repair_bytes_increment": 4307,
+      "repairs": 472,
+      "feature_additions": [],
+      "feature_removals": [
+        "activity-duration",
+        "aspect-give"
+      ]
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "aspect-give",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 8558,
+      "structure_bytes": 3693,
+      "repair_bytes_increment": 4865,
+      "repairs": 571,
+      "feature_additions": [],
+      "feature_removals": [
+        "activity-duration",
+        "ba-affected"
+      ]
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 8056,
+      "structure_bytes": 3706,
+      "repair_bytes_increment": 4350,
+      "repairs": 476,
+      "feature_additions": [],
+      "feature_removals": [
+        "activity-duration",
+        "ba-path-aspect"
+      ]
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 9511,
+      "structure_bytes": 3722,
+      "repair_bytes_increment": 5789,
+      "repairs": 782,
+      "feature_additions": [],
+      "feature_removals": [
+        "activity-duration",
+        "bare-dem"
+      ]
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 8111,
+      "structure_bytes": 3700,
+      "repair_bytes_increment": 4411,
+      "repairs": 488,
+      "feature_additions": [],
+      "feature_removals": [
+        "activity-duration",
+        "class-agreement"
+      ]
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "degree-complement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 7847,
+      "structure_bytes": 3721,
+      "repair_bytes_increment": 4126,
+      "repairs": 454,
+      "feature_additions": [],
+      "feature_removals": [
+        "activity-duration",
+        "classifier-ellipsis"
+      ]
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 8269,
+      "structure_bytes": 3711,
+      "repair_bytes_increment": 4558,
+      "repairs": 560,
+      "feature_additions": [],
+      "feature_removals": [
+        "activity-duration",
+        "degree-complement"
+      ]
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "neg-modal",
+        "negative-predication",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 7647,
+      "structure_bytes": 3896,
+      "repair_bytes_increment": 3751,
+      "repairs": 395,
+      "feature_additions": [
+        "neg-modal",
+        "negative-predication"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "neg-modal",
+        "negative-existence",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 7677,
+      "structure_bytes": 3885,
+      "repair_bytes_increment": 3792,
+      "repairs": 398,
+      "feature_additions": [
+        "neg-modal",
+        "negative-existence"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "neg-modal",
+        "negative-movement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 7668,
+      "structure_bytes": 3880,
+      "repair_bytes_increment": 3788,
+      "repairs": 398,
+      "feature_additions": [
+        "neg-modal",
+        "negative-movement"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "negative-existence",
+        "negative-predication",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 7654,
+      "structure_bytes": 3902,
+      "repair_bytes_increment": 3752,
+      "repairs": 395,
+      "feature_additions": [
+        "negative-existence",
+        "negative-predication"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "negative-movement",
+        "negative-predication",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 7649,
+      "structure_bytes": 3901,
+      "repair_bytes_increment": 3748,
+      "repairs": 395,
+      "feature_additions": [
+        "negative-movement",
+        "negative-predication"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "activity-duration",
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "ba-path-aspect",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "negative-existence",
+        "negative-movement",
+        "nominal-spatial-modifiers",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "repeated-predicate",
+        "serial",
+        "shared-clause-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 7673,
+      "structure_bytes": 3883,
+      "repair_bytes_increment": 3790,
+      "repairs": 398,
+      "feature_additions": [
+        "negative-existence",
+        "negative-movement"
+      ],
+      "feature_removals": []
+    }
+  ]
+}

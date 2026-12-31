@@ -175,11 +175,13 @@ def chart(features: tuple[str, ...]):
         add("ROOT", "NP @WHADV PRED")
     if "polar-anot-a" in flags:
         add(
-            "PRED",
+            "ALTERNATIVE",
             *[f"{word} 不 {word} NP" for word in TRANSITIVE],
             *[f"{word} 不 {word}" for word in (*INTRANSITIVE, *ADJECTIVES)],
             "是不是 NP",
         )
+        add("ROOT", "NP ALTERNATIVE", "ALTERNATIVE")
+        add("REPORT", "@VCOMP NP ALTERNATIVE", "@VCOMP ALTERNATIVE")
     if "particle-distribution" in flags:
         rules["ROOT"].remove(("S", "@FIN"))
         add("ROOT", "S 了", "S 吗", "S 呢", "S 吧", "S 了 吗", "S 了 呢")
@@ -322,6 +324,15 @@ def structural(features: tuple[str, ...], text: str) -> bool:
         and not any(verb in surface for verb in LEXICON["VCOMP"])
     ):
         return False
+    if "polar-anot-a" in features and surface.endswith("吗"):
+        echoes = (
+            "是不是",
+            *(f"{word}不{word}" for word in (*TRANSITIVE, *INTRANSITIVE, *ADJECTIVES)),
+        )
+        for echo in echoes:
+            prefix, marker, _ = surface.partition(echo)
+            if marker and not any(verb in prefix for verb in LEXICON["VCOMP"]):
+                return False
     return recognize(surface, rules, LEXICON, "ROOT", first, LEXICAL_INDEX)
 
 
