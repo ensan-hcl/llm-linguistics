@@ -313,6 +313,17 @@ def negative_adjective_stems(word: str) -> set[str]:
     }
 
 
+OBJECT_BINDERS = {
+    "me": "first",
+    "you": "plural",
+    "him": "third_male",
+    "her": "third_female",
+    "it": "third_inanimate",
+    "us": "plural",
+    "them": "plural",
+}
+
+
 class English:
     tokens = staticmethod(tokens_for)
 
@@ -655,6 +666,8 @@ class English:
                 categories = categories | {"COMPARATIVE_ADJ"}
             if token.lower() in {"more", "less"}:
                 categories = (categories - {"ADVERB"}) | {"DEGREE"}
+            if "OBJ" in categories and (binder := OBJECT_BINDERS.get(token.lower())):
+                categories.add(f"OBJECT_BINDER_{binder}")
             if {"N_SG", "N_MASS"} & categories:
                 categories = categories | {"COMPOUND_MODIFIER"}
 

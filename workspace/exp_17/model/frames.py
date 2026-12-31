@@ -255,9 +255,13 @@ def licenses_japanese_governor(clause: str) -> bool:
 
 # Overt actors in a simple clause occupy one slot of an event frame.
 # Nonfinite, potential and adnominal segments are outside this pattern.
-JA_OVERT_HEAD = r"(?:[一-龯ァ-ヿー]{1,14}|子ども|ここ|そこ|あそこ)"
+JA_MODIFIER = r"(?:この|その|あの|どの|同じ|[一-龯][ぁ-ん]{0,5}[いな])"
+JA_CORE_HEAD = r"(?:[一-龯ァ-ヿー]{1,14}(?:さん|くん|ちゃん|たち)?|子ども|ここ|そこ|あそこ|わたし)"
+JA_OVERT_HEAD = rf"{JA_MODIFIER}?{JA_CORE_HEAD}"
+
 JA_SHORT_ADJUNCT = rf"(?:{JA_OVERT_HEAD}(?:に|で|へ|から)|大勢|夕方に|すぐ|急いで|よく)"
 JA_OVERT_OBJECT = rf"(?:{JA_OVERT_HEAD}(?:の{JA_OVERT_HEAD})?を)"
+JA_OVERT_NOMINATIVE = rf"(?:{JA_OVERT_HEAD}(?:の{JA_OVERT_HEAD})?が)"
 JA_SIMPLE_EVENT = (
     r"(?:読(?:む|んだ|まなかった|んでい[るた])|使(?:う|った|わない|わなかった)"
     r"|斬(?:る|った)|切(?:る|った|らない|らなかった)|運(?:ぶ|んだ|ばない)|届(?:ける|けた|けない)"
@@ -276,6 +280,12 @@ JA_DOUBLE_ACTOR = re.compile(
 )
 
 
+JA_DOUBLE_OBJECT = re.compile(
+    rf"(?P<first>{JA_OVERT_HEAD})を(?:{JA_SHORT_ADJUNCT}|{JA_OVERT_NOMINATIVE}){{0,3}}"
+    rf"(?P<second>{JA_OVERT_HEAD})を{JA_SIMPLE_EVENT}(?:[よねか]|[。！？])?$"
+)
+
+
 def japanese_frames(text: str) -> bool:
     text = japanese_analysis_text(text)
     clauses = JA_CASE_BOUNDARY.split(text)
@@ -285,6 +295,10 @@ def japanese_frames(text: str) -> bool:
             edge != "と"
             and (match := JA_DOUBLE_ACTOR.search(clause))
             and not JA_AFFECTED_HEADS.search(match["second"])
+        ):
+            return False
+        if (match := JA_DOUBLE_OBJECT.search(clause)) and not (
+            JA_ROUTE_HEAD.search(match["first"]) or JA_ROUTE_HEAD.search(match["second"])
         ):
             return False
         if not licenses_japanese_governor(clause):
@@ -361,6 +375,22 @@ MAKE_FORMS = {"make", "makes", "made", "making"}
 DIRECTIVE_CONTROL_LEMMAS = {"persuade", "coerce", "entice", "prompt", "order", "compel"}
 
 
+OPTIONAL_SUBJECT_CONTROL = {"want", "need", "expect", "like", "prefer", "wish"}
+REQUIRED_OBJECT_CONTROL = DIRECTIVE_CONTROL_LEMMAS | {
+    "force",
+    "invite",
+    "allow",
+    "permit",
+    "encourage",
+    "urge",
+    "tell",
+    "ask",
+    "remind",
+    "instruct",
+}
+OBJECT_CONTROL = OPTIONAL_SUBJECT_CONTROL | REQUIRED_OBJECT_CONTROL
+
+
 def predicate_projections(word: str, categories: set[str]) -> set[str]:
     forms = {tag[2:] for tag in categories if tag.startswith("V_")}
     labels = {f"PASSIVE_MARKER_{word}"} if word in PASSIVE_MARKERS else set()
@@ -374,9 +404,15 @@ def predicate_projections(word: str, categories: set[str]) -> set[str]:
     clear_intransitive = word in CLEAR_INTRANSITIVE_FORMS
     roots = set(roots)
 
+    if roots & OBJECT_CONTROL:
+        labels.update(f"OBJECT_CONTROL_GAP_{form}" for form in forms)
+
     # The active projection realizes the selected direct-object slot.
     if word in MAKE_FORMS:
         labels.update(f"MAKE_{form}" for form in forms)
+    elif roots & OBJECT_CONTROL and word != "like":
+        family = "OPTIONAL_CONTROL" if roots & OPTIONAL_SUBJECT_CONTROL else "REQUIRED_CONTROL"
+        labels.update(f"{family}_{form}" for form in forms)
     elif not any(f"DO_ACTION_{form}" in categories for form in forms):
         if not possible_object or clear_intransitive:
             active = "OBJECTLESS"

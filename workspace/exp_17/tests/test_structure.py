@@ -41,6 +41,18 @@ def test_nonfinite_clauses_keep_their_selected_form_and_gap(grammar: Grammar) ->
     assert not grammar.parse("The teacher thought about to read the letter.")
 
 
+def test_controlled_predicates_take_their_own_actor(grammar: Grammar) -> None:
+    assert grammar.parse("The teacher wants the girl to wash herself.")
+    assert not grammar.parse("The teacher wants the girl to wash himself.")
+    assert grammar.parse("The boy made the girl wash herself.")
+    assert not grammar.parse("The boy made the girl to wash herself.")
+    assert grammar.parse("Which article did the intern expect the doctor to try to read?")
+    assert not grammar.parse("Which article did the intern expect the doctor to try to read it?")
+    assert grammar.parse("母は弟に魚を食べてほしい。")
+    assert grammar.parse("母は学校へ行ってほしい。")
+    assert not grammar.parse("母は弟へ魚を食べてほしい。")
+
+
 def test_japanese_finite_complements_select_a_clause_marker(grammar: Grammar) -> None:
     assert grammar.parse("彼女は明日休むと言った。")
     assert not grammar.parse("彼女は明日休むを言った。")

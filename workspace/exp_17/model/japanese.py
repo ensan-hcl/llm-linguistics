@@ -515,6 +515,11 @@ DERIVED_PREDICATE_FORM = re.compile(
 )
 
 CLAUSE_CONSTRAINTS = {
+    "WISH_CONTROLLER_ROLE": re.compile(
+        rf"{ANIMATE_ACTOR}へ(?:は|も)?(?:[一-龯ァ-ヿー]{{1,11}}を)?"
+        r"(?:食べ|飲んで|読んで|見|聞い|歩い|座っ|休んで)(?:て)?"
+        r"(?:ほし|欲し)(?:い|かった|くない)" + CASE_SELECTION_EDGE
+    ),
     "CLEFT_CASE_BEFORE_COPULA": re.compile(
         r"のは[^、。！？]{1,20}を(?:ですか|なのですか|である)(?=$|[、。！？])"
     ),

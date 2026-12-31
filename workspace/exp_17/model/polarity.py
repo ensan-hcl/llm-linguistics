@@ -179,46 +179,32 @@ def licenses_polarity(text: str) -> bool:
     return is_licensed(requirements)
 
 
-POLARITY_TRANSPARENT = {
-    "AFTER_OBJECT",
-    "TAIL",
-    "OBJECT_TAIL",
-    "POSSESS_TAIL",
-    "DO_TAIL",
-    "MAKE_COMPLEMENT",
-    "BCOMP",
-    "RESULT_STATE",
-    "BARE",
-    "PROGRESSIVE",
-    "PARTICIPLE",
-    "PERFECT",
-    "INFINITIVE",
-    "GAP_BARE",
-    "GAP_PART",
-    "GAP_PROGRESSIVE",
-    "GAP_COPULAR_COMPLEMENT",
-    "GAP_ADJECTIVAL_COMPLEMENT",
-    "CONTENT",
-    "POLAR_CONTENT",
-    "GAP_CONTENT",
-    "GAP_CLAUSE",
-    "GAP_TAIL",
-    "STRANDED",
-    "MOTION_GAP_TAIL",
-    "END_ADVERBS",
-    "ADJUNCT_PROGRESSIVE",
+POLARITY_ISLANDS = {
+    "CLAUSAL_SUBJECT",
+    "CLOSED_ADJUNCT",
+    "CORRELATIVE",
+    "LOC_PP",
+    "NOMINAL_CLAUSE",
+    "OBJECT",
+    "PP",
 }
 POLARITY_ADVERBS = {"@ADVERB", "@PREVERBAL"}
 
 
 def project_english_polarity(rules: dict[str, list[Rule]]) -> None:
-    transparent = {
-        head
-        for head in rules
-        if head.partition("_BOUND_")[0] in POLARITY_TRANSPARENT
-        or head.startswith(("PRED_", "GAP_PRED_", "INV_GAP"))
-        or head in {"ROOT", "CLAUSE", "SIMPLE", "QUESTION"}
-    }
+    pending = list(["ADJUNCT_PROGRESSIVE", "CLAUSE", "PROGRESSIVE"]) + ["ROOT", "QUESTION"]
+    transparent = set()
+    while pending:
+        head = pending.pop()
+        if (
+            head in transparent
+            or head not in rules
+            or head.partition("_BOUND_")[0] in POLARITY_ISLANDS
+            or head.startswith(("NP_", "SUBJ_", "SINGULAR", "PLURAL", "MASS", "STANDARD"))
+        ):
+            continue
+        transparent.add(head)
+        pending.extend(symbol for rhs in rules[head] for symbol in rhs)
     renamed = {head: f"{head}_POLAR" for head in transparent | POLARITY_ADVERBS}
 
     def polarize(rhs: Rule) -> Rule:

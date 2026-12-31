@@ -13,6 +13,8 @@ AGREEMENT = ("first", "third", "plural")
 LEXICAL_COMPLEMENTS = {
     "ACTIVE": "TAIL",
     "MAKE": "MAKE_COMPLEMENT",
+    "OPTIONAL_CONTROL": "OPTIONAL_CONTROL_COMPLEMENT",
+    "REQUIRED_CONTROL": "REQUIRED_CONTROL_COMPLEMENT",
     "DO_ACTION": "DO_TAIL",
     "OBJECTLESS": "AFTER_OBJECT",
     "CONTROL": "CONTROLLED_ACTION",
@@ -35,6 +37,7 @@ NONFINITE_FORMS = (
 )
 GAP_COMPLEMENTS = {
     "OPEN": "GAP_TAIL",
+    "OBJECT_CONTROL_GAP": "OBJECT_CONTROL_GAP_COMPLEMENT",
     "CONTROL_INFINITIVE": "@TO GAP_BARE",
     "V": "STRANDED",
     "MOTION_GAP": "MOTION_GAP_TAIL",
@@ -188,7 +191,7 @@ def build_rules(*, polarity: bool = False) -> dict[str, list[Rule]]:
     add("TAIL", "AFTER_OBJECT", "@TIME @TIME_UNIT TAIL")
     add(
         "MAKE_COMPLEMENT",
-        "OBJECT BARE",
+        "LOCAL_CONTROL_BARE",
         "OBJECT MAKE_ADJUNCTS",
         "OBJECT MAKE_THEME MAKE_ADJUNCTS",
         "MADE_ARTIFACT INFINITIVE",
@@ -199,8 +202,10 @@ def build_rules(*, polarity: bool = False) -> dict[str, list[Rule]]:
     add("PURPOSE_CLAUSE", "@IN @ORDER INFINITIVE")
     add("MAKE_THEME", "NP_SG", "@OBJ", "@ATTESTED_PLURAL")
     add("MAKE_ADJUNCTS", "", "PP MAKE_ADJUNCTS", "END_ADVERBS")
+    add("OPTIONAL_CONTROL_COMPLEMENT", "REQUIRED_CONTROL_COMPLEMENT", "INFINITIVE")
+    add("REQUIRED_CONTROL_COMPLEMENT", "LOCAL_CONTROL_TO", "OBJECT MAKE_ADJUNCTS")
     add("CONTROLLED_ACTION", "OBJECT BARE", "NOMINAL_CLAUSE BARE")
-    add("GERUNDIAL_CLAUSE", "OBJECT PROGRESSIVE", "NOMINAL_CLAUSE")
+    add("GERUNDIAL_CLAUSE", "LOCAL_CONTROL_ING", "NOMINAL_CLAUSE")
     add("GERUNDIAL_OBLIQUE", "@GERUND_PREPOSITION GERUNDIAL_CLAUSE")
     add("AFTER_OBJECT", "GERUNDIAL_OBLIQUE AFTER_OBJECT")
     add("CONTENT", "CLAUSE", "@DECLARATIVE_C CLAUSE", "EMBED", "OBJECT CONTENT")
@@ -311,6 +316,7 @@ def build_rules(*, polarity: bool = False) -> dict[str, list[Rule]]:
     add("ADJUNCT_PROGRESSIVE", "@COMPLETE_PROGRESSIVE TAIL", "@V_ING OBJECT TAIL", "@V_ING PP TAIL")
     add("STRANDED", "@PREP", "PP STRANDED", "@PREP CLOSED_ADJUNCT")
     add("MOTION_GAP_TAIL", "", "LOC_PP MOTION_GAP_TAIL", "END_ADVERBS", "CLOSED_ADJUNCT")
+    add("OBJECT_CONTROL_GAP_COMPLEMENT", "OBJECT @TO GAP_BARE")
     add("GAP_CONTENT", "GAP_CLAUSE", "@DECLARATIVE_C GAP_CLAUSE")
     for _, gapped, form in NONFINITE_FORMS:
         add(gapped, *lexical_projections((form,), GAP_COMPLEMENTS))
@@ -365,6 +371,16 @@ def build_rules(*, polarity: bool = False) -> dict[str, list[Rule]]:
         agreement = binder.split("_", 1)[0]
         for reflexive in reflexive_forms(binder):
             add("CLEFT", f"IT_COPULA {reflexive} @REL_OBJECT SUBJ_{binder} GAP_PRED_{agreement}")
+    for binder in TYPED_BINDERS:
+        controller = f"CONTROLLER_{binder}"
+        add(controller, f"@OBJECT_BINDER_{binder}")
+        if binder == "plural":
+            add(controller, "NP_PL")
+        elif binder.startswith("third_"):
+            add(controller, f"NP_SG_{binder.removeprefix('third_')}")
+        add("LOCAL_CONTROL_TO", f"{controller} INFINITIVE_BOUND_{binder}")
+        add("LOCAL_CONTROL_BARE", f"{controller} BARE_BOUND_{binder}")
+        add("LOCAL_CONTROL_ING", f"{controller} PROGRESSIVE_BOUND_{binder}")
     typed_subjects(rules)
     bind_reflexives(rules)
     if polarity:
@@ -466,6 +482,8 @@ def bind_reflexives(rules: dict[str, list[Rule]]) -> None:
         "GERUNDIAL_CLAUSE",
         "GERUNDIAL_OBLIQUE",
         "CONTROLLED_ACTION",
+        "OPTIONAL_CONTROL_COMPLEMENT",
+        "REQUIRED_CONTROL_COMPLEMENT",
         "PASSIVE_STATE",
         "DOUBLE_TAIL",
         "MAKE_COMPLEMENT",
@@ -492,6 +510,15 @@ def bind_reflexives(rules: dict[str, list[Rule]]) -> None:
                 tuple(renamed.get(symbol, symbol) for symbol in rhs) for rhs in rules[head]
             ]
         rules[renamed["OBJECT"]].extend((reflexive,) for reflexive in reflexive_forms(group))
+        rules[renamed["REQUIRED_CONTROL_COMPLEMENT"]].extend(
+            (reflexive, renamed["INFINITIVE"]) for reflexive in reflexive_forms(group)
+        )
+        rules[renamed["MAKE_COMPLEMENT"]].extend(
+            (reflexive, renamed["BARE"]) for reflexive in reflexive_forms(group)
+        )
+        rules[renamed["GERUNDIAL_CLAUSE"]].extend(
+            (reflexive, renamed["PROGRESSIVE"]) for reflexive in reflexive_forms(group)
+        )
         predicate = f"PRED_{group}"
         rules[predicate] = [
             tuple(renamed.get(symbol, symbol) for symbol in rhs) for rhs in rules[predicate]

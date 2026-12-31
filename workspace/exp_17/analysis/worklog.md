@@ -1574,3 +1574,26 @@ The added repair preserves the observed acceptance of an animal
 classifier applied to a person. Structural errors and repair
 keys now both number 1,148. Matched MDL is 74,271.173 B and
 separate archive MDL is 83,664.173 B.
+
+### Local actors in controlled and scrambled clauses
+
+Object control gives the lower predicate its own antecedent.
+The girl binds `herself` in `The boy made the girl wash herself`
+and `The teacher wants the girl to wash herself`. The selected
+form stays bare after `make` and infinitival after `want`.
+An open argument can pass through the selected infinitive.
+Japanese `食べてほしい` distinguishes its dative controller
+from the goal of a separate motion predicate.
+
+The English polarity projection now follows clause and
+predicate relations until it meets a nominal or adjunct
+boundary. The same projection applies through the new
+control construction. In Japanese, the local frame recognizes
+modified and genitive nominals before assigning case roles.
+It can reject a duplicate actor or direct object across a
+marked adjunct while retaining a separate route argument.
+
+These revisions remove 12 repairs and introduce none.
+There are 1,136 structural errors and exact repair keys.
+Matched MDL is 74,723.173 B and separate archive MDL is
+84,281.173 B.
