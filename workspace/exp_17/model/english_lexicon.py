@@ -191,6 +191,7 @@ ACTION_OBJECTS = (
 
 
 CONSTRUCTION_WORDS = {
+    "IN": "in",
     "ORDER": "order",
     "CREATION_NOUN": (
         "cake lunch breakfast dinner meal sandwich snack soup tea coffee pie biscuit toast "

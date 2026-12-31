@@ -1306,3 +1306,21 @@ pairs and 18 of 24 Japanese pairs. Exp16 distinguished seven
 and zero respectively. The contrasts were designed to
 exercise these constructions. They are diagnostic probes,
 with no additional respondent judgments.
+
+### Named Japanese constraints and honorific selection
+
+The Japanese clause constraints now have a single named
+table. The classifier applies the table in order and the
+inspection command reports matches from that same table.
+
+Honorific `お…になる` continues to take a continuative stem.
+The active projection now rejects the intervening passive in
+`お頼まれになった`. This replaces that surface override and
+allows the obsolete `羽借` override to be retired. The
+English purpose marker also has an explicit lexical entry
+in `in order to`.
+
+The current archive has 1,333 exact repairs. Matched MDL is
+74,367.173 B and separate archive MDL is 81,932.173 B.
+The named table and honorific change preserve the set of
+exact repairs.

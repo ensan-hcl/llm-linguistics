@@ -438,3 +438,14 @@ def test_quantity_of_phrase_inherits_number_from_its_restrictor(grammar: Grammar
     assert grammar.parse("A lot of water has reached the floor.")
     assert grammar.parse("A lot of the teacher's cleaning was finished.")
     assert not grammar.parse("A lot of letters has reached the archive.")
+
+
+def test_expressed_purpose_is_available_to_a_made_object(grammar: Grammar) -> None:
+    assert grammar.parse("The editor made a box in order to store the letters.")
+    assert not grammar.parse("The editor made the intern to store the letters.")
+
+
+def test_japanese_honorific_selects_a_lexical_stem(grammar: Grammar) -> None:
+    assert grammar.parse("先生が本をお読みになった。")
+    assert grammar.parse("先生の弟が東京でお生まれになった。")
+    assert not grammar.parse("先生が仕事をお頼まれになった。")

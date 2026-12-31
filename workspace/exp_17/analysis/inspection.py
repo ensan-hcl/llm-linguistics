@@ -1,5 +1,3 @@
-from re import Pattern
-
 from ..model import Grammar, japanese
 from ..model.frames import JA_CASE_BOUNDARY, licenses_frames
 from ..model.patterns import surface_features
@@ -42,12 +40,11 @@ def inspect_sentence(grammar: Grammar, text: str, *, include_tree: bool = False)
 
 def inspect_japanese_clauses(text: str) -> dict:
     clause_text = japanese_clause_text(text)
-    names = {rule: name for name, rule in vars(japanese).items() if isinstance(rule, Pattern)}
-    matches = []
-    for rule in japanese.CLAUSE_CONSTRAINTS:
-        match = rule.search(clause_text)
-        if match:
-            matches.append({"constraint": names[rule], "text": match[0]})
+    matches = [
+        {"constraint": name, "text": match[0]}
+        for name, rule in japanese.CLAUSE_CONSTRAINTS.items()
+        if (match := rule.search(clause_text))
+    ]
     return {
         "clause_segments": [segment for segment in JA_CASE_BOUNDARY.split(clause_text) if segment],
         "clause_constraint_matches": matches,

@@ -276,76 +276,6 @@ def licenses_property(text: str) -> bool:
     return True
 
 
-ADJACENT_CASES = re.compile(
-    r"がが|にに(?!おい|や|ぎ)|[がを]は(?=[一-龯ァ-ヿ、。]|$)|をの(?=[一-龯ァ-ヿ、。]|$)"
-    r"|(?<![ますい])でに|(?:に|で)へ|(?<![こひ])とへ"
-    r"|(?:に|へ|と|は)から|から(?:へ|まで)(?=[一-龯ァ-ヿ、。]|$)"
-    r"|(?:[るた]|ない|[」』])とと(?!も)"
-)
-
-BAD_NOMINAL_LINK = re.compile(
-    r"[をが]しか(?=[一-龯ァ-ヿ])"
-    r"|(?:のに|ので|ために)(?:だ|です)(?=[、。！？]|$)"
-    r"|(?:の[にへ][上下前後]|(?:駅|学校|部屋|机|家)なの近く)"
-)
-
-RELATIVE_GOVERNOR = re.compile(
-    r"(?:と思う|と考える|という|書く|読む|買う|見つける|開ける|閉める|作る|つくる|取る|運ぶ)"
-    r"(?:た|ない)(?=$|[一-龯ァ-ヿー、。！？])"
-)
-SUBORDINATE_ATTACHMENT = re.compile(
-    r"(?:[ぬむぶるうくぐつす]|ない)はいた(?=$|[。！？、])"
-    r"|(?:[一-龯][ぁ-ん]{0,2}た)て(?=$|[。！？、]|[一-龯ァ-ヿ])"
-    r"|(?:(?:かっ|なく|眠く|暗く|静かに|暑く|寒く|狭く|広く)の(?=[一-龯ァ-ヿ]))"
-)
-
-PURPOSE_MORPHOLOGY = re.compile(
-    r"(?:[一-龯][ぁ-ん]{0,3}[いきぎしちにびみり]ために|なくように|"
-    r"(?<!こ)[一-龯][ぁ-ん]{0,3}[るうくぐすつぬぶむ]ため[がをへ])"
-)
-TEMPORAL_MORPHOLOGY = re.compile(
-    r"(?:[一-龯][ぁ-ん]{0,4}(?:[っいし]た|んだ|いだ)前に"
-    r"|[一-龯][ぁ-ん]{0,3}[るくぐすつぬぶむう]後(?:で|に)|"
-    r"(?:[一-龯][ぁ-ん]{0,3}[るくぐすつぬぶむう])ば(?=[、。]|[一-龯ァ-ヿ]))"
-)
-CONDITIONAL_MORPHOLOGY = re.compile(
-    r"(?:[一-龯][ぁ-ん]{0,2}[りきぎみびし]と、"
-    r"|(?:高|安|寒|暑|眠|細|太|白|深|早|遅|暗|明る|重|軽)いても"
-    r"|[一-龯][ぁ-ん]{0,5}(?:ている|でいる)ても)"
-)
-
-
-CASE_COLLISION = re.compile(
-    r"[がをへ][をへ]|[をへにで]が|[にで]を|[をへ]に"
-    r"|にへ|(?<!ま)でで(?=[一-龯ァ-ヿ])|(?:[るた]|ない|[」』])とを"
-    r"|[」』](?:をと|と[にへ]|に(?=[言話伝教聞答]))"
-)
-CASE_BOUNDARY_COLLISION = re.compile(r"(?:がに|をで)(?=[一-龯ァ-ヿ、]|ください|$)")
-DOUBLE_OBJECT = re.compile(r"のを[一-龯ァ-ヿー]+を[^てで、。]*$")
-CONVERB_CASE = re.compile(r"[いきぎしちにびみりっん]て[がをへ]")
-AUXILIARY_ATTACHMENT = re.compile(
-    r"(?:[一-龯][ぁ-ん]{0,3}[るぐつむぬぶうす]|[一-龯]く)"
-    r"(?:て(?=い[るた]|から|お[くい]|しま[うっ]|み[るた]|ください)|ながら|しまった|おいた|みた)"
-    r"|(?:られ|させ)たない|たい(?:ます|ました)"
-)
-CONTINUATIVE_SELECTION = re.compile(
-    r"お[一-龯][ぁ-ん]{0,4}(?:[るうくぐすつむぬぶ]|[っいしきぎちびみりん]て|[いん]で)にな(?:る|っ|り|ら)"
-    r"|お[一-龯][ぁ-ん]{0,4}に(?:ありませ|ありました|したでした)"
-    r"|[一-龯][ぁ-ん]{0,4}[るうくぐすつむぬぶ](?:たく(?:ない|なかった)|やす(?:い|かった)|にく(?:い|かった)|える(?=$|[。！？、]))"
-    r"|(?:[っいしん]て|[いん]で)(?:やす|にく)(?:い|く|かっ)"
-)
-BARE_BEFORE_PAST = re.compile(
-    r"[一-龯][ぁ-ん]{0,3}[るうくぐすつぬぶむ]た(?=$|[よねか。！？一-龯ァ-ヿ]|ら|い)"
-)
-COPULA_ATTACHMENT = re.compile(r"だで|(?<![いん])だので|(?:です|ます)だ(?:ので|から)")
-POLITE_COLLISION = re.compile(
-    r"(?:ました|ください)(?:た|ます)|(?:ます|です)た"
-    r"|(?:です|ました|ます)を(?:か|だ|$)"
-    r"|(?:[るうくぐつぬぶむ]|(?<!ま)す)ま(?:す|した|せん)"
-)
-ADJECTIVE_COLLISION = re.compile(r"ないか(?:った|ろ)|いく(?:な[るっり]|す[るりっ]|した)")
-PREDICATE_CASE = re.compile(r"の[はが][^、。]+[がを](?:だ|だった|です|でした)(?:よ|ね)?$")
-
 BAD_ADJECTIVAL_NOMINALIZATION = re.compile(rf"{I_STEM}(?:くの|いまで)(?=$|[、。！？])")
 CLAUSAL_MOOD = re.compile(
     r"(?:[るうくぐすつぬぶむた]|ない|なかった|[んな]|[一-龯ァ-ヿ]い)"
@@ -360,17 +290,6 @@ NOMINAL_END = re.compile(r"(?:[一-龯ァ-ヿ][一-龯ァ-ヿー]+|な[一-龯�
 NOMINAL_DEPENDENT = re.compile(r"(?:の|[るた]|ない|な)[一-龯ァ-ヿー]+$")
 
 ASSERTION_END = re.compile(r"[いうくぐすつぬぶむるたんだれえかねよわぞさなろ]$")
-
-
-STATIVE_CASE = re.compile(
-    r"を(?:ほ|欲)し(?:い|かった|くな(?:い|った|る))(?=$|[、。！？]|[よねか]$|ので|から)"
-    r"|を(?:分|わ)か(?:る|った|らな(?:い|かった)|りやすい)(?=$|[、。！？]|[よねか]$|ので|から)"
-    r"|に(?:好き|嫌い|(?:上手|下手|得意|苦手))(?:だ|だった|で(?:す|した)|な(?:こと|の))(?=$|[、。！？]|[よねか]$|ので|から)"
-    r"|(?:[ァ-ヿー]{2,10}|私|僕|誰|先生|父|母)に[一-龯ァ-ヿー]{1,12}が(?:好き|嫌い|得意|苦手|上手|下手)(?:だ|だった|で(?:す|した))(?=$|[、。！？]|[よねか]$|ので|から)"
-    r"|(?:[ァ-ヿー]{2,10}|私|僕|父|母)に[一-龯ァ-ヿー]{1,12}が(?:好き|嫌い|得意|苦手|上手|下手)なこと[がはを][一-龯ァ-ヿーぁ-ん]{1,8}が知"
-    r"|(?:漢字|意味|本|数学|英語|日本語|理由|気持ち)に(?:分|わ)か(?:る|った|らな(?:い|かった))(?=$|[、。！？]|[よねか]$|ので|から)"
-    r"|(?:[るうくぐすつぬぶむた]|ない)ことがし(?:た(?!い)|ます|ました|てほし)"
-)
 
 
 TRANSITIVE_CONVERB_FAMILIES = (
@@ -390,13 +309,6 @@ TRANSITIVE_CONVERB = (
     + rf"|{stem_pattern(ICHIDAN_TRANSITIVES)}(?:て|ないで)"
 )
 CONTROL_AUXILIARY = r"(?:ほし|欲し|もら|貰|いただ|頂|くれ|あげ|や[るっ])"
-CONTROLLED_THEME_CASE = re.compile(
-    r"に(?:は|も)?(?:[一-龯ァ-ヿー]{1,12}の)?[一-龯ァ-ヿー][一-龯ァ-ヿーぁ-ん]{0,16}が"
-    rf"(?:すぐ|ちゃんと|早く|きちんと)?(?:{TRANSITIVE_CONVERB})(?:は|も)?{CONTROL_AUXILIARY}"
-)
-NEGATIVE_CONTROL_CONVERB = re.compile(
-    rf"[一-龯][ぁ-ん]{{0,9}}なくて(?:{CONTROL_AUXILIARY}|い[るた])"
-)
 
 CASE_SELECTION_EDGE = r"(?=$|[、。！？よねか]|こと|ので|から)"
 ARRIVAL_GOAL = r"(?:[一-龯ァ-ヿー]{0,8}(?:駅|学校|大学|病院|図書館|教室|公園|空?港|広場))"
@@ -404,60 +316,11 @@ ROUTE = r"(?:道|坂|橋|窓|門|通り|前|周り)"
 ROUTE_PLACE = r"(?:廊下|通路)"
 LOCATIVE_NOUN = rf"(?:{ARRIVAL_GOAL}|机の上|部屋|バス|電車|車|箱の中)"
 ROUTE_VERB = r"(?:歩(?:いた|く)|走(?:った|る)|通(?:った|る))"
-GOAL_USE = re.compile(
-    rf"{ARRIVAL_GOAL}で(?:着(?:いた|く|かない|きます)|到着し(?:た|て|ない|ます))"
-    + CASE_SELECTION_EDGE
-)
-PATH_USE = re.compile(
-    rf"(?:{ROUTE}に|(?:{ROUTE}|{ROUTE_PLACE})が){ROUTE_VERB}" + CASE_SELECTION_EDGE
-)
-STATIC_LOCUS = re.compile(
-    rf"{LOCATIVE_NOUN}[でがへ][^、。！？]{{0,12}}?"
-    r"(?:本|客|椅子|地図|子供|子ども|公園|住宅地)が(?:あった|ある|いた|いる)" + CASE_SELECTION_EDGE
-)
-
-RESULT_LOCUS = re.compile(
-    r"(?:壁|板|黒板|窓|表紙|地面)で(?:[一-龯ァ-ヿー]{1,12}の)?"
-    r"(?:名前|文字|絵|矢印|数字)が(?:[一-龯ァ-ヿー]{1,5}で)?"
-    r"(?:書いて|描いて|刻んで|彫って|付けて)あ(?:る|った|ります)"
-)
-RESULT_ADJECTIVE = re.compile(rf"{NA_STEM}で(?:して(?:くれ|ください)|し(?:た|ます|たい))")
-
-
-CAUSATIVE_THEME_CASE = re.compile(
-    r"(?:語|意味|理屈|道理|事実|気持ち|状況)が(?:分|わ)からせ(?:る|た|て|よう|たい)"
-    r"|(?:目|眼)が(?:瞑|つぶ)らせ(?:る|た|て|よう|たい)"
-    r"|(?:花|木|草|野菜|苗|種)が(?:植え|ま[かき])させ(?:る|た|て|られ)"
-    r"|(?:果物|野菜|食材|魚|肉)に(?:腐|いた)らせ(?:る|た|て)"
-)
-BARE_CLAUSE_CASE = re.compile(
-    r"[一-龯][ぁ-ん]{0,7}(?:(?<![かがば])た|[んい]だ)を(?=[一-龯ァ-ヿー]|でき|ください)"
-)
-GENITIVE_THEME = re.compile(
-    r"(?:ゴミ|ごみ|音楽|羽目|座布団|卵|足|力|芋|本|手紙)の"
-    r"(?:捨て[るた]|運び込(?:む|んだ)|好[むん]|外[すし]|洗(?:う|った)|入れ[るた]|温め[るた]|食べ[るた])"
-)
 
 
 DESIRED_NOMINAL = (
     r"(?:映画|絵|本|手紙|新聞|雑誌|資料|お金|金|水|お茶|料理|野菜|"
     r"パン|ケーキ|ご飯|飲み物|鞄|靴|洋服)"
-)
-OBSERVED_DESIRE_THEME = re.compile(
-    rf"{DESIRED_NOMINAL}が(?:よく|もっと|とても)?"
-    r"(?:(?:見|読み|聞き|飲み|食べ|買い|習い|作り|使い|着|履き)た|(?:ほ|欲)し)"
-    r"が(?:る|っ[たて]|り|ら)"
-)
-
-READABLE_THEME = re.compile(
-    r"(?:本|新聞|手紙|雑誌|漢字|文章|資料|文字|名前|説明|英語|日本語|"
-    r"(?:机|台|棚)の上|もっと|とても|かなり)に読み(?:やす|にく)"
-    r"(?:い|くな|かっ)"
-)
-
-OBLIQUE_STIMULUS = re.compile(
-    r"[一-龯ァ-ヿー]を(?:すごく|とても|少し)?(?:うんざり|退屈|びっくり|がっかり)"
-    r"し(?:た|て|ない|ます|ました)"
 )
 
 
@@ -466,138 +329,218 @@ NOMINAL_EVIDENTIAL_INPUT = stem_pattern((*JA_NOMINAL_KINDS[PERSON], "医者", "�
 HEARSAY_CLAUSE = (
     rf"(?:[一-龯][ぁ-ん]{{0,5}}(?:[っいし]た|[んい]だ|[るくぐすつぬぶむう]|ない)|{I_STEM}い)"
 )
-EVIDENTIAL_SELECTION = re.compile(
-    r"(?:です|ます|でした|ました)そう"
-    r"|(?:だろう|でしょう|ですか)らし(?:い|かっ)"
-    rf"|{NOMINAL_EVIDENTIAL_INPUT}そう(?:だ|です|[。！？、]|$)"
-    r"|お[一-龯][ぁ-ん]{0,4}そう(?:だ|です|[。！？、]|$)"
-    r"|そう(?:な(?:だ|で|と(?=[言話思考])|[。！？、]|$)|にら|だ(?=[一-龯ァ-ヿー]))"
-    rf"|{BEFORE_PROPERTY}{HEARSAY_CLAUSE}そうな(?=[一-龯ァ-ヿー])"
-)
 
 NEGATIVE_INFINITIVE_EDGE = r"なくて(?:ください|来(?:た|る)|行(?:った|く)|留学し?(?:た|る))"
-NEGATIVE_MANNER = re.compile(
-    r"[一-龯][ぁ-ん]{0,7}(?<!く)"
-    + NEGATIVE_INFINITIVE_EDGE
-    + r"|(?:[赤青白黒]|寒|暑|眠|熱|短|長|重|軽|辛|甘)くないで[、。]"
-)
-SHARED_SUBJECT_CONVERB = re.compile(
-    r"[一-龯][ぁ-ん]{0,7}(?:[いきぎしちにびみり]|寝|見|食べ)ながら[、,]?"
-    r"(?:(?:父|母|姉|妹|弟|兄|私|僕|子ども|子供|[ァ-ヿー]{2,8})は|(?:太郎|花子)が)"
-    r"|[一-龯ァ-ヿー]だながら|が自分が[一-龯][ぁ-ん]{0,7}ながら"
-)
-
-TEMPORAL_ADJUNCT = re.compile(
-    r"[一-龯][ぁ-ん]{0,7}(?:(?:[っいし]た|[んい]だ)までに"
-    r"|[るうくぐすつぬぶむ]の前に)"
-)
 
 
 DIMENSION_NOMINAL = r"(?:高さ|低さ|重さ|軽さ|長さ|短さ|深さ|浅さ|厚さ|薄さ|広さ|幅|身長|体重)"
 MEASURE_UNIT = r"(?:ミリメートル|センチメートル|メートル|センチ|ミリ|キログラム|キロ|グラム|トン)"
 DIMENSION_AMOUNT = rf"{JA_NUMBER}(?:[.．][0-9０-９]+)?{MEASURE_UNIT}"
-MEASURE_PREDICATION = re.compile(
-    rf"(?:{DIMENSION_AMOUNT}(?:の)?{DIMENSION_NOMINAL}|{DIMENSION_NOMINAL})(?:ある|あります)"
-    rf"|(?:の{DIMENSION_NOMINAL}|軽さ){DIMENSION_AMOUNT}(?:で)?(?:ある|あります)"
-    rf"|{DIMENSION_NOMINAL}がで(?:ある|あります)"
-    rf"|より{DIMENSION_NOMINAL}{DIMENSION_AMOUNT}(?:で)?(?:ある|あります)"
-)
-ADNOMINAL_DEGREE = re.compile(
-    rf"(?:{NA_STEM}|可能|困難|容易|不可能|明らか|明白)(?:だ(?=[一-龯ァ-ヿー])|[だな](?=より)|な(?=と(?:思|考)))"
-)
 
 
 LEXICAL_COMPOUND_HEAD = (
     r"(?:倒(?:す|し|さ)|込(?:む|み|ま|ん)|叫(?:ぶ|び|ば|ん)|合(?:う|い|わ|っ)"
     r"|据え|回(?:す|し|さ)|付け|替え|散ら(?:す|し|さ))"
 )
-COMPOUND_BOUNDARY = re.compile(
-    rf"(?:そうし|お[一-龯][ぁ-ん]{{0,5}}になり){LEXICAL_COMPOUND_HEAD}"
-    r"|[一-龯][ぁ-ん]{0,5}[るうくぐすつぬぶむ](?:続け|始め|終え|損ね|忘れ)[ぁ-ん]"
-)
 
 SPEAKER_REFERRING = r"(?:私|わたし|僕|ぼく|俺|おれ)"
 TOWARD_SPEAKER = r"(?:くれ|下さ|くださ)(?:た|る|っ[たて]|い|り)"
 AWAY_FROM_SPEAKER = r"(?:や(?:る|った|って|ります)|あげ(?:る|た|て|ます))"
 GIFT_PREDICATE = r"(?:[一-龯ァ-ヿー]{1,12}を|[一-龯][ぁ-ん]{0,6}(?:[いきしちみりっん]て|[いん]で))"
-BENEFACTIVE_DIRECTION = re.compile(
-    rf"{SPEAKER_REFERRING}[がは][^、。！？が]{{0,14}}?{GIFT_PREDICATE}{TOWARD_SPEAKER}"
-    rf"|{SPEAKER_REFERRING}を[一-龯][ぁ-ん]{{0,6}}(?:[いきしちみりっん]て|[いん]で)"
-    rf"{AWAY_FROM_SPEAKER}"
-)
 
 
 INVOLUNTARY_CAUSATIVE = (
     r"(?:気絶|卒倒|失神|落胆|失望)させ"
     r"|(?:死な|驚か|笑わ)せ"
 )
-INTRANSITIVE_CAUSEE_CASE = re.compile(
-    rf"(?:[一-龯ァ-ヿー]{{1,12}}|僕|私)に(?:突然|急に|無理に|無理やり|思わず)?"
-    rf"(?:{INVOLUNTARY_CAUSATIVE})(?:る|た|て|たい|よう|ない|ます|ました){CASE_SELECTION_EDGE}"
-)
 CAUSATIVE_NOMINAL = r"(?:[一-龯ァ-ヿー]{1,10}|僕|私|彼|君)"
-CAUSATIVE_SECOND_ACTOR = re.compile(
-    rf"{CAUSATIVE_NOMINAL}が{CAUSATIVE_NOMINAL}[にを]{CAUSATIVE_NOMINAL}が(?![らりるれろっ])"
-    r"[^、。！？]{0,18}?(?:させ|[かがたなばまらわ]せ)(?:る|た|て|たい|ない|ます|ました)"
-)
-CAUSATIVE_OBLIQUE_CAPACITY = re.compile(
-    rf"{CAUSATIVE_NOMINAL}に(?:[一二三四五六七八九十0-9０-９]+人)?{CAUSATIVE_NOMINAL}に"
-    rf"(?:(?:[一-龯ァ-ヿー]{{1,11}}を)?(?:吸わ|会わ)せ|{ARRIVAL_GOAL}に出頭させ)"
-    r"(?:る|た|て|たい|ない|ます|ました)"
-)
-CAUSATIVE_FORM_SELECTION = re.compile(
-    r"(?:てみる|[さ]せる)さ?(?:せ|られ)(?:る|た|て|たい|ない|ます|ました)"
-    r"|(?:焼き|走り|転び)させ(?:る|た|て|たい|ない|ます|ました)"
-    r"|(?:[一-龯ァ-ヿー]+を)見えさせ(?:る|た|て|たい|ない|ます|ました)"
-)
 
 
-CLAUSE_CONSTRAINTS = (
-    CAUSATIVE_SECOND_ACTOR,
-    CAUSATIVE_OBLIQUE_CAPACITY,
-    CAUSATIVE_FORM_SELECTION,
-    INTRANSITIVE_CAUSEE_CASE,
-    COMPOUND_BOUNDARY,
-    BENEFACTIVE_DIRECTION,
-    MEASURE_PREDICATION,
-    ADNOMINAL_DEGREE,
-    EVIDENTIAL_SELECTION,
-    NEGATIVE_MANNER,
-    SHARED_SUBJECT_CONVERB,
-    TEMPORAL_ADJUNCT,
-    OBSERVED_DESIRE_THEME,
-    READABLE_THEME,
-    OBLIQUE_STIMULUS,
-    BARE_CLAUSE_CASE,
-    GENITIVE_THEME,
-    CAUSATIVE_THEME_CASE,
-    CONTROLLED_THEME_CASE,
-    NEGATIVE_CONTROL_CONVERB,
-    GOAL_USE,
-    PATH_USE,
-    STATIC_LOCUS,
-    RESULT_LOCUS,
-    RESULT_ADJECTIVE,
-    STATIVE_CASE,
-    PURPOSE_MORPHOLOGY,
-    TEMPORAL_MORPHOLOGY,
-    CONDITIONAL_MORPHOLOGY,
-    ADJACENT_CASES,
-    BAD_NOMINAL_LINK,
-    RELATIVE_GOVERNOR,
-    SUBORDINATE_ATTACHMENT,
-    BARE_BEFORE_PAST,
-    COPULA_ATTACHMENT,
-    CASE_COLLISION,
-    CASE_BOUNDARY_COLLISION,
-    DOUBLE_OBJECT,
-    CONVERB_CASE,
-    POLITE_COLLISION,
-    AUXILIARY_ATTACHMENT,
-    CONTINUATIVE_SELECTION,
-    ADJECTIVE_COLLISION,
-    PREDICATE_CASE,
-)
+CLAUSE_CONSTRAINTS = {
+    "CAUSATIVE_SECOND_ACTOR": re.compile(
+        rf"{CAUSATIVE_NOMINAL}が{CAUSATIVE_NOMINAL}[にを]{CAUSATIVE_NOMINAL}が(?![らりるれろっ])"
+        r"[^、。！？]{0,18}?(?:させ|[かがたなばまらわ]せ)(?:る|た|て|たい|ない|ます|ました)"
+    ),
+    "CAUSATIVE_OBLIQUE_CAPACITY": re.compile(
+        rf"{CAUSATIVE_NOMINAL}に(?:[一二三四五六七八九十0-9０-９]+人)?{CAUSATIVE_NOMINAL}に"
+        rf"(?:(?:[一-龯ァ-ヿー]{{1,11}}を)?(?:吸わ|会わ)せ|{ARRIVAL_GOAL}に出頭させ)"
+        r"(?:る|た|て|たい|ない|ます|ました)"
+    ),
+    "CAUSATIVE_FORM_SELECTION": re.compile(
+        r"(?:てみる|[さ]せる)さ?(?:せ|られ)(?:る|た|て|たい|ない|ます|ました)"
+        r"|(?:焼き|走り|転び)させ(?:る|た|て|たい|ない|ます|ました)"
+        r"|(?:[一-龯ァ-ヿー]+を)見えさせ(?:る|た|て|たい|ない|ます|ました)"
+    ),
+    "INTRANSITIVE_CAUSEE_CASE": re.compile(
+        rf"(?:[一-龯ァ-ヿー]{{1,12}}|僕|私)に(?:突然|急に|無理に|無理やり|思わず)?"
+        rf"(?:{INVOLUNTARY_CAUSATIVE})(?:る|た|て|たい|よう|ない|ます|ました){CASE_SELECTION_EDGE}"
+    ),
+    "COMPOUND_BOUNDARY": re.compile(
+        rf"(?:そうし|お[一-龯][ぁ-ん]{{0,5}}になり){LEXICAL_COMPOUND_HEAD}"
+        r"|[一-龯][ぁ-ん]{0,5}[るうくぐすつぬぶむ](?:続け|始め|終え|損ね|忘れ)[ぁ-ん]"
+    ),
+    "BENEFACTIVE_DIRECTION": re.compile(
+        rf"{SPEAKER_REFERRING}[がは][^、。！？が]{{0,14}}?{GIFT_PREDICATE}{TOWARD_SPEAKER}"
+        rf"|{SPEAKER_REFERRING}を[一-龯][ぁ-ん]{{0,6}}(?:[いきしちみりっん]て|[いん]で)"
+        rf"{AWAY_FROM_SPEAKER}"
+    ),
+    "MEASURE_PREDICATION": re.compile(
+        rf"(?:{DIMENSION_AMOUNT}(?:の)?{DIMENSION_NOMINAL}|{DIMENSION_NOMINAL})(?:ある|あります)"
+        rf"|(?:の{DIMENSION_NOMINAL}|軽さ){DIMENSION_AMOUNT}(?:で)?(?:ある|あります)"
+        rf"|{DIMENSION_NOMINAL}がで(?:ある|あります)"
+        rf"|より{DIMENSION_NOMINAL}{DIMENSION_AMOUNT}(?:で)?(?:ある|あります)"
+    ),
+    "ADNOMINAL_DEGREE": re.compile(
+        rf"(?:{NA_STEM}|可能|困難|容易|不可能|明らか|明白)(?:だ(?=[一-龯ァ-ヿー])|[だな](?=より)|な(?=と(?:思|考)))"
+    ),
+    "EVIDENTIAL_SELECTION": re.compile(
+        r"(?:です|ます|でした|ました)そう"
+        r"|(?:だろう|でしょう|ですか)らし(?:い|かっ)"
+        rf"|{NOMINAL_EVIDENTIAL_INPUT}そう(?:だ|です|[。！？、]|$)"
+        r"|お[一-龯][ぁ-ん]{0,4}そう(?:だ|です|[。！？、]|$)"
+        r"|そう(?:な(?:だ|で|と(?=[言話思考])|[。！？、]|$)|にら|だ(?=[一-龯ァ-ヿー]))"
+        rf"|{BEFORE_PROPERTY}{HEARSAY_CLAUSE}そうな(?=[一-龯ァ-ヿー])"
+    ),
+    "NEGATIVE_MANNER": re.compile(
+        r"[一-龯][ぁ-ん]{0,7}(?<!く)"
+        + NEGATIVE_INFINITIVE_EDGE
+        + r"|(?:[赤青白黒]|寒|暑|眠|熱|短|長|重|軽|辛|甘)くないで[、。]"
+    ),
+    "SHARED_SUBJECT_CONVERB": re.compile(
+        r"[一-龯][ぁ-ん]{0,7}(?:[いきぎしちにびみり]|寝|見|食べ)ながら[、,]?"
+        r"(?:(?:父|母|姉|妹|弟|兄|私|僕|子ども|子供|[ァ-ヿー]{2,8})は|(?:太郎|花子)が)"
+        r"|[一-龯ァ-ヿー]だながら|が自分が[一-龯][ぁ-ん]{0,7}ながら"
+    ),
+    "TEMPORAL_ADJUNCT": re.compile(
+        r"[一-龯][ぁ-ん]{0,7}(?:(?:[っいし]た|[んい]だ)までに"
+        r"|[るうくぐすつぬぶむ]の前に)"
+    ),
+    "OBSERVED_DESIRE_THEME": re.compile(
+        rf"{DESIRED_NOMINAL}が(?:よく|もっと|とても)?"
+        r"(?:(?:見|読み|聞き|飲み|食べ|買い|習い|作り|使い|着|履き)た|(?:ほ|欲)し)"
+        r"が(?:る|っ[たて]|り|ら)"
+    ),
+    "READABLE_THEME": re.compile(
+        r"(?:本|新聞|手紙|雑誌|漢字|文章|資料|文字|名前|説明|英語|日本語|"
+        r"(?:机|台|棚)の上|もっと|とても|かなり)に読み(?:やす|にく)"
+        r"(?:い|くな|かっ)"
+    ),
+    "OBLIQUE_STIMULUS": re.compile(
+        r"[一-龯ァ-ヿー]を(?:すごく|とても|少し)?(?:うんざり|退屈|びっくり|がっかり)"
+        r"し(?:た|て|ない|ます|ました)"
+    ),
+    "BARE_CLAUSE_CASE": re.compile(
+        r"[一-龯][ぁ-ん]{0,7}(?:(?<![かがば])た|[んい]だ)を(?=[一-龯ァ-ヿー]|でき|ください)"
+    ),
+    "GENITIVE_THEME": re.compile(
+        r"(?:ゴミ|ごみ|音楽|羽目|座布団|卵|足|力|芋|本|手紙)の"
+        r"(?:捨て[るた]|運び込(?:む|んだ)|好[むん]|外[すし]|洗(?:う|った)|入れ[るた]|温め[るた]|食べ[るた])"
+    ),
+    "CAUSATIVE_THEME_CASE": re.compile(
+        r"(?:語|意味|理屈|道理|事実|気持ち|状況)が(?:分|わ)からせ(?:る|た|て|よう|たい)"
+        r"|(?:目|眼)が(?:瞑|つぶ)らせ(?:る|た|て|よう|たい)"
+        r"|(?:花|木|草|野菜|苗|種)が(?:植え|ま[かき])させ(?:る|た|て|られ)"
+        r"|(?:果物|野菜|食材|魚|肉)に(?:腐|いた)らせ(?:る|た|て)"
+    ),
+    "CONTROLLED_THEME_CASE": re.compile(
+        r"に(?:は|も)?(?:[一-龯ァ-ヿー]{1,12}の)?[一-龯ァ-ヿー][一-龯ァ-ヿーぁ-ん]{0,16}が"
+        rf"(?:すぐ|ちゃんと|早く|きちんと)?(?:{TRANSITIVE_CONVERB})(?:は|も)?{CONTROL_AUXILIARY}"
+    ),
+    "NEGATIVE_CONTROL_CONVERB": re.compile(
+        rf"[一-龯][ぁ-ん]{{0,9}}なくて(?:{CONTROL_AUXILIARY}|い[るた])"
+    ),
+    "GOAL_USE": re.compile(
+        rf"{ARRIVAL_GOAL}で(?:着(?:いた|く|かない|きます)|到着し(?:た|て|ない|ます))"
+        + CASE_SELECTION_EDGE
+    ),
+    "PATH_USE": re.compile(
+        rf"(?:{ROUTE}に|(?:{ROUTE}|{ROUTE_PLACE})が){ROUTE_VERB}" + CASE_SELECTION_EDGE
+    ),
+    "STATIC_LOCUS": re.compile(
+        rf"{LOCATIVE_NOUN}[でがへ][^、。！？]{{0,12}}?"
+        r"(?:本|客|椅子|地図|子供|子ども|公園|住宅地)が(?:あった|ある|いた|いる)"
+        + CASE_SELECTION_EDGE
+    ),
+    "RESULT_LOCUS": re.compile(
+        r"(?:壁|板|黒板|窓|表紙|地面)で(?:[一-龯ァ-ヿー]{1,12}の)?"
+        r"(?:名前|文字|絵|矢印|数字)が(?:[一-龯ァ-ヿー]{1,5}で)?"
+        r"(?:書いて|描いて|刻んで|彫って|付けて)あ(?:る|った|ります)"
+    ),
+    "RESULT_ADJECTIVE": re.compile(rf"{NA_STEM}で(?:して(?:くれ|ください)|し(?:た|ます|たい))"),
+    "STATIVE_CASE": re.compile(
+        r"を(?:ほ|欲)し(?:い|かった|くな(?:い|った|る))(?=$|[、。！？]|[よねか]$|ので|から)"
+        r"|を(?:分|わ)か(?:る|った|らな(?:い|かった)|りやすい)(?=$|[、。！？]|[よねか]$|ので|から)"
+        r"|に(?:好き|嫌い|(?:上手|下手|得意|苦手))(?:だ|だった|で(?:す|した)|な(?:こと|の))(?=$|[、。！？]|[よねか]$|ので|から)"
+        r"|(?:[ァ-ヿー]{2,10}|私|僕|誰|先生|父|母)に[一-龯ァ-ヿー]{1,12}が(?:好き|嫌い|得意|苦手|上手|下手)(?:だ|だった|で(?:す|した))(?=$|[、。！？]|[よねか]$|ので|から)"
+        r"|(?:[ァ-ヿー]{2,10}|私|僕|父|母)に[一-龯ァ-ヿー]{1,12}が(?:好き|嫌い|得意|苦手|上手|下手)なこと[がはを][一-龯ァ-ヿーぁ-ん]{1,8}が知"
+        r"|(?:漢字|意味|本|数学|英語|日本語|理由|気持ち)に(?:分|わ)か(?:る|った|らな(?:い|かった))(?=$|[、。！？]|[よねか]$|ので|から)"
+        r"|(?:[るうくぐすつぬぶむた]|ない)ことがし(?:た(?!い)|ます|ました|てほし)"
+    ),
+    "PURPOSE_MORPHOLOGY": re.compile(
+        r"(?:[一-龯][ぁ-ん]{0,3}[いきぎしちにびみり]ために|なくように|"
+        r"(?<!こ)[一-龯][ぁ-ん]{0,3}[るうくぐすつぬぶむ]ため[がをへ])"
+    ),
+    "TEMPORAL_MORPHOLOGY": re.compile(
+        r"(?:[一-龯][ぁ-ん]{0,4}(?:[っいし]た|んだ|いだ)前に"
+        r"|[一-龯][ぁ-ん]{0,3}[るくぐすつぬぶむう]後(?:で|に)|"
+        r"(?:[一-龯][ぁ-ん]{0,3}[るくぐすつぬぶむう])ば(?=[、。]|[一-龯ァ-ヿ]))"
+    ),
+    "CONDITIONAL_MORPHOLOGY": re.compile(
+        r"(?:[一-龯][ぁ-ん]{0,2}[りきぎみびし]と、"
+        r"|(?:高|安|寒|暑|眠|細|太|白|深|早|遅|暗|明る|重|軽)いても"
+        r"|[一-龯][ぁ-ん]{0,5}(?:ている|でいる)ても)"
+    ),
+    "ADJACENT_CASES": re.compile(
+        r"がが|にに(?!おい|や|ぎ)|[がを]は(?=[一-龯ァ-ヿ、。]|$)|をの(?=[一-龯ァ-ヿ、。]|$)"
+        r"|(?<![ますい])でに|(?:に|で)へ|(?<![こひ])とへ"
+        r"|(?:に|へ|と|は)から|から(?:へ|まで)(?=[一-龯ァ-ヿ、。]|$)"
+        r"|(?:[るた]|ない|[」』])とと(?!も)"
+    ),
+    "BAD_NOMINAL_LINK": re.compile(
+        r"[をが]しか(?=[一-龯ァ-ヿ])"
+        r"|(?:のに|ので|ために)(?:だ|です)(?=[、。！？]|$)"
+        r"|(?:の[にへ][上下前後]|(?:駅|学校|部屋|机|家)なの近く)"
+    ),
+    "RELATIVE_GOVERNOR": re.compile(
+        r"(?:と思う|と考える|という|書く|読む|買う|見つける|開ける|閉める|作る|つくる|取る|運ぶ)"
+        r"(?:た|ない)(?=$|[一-龯ァ-ヿー、。！？])"
+    ),
+    "SUBORDINATE_ATTACHMENT": re.compile(
+        r"(?:[ぬむぶるうくぐつす]|ない)はいた(?=$|[。！？、])"
+        r"|(?:[一-龯][ぁ-ん]{0,2}た)て(?=$|[。！？、]|[一-龯ァ-ヿ])"
+        r"|(?:(?:かっ|なく|眠く|暗く|静かに|暑く|寒く|狭く|広く)の(?=[一-龯ァ-ヿ]))"
+    ),
+    "BARE_BEFORE_PAST": re.compile(
+        r"[一-龯][ぁ-ん]{0,3}[るうくぐすつぬぶむ]た(?=$|[よねか。！？一-龯ァ-ヿ]|ら|い)"
+    ),
+    "COPULA_ATTACHMENT": re.compile(r"だで|(?<![いん])だので|(?:です|ます)だ(?:ので|から)"),
+    "CASE_COLLISION": re.compile(
+        r"[がをへ][をへ]|[をへにで]が|[にで]を|[をへ]に"
+        r"|にへ|(?<!ま)でで(?=[一-龯ァ-ヿ])|(?:[るた]|ない|[」』])とを"
+        r"|[」』](?:をと|と[にへ]|に(?=[言話伝教聞答]))"
+    ),
+    "CASE_BOUNDARY_COLLISION": re.compile(r"(?:がに|をで)(?=[一-龯ァ-ヿ、]|ください|$)"),
+    "DOUBLE_OBJECT": re.compile(r"のを[一-龯ァ-ヿー]+を[^てで、。]*$"),
+    "CONVERB_CASE": re.compile(r"[いきぎしちにびみりっん]て[がをへ]"),
+    "POLITE_COLLISION": re.compile(
+        r"(?:ました|ください)(?:た|ます)|(?:ます|です)た"
+        r"|(?:です|ました|ます)を(?:か|だ|$)"
+        r"|(?:[るうくぐつぬぶむ]|(?<!ま)す)ま(?:す|した|せん)"
+    ),
+    "AUXILIARY_ATTACHMENT": re.compile(
+        r"(?:[一-龯][ぁ-ん]{0,3}[るぐつむぬぶうす]|[一-龯]く)"
+        r"(?:て(?=い[るた]|から|お[くい]|しま[うっ]|み[るた]|ください)|ながら|しまった|おいた|みた)"
+        r"|(?:られ|させ)たない|たい(?:ます|ました)"
+    ),
+    "CONTINUATIVE_SELECTION": re.compile(
+        r"お(?![生産]まれ)[一-龯][ぁ-ん]{0,4}(?:[るうくぐすつむぬぶ]|[っいしきぎちびみりん]て|[いん]で|[かがさざたなばまらわ]れ)にな(?:る|っ|り|ら)"
+        r"|お[一-龯][ぁ-ん]{0,4}に(?:ありませ|ありました|したでした)"
+        r"|[一-龯][ぁ-ん]{0,4}[るうくぐすつむぬぶ](?:たく(?:ない|なかった)|やす(?:い|かった)|にく(?:い|かった)|える(?=$|[。！？、]))"
+        r"|(?:[っいしん]て|[いん]で)(?:やす|にく)(?:い|く|かっ)"
+    ),
+    "ADJECTIVE_COLLISION": re.compile(r"ないか(?:った|ろ)|いく(?:な[るっり]|す[るりっ]|した)"),
+    "PREDICATE_CASE": re.compile(r"の[はが][^、。]+[がを](?:だ|だった|です|でした)(?:よ|ね)?$"),
+}
 NOMINAL_FRAGMENT = re.compile(
     rf"(?:[るうくぐすつぬぶむた]|ない|{I_STEM}い)[一-龯ァ-ヿ][一-龯ァ-ヿー]*$"
 )
@@ -636,5 +579,5 @@ class Japanese:
             and licenses_classifier(text)
             and not REDUNDANT_NOMINALIZER.search(text)
             and licenses_utterance(text, interrogative)
-            and not any(rule.search(text) for rule in CLAUSE_CONSTRAINTS)
+            and not any(rule.search(text) for rule in CLAUSE_CONSTRAINTS.values())
         )
