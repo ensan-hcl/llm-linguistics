@@ -15,7 +15,7 @@ from .english_lexicon import (
     vowel_onset,
 )
 from .english_rules import build_rules
-from .frames import particle_projections, predicate_projections
+from .frames import MAKE_FORMS, particle_projections, predicate_projections
 from .nominal import INANIMATE, OPEN, PERSON, REFERENT_KINDS, Nominal
 from .storage import adverb_form, plural
 from .text import ENGLISH_TOKEN
@@ -471,6 +471,10 @@ class English:
                 | self.nominal_categories(token, categories)
             )
             categories |= predicate_projections(token.lower(), categories)
+            if token.lower() in MAKE_FORMS:
+                categories -= {tag for tag in categories if tag.startswith(("DOUBLE_", "CONTROL_"))}
+            if token.lower() in self.open_words and "N_PL" in self.open_words[token.lower()]:
+                categories |= {"ATTESTED_PLURAL"}
             if {"ADJ", "V_PAST"} <= categories and "V_PART" not in categories:
                 categories = (categories - {"ADJ"}) | {"STATE_ADJ"}
             if token.lower() in COMPARATIVE_IRREGULAR or any(

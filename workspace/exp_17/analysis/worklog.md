@@ -1263,3 +1263,25 @@ With the shared verb-and-noun scope, matched MDL is
 checkpoint. The respective separate archives measure
 71,674.621 B and 70,884.173 B. The checked-in lexicon keeps
 the complete inventory.
+
+### Causatives preserve the lower predicate's form and arguments
+
+English `make` selects a controller and a bare infinitive in
+`made the intern read`; its passive licenses `was made to read`.
+The artifact reading preserves a purpose clause in `made a meal
+to share`. Directives such as `persuade` require an overt
+controller in the active construction.
+
+Japanese causatives keep the lower predicate's morphology
+and case choices. The two verbs in `受付に出頭させる` retain
+the destination and controller independently. An added
+nominative on the controller, an extra dative on an
+object-selecting predicate, and a continuative form
+before the wrong causative allomorph are rejected.
+
+The refined trial removes 20 existing repairs and introduces
+none. An earlier pass rejected nine observed alternatives,
+including dative actors for `転ばせる` and an embedded
+destination for `出頭させる`. The adopted version retains
+those readings. It has 1,345 exact repairs, a matched MDL
+of 74,585.173 B, and a separate archive MDL of 82,100.173 B.

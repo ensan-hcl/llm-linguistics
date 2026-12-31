@@ -11,6 +11,7 @@ AGREEMENT = ("first", "third", "plural")
 
 LEXICAL_COMPLEMENTS = {
     "ACTIVE": "TAIL",
+    "MAKE": "MAKE_COMPLEMENT",
     "DO_ACTION": "DO_TAIL",
     "OBJECTLESS": "AFTER_OBJECT",
     "CONTROL": "OBJECT BARE",
@@ -166,6 +167,19 @@ def build_rules() -> dict[str, list[Rule]]:
     for tail in ("TAIL", "AFTER_OBJECT"):
         add(tail, "", f"PP {tail}", "END_ADVERBS", f"@TIME @TIME_UNIT {tail}")
         add(tail, "@ADJUNCTION_C CLAUSE", "INFINITIVE")
+    add(
+        "MAKE_COMPLEMENT",
+        "OBJECT BARE",
+        "OBJECT MAKE_ADJUNCTS",
+        "OBJECT MAKE_THEME MAKE_ADJUNCTS",
+        "MADE_ARTIFACT INFINITIVE",
+        "OBJECT PURPOSE_CLAUSE",
+    )
+    add("CREATED_THING", "@CREATION_NOUN", "@ADJ CREATED_THING")
+    add("MADE_ARTIFACT", "@DET_ANY CREATED_THING", "@DET_SG CREATED_THING", "CREATED_THING")
+    add("PURPOSE_CLAUSE", "@IN @ORDER INFINITIVE")
+    add("MAKE_THEME", "NP_SG", "@OBJ", "@ATTESTED_PLURAL")
+    add("MAKE_ADJUNCTS", "", "PP MAKE_ADJUNCTS", "END_ADVERBS")
     add("CONTENT", "CLAUSE", "@DECLARATIVE_C CLAUSE", "EMBED", "OBJECT CONTENT")
     add("POLAR_CONTENT", "EMBED", "@POLAR_C CLAUSE", "OBJECT POLAR_CONTENT")
     add("OBJECT_TAIL", "OBJECT AFTER_OBJECT", "@ADVERB OBJECT_TAIL")
@@ -398,6 +412,10 @@ def bind_reflexives(rules: dict[str, list[Rule]]) -> None:
         "OBJECT_TAIL",
         "PASSIVE_STATE",
         "DOUBLE_TAIL",
+        "MAKE_COMPLEMENT",
+        "PURPOSE_CLAUSE",
+        "MAKE_THEME",
+        "MAKE_ADJUNCTS",
         "RESULT_TAIL",
         "RESULT_STATE",
         "SCENE",

@@ -527,7 +527,36 @@ BENEFACTIVE_DIRECTION = re.compile(
 )
 
 
+INVOLUNTARY_CAUSATIVE = (
+    r"(?:気絶|卒倒|失神|落胆|失望)させ"
+    r"|(?:死な|驚か|笑わ)せ"
+)
+INTRANSITIVE_CAUSEE_CASE = re.compile(
+    rf"(?:[一-龯ァ-ヿー]{{1,12}}|僕|私)に(?:突然|急に|無理に|無理やり|思わず)?"
+    rf"(?:{INVOLUNTARY_CAUSATIVE})(?:る|た|て|たい|よう|ない|ます|ました){CASE_SELECTION_EDGE}"
+)
+CAUSATIVE_NOMINAL = r"(?:[一-龯ァ-ヿー]{1,10}|僕|私|彼|君)"
+CAUSATIVE_SECOND_ACTOR = re.compile(
+    rf"{CAUSATIVE_NOMINAL}が{CAUSATIVE_NOMINAL}[にを]{CAUSATIVE_NOMINAL}が(?![らりるれろっ])"
+    r"[^、。！？]{0,18}?(?:させ|[かがたなばまらわ]せ)(?:る|た|て|たい|ない|ます|ました)"
+)
+CAUSATIVE_OBLIQUE_CAPACITY = re.compile(
+    rf"{CAUSATIVE_NOMINAL}に(?:[一二三四五六七八九十0-9０-９]+人)?{CAUSATIVE_NOMINAL}に"
+    rf"(?:(?:[一-龯ァ-ヿー]{{1,11}}を)?(?:吸わ|会わ)せ|{ARRIVAL_GOAL}に出頭させ)"
+    r"(?:る|た|て|たい|ない|ます|ました)"
+)
+CAUSATIVE_FORM_SELECTION = re.compile(
+    r"(?:てみる|[さ]せる)さ?(?:せ|られ)(?:る|た|て|たい|ない|ます|ました)"
+    r"|(?:焼き|走り|転び)させ(?:る|た|て|たい|ない|ます|ました)"
+    r"|(?:[一-龯ァ-ヿー]+を)見えさせ(?:る|た|て|たい|ない|ます|ました)"
+)
+
+
 CLAUSE_CONSTRAINTS = (
+    CAUSATIVE_SECOND_ACTOR,
+    CAUSATIVE_OBLIQUE_CAPACITY,
+    CAUSATIVE_FORM_SELECTION,
+    INTRANSITIVE_CAUSEE_CASE,
     COMPOUND_BOUNDARY,
     BENEFACTIVE_DIRECTION,
     MEASURE_PREDICATION,

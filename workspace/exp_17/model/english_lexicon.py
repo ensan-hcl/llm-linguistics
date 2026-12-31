@@ -191,6 +191,12 @@ ACTION_OBJECTS = (
 
 
 CONSTRUCTION_WORDS = {
+    "ORDER": "order",
+    "CREATION_NOUN": (
+        "cake lunch breakfast dinner meal sandwich snack soup tea coffee pie biscuit toast "
+        "fork sign letter note memo list craft shelf chair pot dish dress garment costume display "
+        "page record report schedule table plan map chart diagram drawing poster sculpture doll"
+    ),
     "ACTION_NOUN": " ".join(
         sorted({form for word in ACTION_OBJECTS for form in (word, plural(word))})
     ),

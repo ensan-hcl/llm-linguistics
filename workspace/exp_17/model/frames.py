@@ -323,6 +323,10 @@ MOTION_WITH_OBJECT = {"escape", "flee", "run", "turn", "walk"}
 IRREGULAR_NO_DIRECT_GAP = {"gone", "went", "lay", "lain"}
 
 
+MAKE_FORMS = {"make", "makes", "made", "making"}
+DIRECTIVE_CONTROL_LEMMAS = {"persuade", "coerce", "entice", "prompt", "order", "compel"}
+
+
 def predicate_projections(word: str, categories: set[str]) -> set[str]:
     forms = {tag[2:] for tag in categories if tag.startswith("V_")}
     labels = {f"PASSIVE_MARKER_{word}"} if word in PASSIVE_MARKERS else set()
@@ -337,10 +341,12 @@ def predicate_projections(word: str, categories: set[str]) -> set[str]:
     roots = set(roots)
 
     # The active projection realizes the selected direct-object slot.
-    if not any(f"DO_ACTION_{form}" in categories for form in forms):
+    if word in MAKE_FORMS:
+        labels.update(f"MAKE_{form}" for form in forms)
+    elif not any(f"DO_ACTION_{form}" in categories for form in forms):
         if not possible_object or clear_intransitive:
             active = "OBJECTLESS"
-        elif Role.OBJECT in frame.required:
+        elif Role.OBJECT in frame.required or roots & DIRECTIVE_CONTROL_LEMMAS:
             active = "TRANSITIVE"
         else:
             active = "ACTIVE"

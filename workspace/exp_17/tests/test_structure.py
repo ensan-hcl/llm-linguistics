@@ -414,3 +414,20 @@ def test_japanese_proform_cannot_split_a_lexical_compound(grammar: Grammar) -> N
 def test_japanese_benefactive_agrees_with_speaker_direction(grammar: Grammar) -> None:
     assert grammar.parse("太郎は僕に本をくれた。")
     assert not grammar.parse("僕は太郎に本をくれた。")
+
+
+def test_english_causatives_select_the_controller_and_lower_form(grammar: Grammar) -> None:
+    assert grammar.parse("The editor made the intern read the letter.")
+    assert grammar.parse("The interns were made to read the letter.")
+    assert grammar.parse("The cook made a meal to share.")
+    assert grammar.parse("The editor persuaded the doctor to read the report.")
+    assert not grammar.parse("The editor made the intern to read the letter.")
+    assert not grammar.parse("The editor persuaded to read the report.")
+
+
+def test_japanese_causatives_select_local_case_and_inflection(grammar: Grammar) -> None:
+    assert grammar.parse("太郎は花子を気絶させた。")
+    assert grammar.parse("母は妹に魚を焼かせた。")
+    assert grammar.parse("警察は新入生に受付に出頭させた。")
+    assert not grammar.parse("太郎は花子に気絶させた。")
+    assert not grammar.parse("母は妹に魚を焼きさせた。")
