@@ -1,0 +1,100 @@
+{
+  "corpus_sha256": "cd889a483bc45fd9c58543bd12ab1b2b4339182d2975cc7393615db19d0e77d2",
+  "texts": 15367,
+  "judgments": 16559,
+  "models": {
+    "exp17": {
+      "archive_sha256": "8eaa8d5c57f3bfa482e00414716b7e8e328d17541cd39aedd44ea3719b5f25da",
+      "mdl_bytes": {
+        "zip": 85034.173165,
+        "matched_full": 75271.173165,
+        "matched_verbs_nouns": 67219.173165
+      },
+      "exact_repairs": 1114,
+      "english_repairs": 334,
+      "japanese_repairs": 780
+    },
+    "exp20": {
+      "archive_sha256": "6d992c19817f130c7e387e7ee5e5b09bfef9b3fdcfcbc634e3871dada6c5b2e4",
+      "mdl_bytes": {
+        "zip": 89837.975045,
+        "matched_full": 78116.975045,
+        "matched_verbs_nouns": 70064.975045
+      },
+      "exact_repairs": 1105,
+      "english_repairs": 334,
+      "japanese_repairs": 771
+    },
+    "exp21": {
+      "archive_sha256": "4de313b702283da8e704970649470728a988601ce1b3c0b52835b297e7e48174",
+      "mdl_bytes": {
+        "zip": 93585.975045,
+        "matched_full": 80893.975045,
+        "matched_verbs_nouns": 72841.975045
+      },
+      "exact_repairs": 1100,
+      "english_repairs": 329,
+      "japanese_repairs": 771
+    }
+  },
+  "transitions": {
+    "exp17_to_exp20": {
+      "en": {
+        "fixed": 0,
+        "introduced": 0,
+        "net_reduction": 0,
+        "fixed_examples": [],
+        "introduced_examples": []
+      },
+      "ja": {
+        "fixed": 14,
+        "introduced": 5,
+        "net_reduction": 9,
+        "fixed_examples": [
+          "図書館へこの地図はとても古かった。",
+          "子どもが母を走っている。",
+          "学校へ窓の外は明るかった。",
+          "弟に新しい鉛筆がほしい。",
+          "弟は先生へ新しい図書館へ走った。",
+          "弟は病院へ学校に行った。",
+          "弟は荷物を図書館に病院に運んだ。",
+          "彼女は赤い鞄にほしい。",
+          "昨日子どもの部屋を父が寝た。",
+          "昼の教室へ学生は静かだった。"
+        ],
+        "introduced_examples": [
+          "メアリーが花束を渡った。",
+          "学生が長い手紙を歩いた。",
+          "田中があの会議にフランス人は言語学者を読んだ。",
+          "私は来週の月曜日に図書館へ行く。",
+          "駅に近い店に入った。"
+        ]
+      }
+    },
+    "exp20_to_exp21": {
+      "en": {
+        "fixed": 6,
+        "introduced": 1,
+        "net_reduction": 5,
+        "fixed_examples": [
+          "Each waiter is there investigating who could convince Jessica's cousins to sneeze.",
+          "Only that student who Stephen was hugging ever revealed who wasn't visiting Jill.",
+          "The assistant knows who wrote the letter.",
+          "The offspring was sure to discover who sneezes.",
+          "Which box did the editor put the labels in?",
+          "Which labels will the intern hope to checks?"
+        ],
+        "introduced_examples": [
+          "The legislatures that might know Danielle investigates who advises this doctor to climb up all slopes."
+        ]
+      },
+      "ja": {
+        "fixed": 0,
+        "introduced": 0,
+        "net_reduction": 0,
+        "fixed_examples": [],
+        "introduced_examples": []
+      }
+    }
+  }
+}
