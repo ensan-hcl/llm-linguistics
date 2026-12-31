@@ -1,0 +1,1218 @@
+{
+  "corpus_sha256": "cd889a483bc45fd9c58543bd12ab1b2b4339182d2975cc7393615db19d0e77d2",
+  "pairs": [
+    {
+      "language": "en",
+      "condition": "agreement",
+      "ids": [
+        "q034",
+        "q007"
+      ]
+    },
+    {
+      "language": "en",
+      "condition": "agreement",
+      "ids": [
+        "q021",
+        "q030"
+      ]
+    },
+    {
+      "language": "en",
+      "condition": "polarity",
+      "ids": [
+        "q024",
+        "q036"
+      ]
+    },
+    {
+      "language": "en",
+      "condition": "polarity",
+      "ids": [
+        "q026",
+        "q019"
+      ]
+    },
+    {
+      "language": "en",
+      "condition": "binding",
+      "ids": [
+        "q004",
+        "q010"
+      ]
+    },
+    {
+      "language": "en",
+      "condition": "article",
+      "ids": [
+        "q001",
+        "q009"
+      ]
+    },
+    {
+      "language": "en",
+      "condition": "long_dependency",
+      "ids": [
+        "q016",
+        "q005"
+      ]
+    },
+    {
+      "language": "en",
+      "condition": "question_auxiliary",
+      "ids": [
+        "q022",
+        "q002"
+      ]
+    },
+    {
+      "language": "en",
+      "condition": "allowed_reordering",
+      "ids": [
+        "q017",
+        "q025"
+      ]
+    },
+    {
+      "language": "ja",
+      "condition": "case",
+      "ids": [
+        "q006",
+        "q018"
+      ]
+    },
+    {
+      "language": "ja",
+      "condition": "case",
+      "ids": [
+        "q033",
+        "q013"
+      ]
+    },
+    {
+      "language": "ja",
+      "condition": "counter",
+      "ids": [
+        "q020",
+        "q032"
+      ]
+    },
+    {
+      "language": "ja",
+      "condition": "polarity",
+      "ids": [
+        "q027",
+        "q029"
+      ]
+    },
+    {
+      "language": "ja",
+      "condition": "result_form",
+      "ids": [
+        "q035",
+        "q012"
+      ]
+    },
+    {
+      "language": "ja",
+      "condition": "polarity",
+      "ids": [
+        "q015",
+        "q003"
+      ]
+    },
+    {
+      "language": "ja",
+      "condition": "embedded_scope",
+      "ids": [
+        "q023",
+        "q008"
+      ]
+    },
+    {
+      "language": "ja",
+      "condition": "modifier",
+      "ids": [
+        "q011",
+        "q014"
+      ]
+    },
+    {
+      "language": "ja",
+      "condition": "allowed_reordering",
+      "ids": [
+        "q031",
+        "q028"
+      ]
+    }
+  ],
+  "models": {
+    "exp17": {
+      "sha256": "f0a794c3fc3cb98b89190c632ad29dfe6b454f099ff9af36d392df814b6cb1be",
+      "answers": {
+        "q034": true,
+        "q007": false,
+        "q021": false,
+        "q030": false,
+        "q024": true,
+        "q036": false,
+        "q026": true,
+        "q019": false,
+        "q004": true,
+        "q010": false,
+        "q001": true,
+        "q009": false,
+        "q016": false,
+        "q005": false,
+        "q022": true,
+        "q002": false,
+        "q017": true,
+        "q025": true,
+        "q006": true,
+        "q018": true,
+        "q033": true,
+        "q013": true,
+        "q020": true,
+        "q032": false,
+        "q027": true,
+        "q029": false,
+        "q035": true,
+        "q012": true,
+        "q015": true,
+        "q003": false,
+        "q023": true,
+        "q008": true,
+        "q011": true,
+        "q014": true,
+        "q031": true,
+        "q028": true
+      }
+    },
+    "exp19": {
+      "sha256": "eb9f441c829ae407de213ffea2f8648c6dc330d4b5d197a8ae8f9536a59851ae",
+      "answers": {
+        "q034": true,
+        "q007": true,
+        "q021": true,
+        "q030": false,
+        "q024": true,
+        "q036": false,
+        "q026": true,
+        "q019": true,
+        "q004": false,
+        "q010": true,
+        "q001": true,
+        "q009": true,
+        "q016": false,
+        "q005": false,
+        "q022": true,
+        "q002": false,
+        "q017": true,
+        "q025": false,
+        "q006": true,
+        "q018": true,
+        "q033": true,
+        "q013": true,
+        "q020": true,
+        "q032": true,
+        "q027": true,
+        "q029": false,
+        "q035": true,
+        "q012": true,
+        "q015": true,
+        "q003": true,
+        "q023": true,
+        "q008": true,
+        "q011": true,
+        "q014": true,
+        "q031": true,
+        "q028": true
+      }
+    },
+    "strength_without_competition": {
+      "sha256": "d6fc5eda101f284e919ce116bb0067cc427efc3dc78fcbadfe11cbc5c3000ad2",
+      "answers": {
+        "q034": true,
+        "q007": true,
+        "q021": true,
+        "q030": true,
+        "q024": true,
+        "q036": false,
+        "q026": true,
+        "q019": true,
+        "q004": false,
+        "q010": true,
+        "q001": true,
+        "q009": true,
+        "q016": false,
+        "q005": false,
+        "q022": true,
+        "q002": true,
+        "q017": true,
+        "q025": false,
+        "q006": true,
+        "q018": true,
+        "q033": true,
+        "q013": true,
+        "q020": true,
+        "q032": true,
+        "q027": true,
+        "q029": false,
+        "q035": true,
+        "q012": true,
+        "q015": true,
+        "q003": true,
+        "q023": true,
+        "q008": true,
+        "q011": true,
+        "q014": true,
+        "q031": true,
+        "q028": true
+      }
+    },
+    "pure_stability": {
+      "sha256": "450f99eb081ac7aa8238a96e68215032110066038f2fbfbe2ff8a89978297b11",
+      "answers": {
+        "q034": false,
+        "q007": false,
+        "q021": false,
+        "q030": false,
+        "q024": false,
+        "q036": false,
+        "q026": true,
+        "q019": true,
+        "q004": false,
+        "q010": true,
+        "q001": true,
+        "q009": true,
+        "q016": true,
+        "q005": true,
+        "q022": false,
+        "q002": false,
+        "q017": true,
+        "q025": false,
+        "q006": true,
+        "q018": true,
+        "q033": true,
+        "q013": true,
+        "q020": true,
+        "q032": true,
+        "q027": true,
+        "q029": true,
+        "q035": true,
+        "q012": true,
+        "q015": true,
+        "q003": true,
+        "q023": true,
+        "q008": true,
+        "q011": true,
+        "q014": true,
+        "q031": true,
+        "q028": true
+      }
+    }
+  },
+  "traces": {
+    "q034": {
+      "units": [
+        "these",
+        "lanterns",
+        "are",
+        "still",
+        "glowing",
+        "."
+      ],
+      "support": 2,
+      "best_edit": {
+        "position": 0,
+        "replacement": "that",
+        "surface_gain": 0,
+        "schematic_gain": 5
+      },
+      "pressure": 5,
+      "score": 3,
+      "threshold": -3
+    },
+    "q007": {
+      "units": [
+        "these",
+        "lanterns",
+        "is",
+        "still",
+        "glowing",
+        "."
+      ],
+      "support": 2,
+      "best_edit": {
+        "position": 0,
+        "replacement": "that",
+        "surface_gain": 0,
+        "schematic_gain": 5
+      },
+      "pressure": 5,
+      "score": 3,
+      "threshold": -3
+    },
+    "q021": {
+      "units": [
+        "those",
+        "cabinets",
+        "were",
+        "locked",
+        "before",
+        "dawn",
+        "."
+      ],
+      "support": 3,
+      "best_edit": {
+        "position": 0,
+        "replacement": "that",
+        "surface_gain": 0,
+        "schematic_gain": 5
+      },
+      "pressure": 5,
+      "score": 7,
+      "threshold": -3
+    },
+    "q030": {
+      "units": [
+        "those",
+        "cabinets",
+        "was",
+        "locked",
+        "before",
+        "dawn",
+        "."
+      ],
+      "support": 0,
+      "best_edit": {
+        "position": 0,
+        "replacement": "that",
+        "surface_gain": 0,
+        "schematic_gain": 5
+      },
+      "pressure": 5,
+      "score": -5,
+      "threshold": -3
+    },
+    "q024": {
+      "units": [
+        "no",
+        "botanist",
+        "has",
+        "ever",
+        "opened",
+        "the",
+        "crate",
+        "."
+      ],
+      "support": 1,
+      "best_edit": {
+        "position": 5,
+        "replacement": "an",
+        "surface_gain": 2,
+        "schematic_gain": 2
+      },
+      "pressure": 4,
+      "score": 0,
+      "threshold": -3
+    },
+    "q036": {
+      "units": [
+        "every",
+        "botanist",
+        "has",
+        "ever",
+        "opened",
+        "the",
+        "crate",
+        "."
+      ],
+      "support": -8,
+      "best_edit": {
+        "position": 5,
+        "replacement": "an",
+        "surface_gain": 2,
+        "schematic_gain": 2
+      },
+      "pressure": 4,
+      "score": -36,
+      "threshold": -3
+    },
+    "q026": {
+      "units": [
+        "the",
+        "apprentice",
+        "has",
+        "not",
+        "seen",
+        "any",
+        "seals",
+        "."
+      ],
+      "support": 4,
+      "best_edit": {
+        "position": 5,
+        "replacement": "no",
+        "surface_gain": 0,
+        "schematic_gain": -1
+      },
+      "pressure": 0,
+      "score": 16,
+      "threshold": -3
+    },
+    "q019": {
+      "units": [
+        "the",
+        "apprentice",
+        "has",
+        "seen",
+        "any",
+        "seals",
+        "."
+      ],
+      "support": 0,
+      "best_edit": {
+        "position": 0,
+        "replacement": "an",
+        "surface_gain": 1,
+        "schematic_gain": -1
+      },
+      "pressure": 0,
+      "score": 0,
+      "threshold": -3
+    },
+    "q004": {
+      "units": [
+        "she",
+        "introduced",
+        "herself",
+        "to",
+        "the",
+        "pilot",
+        "."
+      ],
+      "support": -1,
+      "best_edit": {
+        "position": 2,
+        "replacement": "themselves",
+        "surface_gain": 1,
+        "schematic_gain": 2
+      },
+      "pressure": 3,
+      "score": -7,
+      "threshold": -3
+    },
+    "q010": {
+      "units": [
+        "she",
+        "introduced",
+        "himself",
+        "to",
+        "the",
+        "pilot",
+        "."
+      ],
+      "support": 0,
+      "best_edit": {
+        "position": 2,
+        "replacement": "themselves",
+        "surface_gain": 1,
+        "schematic_gain": 1
+      },
+      "pressure": 2,
+      "score": -2,
+      "threshold": -3
+    },
+    "q001": {
+      "units": [
+        "an",
+        "archivist",
+        "checked",
+        "the",
+        "old",
+        "hinges",
+        "."
+      ],
+      "support": 4,
+      "best_edit": {
+        "position": 3,
+        "replacement": "an",
+        "surface_gain": 0,
+        "schematic_gain": 1
+      },
+      "pressure": 1,
+      "score": 15,
+      "threshold": -3
+    },
+    "q009": {
+      "units": [
+        "a",
+        "archivist",
+        "checked",
+        "the",
+        "old",
+        "hinges",
+        "."
+      ],
+      "support": 2,
+      "best_edit": {
+        "position": 0,
+        "replacement": "an",
+        "surface_gain": 1,
+        "schematic_gain": 1
+      },
+      "pressure": 2,
+      "score": 6,
+      "threshold": -3
+    },
+    "q016": {
+      "units": [
+        "the",
+        "guard",
+        "that",
+        "the",
+        "mechanics",
+        "have",
+        "just",
+        "greeted",
+        "knows",
+        "the",
+        "route",
+        "."
+      ],
+      "support": -2,
+      "best_edit": {
+        "position": 2,
+        "replacement": "which",
+        "surface_gain": 0,
+        "schematic_gain": 2
+      },
+      "pressure": 2,
+      "score": -10,
+      "threshold": -3
+    },
+    "q005": {
+      "units": [
+        "the",
+        "guard",
+        "that",
+        "the",
+        "mechanics",
+        "have",
+        "just",
+        "greeted",
+        "know",
+        "the",
+        "route",
+        "."
+      ],
+      "support": -1,
+      "best_edit": {
+        "position": 2,
+        "replacement": "which",
+        "surface_gain": 0,
+        "schematic_gain": 2
+      },
+      "pressure": 2,
+      "score": -6,
+      "threshold": -3
+    },
+    "q022": {
+      "units": [
+        "which",
+        "labels",
+        "did",
+        "the",
+        "intern",
+        "check",
+        "after",
+        "lunch",
+        "?"
+      ],
+      "support": 2,
+      "best_edit": {
+        "position": 2,
+        "replacement": "does",
+        "surface_gain": 1,
+        "schematic_gain": 3
+      },
+      "pressure": 4,
+      "score": 4,
+      "threshold": -3
+    },
+    "q002": {
+      "units": [
+        "which",
+        "labels",
+        "did",
+        "the",
+        "intern",
+        "checked",
+        "after",
+        "lunch",
+        "?"
+      ],
+      "support": 0,
+      "best_edit": {
+        "position": 3,
+        "replacement": "an",
+        "surface_gain": 2,
+        "schematic_gain": 3
+      },
+      "pressure": 5,
+      "score": -5,
+      "threshold": -3
+    },
+    "q017": {
+      "units": [
+        "the",
+        "mechanic",
+        "repaired",
+        "the",
+        "lock",
+        "yesterday",
+        "."
+      ],
+      "support": 0,
+      "best_edit": {
+        "position": 0,
+        "replacement": "an",
+        "surface_gain": 1,
+        "schematic_gain": 1
+      },
+      "pressure": 2,
+      "score": -2,
+      "threshold": -3
+    },
+    "q025": {
+      "units": [
+        "yesterday",
+        "the",
+        "mechanic",
+        "repaired",
+        "the",
+        "lock",
+        "."
+      ],
+      "support": -3,
+      "best_edit": {
+        "position": 4,
+        "replacement": "an",
+        "surface_gain": 1,
+        "schematic_gain": 2
+      },
+      "pressure": 3,
+      "score": -15,
+      "threshold": -3
+    },
+    "q006": {
+      "units": [
+        "学",
+        "生",
+        "が",
+        "手",
+        "紙",
+        "を",
+        "読",
+        "み",
+        "終",
+        "え",
+        "た",
+        "。"
+      ],
+      "support": 0,
+      "best_edit": {
+        "position": 2,
+        "replacement": "で",
+        "surface_gain": 0,
+        "schematic_gain": 0
+      },
+      "pressure": 0,
+      "score": 0,
+      "threshold": -12
+    },
+    "q018": {
+      "units": [
+        "学",
+        "生",
+        "が",
+        "手",
+        "紙",
+        "に",
+        "読",
+        "み",
+        "終",
+        "え",
+        "た",
+        "。"
+      ],
+      "support": 0,
+      "best_edit": {
+        "position": 2,
+        "replacement": "で",
+        "surface_gain": 0,
+        "schematic_gain": 0
+      },
+      "pressure": 0,
+      "score": 0,
+      "threshold": -12
+    },
+    "q033": {
+      "units": [
+        "母",
+        "は",
+        "棚",
+        "に",
+        "飾",
+        "り",
+        "を",
+        "置",
+        "い",
+        "た",
+        "。"
+      ],
+      "support": -2,
+      "best_edit": {
+        "position": 1,
+        "replacement": "が",
+        "surface_gain": 0,
+        "schematic_gain": 0
+      },
+      "pressure": 0,
+      "score": -8,
+      "threshold": -12
+    },
+    "q013": {
+      "units": [
+        "母",
+        "は",
+        "棚",
+        "を",
+        "飾",
+        "り",
+        "を",
+        "置",
+        "い",
+        "た",
+        "。"
+      ],
+      "support": -2,
+      "best_edit": {
+        "position": 1,
+        "replacement": "が",
+        "surface_gain": 0,
+        "schematic_gain": 0
+      },
+      "pressure": 0,
+      "score": -8,
+      "threshold": -12
+    },
+    "q020": {
+      "units": [
+        "廊",
+        "下",
+        "で",
+        "ガ",
+        "ラ",
+        "ス",
+        "の",
+        "皿",
+        "が",
+        "二",
+        "枚",
+        "割",
+        "れ",
+        "た",
+        "。"
+      ],
+      "support": 1,
+      "best_edit": {
+        "position": 2,
+        "replacement": "が",
+        "surface_gain": 0,
+        "schematic_gain": 0
+      },
+      "pressure": 0,
+      "score": 4,
+      "threshold": -12
+    },
+    "q032": {
+      "units": [
+        "廊",
+        "下",
+        "で",
+        "ガ",
+        "ラ",
+        "ス",
+        "の",
+        "皿",
+        "が",
+        "二",
+        "頭",
+        "割",
+        "れ",
+        "た",
+        "。"
+      ],
+      "support": 1,
+      "best_edit": {
+        "position": 2,
+        "replacement": "が",
+        "surface_gain": 0,
+        "schematic_gain": 0
+      },
+      "pressure": 0,
+      "score": 4,
+      "threshold": -12
+    },
+    "q027": {
+      "units": [
+        "そ",
+        "の",
+        "音",
+        "は",
+        "決",
+        "し",
+        "て",
+        "忘",
+        "れ",
+        "な",
+        "い",
+        "。"
+      ],
+      "support": -1,
+      "best_edit": {
+        "position": 3,
+        "replacement": "が",
+        "surface_gain": 0,
+        "schematic_gain": 1
+      },
+      "pressure": 0,
+      "score": -4,
+      "threshold": -12
+    },
+    "q029": {
+      "units": [
+        "そ",
+        "の",
+        "音",
+        "は",
+        "決",
+        "し",
+        "て",
+        "忘",
+        "れ",
+        "る",
+        "。"
+      ],
+      "support": -5,
+      "best_edit": {
+        "position": 3,
+        "replacement": "が",
+        "surface_gain": 0,
+        "schematic_gain": 1
+      },
+      "pressure": 0,
+      "score": -20,
+      "threshold": -12
+    },
+    "q035": {
+      "units": [
+        "弟",
+        "は",
+        "空",
+        "き",
+        "箱",
+        "を",
+        "赤",
+        "く",
+        "塗",
+        "っ",
+        "た",
+        "。"
+      ],
+      "support": -1,
+      "best_edit": {
+        "position": 1,
+        "replacement": "が",
+        "surface_gain": 0,
+        "schematic_gain": 0
+      },
+      "pressure": 0,
+      "score": -4,
+      "threshold": -12
+    },
+    "q012": {
+      "units": [
+        "弟",
+        "は",
+        "空",
+        "き",
+        "箱",
+        "を",
+        "赤",
+        "い",
+        "塗",
+        "っ",
+        "た",
+        "。"
+      ],
+      "support": -1,
+      "best_edit": {
+        "position": 1,
+        "replacement": "が",
+        "surface_gain": 0,
+        "schematic_gain": 0
+      },
+      "pressure": 0,
+      "score": -4,
+      "threshold": -12
+    },
+    "q015": {
+      "units": [
+        "工",
+        "具",
+        "は",
+        "一",
+        "つ",
+        "も",
+        "残",
+        "っ",
+        "て",
+        "い",
+        "な",
+        "か",
+        "っ",
+        "た",
+        "。"
+      ],
+      "support": 0,
+      "best_edit": {
+        "position": 2,
+        "replacement": "が",
+        "surface_gain": 0,
+        "schematic_gain": 1
+      },
+      "pressure": 0,
+      "score": 0,
+      "threshold": -12
+    },
+    "q003": {
+      "units": [
+        "工",
+        "具",
+        "は",
+        "一",
+        "つ",
+        "も",
+        "残",
+        "っ",
+        "て",
+        "い",
+        "た",
+        "。"
+      ],
+      "support": 0,
+      "best_edit": {
+        "position": 2,
+        "replacement": "が",
+        "surface_gain": 0,
+        "schematic_gain": 1
+      },
+      "pressure": 0,
+      "score": 0,
+      "threshold": -12
+    },
+    "q023": {
+      "units": [
+        "誰",
+        "に",
+        "も",
+        "声",
+        "を",
+        "か",
+        "け",
+        "な",
+        "か",
+        "っ",
+        "た",
+        "学",
+        "生",
+        "が",
+        "、",
+        "そ",
+        "の",
+        "あ",
+        "と",
+        "先",
+        "生",
+        "に",
+        "会",
+        "っ",
+        "た",
+        "。"
+      ],
+      "support": 1,
+      "best_edit": {
+        "position": 13,
+        "replacement": "は",
+        "surface_gain": 1,
+        "schematic_gain": 1
+      },
+      "pressure": 0,
+      "score": 4,
+      "threshold": -12
+    },
+    "q008": {
+      "units": [
+        "誰",
+        "に",
+        "も",
+        "声",
+        "を",
+        "か",
+        "け",
+        "た",
+        "学",
+        "生",
+        "が",
+        "、",
+        "そ",
+        "の",
+        "あ",
+        "と",
+        "先",
+        "生",
+        "に",
+        "会",
+        "わ",
+        "な",
+        "か",
+        "っ",
+        "た",
+        "。"
+      ],
+      "support": -3,
+      "best_edit": {
+        "position": 10,
+        "replacement": "は",
+        "surface_gain": 1,
+        "schematic_gain": 1
+      },
+      "pressure": 0,
+      "score": -12,
+      "threshold": -12
+    },
+    "q011": {
+      "units": [
+        "赤",
+        "い",
+        "旗",
+        "が",
+        "門",
+        "の",
+        "そ",
+        "ば",
+        "に",
+        "あ",
+        "っ",
+        "た",
+        "。"
+      ],
+      "support": 0,
+      "best_edit": {
+        "position": 1,
+        "replacement": "く",
+        "surface_gain": 0,
+        "schematic_gain": 0
+      },
+      "pressure": 0,
+      "score": 0,
+      "threshold": -12
+    },
+    "q014": {
+      "units": [
+        "赤",
+        "く",
+        "旗",
+        "が",
+        "門",
+        "の",
+        "そ",
+        "ば",
+        "に",
+        "あ",
+        "っ",
+        "た",
+        "。"
+      ],
+      "support": 0,
+      "best_edit": {
+        "position": 1,
+        "replacement": "い",
+        "surface_gain": 0,
+        "schematic_gain": 0
+      },
+      "pressure": 0,
+      "score": 0,
+      "threshold": -12
+    },
+    "q031": {
+      "units": [
+        "木",
+        "の",
+        "机",
+        "の",
+        "下",
+        "に",
+        "重",
+        "い",
+        "荷",
+        "物",
+        "が",
+        "あ",
+        "る",
+        "。"
+      ],
+      "support": 0,
+      "best_edit": {
+        "position": 1,
+        "replacement": "が",
+        "surface_gain": 0,
+        "schematic_gain": 0
+      },
+      "pressure": 0,
+      "score": 0,
+      "threshold": -12
+    },
+    "q028": {
+      "units": [
+        "重",
+        "い",
+        "荷",
+        "物",
+        "が",
+        "木",
+        "の",
+        "机",
+        "の",
+        "下",
+        "に",
+        "あ",
+        "る",
+        "。"
+      ],
+      "support": 0,
+      "best_edit": {
+        "position": 1,
+        "replacement": "く",
+        "surface_gain": 0,
+        "schematic_gain": 0
+      },
+      "pressure": 0,
+      "score": 0,
+      "threshold": -12
+    }
+  }
+}

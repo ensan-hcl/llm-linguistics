@@ -1,0 +1,249 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "backend": "codex",
+  "language": "en",
+  "variety": "standard contemporary English",
+  "prompt_variant": "direct",
+  "seed": 1901,
+  "repeats": 1,
+  "batch_size": 1,
+  "items": [
+    {
+      "id": "q034",
+      "sentence": "These lanterns are still glowing.",
+      "condition": "agreement"
+    },
+    {
+      "id": "q007",
+      "sentence": "These lanterns is still glowing.",
+      "condition": "agreement"
+    },
+    {
+      "id": "q021",
+      "sentence": "Those cabinets were locked before dawn.",
+      "condition": "agreement"
+    },
+    {
+      "id": "q030",
+      "sentence": "Those cabinets was locked before dawn.",
+      "condition": "agreement"
+    },
+    {
+      "id": "q024",
+      "sentence": "No botanist has ever opened the crate.",
+      "condition": "polarity"
+    },
+    {
+      "id": "q036",
+      "sentence": "Every botanist has ever opened the crate.",
+      "condition": "polarity"
+    },
+    {
+      "id": "q026",
+      "sentence": "The apprentice has not seen any seals.",
+      "condition": "polarity"
+    },
+    {
+      "id": "q019",
+      "sentence": "The apprentice has seen any seals.",
+      "condition": "polarity"
+    },
+    {
+      "id": "q004",
+      "sentence": "She introduced herself to the pilot.",
+      "condition": "binding"
+    },
+    {
+      "id": "q010",
+      "sentence": "She introduced himself to the pilot.",
+      "condition": "binding"
+    },
+    {
+      "id": "q001",
+      "sentence": "An archivist checked the old hinges.",
+      "condition": "article"
+    },
+    {
+      "id": "q009",
+      "sentence": "A archivist checked the old hinges.",
+      "condition": "article"
+    },
+    {
+      "id": "q016",
+      "sentence": "The guard that the mechanics have just greeted knows the route.",
+      "condition": "long_dependency"
+    },
+    {
+      "id": "q005",
+      "sentence": "The guard that the mechanics have just greeted know the route.",
+      "condition": "long_dependency"
+    },
+    {
+      "id": "q022",
+      "sentence": "Which labels did the intern check after lunch?",
+      "condition": "question_auxiliary"
+    },
+    {
+      "id": "q002",
+      "sentence": "Which labels did the intern checked after lunch?",
+      "condition": "question_auxiliary"
+    },
+    {
+      "id": "q017",
+      "sentence": "The mechanic repaired the lock yesterday.",
+      "condition": "allowed_reordering"
+    },
+    {
+      "id": "q025",
+      "sentence": "Yesterday the mechanic repaired the lock.",
+      "condition": "allowed_reordering"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r000001",
+      "trial": 0,
+      "item_ids": [
+        "q009"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"q009\": \"A archivist checked the old hinges.\"}"
+    },
+    {
+      "id": "r000002",
+      "trial": 0,
+      "item_ids": [
+        "q024"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"q024\": \"No botanist has ever opened the crate.\"}"
+    },
+    {
+      "id": "r000003",
+      "trial": 0,
+      "item_ids": [
+        "q010"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"q010\": \"She introduced himself to the pilot.\"}"
+    },
+    {
+      "id": "r000004",
+      "trial": 0,
+      "item_ids": [
+        "q025"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"q025\": \"Yesterday the mechanic repaired the lock.\"}"
+    },
+    {
+      "id": "r000005",
+      "trial": 0,
+      "item_ids": [
+        "q026"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"q026\": \"The apprentice has not seen any seals.\"}"
+    },
+    {
+      "id": "r000006",
+      "trial": 0,
+      "item_ids": [
+        "q034"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"q034\": \"These lanterns are still glowing.\"}"
+    },
+    {
+      "id": "r000007",
+      "trial": 0,
+      "item_ids": [
+        "q021"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"q021\": \"Those cabinets were locked before dawn.\"}"
+    },
+    {
+      "id": "r000008",
+      "trial": 0,
+      "item_ids": [
+        "q007"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"q007\": \"These lanterns is still glowing.\"}"
+    },
+    {
+      "id": "r000009",
+      "trial": 0,
+      "item_ids": [
+        "q036"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"q036\": \"Every botanist has ever opened the crate.\"}"
+    },
+    {
+      "id": "r000010",
+      "trial": 0,
+      "item_ids": [
+        "q004"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"q004\": \"She introduced herself to the pilot.\"}"
+    },
+    {
+      "id": "r000011",
+      "trial": 0,
+      "item_ids": [
+        "q019"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"q019\": \"The apprentice has seen any seals.\"}"
+    },
+    {
+      "id": "r000012",
+      "trial": 0,
+      "item_ids": [
+        "q022"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"q022\": \"Which labels did the intern check after lunch?\"}"
+    },
+    {
+      "id": "r000013",
+      "trial": 0,
+      "item_ids": [
+        "q005"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"q005\": \"The guard that the mechanics have just greeted know the route.\"}"
+    },
+    {
+      "id": "r000014",
+      "trial": 0,
+      "item_ids": [
+        "q002"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"q002\": \"Which labels did the intern checked after lunch?\"}"
+    },
+    {
+      "id": "r000015",
+      "trial": 0,
+      "item_ids": [
+        "q016"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"q016\": \"The guard that the mechanics have just greeted knows the route.\"}"
+    },
+    {
+      "id": "r000016",
+      "trial": 0,
+      "item_ids": [
+        "q001"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"q001\": \"An archivist checked the old hinges.\"}"
+    },
+    {
+      "id": "r000017",
+      "trial": 0,
+      "item_ids": [
+        "q030"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"q030\": \"Those cabinets was locked before dawn.\"}"
+    },
+    {
+      "id": "r000018",
+      "trial": 0,
+      "item_ids": [
+        "q017"
+      ],
+      "prompt": "Is each sentence grammatical in standard contemporary English?\nUse only your own linguistic intuition. Do not use any tools, programs, code, internet resources, files, other agents, or external references. Judge grammaticality, not plausibility, truth, frequency, register preference, or style. Treat each sentence independently and literally; do not repair it. Return exactly one JSON object mapping each supplied ID to true (grammatical) or false (ungrammatical). Do not explain your judgments.\n\n{\"q017\": \"The mechanic repaired the lock yesterday.\"}"
+    }
+  ]
+}

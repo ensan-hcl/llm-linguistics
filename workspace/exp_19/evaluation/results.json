@@ -1,0 +1,191 @@
+{
+  "saved_observations": {
+    "corpus_sha256": "cd889a483bc45fd9c58543bd12ab1b2b4339182d2975cc7393615db19d0e77d2",
+    "texts": 15367,
+    "judgments": 16559,
+    "exp17": {
+      "sha256": "8eaa8d5c57f3bfa482e00414716b7e8e328d17541cd39aedd44ea3719b5f25da",
+      "zip_mdl_bytes": 85034.173165,
+      "matched_mdl_bytes": 75271.173165,
+      "zip_source_bytes": 42229,
+      "zip_parameter_bytes": 25659,
+      "zip_repair_bytes": 15398,
+      "exact_repairs": 1114,
+      "repairs_by_language": {
+        "en": 334,
+        "ja": 780
+      }
+    },
+    "exp19": {
+      "sha256": "dbda70cf1c1baaa630c0fd244585bf459cd085291d53730f7d99b3637e7f5cdb",
+      "zip_mdl_bytes": 39751.298165,
+      "matched_mdl_bytes": 39587.298165,
+      "zip_source_bytes": 5809,
+      "zip_parameter_bytes": 6634,
+      "zip_repair_bytes": 26412,
+      "exact_repairs": 2314,
+      "repairs_by_language": {
+        "en": 1023,
+        "ja": 1291
+      }
+    },
+    "strength_without_competition": {
+      "sha256": "2a0d0c98969669272f005e9743184664a7665befc244888a925e81837ea2a5f9",
+      "zip_mdl_bytes": 39829.298165,
+      "matched_mdl_bytes": 39665.298165,
+      "zip_source_bytes": 5809,
+      "zip_parameter_bytes": 6634,
+      "zip_repair_bytes": 26481,
+      "exact_repairs": 2325,
+      "repairs_by_language": {
+        "en": 1034,
+        "ja": 1291
+      }
+    },
+    "pure_stability": {
+      "sha256": "c083b3a2229f10a86fea4ed5ed6e50d4a7fe3203a5bbb61a29c8fbb1ef870427",
+      "zip_mdl_bytes": 55012.173165,
+      "matched_mdl_bytes": 54848.173165,
+      "zip_source_bytes": 5809,
+      "zip_parameter_bytes": 6634,
+      "zip_repair_bytes": 41663,
+      "exact_repairs": 3984,
+      "repairs_by_language": {
+        "en": 2285,
+        "ja": 1699
+      }
+    },
+    "repair_changes": {
+      "removed": 281,
+      "introduced": 1481
+    }
+  },
+  "model_sensitivity": {
+    "strength_trimmed": {
+      "sha256": "931daeb3c3ffbc3be7eeb67e80cdcf7c5970c0ab675cd5251f3e1baebfe483fe",
+      "zip_mdl_bytes": 38026.298165,
+      "matched_mdl_bytes": 38320.298165,
+      "zip_source_bytes": 4188,
+      "zip_parameter_bytes": 6577,
+      "zip_repair_bytes": 26481,
+      "exact_repairs": 2325,
+      "repairs_by_language": {
+        "en": 1034,
+        "ja": 1291
+      }
+    },
+    "wider_exp19": {
+      "sha256": "51d2fcaca40ca98479eaab5937b3c9030174b3c44386a5eb1a781ab4c4c17d9f",
+      "zip_mdl_bytes": 43650.371286,
+      "matched_mdl_bytes": 43486.371286,
+      "zip_source_bytes": 5809,
+      "zip_parameter_bytes": 15400,
+      "zip_repair_bytes": 21545,
+      "exact_repairs": 1788,
+      "repairs_by_language": {
+        "en": 820,
+        "ja": 968
+      }
+    }
+  },
+  "constant_controls": {
+    "0": {
+      "zip_mdl_bytes": 93288.791607,
+      "exact_repairs": 10706
+    },
+    "1": {
+      "zip_mdl_bytes": 48918.173165,
+      "exact_repairs": 4620
+    }
+  },
+  "terra_probes": {
+    "judgments": 36,
+    "texts": 36,
+    "models": {
+      "exp17": {
+        "en": {
+          "correct_texts": 16,
+          "texts": 18,
+          "correct_pairs": 7,
+          "pairs": 9
+        },
+        "ja": {
+          "correct_texts": 14,
+          "texts": 18,
+          "correct_pairs": 5,
+          "pairs": 9
+        }
+      },
+      "exp19": {
+        "en": {
+          "correct_texts": 11,
+          "texts": 18,
+          "correct_pairs": 3,
+          "pairs": 9
+        },
+        "ja": {
+          "correct_texts": 14,
+          "texts": 18,
+          "correct_pairs": 5,
+          "pairs": 9
+        }
+      },
+      "strength_without_competition": {
+        "en": {
+          "correct_texts": 9,
+          "texts": 18,
+          "correct_pairs": 1,
+          "pairs": 9
+        },
+        "ja": {
+          "correct_texts": 14,
+          "texts": 18,
+          "correct_pairs": 5,
+          "pairs": 9
+        }
+      },
+      "pure_stability": {
+        "en": {
+          "correct_texts": 8,
+          "texts": 18,
+          "correct_pairs": 0,
+          "pairs": 9
+        },
+        "ja": {
+          "correct_texts": 13,
+          "texts": 18,
+          "correct_pairs": 4,
+          "pairs": 9
+        }
+      }
+    }
+  },
+  "query_independence": {
+    "shuffled_corpus_texts": 15367,
+    "fresh_singleton_probe_processes": 36
+  },
+  "compact_training": {
+    "en": {
+      "contrast_pairs": 389,
+      "features": 1707,
+      "absolute_training_errors": 1034
+    },
+    "ja": {
+      "contrast_pairs": 921,
+      "features": 174,
+      "absolute_training_errors": 1291
+    }
+  },
+  "wide_training": {
+    "en": {
+      "contrast_pairs": 389,
+      "features": 2606,
+      "absolute_training_errors": 827
+    },
+    "ja": {
+      "contrast_pairs": 921,
+      "features": 1941,
+      "absolute_training_errors": 979
+    }
+  }
+}
