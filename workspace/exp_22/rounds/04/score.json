@@ -1,0 +1,624 @@
+{
+  "cycle": 4,
+  "cumulative_texts": 400,
+  "new_judgments": 100,
+  "prefit_correct": 84,
+  "errors_by_family": {
+    "nominal": {
+      "underaccept": 2
+    },
+    "relative": {
+      "underaccept": 1
+    },
+    "word-order": {},
+    "question": {
+      "underaccept": 8
+    },
+    "ba-bei": {},
+    "aspect": {
+      "underaccept": 3
+    },
+    "negation": {},
+    "complement": {
+      "underaccept": 1
+    },
+    "adverbial": {
+      "underaccept": 1
+    }
+  },
+  "error_examples": {
+    "overaccept": [],
+    "underaccept": [
+      {
+        "text": "编辑看不看同学的地图？",
+        "condition": "question/4/4"
+      },
+      {
+        "text": "研究员在办公室笑了五个小时。",
+        "condition": "aspect/4/6"
+      },
+      {
+        "text": "老师为什么在办公室等候？",
+        "condition": "question/2/10"
+      },
+      {
+        "text": "小李找到了那只。",
+        "condition": "nominal/6/11"
+      },
+      {
+        "text": "朋友看不看他的书？",
+        "condition": "question/4/15"
+      },
+      {
+        "text": "司机在出发车站了。",
+        "condition": "adverbial/4/19"
+      },
+      {
+        "text": "医生看不看志愿者的椅子？",
+        "condition": "question/4/23"
+      },
+      {
+        "text": "画家为什么在邮局出现？",
+        "condition": "question/2/25"
+      },
+      {
+        "text": "工人在教室休息了三个小时。",
+        "condition": "aspect/4/27"
+      },
+      {
+        "text": "阿姨整理了作家在诊所看的椅子。",
+        "condition": "relative/2/31"
+      },
+      {
+        "text": "老师看不看小李的信？",
+        "condition": "question/4/33"
+      },
+      {
+        "text": "我在邮局笑得很高兴。",
+        "condition": "complement/4/36"
+      }
+    ]
+  },
+  "before": {
+    "features": [
+      "after-subject-time",
+      "bare-dem",
+      "negative-movement",
+      "optional-subject"
+    ],
+    "archive_bytes": 3827,
+    "structure_bytes": 3058,
+    "repair_bytes_increment": 769,
+    "repairs": 56,
+    "feature_additions": [],
+    "feature_removals": []
+  },
+  "adopted": [
+    "after-subject-time",
+    "bare-dem",
+    "durative",
+    "negative-movement",
+    "optional-subject"
+  ],
+  "after": {
+    "features": [
+      "after-subject-time",
+      "bare-dem",
+      "durative",
+      "negative-movement",
+      "optional-subject"
+    ],
+    "archive_bytes": 3821,
+    "structure_bytes": 3095,
+    "repair_bytes_increment": 726,
+    "repairs": 53,
+    "feature_additions": [
+      "durative"
+    ],
+    "feature_removals": []
+  },
+  "removed_repairs": 3,
+  "added_repairs": 0,
+  "archive_sha256": "e5f9d3217d55751e48a90db2b1afb9c0f1d9a8a6f0ea1b2949fa31bde837859c",
+  "candidates": [
+    {
+      "features": [
+        "after-subject-time",
+        "bare-dem",
+        "negative-movement",
+        "optional-subject"
+      ],
+      "archive_bytes": 3827,
+      "structure_bytes": 3058,
+      "repair_bytes_increment": 769,
+      "repairs": 56,
+      "feature_additions": [],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "bare-dem",
+        "negative-movement",
+        "optional-subject",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 3863,
+      "structure_bytes": 3151,
+      "repair_bytes_increment": 712,
+      "repairs": 49,
+      "feature_additions": [
+        "wh-no-ma"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "bare-dem",
+        "negative-movement",
+        "optional-subject",
+        "polar-anot-a"
+      ],
+      "archive_bytes": 3895,
+      "structure_bytes": 3121,
+      "repair_bytes_increment": 774,
+      "repairs": 56,
+      "feature_additions": [
+        "polar-anot-a"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "bare-dem",
+        "in-situ-adjunct",
+        "negative-movement",
+        "optional-subject"
+      ],
+      "archive_bytes": 3944,
+      "structure_bytes": 3081,
+      "repair_bytes_increment": 863,
+      "repairs": 69,
+      "feature_additions": [
+        "in-situ-adjunct"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "bare-dem",
+        "negative-movement",
+        "optional-subject",
+        "particle-distribution"
+      ],
+      "archive_bytes": 3886,
+      "structure_bytes": 3114,
+      "repair_bytes_increment": 772,
+      "repairs": 56,
+      "feature_additions": [
+        "particle-distribution"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "aspect-negation",
+        "bare-dem",
+        "negative-movement",
+        "optional-subject"
+      ],
+      "archive_bytes": 3889,
+      "structure_bytes": 3121,
+      "repair_bytes_increment": 768,
+      "repairs": 56,
+      "feature_additions": [
+        "aspect-negation"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "bare-dem",
+        "negative-movement",
+        "optional-subject",
+        "progressive"
+      ],
+      "archive_bytes": 3836,
+      "structure_bytes": 3079,
+      "repair_bytes_increment": 757,
+      "repairs": 55,
+      "feature_additions": [
+        "progressive"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "bare-dem",
+        "negative-movement",
+        "optional-subject",
+        "result-object-order"
+      ],
+      "archive_bytes": 3855,
+      "structure_bytes": 3084,
+      "repair_bytes_increment": 771,
+      "repairs": 56,
+      "feature_additions": [
+        "result-object-order"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "bare-dem",
+        "experiential",
+        "negative-movement",
+        "optional-subject"
+      ],
+      "archive_bytes": 3865,
+      "structure_bytes": 3092,
+      "repair_bytes_increment": 773,
+      "repairs": 56,
+      "feature_additions": [
+        "experiential"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "bare-dem",
+        "durative",
+        "negative-movement",
+        "optional-subject"
+      ],
+      "archive_bytes": 3821,
+      "structure_bytes": 3095,
+      "repair_bytes_increment": 726,
+      "repairs": 53,
+      "feature_additions": [
+        "durative"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "bare-dem",
+        "class-agreement",
+        "negative-movement",
+        "optional-subject"
+      ],
+      "archive_bytes": 3869,
+      "structure_bytes": 3098,
+      "repair_bytes_increment": 771,
+      "repairs": 56,
+      "feature_additions": [
+        "class-agreement"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "negative-movement",
+        "optional-subject"
+      ],
+      "archive_bytes": 4231,
+      "structure_bytes": 3045,
+      "repair_bytes_increment": 1186,
+      "repairs": 116,
+      "feature_additions": [],
+      "feature_removals": [
+        "bare-dem"
+      ]
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "bare-dem",
+        "negative-movement",
+        "open-noun",
+        "optional-subject"
+      ],
+      "archive_bytes": 3851,
+      "structure_bytes": 3080,
+      "repair_bytes_increment": 771,
+      "repairs": 56,
+      "feature_additions": [
+        "open-noun"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "bare-dem",
+        "negative-movement",
+        "optional-subject",
+        "stacked-modifiers"
+      ],
+      "archive_bytes": 3849,
+      "structure_bytes": 3077,
+      "repair_bytes_increment": 772,
+      "repairs": 56,
+      "feature_additions": [
+        "stacked-modifiers"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "bare-dem",
+        "bare-number",
+        "negative-movement",
+        "optional-subject"
+      ],
+      "archive_bytes": 3949,
+      "structure_bytes": 3069,
+      "repair_bytes_increment": 880,
+      "repairs": 70,
+      "feature_additions": [
+        "bare-number"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "bare-dem",
+        "negative-movement",
+        "optional-subject"
+      ],
+      "archive_bytes": 3935,
+      "structure_bytes": 3043,
+      "repair_bytes_increment": 892,
+      "repairs": 71,
+      "feature_additions": [],
+      "feature_removals": [
+        "after-subject-time"
+      ]
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "bare-dem",
+        "optional-subject"
+      ],
+      "archive_bytes": 3922,
+      "structure_bytes": 3033,
+      "repair_bytes_increment": 889,
+      "repairs": 69,
+      "feature_additions": [],
+      "feature_removals": [
+        "negative-movement"
+      ]
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "bare-dem",
+        "negative-movement"
+      ],
+      "archive_bytes": 3946,
+      "structure_bytes": 3044,
+      "repair_bytes_increment": 902,
+      "repairs": 73,
+      "feature_additions": [],
+      "feature_removals": [
+        "optional-subject"
+      ]
+    },
+    {
+      "features": [
+        "negative-movement",
+        "optional-subject"
+      ],
+      "archive_bytes": 4311,
+      "structure_bytes": 3028,
+      "repair_bytes_increment": 1283,
+      "repairs": 131,
+      "feature_additions": [],
+      "feature_removals": [
+        "after-subject-time",
+        "bare-dem"
+      ]
+    },
+    {
+      "features": [
+        "bare-dem",
+        "optional-subject"
+      ],
+      "archive_bytes": 4026,
+      "structure_bytes": 3015,
+      "repair_bytes_increment": 1011,
+      "repairs": 84,
+      "feature_additions": [],
+      "feature_removals": [
+        "after-subject-time",
+        "negative-movement"
+      ]
+    },
+    {
+      "features": [
+        "bare-dem",
+        "negative-movement"
+      ],
+      "archive_bytes": 4022,
+      "structure_bytes": 3022,
+      "repair_bytes_increment": 1000,
+      "repairs": 88,
+      "feature_additions": [],
+      "feature_removals": [
+        "after-subject-time",
+        "optional-subject"
+      ]
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "optional-subject"
+      ],
+      "archive_bytes": 4199,
+      "structure_bytes": 3015,
+      "repair_bytes_increment": 1184,
+      "repairs": 116,
+      "feature_additions": [],
+      "feature_removals": [
+        "bare-dem",
+        "negative-movement"
+      ]
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "negative-movement"
+      ],
+      "archive_bytes": 4213,
+      "structure_bytes": 3029,
+      "repair_bytes_increment": 1184,
+      "repairs": 116,
+      "feature_additions": [],
+      "feature_removals": [
+        "bare-dem",
+        "optional-subject"
+      ]
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "bare-dem"
+      ],
+      "archive_bytes": 4021,
+      "structure_bytes": 3018,
+      "repair_bytes_increment": 1003,
+      "repairs": 86,
+      "feature_additions": [],
+      "feature_removals": [
+        "negative-movement",
+        "optional-subject"
+      ]
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "bare-dem",
+        "negative-movement",
+        "optional-subject",
+        "polar-anot-a",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 3927,
+      "structure_bytes": 3210,
+      "repair_bytes_increment": 717,
+      "repairs": 49,
+      "feature_additions": [
+        "polar-anot-a",
+        "wh-no-ma"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "bare-dem",
+        "in-situ-adjunct",
+        "negative-movement",
+        "optional-subject",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 3911,
+      "structure_bytes": 3175,
+      "repair_bytes_increment": 736,
+      "repairs": 50,
+      "feature_additions": [
+        "in-situ-adjunct",
+        "wh-no-ma"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "bare-dem",
+        "negative-movement",
+        "optional-subject",
+        "particle-distribution",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 3921,
+      "structure_bytes": 3206,
+      "repair_bytes_increment": 715,
+      "repairs": 49,
+      "feature_additions": [
+        "particle-distribution",
+        "wh-no-ma"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "bare-dem",
+        "in-situ-adjunct",
+        "negative-movement",
+        "optional-subject",
+        "polar-anot-a"
+      ],
+      "archive_bytes": 4012,
+      "structure_bytes": 3143,
+      "repair_bytes_increment": 869,
+      "repairs": 69,
+      "feature_additions": [
+        "in-situ-adjunct",
+        "polar-anot-a"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "bare-dem",
+        "negative-movement",
+        "optional-subject",
+        "particle-distribution",
+        "polar-anot-a"
+      ],
+      "archive_bytes": 3952,
+      "structure_bytes": 3172,
+      "repair_bytes_increment": 780,
+      "repairs": 56,
+      "feature_additions": [
+        "particle-distribution",
+        "polar-anot-a"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "bare-dem",
+        "in-situ-adjunct",
+        "negative-movement",
+        "optional-subject",
+        "particle-distribution"
+      ],
+      "archive_bytes": 4005,
+      "structure_bytes": 3139,
+      "repair_bytes_increment": 866,
+      "repairs": 69,
+      "feature_additions": [
+        "in-situ-adjunct",
+        "particle-distribution"
+      ],
+      "feature_removals": []
+    }
+  ]
+}
