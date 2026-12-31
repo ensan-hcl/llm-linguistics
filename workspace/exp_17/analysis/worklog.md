@@ -1672,7 +1672,8 @@ MDL stays at 75,271.173 B.
 | Japanese one-character contrasts jointly correct | 199 / 921 | 658 / 921 |
 
 In separate ZIP members, executable source grows from 8,614 to
-42,229 B. Lexicon storage falls from 35,642 to 25,659 B, and
+42,229 B, including vocabulary declared in source. The separate
+lexicon member falls from 35,642 to 25,659 B, and
 exact corrections fall from 39,694 to 15,398 B. Exp17 has no
 surface-rule member. After matching the lexicon and repair
 encodings and bundling source, the full-lexicon gain is about
@@ -1730,3 +1731,22 @@ lexicons and exp16 with each restricted scope.
 The selected archive was used for the normal `cycle --prepare-only`
 entry point. Two invocations froze the same first batch of 100
 forecasts, and no observations were collected.
+
+### Archive verification
+
+The archive with SHA-256
+`8eaa8d5c57f3bfa482e00414716b7e8e328d17541cd39aedd44ea3719b5f25da`
+reproduces all 15,326 unanimous texts. Four of the 41 mixed texts
+receive a different binary answer from exp16. The corresponding
+mixed-observation cost is included in the MDL. English corrections
+comprise 163 false accepts and 171 false rejects. Japanese corrections
+comprise 728 false accepts and 52 false rejects.
+
+All 15,367 predictions agree between the normal batch, the shuffled
+batch, and individual calls in fresh processes. Replay verifies 50
+archived rounds and their 5,000 judgments. `compare --normalized`
+refits exactly the same archive, and `pack` produces the same digest.
+The shared chart recognizer exposes derivations for inspection.
+Running both archives with the chart runtime from before that change
+reproduces all 15,367 predictions of each archive.
+The full test suite passes all 320 tests. Ruff and ty checks pass.
