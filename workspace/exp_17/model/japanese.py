@@ -365,8 +365,6 @@ IMPERATIVE_END = re.compile(
     r"(?:[いきぎしちにびみりっん]て|[いん]で)|なさい|ください|下さい)$"
 )
 QUESTION_CUE = re.compile(r"(?:誰|だれ|何|なに|どこ|どう|どの|いつ|なぜ|どうして|いくら)")
-NOMINAL_END = re.compile(r"(?:[一-龯ァ-ヿ][一-龯ァ-ヿー]+|な[一-龯ァ-ヿー]+)$")
-NOMINAL_DEPENDENT = re.compile(r"(?:の|[るた]|ない|な)[一-龯ァ-ヿー]+$")
 
 ASSERTION_END = re.compile(r"[いうくぐすつぬぶむるたんだれえかねよわぞさなろ]$")
 
@@ -598,6 +596,10 @@ CLAUSE_CONSTRAINTS = {
         r"|[一-龯][ぁ-ん]{0,5}[かがさざたなばまらわ]なく(?:のを|こと[をがはに])"
     ),
     "ADNOMINAL_JUNCTION": re.compile(rf"{ADNOMINAL_PAST}の(?=[一-龯ァ-ヿー]{{1,14}}[がをはに])"),
+    "EVENT_ARGUMENT_MARKING": re.compile(
+        rf"{FINITE_CLAUSE_END}は(?:{I_STEM}い|{NA_STEM}だ|困難だ|可能だ|不可能だ)"
+        rf"{CASE_SELECTION_EDGE}"
+    ),
     "ANIMATE_MOTION": re.compile(
         rf"{ANIMATE_ACTOR}を(?:眠(?:った|る|らない|りました)|寝(?:た|る|ていた|ない)"
         r"|歩(?:いた|く|かない)|走(?:った|る|らない)|入(?:った|る|らない))" + CASE_SELECTION_EDGE

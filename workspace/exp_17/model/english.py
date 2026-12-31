@@ -282,6 +282,27 @@ HUMAN_COMPOUND_STEMS = {
     "repair",
     "gentle",
 }
+TAG_BINDERS = {
+    "i": ("first",),
+    "you": ("plural",),
+    "we": ("plural",),
+    "they": ("plural",),
+    "he": ("third_male", "third_person", "third_animal", "third_unknown"),
+    "she": ("third_female", "third_person", "third_animal", "third_unknown"),
+    "it": ("third_inanimate", "third_animal", "third_collective", "third_unknown"),
+}
+TAG_CLITICS = {
+    "am": "'m",
+    "is": "'s",
+    "are": "'re",
+    "has": "'s",
+    "have": "'ve",
+    "had": "'d",
+    "will": "'ll",
+    "would": "'d",
+}
+
+
 NONPOSSESSIVE_CLITIC_HOSTS = {
     "he",
     "she",
@@ -322,6 +343,19 @@ OBJECT_BINDERS = {
     "us": "plural",
     "them": "plural",
 }
+
+
+def auxiliary_tag(tokens: list[str]) -> tuple[int, str, str] | None:
+    if len(tokens) < 4 or tokens[-1].lower() not in TAG_BINDERS:
+        return None
+    pronoun = tokens[-1].lower()
+    start = -4 if tokens[-2].lower() in {"n't", "not"} else -3
+    if tokens[start] != "," or (tokens[0].lower() in TAG_BINDERS and tokens[0].lower() != pronoun):
+        return None
+    auxiliary = tokens[start + 1].lower()
+    if auxiliary == "are" and pronoun == "i" and start == -4:
+        auxiliary = "am"
+    return len(tokens) + start, pronoun, auxiliary
 
 
 class English:
@@ -635,6 +669,7 @@ class English:
             for index, token in enumerate(tokens):
                 if token.lower() in {"what", "which", "whose"}:
                     labels[index] = labels[index] | {"ECHO"}
+        tag = auxiliary_tag(tokens) if sentence.rstrip().endswith("?") else None
         ellipses = self.nominal_ellipsis(tokens, labels)
         lexicon: dict[str, set[str]] = defaultdict(set)
         symbols = [f"{index} " for index in range(len(tokens))]
@@ -695,6 +730,22 @@ class English:
                     for kind in ("ADVERB", "PREVERBAL")
                     if kind in categories or token.lower() == "ever"
                 )
+            if tag:
+                start, pronoun, auxiliary = tag
+                binders = TAG_BINDERS[pronoun]
+                agreement = binders[0].partition("_")[0]
+                if position < start and token.lower() in {auxiliary, TAG_CLITICS.get(auxiliary)}:
+                    for category in categories & {
+                        f"BE_{agreement}",
+                        f"DO_{agreement}",
+                        f"HAVE_{agreement}",
+                        "MODAL",
+                    }:
+                        lexicon[f"ECHO_{category}"].add(symbol)
+                if position == start:
+                    span = "".join(symbols[position:])
+                    for binder in binders:
+                        lexicon[f"QUESTION_TAG_{binder}"].add(span)
             for category in categories:
                 lexicon[category].add(symbol)
         for index in range(len(tokens) - 1):

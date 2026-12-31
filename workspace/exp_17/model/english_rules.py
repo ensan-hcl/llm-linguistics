@@ -226,11 +226,22 @@ def build_rules(*, polarity: bool = False) -> dict[str, list[Rule]]:
     add("BCOMP", "DEGREE_PROPERTY", "RESULT_DEGREE_CLAUSE")
     add("RESULT_DEGREE_CLAUSE", "@RESULT_DEGREE @ADJ @DECLARATIVE_C CLAUSE")
     add("BCOMP", "@ADJ", "@STATE_ADJ", "OBJECT", "LOC_PP", "PROGRESSIVE", "PASSIVE_STATE")
-    add("EVALUATION", "@CLAUSAL_PROPERTY", "@EVALUATIVE_ADJ", "@DET_SG @EVALUATIVE_NOUN")
+    add(
+        "EVALUATION",
+        "@CLAUSAL_PROPERTY",
+        "@EVALUATIVE_ADJ",
+        "@DET_SG @EVALUATIVE_NOUN",
+        "@TOUGH_ADJ",
+    )
     add(
         "EVALUATION", "@NEG EVALUATION", "@EVALUATIVE_DEGREE EVALUATION", "@EVALUATIVE_WORTH @V_ING"
     )
-    add("EVALUATIVE_CLAUSE", "EVALUATION @DECLARATIVE_C CLAUSE")
+    add(
+        "EVALUATIVE_CLAUSE",
+        "EVALUATION @DECLARATIVE_C CLAUSE",
+        "EVALUATION INFINITIVE",
+        "EVALUATION @FOR OBJECT INFINITIVE",
+    )
     add("RAISED_EVALUATION", "@IT @TO @BE_BASE EVALUATIVE_CLAUSE", "@IT EVALUATIVE_CLAUSE")
     add("SIMPLE", "IT_COPULA IT_COMPLEMENT", "IT_COPULA @NEG IT_COMPLEMENT")
     add("QUESTION", "@BE_third @IT IT_COMPLEMENT", "@BE_third @CONTRACTED_NEG @IT IT_COMPLEMENT")
@@ -381,6 +392,8 @@ def build_rules(*, polarity: bool = False) -> dict[str, list[Rule]]:
         add("LOCAL_CONTROL_TO", f"{controller} INFINITIVE_BOUND_{binder}")
         add("LOCAL_CONTROL_BARE", f"{controller} BARE_BOUND_{binder}")
         add("LOCAL_CONTROL_ING", f"{controller} PROGRESSIVE_BOUND_{binder}")
+    for binder in TYPED_BINDERS:
+        add("ROOT", f"SUBJ_{binder} TAG_PRED_{binder} @QUESTION_TAG_{binder}")
     typed_subjects(rules)
     bind_reflexives(rules)
     if polarity:
@@ -417,7 +430,13 @@ def reflexive_forms(binder: str) -> tuple[str, ...]:
 def add_auxiliary_patterns(add: Callable[..., None], agreement: str) -> None:
     subject = f"SUBJ_{agreement}"
     for verb, (phrase, gapped) in AUXILIARY_PREDICATES.items():
-        auxiliary = "@MODAL" if verb == "MODAL" else f"@{verb}_{agreement}"
+        lexical_auxiliary = "MODAL" if verb == "MODAL" else f"{verb}_{agreement}"
+        auxiliary = f"@{lexical_auxiliary}"
+        add(
+            f"TAG_PRED_{agreement}",
+            f"@ECHO_{lexical_auxiliary} {phrase}",
+            f"@ECHO_{lexical_auxiliary} @NEG {phrase}",
+        )
         add(f"PRED_{agreement}", f"{auxiliary} {phrase}", f"{auxiliary} @NEG {phrase}")
         add(f"GAP_PRED_{agreement}", f"{auxiliary} {gapped}", f"{auxiliary} @NEG {gapped}")
         add(
@@ -519,6 +538,11 @@ def bind_reflexives(rules: dict[str, list[Rule]]) -> None:
         rules[renamed["GERUNDIAL_CLAUSE"]].extend(
             (reflexive, renamed["PROGRESSIVE"]) for reflexive in reflexive_forms(group)
         )
+        generic_tag = f"TAG_PRED_{group.partition('_')[0]}"
+        rules[f"TAG_PRED_{group}"] = [
+            tuple(renamed.get(symbol, symbol) for symbol in alternative)
+            for alternative in rules[generic_tag]
+        ]
         predicate = f"PRED_{group}"
         rules[predicate] = [
             tuple(renamed.get(symbol, symbol) for symbol in rhs) for rhs in rules[predicate]

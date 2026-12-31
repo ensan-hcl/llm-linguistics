@@ -1597,3 +1597,23 @@ These revisions remove 12 repairs and introduce none.
 There are 1,136 structural errors and exact repair keys.
 Matched MDL is 74,723.173 B and separate archive MDL is
 84,281.173 B.
+
+### Clausal arguments and auxiliary tags
+
+English evaluative predicates can select a finite clause, an
+infinitive, or an infinitive with a `for` subject. Raising
+predicates such as `find` license the placeholder `it` in
+front of the evaluative phrase. Japanese evaluative predicates
+distinguish a nominalized clause such as `この本を読むのは難しい`
+from a bare finite clause marked as an argument.
+
+A question tag references the auxiliary and subject features
+of its matrix clause. The rule accepts `The doctors were ready,
+weren’t they?` and rejects mismatched agreement or auxiliary
+tense. `Aren’t I?` has the first-person reading of `am`.
+Lexical-verb tags with do-support added about 100 B to the
+trial without removing any further corpus repairs.
+
+These revisions remove nine repairs and introduce none.
+There are 1,127 structural errors and exact repairs. Matched
+MDL is 75,125.173 B and separate archive MDL is 84,860.173 B.

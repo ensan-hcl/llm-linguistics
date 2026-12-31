@@ -144,6 +144,7 @@ def closed_classes() -> dict[str, set[str]]:
         "FOCUS": "only even",
         "TO": "to",
         "BY": "by",
+        "FOR": "for",
         "BARE_PLACE": "school home work church bed hospital college university town prison",
         "TRANSPORT": "bus train plane car taxi boat bicycle foot",
         "THERE": "there",
@@ -572,6 +573,22 @@ IRREGULAR_COMPLEMENTS = {
 }
 
 
+EXTRAPOSITION_CAUSATIVES = {
+    "make",
+    "force",
+    "cause",
+    "compel",
+    "pressure",
+    "ascertain",
+    "show",
+    "demonstrate",
+    "prove",
+    "find",
+    "consider",
+    "judge",
+}
+
+
 def complement_projections(word: str, categories: set[str]) -> set[str]:
     forms = {tag[2:] for tag in categories if tag.startswith("V_")}
     if not forms:
@@ -580,6 +597,8 @@ def complement_projections(word: str, categories: set[str]) -> set[str]:
     frames = set(IRREGULAR_COMPLEMENTS.get(word, ()))
     for stem in stems:
         frames.update(LEMMA_COMPLEMENTS.get(stem, ()))
+    if stems & EXTRAPOSITION_CAUSATIVES:
+        frames.add("RAISE_IT")
     if frames & {"CONTENT", "BRIDGE"}:
         if stems & POLAR_ONLY:
             frames.discard("CONTENT")

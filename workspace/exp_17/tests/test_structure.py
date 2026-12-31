@@ -53,6 +53,21 @@ def test_controlled_predicates_take_their_own_actor(grammar: Grammar) -> None:
     assert not grammar.parse("母は弟へ魚を食べてほしい。")
 
 
+def test_clausal_argument_keeps_its_selected_form(grammar: Grammar) -> None:
+    assert grammar.parse("The attorney found it difficult to leave.")
+    assert grammar.parse("The evidence showed it to be true that she had left.")
+    assert grammar.parse("この本を読むのは難しい。")
+    assert not grammar.parse("この本を読むは難しい。")
+
+
+def test_tag_question_reuses_the_matrix_auxiliary_and_subject(grammar: Grammar) -> None:
+    assert grammar.parse("The doctors were ready, weren't they?")
+    assert not grammar.parse("The doctors were ready, wasn't they?")
+    assert grammar.parse("I am ready, aren't I?")
+    assert not grammar.parse("She is ready, wasn't she?")
+    assert not grammar.parse("We were ready, weren't they?")
+
+
 def test_japanese_finite_complements_select_a_clause_marker(grammar: Grammar) -> None:
     assert grammar.parse("彼女は明日休むと言った。")
     assert not grammar.parse("彼女は明日休むを言った。")
