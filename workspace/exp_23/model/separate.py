@@ -1,4 +1,3 @@
-import json
 from functools import cache
 from pathlib import Path
 
@@ -18,11 +17,6 @@ def english() -> English:
     return English(read_english(ROOT / "bilingual" / "en.bin"))
 
 
-@cache
-def mandarin_features() -> tuple[str, ...]:
-    return tuple(json.loads((ROOT / "mandarin" / "features.json").read_bytes()))
-
-
 class Separate(Repaired):
     def __init__(self, language: str) -> None:
         super().__init__(language)
@@ -33,5 +27,5 @@ class Separate(Repaired):
 
     def base(self, text: str) -> bool:
         if self.language == "zh":
-            return structural(mandarin_features(), text)
+            return structural(text)
         return licenses_frames(text) and licenses_polarity(text) and self.parser.accepts(text)

@@ -1,0 +1,59 @@
+{
+  "source": "Exact pre-repair decisions of the frozen separate and replacement archives.",
+  "unanimous_japanese_texts": 8837,
+  "separate_errors": {
+    "false_rejections": 53,
+    "false_acceptances": 737
+  },
+  "replacement_errors": {
+    "false_rejections": 5160,
+    "false_acceptances": 287
+  },
+  "new_errors": {
+    "false_rejections": 5112,
+    "false_acceptances": 175
+  },
+  "removed_errors": {
+    "false_rejections": 5,
+    "false_acceptances": 625
+  },
+  "new_false_rejections": {
+    "segmented": 1981,
+    "unsegmentable": 3101,
+    "guard": 30
+  },
+  "segmentation_method": "After the replacement grammar’s lexical compatibility guard, find any full segmentation using words from terminal categories reachable from ROOT, ignoring syntactic category and order constraints. A failed segmentation can also reflect an absent construction marker.",
+  "one_change_probes": {
+    "adjective_without_copula": {
+      "example": "このビルはとても高い。",
+      "restored_new_false_rejections": 169,
+      "introduced_false_acceptances": 20
+    },
+    "double_subject": {
+      "example": "太郎は胸が痛む。",
+      "restored_new_false_rejections": 184,
+      "introduced_false_acceptances": 66
+    },
+    "clause_nominalization": {
+      "example": "泳ぐことが好きだ。",
+      "restored_new_false_rejections": 228,
+      "introduced_false_acceptances": 33
+    },
+    "subordinate_links": {
+      "example": "水を飲んでから映画を見た。",
+      "restored_new_false_rejections": 137,
+      "introduced_false_acceptances": 13
+    },
+    "floating_quantifier": {
+      "example": "庭に花が二つ咲いた。",
+      "restored_new_false_rejections": 30,
+      "introduced_false_acceptances": 17
+    },
+    "postpositional_topic": {
+      "example": "学校には誰もいなかった。",
+      "restored_new_false_rejections": 27,
+      "introduced_false_acceptances": 10
+    }
+  },
+  "probe_method": "Each change was tried independently against the frozen replacement grammar. Recoveries count only newly introduced false rejections. Regressions count newly accepted unanimous negative texts. Counts can overlap. These permissive probes were not adopted."
+}

@@ -13,7 +13,7 @@ def main() -> None:
     evaluation = commands.add_parser("compare")
     evaluation.add_argument("--output", type=Path, required=True)
     evaluation.add_argument(
-        "--only", choices=("separate", "unified", "coverage", "expanded", "classifier")
+        "--only", choices=("separate", "preserved", "unified", "coverage", "expanded", "classifier")
     )
     inspect = commands.add_parser("predict")
     inspect.add_argument("archive", type=Path)

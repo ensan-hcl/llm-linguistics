@@ -8,12 +8,17 @@ from zipfile import ZipFile
 from llm_linguistics.mdl import Example, predict
 
 from ..model.unified.syntax import compile_rules
-from .archive import compact, fit_repairs, package, sources
+from .archive import ROOT, compact, fit_repairs, package, sources
 from .classifier import fit_weights, guarded_filter, raw_files
 from .observations import LANGUAGES, Corpus, through_exp22
 
 GRAMMARS = {
     "separate": (("bilingual", "mandarin", "separate.py", "repairs.py"), "separate", "Separate"),
+    "preserved": (
+        ("bilingual", "mandarin", "separate.py", "repairs.py"),
+        "separate",
+        "Separate",
+    ),
     "unified": (
         (
             "unified",
@@ -101,9 +106,19 @@ def measure(
     }
 
 
+def frozen_structural_sources(name: str) -> dict[str, bytes]:
+    # Keep the controls as shipped, apart from the corpus-dependent repair payload.
+    with ZipFile(ROOT / "archives" / f"{name}.zip") as archive:
+        return {
+            member.removeprefix("theory/"): archive.read(member)
+            for member in archive.namelist()
+            if member.startswith("theory/") and member != "theory/repairs.bin"
+        }
+
+
 def grammar_files(name: str) -> tuple[dict[str, bytes], str, str]:
     paths, module, factory = GRAMMARS["unified" if name == "expanded" else name]
-    files = sources(paths)
+    files = frozen_structural_sources(name) if name in {"separate", "coverage"} else sources(paths)
     if name != "coverage":
         files.pop("unified/coverage.py", None)
     if name == "expanded":
@@ -131,10 +146,13 @@ def evaluate_model(
     output: Path,
     *,
     include_guard: bool = True,
+    expected_base: Sequence[bool] | None = None,
 ) -> tuple[dict, set[Example], list[bool]]:
     examples = list(corpus.counts)
     unfitted = package(files, module, factory)
     base = predict(unfitted, examples)
+    if expected_base is not None and base != expected_base:
+        raise ValueError("Incremental integration changed an existing grammatical decision.")
     keys = errors(corpus, base)
     exact = fit_repairs(files, module, factory, keys)
     answers = predict(exact, examples)
@@ -173,12 +191,25 @@ def compare(output: Path, only: str | None = None) -> dict:
     results = {}
     keys = {}
     predictions = {}
+    preserved_check = None
     for name in (*GRAMMARS, "expanded"):
         if only is not None and only != name:
             continue
+        original = None
+        if name == "preserved":
+            original = predictions.get("separate")
+            if original is None:
+                original = predict(package(*grammar_files("separate")), list(corpus.counts))
         reports, keys[name], predictions[name] = evaluate_model(
-            corpus, name, *grammar_files(name), output, include_guard=name != "expanded"
+            corpus,
+            name,
+            *grammar_files(name),
+            output,
+            include_guard=name != "expanded",
+            expected_base=original,
         )
+        if original is not None:
+            preserved_check = {"texts": len(original), "differences": 0}
         results.update(reports)
     if (
         "expanded" in keys
@@ -203,6 +234,7 @@ def compare(output: Path, only: str | None = None) -> dict:
         "corpus": corpus.size,
         "sources": corpus.sources,
         "models": results,
+        "preserved_vs_separate": preserved_check,
         "separate_to_unified": (
             transition(keys["separate"], keys["unified"])
             if "separate" in keys and "unified" in keys

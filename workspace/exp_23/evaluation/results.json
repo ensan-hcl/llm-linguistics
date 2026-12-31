@@ -409,6 +409,82 @@
         "hash_seed": 10,
         "veto_texts": 57
       }
+    },
+    "preserved": {
+      "archive_sha256": "ecc37b027a8d4eba7d984f774aef31068032b2f4e13a9145eca8a655741a0593",
+      "zip_bytes": 95062,
+      "unrepaired_zip_bytes": 73747,
+      "lexicon_and_weights_member_bytes": {
+        "theory/bilingual/en.bin": 25659,
+        "theory/mandarin/lexicon.py": 806
+      },
+      "repair_member_bytes": {
+        "theory/repairs.bin": 21203
+      },
+      "mixed_residual_bits": 49.385323,
+      "mdl_bytes": 95068.173165,
+      "repairs": 1534,
+      "by_language": {
+        "en": {
+          "unanimous_texts": 6557,
+          "structurally_correct": 6215,
+          "overaccept": 163,
+          "underaccept": 179
+        },
+        "ja": {
+          "unanimous_texts": 8837,
+          "structurally_correct": 8047,
+          "overaccept": 737,
+          "underaccept": 53
+        },
+        "zh": {
+          "unanimous_texts": 5000,
+          "structurally_correct": 4598,
+          "overaccept": 198,
+          "underaccept": 204
+        }
+      }
+    },
+    "preserved_fingerprint": {
+      "archive_sha256": "f7fc31f63fe17f1d3d8df96683b7f47d7c4d739012b10a34efb0a845c35d7036",
+      "zip_bytes": 77800,
+      "unrepaired_zip_bytes": 73747,
+      "lexicon_and_weights_member_bytes": {
+        "theory/bilingual/en.bin": 25659,
+        "theory/mandarin/lexicon.py": 806
+      },
+      "repair_member_bytes": {
+        "theory/filter.bin": 2380,
+        "theory/vetoes.json": 427
+      },
+      "mixed_residual_bits": 49.385323,
+      "mdl_bytes": 77806.173165,
+      "repairs": 1534,
+      "by_language": {
+        "en": {
+          "unanimous_texts": 6557,
+          "structurally_correct": 6215,
+          "overaccept": 163,
+          "underaccept": 179
+        },
+        "ja": {
+          "unanimous_texts": 8837,
+          "structurally_correct": 8047,
+          "overaccept": 737,
+          "underaccept": 53
+        },
+        "zh": {
+          "unanimous_texts": 5000,
+          "structurally_correct": 4598,
+          "overaccept": 198,
+          "underaccept": 204
+        }
+      },
+      "guard": {
+        "fingerprint_bits": 10,
+        "hash_seed": 4,
+        "veto_texts": 12
+      }
     }
   },
   "separate_to_unified": {
@@ -479,6 +555,20 @@
         "他把五份文件放到车站去了。",
         "他正在看着了书的办公室。"
       ]
+    }
+  },
+  "preserved_vs_separate": {
+    "texts": 20435,
+    "differences": 0
+  },
+  "shared_scope_only_control": {
+    "exact": {
+      "separate_zip_bytes": 95433,
+      "shared_scope_zip_bytes": 95571
+    },
+    "fingerprint": {
+      "separate_zip_bytes": 78171,
+      "shared_scope_zip_bytes": 78309
     }
   }
 }

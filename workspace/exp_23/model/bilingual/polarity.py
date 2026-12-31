@@ -13,6 +13,7 @@ class License(IntFlag):
     RESTRICTIVE = 4
     IRREALIS = 8
     NONVERIDICAL = 16
+    EMBEDDED = 32
 
 
 STRONG = License.NEGATIVE | License.QUESTION | License.RESTRICTIVE | License.NONVERIDICAL
