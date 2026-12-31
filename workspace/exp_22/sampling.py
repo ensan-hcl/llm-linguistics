@@ -83,6 +83,64 @@ PAIRS = {
     ),
 }
 
+# Later cycles stress interactions that rarely appeared in the first panel.
+LATE_PAIRS = {
+    "nominal": (
+        ("{s}先拿那{c}，再拿这{c}。", "{s}先拿那，{c}再拿这{c}。"),
+        ("{b}要那{c}，{s}要这{c}。", "{b}要那的{c}，{s}要这的{c}。"),
+        ("{b}看了{place}里的{q}{c}{o}。", "{b}看了{place}里{c}{q}的{o}。"),
+        ("{b}整理了{place}里那{q}{c}{o}。", "{b}整理了{place}里那{q}{wrong}{o}。"),
+    ),
+    "relative": (
+        ("{s}看了{b}已经看过的{o}。", "{s}看了{b}已经看过{o}的{o}。"),
+        ("{s}找到{b}在{place}没看完的{o}。", "{s}找到{b}在{place}的没看完{o}。"),
+        ("{s}看了{b}昨天整理的{q}{c}{o}。", "{s}看了{b}昨天整理{q}{c}的{o}。"),
+        ("{b}的学生看了{s}写的报告。", "{b}的学生看了{s}写的的报告。"),
+    ),
+    "word-order": (
+        ("这{c}{o}，{s}已经在{place}看过了。", "这{c}{o}，已经在{s}{place}看过了。"),
+        ("{s}刚给{b}拿来{q}{c}{o}。", "{s}刚把{b}拿来给{q}{c}{o}。"),
+        ("在{place}，{s}先看完了{q}{c}{o}。", "在{place}，完{s}先看了{q}{c}{o}。"),
+        ("{b}给了{s}一{c}{o}。", "{b}了给{s}一{c}{o}。"),
+    ),
+    "question": (
+        ("{s}在{place}把哪{c}{o}看完了？", "{s}在{place}把哪{c}{o}看完了呢吗？"),
+        ("{b}为什么没在{place}看完{o}？", "{b}为什么吗没在{place}看完{o}？"),
+        ("那{c}{o}是谁在{place}找到的？", "那{c}{o}是吗谁在{place}找到的？"),
+        ("{s}把{b}的{o}放在哪儿？", "{s}把{b}的{o}放在哪儿吗？"),
+    ),
+    "ba-bei": (
+        ("那{c}{o}被放在{place}了。", "那{c}{o}被在{place}放被了。"),
+        ("{s}没把{b}的{o}拿到{place}。", "{s}把没{b}的{o}拿到{place}。"),
+        ("{b}的{o}被{s}在{place}拿走了。", "{b}的{o}被{s}在拿走了{place}。"),
+        ("{s}把{q}{c}{o}放到{place}去了。", "{s}把{q}{c}{o}到放{place}去了。"),
+    ),
+    "aspect": (
+        ("{s}在{place}看过{q}{c}{o}。", "{s}在{place}看着过{q}{c}{o}。"),
+        ("{s}已经在{place}{i}了{q}个小时。", "{s}已经在{place}了{i}{q}个小时。"),
+        ("{b}一边看{o}一边等着{s}。", "{b}一边看着了{o}一边等{s}。"),
+        ("{s}正在{place}整理{b}的{o}。", "{s}正在{place}整理完过{b}的{o}。"),
+    ),
+    "negation": (
+        ("{s}没有在{place}看完{q}{c}{o}。", "{s}有没在{place}看完{q}{c}{o}。"),
+        ("{b}在{place}也没找到{s}的{o}。", "{b}在{place}找到也没{s}的{o}。"),
+        ("{s}还没把那{c}{o}放在{place}。", "{s}还把没那{c}{o}放在{place}。"),
+        ("{s}不想在{place}{i}。", "{s}想不了在{place}{i}。"),
+    ),
+    "complement": (
+        ("{b}问{s}那{c}{o}放在哪儿了。", "{b}问{s}那{c}{o}放在了哪儿吗。"),
+        ("{s}在{place}等{b}，等得有点着急。", "{s}在{place}等{b}，得等有点着急。"),
+        ("{b}在{place}看{o}看得很认真。", "{b}在{place}看得看{o}很认真。"),
+        ("{s}要去{place}拿{q}{c}{o}。", "{s}要拿去{q}{c}{o}{place}。"),
+    ),
+    "adverbial": (
+        ("{s}把{o}放在{place}，然后回来了。", "{s}把{o}在放{place}，然后回来了。"),
+        ("{s}在{place}和{b}看了{o}。", "{s}和在{place}{b}看了{o}。"),
+        ("{s}是跟{b}一起去{place}的。", "{s}是跟{b}的去一起{place}。"),
+        ("{s}在{place}外面等{b}。", "{s}外面在等{place}{b}。"),
+    ),
+}
+
 CLASSIFIED = tuple(
     (classifier, noun)
     for classifier, nouns in CLASSIFIER.items()
@@ -115,6 +173,7 @@ def freeze_batch(
     rng = random.Random(220_000 + number)
     pairs = []
     coverage: Counter = Counter()
+    expanded: Counter = Counter()
     for family in FAMILIES:
         options = GROUPS[family]
         neighbors = [
@@ -123,7 +182,8 @@ def freeze_batch(
         ]
         test = rng.sample(neighbors, min(3, len(neighbors)))
         pool = []
-        for lane, template in enumerate(PAIRS[family]):
+        extensions = LATE_PAIRS[family] if number >= 17 else ()
+        for lane, template in enumerate((*PAIRS[family], *extensions)):
             for _ in range(10):
                 values = context(rng)
                 pair = tuple(pattern.format_map(values) for pattern in template)
@@ -150,10 +210,17 @@ def freeze_batch(
                 coverage[item[0]] / (1 + min(5, sum(error_counts[item[0]].values())) / 5)
             ),
         )
-        _, lane, texts = pool.pop(0)
+        pick = 0
+        if number >= 17 and expanded[family] < 2:
+            pick = next(
+                (i for i, (_, lane, _) in enumerate(pool) if lane >= len(PAIRS[family])),
+                0,
+            )
+        _, lane, texts = pool.pop(pick)
         if any(text in seen for text in texts):
             continue
         coverage[family] += 1
+        expanded[family] += lane >= len(PAIRS[family])
         pair_id = len(result) // 2 + 1
         for text in texts:
             seen.add(text)

@@ -43,15 +43,57 @@ LEXICON = {
 }
 LEXICAL_INDEX = index_lexicon(LEXICON)
 GROUPS = {
-    "nominal": ("class-agreement", "bare-dem", "open-noun", "stacked-modifiers", "bare-number"),
+    "nominal": (
+        "class-agreement",
+        "bare-dem",
+        "open-noun",
+        "stacked-modifiers",
+        "bare-number",
+        "classifier-ellipsis",
+        "quantified-genitive",
+    ),
     "relative": ("gap-relative", "relative-genitive", "relative-drop-de"),
-    "word-order": ("topic", "optional-subject", "optional-object", "svo-only", "double-object"),
-    "question": ("wh-no-ma", "polar-anot-a", "in-situ-adjunct", "particle-distribution"),
-    "ba-bei": ("ba-affected", "bei-agentless", "bei-locative", "ba-no-result", "bei-transitive"),
+    "word-order": (
+        "topic",
+        "optional-subject",
+        "optional-object",
+        "svo-only",
+        "double-object",
+        "aspect-give",
+    ),
+    "question": (
+        "wh-no-ma",
+        "polar-anot-a",
+        "in-situ-adjunct",
+        "particle-distribution",
+        "locative-question",
+        "focused-question",
+    ),
+    "ba-bei": (
+        "ba-affected",
+        "bei-agentless",
+        "bei-locative",
+        "ba-no-result",
+        "bei-transitive",
+        "ba-path-aspect",
+    ),
     "aspect": ("aspect-negation", "progressive", "result-object-order", "experiential", "durative"),
     "negation": ("neg-modal", "negative-predication", "negative-existence", "negative-movement"),
-    "complement": ("degree-complement", "serial", "reported-questions", "complement-scope"),
-    "adverbial": ("locative-final", "adjunct-stack", "after-subject-time", "copula-predication"),
+    "complement": (
+        "degree-complement",
+        "serial",
+        "reported-questions",
+        "complement-scope",
+        "predicate-coordination",
+    ),
+    "adverbial": (
+        "locative-final",
+        "adjunct-stack",
+        "after-subject-time",
+        "copula-predication",
+        "event-location",
+        "spatial-nominal",
+    ),
 }
 DEFAULT = ("bare-dem", "after-subject-time", "optional-subject")
 
@@ -182,6 +224,43 @@ def chart(features: tuple[str, ...]):
         add("CORE", "@VI 在 @PLACE", "@VT NP 在 @PLACE", "@VT 在 @PLACE")
     if "copula-predication" in flags:
         add("CORE", "是 @A 的", "是 @DEG @A 的", "是 @T CORE 的")
+    if "classifier-ellipsis" in flags:
+        add("NP", "@DEM @CL")
+    if "quantified-genitive" in flags:
+        add("NP", "MODIFIER 的 QP", "NP 的 @DEM QP")
+    if "locative-question" in flags:
+        add("PRED", "在 哪儿 CORE", "在 哪里 CORE")
+    if "focused-question" in flags:
+        add("CORE", "是 @WH PRED 的", "是 NP 在 @WH PRED 的")
+    if "ba-path-aspect" in flags:
+        add(
+            "BA",
+            "把 NP @VT 在 @PLACE ASP",
+            "把 NP @VT 到 @PLACE ASP",
+            "把 NP @VT 到 @PLACE 去 了",
+            "把 NP @VT 到 @PLACE 来 了",
+        )
+    if "aspect-give" in flags:
+        add("CORE", "给 NP NP", "给 ASP NP NP")
+    if "predicate-coordination" in flags:
+        add("S", "S ， 然后 S")
+        add("PRED", "PRED ， 再 PRED", "一边 PRED 一边 PRED", "PRED ， 然后 PRED")
+    if "spatial-nominal" in flags:
+        add("NP", "NP SPATIAL")
+        add("SPATIAL", "里", "外面", "里面", "附近", "前面")
+        add("PRED", "在 @PLACE SPATIAL CORE")
+        add("TOPIC", "@PLACE SPATIAL")
+    if "event-location" in flags:
+        rules["PRED"].remove(("在", "@PLACE", "CORE"))
+        add("PRED", "在 @PLACE LOCAL_CORE")
+        non_motion = [word for word in INTRANSITIVE if word not in {"到达", "回来", "离开", "出发"}]
+        add("LOCAL_VI", *non_motion, *(f"{word} ASP" for word in non_motion))
+        add("LOCAL_VERB", *non_motion)
+        renamed = {"VI": "LOCAL_VI", "@VI": "LOCAL_VERB"}
+        rules["LOCAL_CORE"] = [
+            tuple(renamed.get(symbol, symbol) for symbol in alternative)
+            for alternative in rules["CORE"]
+        ]
     return dict(rules), first_characters(rules, LEXICON)
 
 

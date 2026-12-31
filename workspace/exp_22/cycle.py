@@ -122,7 +122,10 @@ def freeze(directory: Path, number: int, previous: dict, history: dict) -> Run:
         if any(saved.get(key) != value for key, value in frozen.items()):
             raise ValueError(f"Prediction drift in {directory}.")
     else:
-        write_json(prediction_file, {**frozen, "sampler_sha256": SAMPLER_SHA})
+        write_json(
+            prediction_file,
+            {**frozen, "sampler_sha256": SAMPLER_SHA, "model_source_sha256": SOURCE_SHA},
+        )
     if not path.exists():
         run.save(directory)
     return run
@@ -226,6 +229,11 @@ def settle(
     frozen = read_json(directory / "predictions.json")
     current = tuple(frozen["features"])
     errors, examples = summarize_errors(batch, frozen["predictions"])
+    before_archive = (directory / "before.zip").read_bytes()
+    if predict(before_archive, [(LANGUAGE, text) for text in history]) != [
+        structural(current, text) for text in history
+    ]:
+        raise ValueError("A new hypothesis changed the incumbent outside its selected rules.")
     before = {text for text, answer in history.items() if structural(current, text) != answer}
     candidates = candidate_features(current, errors, number)
     shortlist: list[Cost] = []
@@ -268,6 +276,7 @@ def settle(
         "removed_repairs": len(before - set(remaining)),
         "added_repairs": len(set(remaining) - before),
         "archive_sha256": checksum,
+        "model_source_sha256": SOURCE_SHA,
         "candidates": shortlist,
     }
     write_json(directory / "score.json", report)
@@ -303,8 +312,11 @@ def main() -> None:
     protocol = output / "protocol.json"
     if not protocol.exists():
         write_json(protocol, settings)
-    elif read_json(protocol) != settings:
-        raise ValueError("Protocol or model source drift.")
+    else:
+        saved = read_json(protocol)
+        saved.pop("source_sha256")
+        if saved != {key: value for key, value in settings.items() if key != "source_sha256"}:
+            raise ValueError("Protocol drift.")
     reports = []
     previous = {"adopted": sorted(DEFAULT)}
     history: dict[str, bool] = {}

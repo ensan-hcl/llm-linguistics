@@ -36,3 +36,11 @@ def test_batches_use_unseen_pairs_and_cover_each_family() -> None:
             left.condition == right.condition
             for left, right in zip(batch[::2], batch[1::2], strict=True)
         )
+
+
+def test_later_candidates_distinguish_ellipsis_location_and_duration() -> None:
+    assert structural(("classifier-ellipsis",), "司机找到了那份。")
+    assert structural(("locative-question",), "研究员在哪儿休息？")
+    assert structural(("aspect-give", "bare-dem"), "老师给了司机那张照片。")
+    assert structural(("event-location",), "记者在办公室休息。")
+    assert not structural(("event-location",), "记者在办公室到达。")
