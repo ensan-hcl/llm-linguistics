@@ -1,0 +1,1061 @@
+{
+  "cycle": 20,
+  "cumulative_texts": 2000,
+  "new_judgments": 100,
+  "prefit_correct": 84,
+  "errors_by_family": {
+    "nominal": {
+      "underaccept": 2
+    },
+    "relative": {
+      "underaccept": 3
+    },
+    "word-order": {},
+    "question": {
+      "underaccept": 2
+    },
+    "ba-bei": {
+      "underaccept": 2
+    },
+    "aspect": {
+      "overaccept": 3
+    },
+    "negation": {},
+    "complement": {
+      "underaccept": 2
+    },
+    "adverbial": {
+      "underaccept": 2
+    }
+  },
+  "error_examples": {
+    "overaccept": [
+      {
+        "text": "厨师已经在教室离开了五个小时。",
+        "condition": "aspect/8/16"
+      },
+      {
+        "text": "叔叔在邮局出发了四个小时。",
+        "condition": "aspect/4/27"
+      },
+      {
+        "text": "志愿者在车站到达了三个小时。",
+        "condition": "aspect/4/48"
+      }
+    ],
+    "underaccept": [
+      {
+        "text": "厨师看了学校里的四个包裹。",
+        "condition": "nominal/9/1"
+      },
+      {
+        "text": "厨师看了经理已经看过的画。",
+        "condition": "relative/7/2"
+      },
+      {
+        "text": "厨师看了经理已经看过画的画。",
+        "condition": "relative/7/2"
+      },
+      {
+        "text": "我把没朋友的桌子拿到图书馆。",
+        "condition": "ba-bei/8/5"
+      },
+      {
+        "text": "工程师要去办公室拿一个包裹。",
+        "condition": "complement/10/8"
+      },
+      {
+        "text": "小王是跟研究员一起去厨房的。",
+        "condition": "adverbial/9/9"
+      },
+      {
+        "text": "经理看了图书馆里的三个包裹。",
+        "condition": "nominal/9/11"
+      },
+      {
+        "text": "编辑看了画家已经看过的画。",
+        "condition": "relative/7/12"
+      },
+      {
+        "text": "他在图书馆等记者，等得有点着急。",
+        "condition": "complement/8/13"
+      },
+      {
+        "text": "小赵在诊所外面等客人。",
+        "condition": "adverbial/10/14"
+      },
+      {
+        "text": "同学把没司机的清单拿到教室。",
+        "condition": "ba-bei/8/15"
+      },
+      {
+        "text": "小王看不看邻居的画？",
+        "condition": "question/4/31"
+      }
+    ]
+  },
+  "before": {
+    "features": [
+      "adjunct-stack",
+      "after-subject-time",
+      "aspect-give",
+      "ba-affected",
+      "bare-dem",
+      "classifier-ellipsis",
+      "degree-complement",
+      "durative",
+      "negative-movement",
+      "optional-subject",
+      "progressive",
+      "topic",
+      "wh-no-ma"
+    ],
+    "archive_bytes": 5520,
+    "structure_bytes": 3345,
+    "repair_bytes_increment": 2175,
+    "repairs": 209,
+    "feature_additions": [],
+    "feature_removals": []
+  },
+  "adopted": [
+    "adjunct-stack",
+    "aspect-give",
+    "ba-affected",
+    "bare-dem",
+    "classifier-ellipsis",
+    "degree-complement",
+    "durative",
+    "negative-movement",
+    "optional-subject",
+    "progressive",
+    "topic",
+    "wh-no-ma"
+  ],
+  "after": {
+    "features": [
+      "adjunct-stack",
+      "aspect-give",
+      "ba-affected",
+      "bare-dem",
+      "classifier-ellipsis",
+      "degree-complement",
+      "durative",
+      "negative-movement",
+      "optional-subject",
+      "progressive",
+      "topic",
+      "wh-no-ma"
+    ],
+    "archive_bytes": 5505,
+    "structure_bytes": 3334,
+    "repair_bytes_increment": 2171,
+    "repairs": 209,
+    "feature_additions": [],
+    "feature_removals": [
+      "after-subject-time"
+    ]
+  },
+  "removed_repairs": 0,
+  "added_repairs": 0,
+  "archive_sha256": "c6d021d0e9489a3aeb6eb63770dc2e3fce9ca6ceead31e76f8874914adf4639d",
+  "model_source_sha256": "70bd17400069340d933009af66358ff982b1e90ada4e891a91de1c65cb32f4dd",
+  "candidates": [
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5520,
+      "structure_bytes": 3345,
+      "repair_bytes_increment": 2175,
+      "repairs": 209,
+      "feature_additions": [],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "gap-relative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5562,
+      "structure_bytes": 3391,
+      "repair_bytes_increment": 2171,
+      "repairs": 210,
+      "feature_additions": [
+        "gap-relative"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "relative-genitive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5531,
+      "structure_bytes": 3356,
+      "repair_bytes_increment": 2175,
+      "repairs": 209,
+      "feature_additions": [
+        "relative-genitive"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "relative-drop-de",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5913,
+      "structure_bytes": 3358,
+      "repair_bytes_increment": 2555,
+      "repairs": 282,
+      "feature_additions": [
+        "relative-drop-de"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "aspect-give",
+        "aspect-negation",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5577,
+      "structure_bytes": 3403,
+      "repair_bytes_increment": 2174,
+      "repairs": 209,
+      "feature_additions": [
+        "aspect-negation"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5794,
+      "structure_bytes": 3329,
+      "repair_bytes_increment": 2465,
+      "repairs": 255,
+      "feature_additions": [],
+      "feature_removals": [
+        "progressive"
+      ]
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "result-object-order",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5540,
+      "structure_bytes": 3362,
+      "repair_bytes_increment": 2178,
+      "repairs": 209,
+      "feature_additions": [
+        "result-object-order"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "experiential",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5548,
+      "structure_bytes": 3369,
+      "repair_bytes_increment": 2179,
+      "repairs": 209,
+      "feature_additions": [
+        "experiential"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5645,
+      "structure_bytes": 3313,
+      "repair_bytes_increment": 2332,
+      "repairs": 227,
+      "feature_additions": [],
+      "feature_removals": [
+        "durative"
+      ]
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "class-agreement",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5522,
+      "structure_bytes": 3380,
+      "repair_bytes_increment": 2142,
+      "repairs": 205,
+      "feature_additions": [
+        "class-agreement"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 6710,
+      "structure_bytes": 3333,
+      "repair_bytes_increment": 3377,
+      "repairs": 446,
+      "feature_additions": [],
+      "feature_removals": [
+        "bare-dem"
+      ]
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "open-noun",
+        "optional-subject",
+        "progressive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5518,
+      "structure_bytes": 3364,
+      "repair_bytes_increment": 2154,
+      "repairs": 207,
+      "feature_additions": [
+        "open-noun"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "stacked-modifiers",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5535,
+      "structure_bytes": 3359,
+      "repair_bytes_increment": 2176,
+      "repairs": 209,
+      "feature_additions": [
+        "stacked-modifiers"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "bare-number",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5900,
+      "structure_bytes": 3355,
+      "repair_bytes_increment": 2545,
+      "repairs": 282,
+      "feature_additions": [
+        "bare-number"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5546,
+      "structure_bytes": 3328,
+      "repair_bytes_increment": 2218,
+      "repairs": 220,
+      "feature_additions": [],
+      "feature_removals": [
+        "classifier-ellipsis"
+      ]
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "quantified-genitive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5548,
+      "structure_bytes": 3370,
+      "repair_bytes_increment": 2178,
+      "repairs": 209,
+      "feature_additions": [
+        "quantified-genitive"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5590,
+      "structure_bytes": 3326,
+      "repair_bytes_increment": 2264,
+      "repairs": 218,
+      "feature_additions": [],
+      "feature_removals": [
+        "adjunct-stack"
+      ]
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5505,
+      "structure_bytes": 3334,
+      "repair_bytes_increment": 2171,
+      "repairs": 209,
+      "feature_additions": [],
+      "feature_removals": [
+        "after-subject-time"
+      ]
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5603,
+      "structure_bytes": 3327,
+      "repair_bytes_increment": 2276,
+      "repairs": 218,
+      "feature_additions": [],
+      "feature_removals": [
+        "aspect-give"
+      ]
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "aspect-give",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5863,
+      "structure_bytes": 3295,
+      "repair_bytes_increment": 2568,
+      "repairs": 265,
+      "feature_additions": [],
+      "feature_removals": [
+        "ba-affected"
+      ]
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5824,
+      "structure_bytes": 3321,
+      "repair_bytes_increment": 2503,
+      "repairs": 281,
+      "feature_additions": [],
+      "feature_removals": [
+        "degree-complement"
+      ]
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "optional-subject",
+        "progressive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 6069,
+      "structure_bytes": 3323,
+      "repair_bytes_increment": 2746,
+      "repairs": 298,
+      "feature_additions": [],
+      "feature_removals": [
+        "negative-movement"
+      ]
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "progressive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5804,
+      "structure_bytes": 3333,
+      "repair_bytes_increment": 2471,
+      "repairs": 261,
+      "feature_additions": [],
+      "feature_removals": [
+        "optional-subject"
+      ]
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5527,
+      "structure_bytes": 3330,
+      "repair_bytes_increment": 2197,
+      "repairs": 213,
+      "feature_additions": [],
+      "feature_removals": [
+        "topic"
+      ]
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "topic"
+      ],
+      "archive_bytes": 5758,
+      "structure_bytes": 3252,
+      "repair_bytes_increment": 2506,
+      "repairs": 266,
+      "feature_additions": [],
+      "feature_removals": [
+        "wh-no-ma"
+      ]
+    },
+    {
+      "features": [
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5574,
+      "structure_bytes": 3313,
+      "repair_bytes_increment": 2261,
+      "repairs": 218,
+      "feature_additions": [],
+      "feature_removals": [
+        "adjunct-stack",
+        "after-subject-time"
+      ]
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5667,
+      "structure_bytes": 3308,
+      "repair_bytes_increment": 2359,
+      "repairs": 227,
+      "feature_additions": [],
+      "feature_removals": [
+        "adjunct-stack",
+        "aspect-give"
+      ]
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "aspect-give",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5932,
+      "structure_bytes": 3279,
+      "repair_bytes_increment": 2653,
+      "repairs": 274,
+      "feature_additions": [],
+      "feature_removals": [
+        "adjunct-stack",
+        "ba-affected"
+      ]
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 6767,
+      "structure_bytes": 3313,
+      "repair_bytes_increment": 3454,
+      "repairs": 455,
+      "feature_additions": [],
+      "feature_removals": [
+        "adjunct-stack",
+        "bare-dem"
+      ]
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5612,
+      "structure_bytes": 3309,
+      "repair_bytes_increment": 2303,
+      "repairs": 229,
+      "feature_additions": [],
+      "feature_removals": [
+        "adjunct-stack",
+        "classifier-ellipsis"
+      ]
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5885,
+      "structure_bytes": 3301,
+      "repair_bytes_increment": 2584,
+      "repairs": 290,
+      "feature_additions": [],
+      "feature_removals": [
+        "adjunct-stack",
+        "degree-complement"
+      ]
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5707,
+      "structure_bytes": 3294,
+      "repair_bytes_increment": 2413,
+      "repairs": 236,
+      "feature_additions": [],
+      "feature_removals": [
+        "adjunct-stack",
+        "durative"
+      ]
+    },
+    {
+      "features": [
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "optional-subject",
+        "progressive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 6134,
+      "structure_bytes": 3306,
+      "repair_bytes_increment": 2828,
+      "repairs": 307,
+      "feature_additions": [],
+      "feature_removals": [
+        "adjunct-stack",
+        "negative-movement"
+      ]
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "gap-relative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "relative-genitive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5570,
+      "structure_bytes": 3402,
+      "repair_bytes_increment": 2168,
+      "repairs": 210,
+      "feature_additions": [
+        "gap-relative",
+        "relative-genitive"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "gap-relative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "relative-drop-de",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5847,
+      "structure_bytes": 3404,
+      "repair_bytes_increment": 2443,
+      "repairs": 268,
+      "feature_additions": [
+        "gap-relative",
+        "relative-drop-de"
+      ],
+      "feature_removals": []
+    },
+    {
+      "features": [
+        "adjunct-stack",
+        "after-subject-time",
+        "aspect-give",
+        "ba-affected",
+        "bare-dem",
+        "classifier-ellipsis",
+        "degree-complement",
+        "durative",
+        "negative-movement",
+        "optional-subject",
+        "progressive",
+        "relative-drop-de",
+        "relative-genitive",
+        "topic",
+        "wh-no-ma"
+      ],
+      "archive_bytes": 5924,
+      "structure_bytes": 3369,
+      "repair_bytes_increment": 2555,
+      "repairs": 282,
+      "feature_additions": [
+        "relative-drop-de",
+        "relative-genitive"
+      ],
+      "feature_removals": []
+    }
+  ]
+}
