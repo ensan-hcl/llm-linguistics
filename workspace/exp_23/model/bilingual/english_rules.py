@@ -3,6 +3,7 @@ from collections.abc import Callable
 
 from llm_linguistics.chart import Rule
 
+from ..realization import realize
 from .frames import PASSIVE_MARKERS
 from .nominal import INANIMATE, NONPERSON, OPEN, REFERENT_KINDS, Nominal, overlaps
 from .polarity import project_english_polarity
@@ -101,14 +102,17 @@ def build_rules(*, polarity: bool = False) -> dict[str, list[Rule]]:
     add("COMMAND", "BARE", "@DO_plural @NEG BARE", "@DO_plural BARE")
     add("DO_TAIL", "DO_NP AFTER_OBJECT", "END_ADVERBS")
     add("DO_NP", "ACTION_NOMINAL", "@ACTION_PRONOUN", "@INDEFINITE")
-    for determiner in ("@DET_ANY", "@DET_SG", "@DET_PL", "@DEFINITENESS_PL", "@GENITIVE"):
-        add("DO_NP", f"{determiner} ACTION_NOMINAL")
+    add(
+        "DO_NP",
+        *realize(
+            ("@DET_ANY", "@DET_SG", "@DET_PL", "@DEFINITENESS_PL", "@GENITIVE"), "ACTION_NOMINAL"
+        ),
+    )
     add("ACTION_NOMINAL", "@ACTION_NOUN", "@ADJ ACTION_NOMINAL")
     add(
         "ATTRIBUTIVE_PROPERTY",
         "@ADJ",
-        "@ADVERB ATTRIBUTIVE_PROPERTY",
-        "@EVALUATIVE_DEGREE ATTRIBUTIVE_PROPERTY",
+        *realize(("@ADVERB", "@EVALUATIVE_DEGREE"), "ATTRIBUTIVE_PROPERTY"),
     )
     for nominal_head, lexical_head in (("SINGULAR", "SG"), ("PLURAL", "PL"), ("MASS", "MASS")):
         noun = f"@N_{lexical_head}"
@@ -208,7 +212,7 @@ def build_rules(*, polarity: bool = False) -> dict[str, list[Rule]]:
     add("GERUNDIAL_CLAUSE", "LOCAL_CONTROL_ING", "NOMINAL_CLAUSE")
     add("GERUNDIAL_OBLIQUE", "@GERUND_PREPOSITION GERUNDIAL_CLAUSE")
     add("AFTER_OBJECT", "GERUNDIAL_OBLIQUE AFTER_OBJECT")
-    add("CONTENT", "CLAUSE", "@DECLARATIVE_C CLAUSE", "EMBED", "OBJECT CONTENT")
+    add("CONTENT", *realize(("", "@DECLARATIVE_C"), "CLAUSE"), "EMBED", "OBJECT CONTENT")
     add("POLAR_CONTENT", "EMBED", "@POLAR_C CLAUSE", "OBJECT POLAR_CONTENT")
     add("OBJECT_TAIL", "OBJECT AFTER_OBJECT", "@ADVERB OBJECT_TAIL")
     add("TAIL", "OBJECT_TAIL")

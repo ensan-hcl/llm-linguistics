@@ -118,7 +118,12 @@ def frozen_structural_sources(name: str) -> dict[str, bytes]:
 
 def grammar_files(name: str) -> tuple[dict[str, bytes], str, str]:
     paths, module, factory = GRAMMARS["unified" if name == "expanded" else name]
-    files = frozen_structural_sources(name) if name in {"separate", "coverage"} else sources(paths)
+    control = "unified" if name == "expanded" else name
+    files = (
+        frozen_structural_sources(control)
+        if control in {"separate", "preserved", "coverage", "unified"}
+        else sources(paths)
+    )
     if name != "coverage":
         files.pop("unified/coverage.py", None)
     if name == "expanded":

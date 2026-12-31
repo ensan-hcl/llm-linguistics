@@ -6,6 +6,8 @@ from collections.abc import Iterator
 from pathlib import Path
 from struct import Struct
 
+from ..realization import realize
+
 HEADER = Struct(">I")
 ENCODINGS = ("utf-8", "utf-16-le", "gb18030", "shift_jis_2004")
 NOUN_PLURAL = 1
@@ -76,12 +78,12 @@ def plural(word: str) -> str:
 
 
 def past_form(word: str) -> str:
-    return word + ("d" if word.endswith("e") else "ed")
+    return realize(word, "d" if word.endswith("e") else "ed", joiner="")[0]
 
 
 def progressive_form(word: str) -> str:
     stem = word if word.endswith("ee") else word.removesuffix("e")
-    return stem + "ing"
+    return realize(stem, "ing", joiner="")[0]
 
 
 def adverb_form(word: str) -> str:

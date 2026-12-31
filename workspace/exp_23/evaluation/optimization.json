@@ -1,0 +1,3085 @@
+{
+  "corpus_sha256": "471b86db8cf082564d5686be1108f7cc976e78d46369026741351629a76a10fa",
+  "baseline_archive_sha256": "ecc37b027a8d4eba7d984f774aef31068032b2f4e13a9145eca8a655741a0593",
+  "exact_dictionary": {
+    "codec": "bz2",
+    "encoding": "utf-8",
+    "reverse": false,
+    "suffixes": false,
+    "parameters": [],
+    "zip_member_bytes": 18843
+  },
+  "stages": {
+    "preserved": {
+      "prerepair": {
+        "texts": 20435,
+        "count": 0,
+        "examples": []
+      },
+      "variants": {
+        "plain": {
+          "exact": {
+            "archive_sha256": "ecc37b027a8d4eba7d984f774aef31068032b2f4e13a9145eca8a655741a0593",
+            "zip_bytes": 95062,
+            "unrepaired_zip_bytes": 73747,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659,
+              "theory/mandarin/lexicon.py": 806
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 95068.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "f7fc31f63fe17f1d3d8df96683b7f47d7c4d739012b10a34efb0a845c35d7036",
+            "zip_bytes": 77800,
+            "unrepaired_zip_bytes": 73747,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659,
+              "theory/mandarin/lexicon.py": 806
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 77806.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "2ae5c126ee232fe170fbe4167198bff5ec0f535fc710bcb3e338d3fde9a436ec",
+            "zip_bytes": 92750,
+            "unrepaired_zip_bytes": 73795,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659,
+              "theory/mandarin/lexicon.py": 806
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 92756.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        },
+        "zip": {
+          "exact": {
+            "archive_sha256": "aa8ceb5fe4e0164b8856663caebbe67c15db60e1b17efc1e78a5f6a11fad01f0",
+            "zip_bytes": 91469,
+            "unrepaired_zip_bytes": 70154,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 91475.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "e3604832a5393a97985317ee890710de07a6e693337d1eb21004184c18e72a11",
+            "zip_bytes": 74207,
+            "unrepaired_zip_bytes": 70154,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 74213.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "b071700082a618e98ae95c8e1fb07711e895fcc2c737ccb37ef473cb7edf46d4",
+            "zip_bytes": 89132,
+            "unrepaired_zip_bytes": 70177,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 89138.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        },
+        "bz2": {
+          "exact": {
+            "archive_sha256": "74c05e9e014f00394c30a2a09d3f0e5e16e8dca894cbdc64de415466a8614b9b",
+            "zip_bytes": 83686,
+            "unrepaired_zip_bytes": 62371,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 83692.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "d8639937a9cf8de3a9e1576fb69a7a6cee26cc376d3d6a3ab00f6ba9b7f09840",
+            "zip_bytes": 66424,
+            "unrepaired_zip_bytes": 62371,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 66430.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "02c8d454d45fc1f60f6cf4d5a736462d557432731c54a63e5d5e9265fda4034f",
+            "zip_bytes": 81360,
+            "unrepaired_zip_bytes": 62405,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 81366.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        },
+        "xz": {
+          "exact": {
+            "archive_sha256": "4a426310e6f3094e5a4478a9fbab60c64a3e90a30f19600bb59a63437f0f98af",
+            "zip_bytes": 85908,
+            "unrepaired_zip_bytes": 64593,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 85914.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "51c55853e25065a993de6987ee4337932fa8ef9d1f8af173228c0abb1abe6b13",
+            "zip_bytes": 68646,
+            "unrepaired_zip_bytes": 64593,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 68652.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "7143ac9127050eb5d5051cff8505e30d3ca60fbe2026db9d9e0db72347cff92b",
+            "zip_bytes": 83572,
+            "unrepaired_zip_bytes": 64617,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 83578.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        }
+      }
+    },
+    "syntax": {
+      "prerepair": {
+        "texts": 20435,
+        "count": 0,
+        "examples": []
+      },
+      "variants": {
+        "plain": {
+          "exact": {
+            "archive_sha256": "1cdd9bce9ae54bee8c529784275f4f3df2a488c82a9ea77a50616efe465f0fbd",
+            "zip_bytes": 95567,
+            "unrepaired_zip_bytes": 74252,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659,
+              "theory/mandarin/lexicon.py": 806
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 95573.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "52d80e53dc5b3663cb0f10ecd655fe8fe12b6219b9d8767e1f400c47b026719e",
+            "zip_bytes": 78305,
+            "unrepaired_zip_bytes": 74252,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659,
+              "theory/mandarin/lexicon.py": 806
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 78311.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "622415870bf0c15f805686564decd6202a87105b6d631ba1eeddeac16cd2997d",
+            "zip_bytes": 93255,
+            "unrepaired_zip_bytes": 74300,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659,
+              "theory/mandarin/lexicon.py": 806
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 93261.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        },
+        "zip": {
+          "exact": {
+            "archive_sha256": "f598e1967ad910f19a14ccbf19a1f333455e038f5ded4f2568e38caf5ada4cb7",
+            "zip_bytes": 91799,
+            "unrepaired_zip_bytes": 70484,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 91805.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "885bfd031359fe327e691179ee0d23b7d708b9817de6d220101dc3975c2e35af",
+            "zip_bytes": 74537,
+            "unrepaired_zip_bytes": 70484,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 74543.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "a6bd3cda730f3a42ee481fadf59b40f879cd0f9810953746c26575e3d0c6c6b2",
+            "zip_bytes": 89467,
+            "unrepaired_zip_bytes": 70512,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 89473.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        },
+        "bz2": {
+          "exact": {
+            "archive_sha256": "5bbdd458cb464ec1d27e36d5074b89161820108c0524d14bcf4987c66f67931e",
+            "zip_bytes": 83940,
+            "unrepaired_zip_bytes": 62625,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 83946.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "83f608046054694612a4d834a0150289d84afbd585e6ab7c890d530659bd71c9",
+            "zip_bytes": 66678,
+            "unrepaired_zip_bytes": 62625,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 66684.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "ed345ef5528f65aba249cce1a26dd09f119e493f0155b6c48a12e64c20800540",
+            "zip_bytes": 81609,
+            "unrepaired_zip_bytes": 62654,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 81615.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        },
+        "xz": {
+          "exact": {
+            "archive_sha256": "572433eaee964eb2225a458e1588b2c0cea1969c5ce1e1fb6f8bbc0bf4057cd0",
+            "zip_bytes": 86176,
+            "unrepaired_zip_bytes": 64861,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 86182.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "0b7911c782d6ebdc88f33729b6c932673415a66928b4a927cae5bb2d6ed3c06f",
+            "zip_bytes": 68914,
+            "unrepaired_zip_bytes": 64861,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 68920.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "bc1286f2d021519dc99399d5cb24ce03d9570dc455bbe75ce40e78147892eb3e",
+            "zip_bytes": 83840,
+            "unrepaired_zip_bytes": 64885,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 83846.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        }
+      }
+    },
+    "morphology": {
+      "prerepair": {
+        "texts": 20435,
+        "count": 0,
+        "examples": []
+      },
+      "variants": {
+        "plain": {
+          "exact": {
+            "archive_sha256": "8785e5b22ea19b5d52c4cdfe2de08923f4fedea2d20eb03850e067693ea0a704",
+            "zip_bytes": 95673,
+            "unrepaired_zip_bytes": 74358,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659,
+              "theory/mandarin/lexicon.py": 806
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 95679.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "7a6aaabd0314ec53a2c1330b3ce275c598a7f0a6ad83f1d567650d2fe2c3a97c",
+            "zip_bytes": 78411,
+            "unrepaired_zip_bytes": 74358,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659,
+              "theory/mandarin/lexicon.py": 806
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 78417.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "fbfbf88f5503670eb325323816a26e810d3ad3c4c7eb171ee9003ee492ac9556",
+            "zip_bytes": 93361,
+            "unrepaired_zip_bytes": 74406,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659,
+              "theory/mandarin/lexicon.py": 806
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 93367.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        },
+        "zip": {
+          "exact": {
+            "archive_sha256": "4a16c2b54dd1e03106afc5aefa390d52e3020e175c60fdad73b88d2276e41123",
+            "zip_bytes": 91874,
+            "unrepaired_zip_bytes": 70559,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 91880.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "4207e8ef5ef9dc8814c1d5484ea86108d3e74652697d95e305f627e391e51a24",
+            "zip_bytes": 74612,
+            "unrepaired_zip_bytes": 70559,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 74618.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "c771cbf682d0c8da13798e24f53706c280cb445a8080e5762b72a5030986957c",
+            "zip_bytes": 89539,
+            "unrepaired_zip_bytes": 70584,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 89545.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        },
+        "bz2": {
+          "exact": {
+            "archive_sha256": "2bd968b43d55ebfb3a12e7d03c947f35d3150f19a7c8056c27d651fefecfda99",
+            "zip_bytes": 83999,
+            "unrepaired_zip_bytes": 62684,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 84005.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "501ade677aee689ff10006f2090afa1e6aa283c6a89b8e6db33d5a56bf1ccba7",
+            "zip_bytes": 66737,
+            "unrepaired_zip_bytes": 62684,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 66743.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "954fa8965985422ce5b5af37855a323f128b4d8b8b37fa8a35b75ebc80ef0f79",
+            "zip_bytes": 81648,
+            "unrepaired_zip_bytes": 62693,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 81654.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        },
+        "xz": {
+          "exact": {
+            "archive_sha256": "a6688478d4a1df8e326e5e72d1bf0a07935e91a2fb820f57b35d6ca317a4fe8d",
+            "zip_bytes": 86232,
+            "unrepaired_zip_bytes": 64917,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 86238.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "86006ede2bdd27a346800382558999fb331394a5d4ef3b88cac841c6999e4660",
+            "zip_bytes": 68970,
+            "unrepaired_zip_bytes": 64917,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 68976.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "b477923513048d4c518091f5ba951f0c19362c3f55fe1f6e77f74e3849bc411a",
+            "zip_bytes": 83896,
+            "unrepaired_zip_bytes": 64941,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 25659
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 83902.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        }
+      }
+    },
+    "lexicon": {
+      "prerepair": {
+        "texts": 20435,
+        "count": 0,
+        "examples": []
+      },
+      "variants": {
+        "plain": {
+          "exact": {
+            "archive_sha256": "5ee8e8d308ab99dfae21b881f01beeb79c9979df586b100bb9a6336416e27f8d",
+            "zip_bytes": 94452,
+            "unrepaired_zip_bytes": 73137,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438,
+              "theory/mandarin/lexicon.py": 806
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 94458.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "c2fc81984d4b6b5d502a76f3b1e46259d893fc94b08e827bfed2a6c347c10f18",
+            "zip_bytes": 77190,
+            "unrepaired_zip_bytes": 73137,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438,
+              "theory/mandarin/lexicon.py": 806
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 77196.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "2eeac2061047586771bfea63188184aca1df56d419537d7302daafbbb51116d0",
+            "zip_bytes": 92140,
+            "unrepaired_zip_bytes": 73185,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438,
+              "theory/mandarin/lexicon.py": 806
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 92146.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        },
+        "zip": {
+          "exact": {
+            "archive_sha256": "feda0960f9bd59b4f8a8c45b357e8861bb8d8333f6995bc17d551b753081229d",
+            "zip_bytes": 90653,
+            "unrepaired_zip_bytes": 69338,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 90659.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "b0bb8e63b9bee03fc7dd862e6e93e978ebb258a83ec88157478fbed46d4671b7",
+            "zip_bytes": 73391,
+            "unrepaired_zip_bytes": 69338,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 73397.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "2f7bacb0f69c7e757f6eabfd7df11ed94fc348c6834e19499c3a8c31aeb54e13",
+            "zip_bytes": 88318,
+            "unrepaired_zip_bytes": 69363,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 88324.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        },
+        "bz2": {
+          "exact": {
+            "archive_sha256": "369d8e74a9a6fc0d34b0bb8dbc099a6d27cceadb9ff758f9df44b320046d5649",
+            "zip_bytes": 82778,
+            "unrepaired_zip_bytes": 61463,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 82784.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "0049523d471e9b4b1dc01b507a9d7cd9e795c4786100215a4410876d5ae17bbf",
+            "zip_bytes": 65516,
+            "unrepaired_zip_bytes": 61463,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 65522.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "6dacaa4540db8a4a9c389864e7f04e9e66ca24ec00793715d64e64dfcce7fdcf",
+            "zip_bytes": 80427,
+            "unrepaired_zip_bytes": 61472,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 80433.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        },
+        "xz": {
+          "exact": {
+            "archive_sha256": "23c78d3eedd8607217b0efd0dc7b34fb8e676abb9d4c9b78d5a666de8566e3e2",
+            "zip_bytes": 85011,
+            "unrepaired_zip_bytes": 63696,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 85017.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "1b186c234ef457e9ffded8d7ca145879b4f1246a5818f9a1064dae8b8fbb7fc2",
+            "zip_bytes": 67749,
+            "unrepaired_zip_bytes": 63696,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 67755.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "f230fb57c74d6dc3fc131e34ad342f2f5a0534f1e7cdeef773ebc48f2c9c8401",
+            "zip_bytes": 82675,
+            "unrepaired_zip_bytes": 63720,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 82681.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        }
+      }
+    },
+    "lexicon_only": {
+      "prerepair": {
+        "texts": 20435,
+        "count": 0,
+        "examples": []
+      },
+      "variants": {
+        "plain": {
+          "exact": {
+            "archive_sha256": "066668b0a85b3c772331a0e325ef2fa3fdb47ea8aabba600f9023e86b739a4d7",
+            "zip_bytes": 93841,
+            "unrepaired_zip_bytes": 72526,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438,
+              "theory/mandarin/lexicon.py": 806
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 93847.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "92cbd9d388e2005ead1c5bb158198ee5c3dcaf0aa3a2e59e3ac2a6b8443c6369",
+            "zip_bytes": 76579,
+            "unrepaired_zip_bytes": 72526,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438,
+              "theory/mandarin/lexicon.py": 806
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 76585.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "878e1f42fdea177acaa8b07b7eb390cd11ecc88f2d1817912187d5a1a8eb5078",
+            "zip_bytes": 91529,
+            "unrepaired_zip_bytes": 72574,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438,
+              "theory/mandarin/lexicon.py": 806
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 91535.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        },
+        "zip": {
+          "exact": {
+            "archive_sha256": "108428010b8ceedd86fb1e772147c2235f07c002765300f285a9778b6b406154",
+            "zip_bytes": 90248,
+            "unrepaired_zip_bytes": 68933,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 90254.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "6dbb09059610e55f7d8f96d0be88dc134b0765385ea9c19d502d70aec18ce08d",
+            "zip_bytes": 72986,
+            "unrepaired_zip_bytes": 68933,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 72992.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "28758360642adeff0e9579db1d23a3e2bddc10bb1071fb094d1f670ee97fc472",
+            "zip_bytes": 87911,
+            "unrepaired_zip_bytes": 68956,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 87917.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        },
+        "bz2": {
+          "exact": {
+            "archive_sha256": "dd190044c8df569633e7a498eca1cede405f8102004e40db454674ac46f2061c",
+            "zip_bytes": 82465,
+            "unrepaired_zip_bytes": 61150,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 82471.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "31633adedf1e81e94863d2c564868c6d89a5a1d6c853986159593fbeb3e20b92",
+            "zip_bytes": 65203,
+            "unrepaired_zip_bytes": 61150,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 65209.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "d35864b50cfad37dfbf1e80b92f8fcc3caff6eaaeb7f69f4361c4bc3c387c50f",
+            "zip_bytes": 80139,
+            "unrepaired_zip_bytes": 61184,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 80145.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        },
+        "xz": {
+          "exact": {
+            "archive_sha256": "d1e6652736c29f859eb1eb88a00ee3e277f888f05852f4d4d5fcbb1c6cd2f056",
+            "zip_bytes": 84687,
+            "unrepaired_zip_bytes": 63372,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 84693.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "8097d446f39a6e50a96e69557f3d193035d2acae3b4316bd11724e58700c2051",
+            "zip_bytes": 67425,
+            "unrepaired_zip_bytes": 63372,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 67431.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "084a987079714e71b7ac67789f9ad7c973affa7c43ac3c9827f545241475d03f",
+            "zip_bytes": 82351,
+            "unrepaired_zip_bytes": 63396,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 82357.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        }
+      }
+    },
+    "syntax_lexicon": {
+      "prerepair": {
+        "texts": 20435,
+        "count": 0,
+        "examples": []
+      },
+      "variants": {
+        "plain": {
+          "exact": {
+            "archive_sha256": "af3e85d02c72f0f446e3543b8e4c9e6ed7032f6130ac49048945a7caf7565249",
+            "zip_bytes": 94346,
+            "unrepaired_zip_bytes": 73031,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438,
+              "theory/mandarin/lexicon.py": 806
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 94352.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "d51f3ed2d8d04524aa6530c49a28f9ee5fe95a372747382c92d6e131d2c07ae6",
+            "zip_bytes": 77084,
+            "unrepaired_zip_bytes": 73031,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438,
+              "theory/mandarin/lexicon.py": 806
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 77090.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "b5d6cdcdb1db43bbc25adde57666c46886b1f6c7e14946140db6f95d7f8fafb7",
+            "zip_bytes": 92034,
+            "unrepaired_zip_bytes": 73079,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438,
+              "theory/mandarin/lexicon.py": 806
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 92040.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        },
+        "zip": {
+          "exact": {
+            "archive_sha256": "066300cdfca57f75c2566962d0b384b823da8f1e8684b71d2fc2ea076e695559",
+            "zip_bytes": 90578,
+            "unrepaired_zip_bytes": 69263,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 90584.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "7b9e4ecbe7856f529f02defd2a1ea1c96407bbe0e821ddc6388961895b8dcc41",
+            "zip_bytes": 73316,
+            "unrepaired_zip_bytes": 69263,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 73322.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "41774ac439f7ab9384b610464059aa1780a2ffb955a7fff6b606e477d26af1c6",
+            "zip_bytes": 88246,
+            "unrepaired_zip_bytes": 69291,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 88252.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        },
+        "bz2": {
+          "exact": {
+            "archive_sha256": "7806aa26706895aead60b66488b940dc26eec10e9552c5b9f89aa84b443ca13d",
+            "zip_bytes": 82719,
+            "unrepaired_zip_bytes": 61404,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 82725.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "7ce4055d14f6d1b7e0279d0a6b3c99151a8ed80ad77259d65d8b9db927d38c21",
+            "zip_bytes": 65457,
+            "unrepaired_zip_bytes": 61404,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 65463.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "c60fbbf675c6aac51321fbf4fef95ae98ae44dfba43f4f61a2325584272de266",
+            "zip_bytes": 80388,
+            "unrepaired_zip_bytes": 61433,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 80394.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        },
+        "xz": {
+          "exact": {
+            "archive_sha256": "ddfe2f8f2c3db2bd6ff9a389b99c1f03abcb99845ac62163eeb13c86521fba0c",
+            "zip_bytes": 84955,
+            "unrepaired_zip_bytes": 63640,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 84961.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "a628a6f77c749420478c14dd23ed34f1c955478e906af87b2b6750e57d885a96",
+            "zip_bytes": 67693,
+            "unrepaired_zip_bytes": 63640,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 67699.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "31f9b6e8e257e195c5b661e32291c6b1004314727e1f201812fbb200db30dfdd",
+            "zip_bytes": 82619,
+            "unrepaired_zip_bytes": 63664,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 82625.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        }
+      }
+    },
+    "tables": {
+      "prerepair": {
+        "texts": 20435,
+        "count": 0,
+        "examples": []
+      },
+      "variants": {
+        "plain": {
+          "exact": {
+            "archive_sha256": "b5dc6a7882bf99aab992ad1e066a3f15b7d5b41e500d4451578258267ae2027b",
+            "zip_bytes": 96962,
+            "unrepaired_zip_bytes": 75647,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438,
+              "theory/mandarin/lexicon.py": 806
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 96968.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "42490a2fdff97dfba074bfa424ae4c05047427bc2c11296fe6b9467e29c9c7ba",
+            "zip_bytes": 79700,
+            "unrepaired_zip_bytes": 75647,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438,
+              "theory/mandarin/lexicon.py": 806
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 79706.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "4101f7b9cb51f81b606ae587b89361c3edd3d4314e0b81abac66a7dd7cde554d",
+            "zip_bytes": 94650,
+            "unrepaired_zip_bytes": 75695,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438,
+              "theory/mandarin/lexicon.py": 806
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 94656.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        },
+        "zip": {
+          "exact": {
+            "archive_sha256": "16544c2e4a3c016ab74b4690dff6258cbe417ffbefb0702dbca902b3b932e7ea",
+            "zip_bytes": 93054,
+            "unrepaired_zip_bytes": 71739,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 93060.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "333fc4deda1b1f637b197be42501f35e1b6d5e7bf99e270e2b43708b3fc1c3e5",
+            "zip_bytes": 75792,
+            "unrepaired_zip_bytes": 71739,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 75798.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "d655ed870d855a79172981a59c19c19574e365a407f1cd5cf0fc5e7fa67b2af0",
+            "zip_bytes": 90720,
+            "unrepaired_zip_bytes": 71765,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 90726.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        },
+        "bz2": {
+          "exact": {
+            "archive_sha256": "c59e6f1e8afbaf8ef9a5cc6267cc9c7e8158dbc1290b860fcc4a9f4adf84556f",
+            "zip_bytes": 86579,
+            "unrepaired_zip_bytes": 65264,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 86585.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "34f0b7aa39b96a26545a4eb24dcbfaa4aceba1679c27d8a4e7cf5013c94bdd7b",
+            "zip_bytes": 69317,
+            "unrepaired_zip_bytes": 65264,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 69323.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "56996207da0e5c46c733392fd56fbf2e0d7dc72876c3cc4377ce01fced102534",
+            "zip_bytes": 84234,
+            "unrepaired_zip_bytes": 65279,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 84240.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        },
+        "xz": {
+          "exact": {
+            "archive_sha256": "2ac52703a062a656c7a1339b6e427a967268bcab80c332369e75120aa4a0cedd",
+            "zip_bytes": 88554,
+            "unrepaired_zip_bytes": 67239,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 21203
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 88560.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "fingerprint": {
+            "archive_sha256": "443adfe57f61a4a4f35d2c403b71bd1dde958c7abbaefe0161f6fdaa0932b861",
+            "zip_bytes": 71292,
+            "unrepaired_zip_bytes": 67239,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/filter.bin": 2380,
+              "theory/vetoes.json": 427
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 71298.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          },
+          "exact_dictionary": {
+            "archive_sha256": "470f1c7ba3900743c7d839653e289792efa609d2227c089cbb927269e7f8e328",
+            "zip_bytes": 86222,
+            "unrepaired_zip_bytes": 67267,
+            "lexicon_and_weights_member_bytes": {
+              "theory/bilingual/en.bin": 24438
+            },
+            "repair_member_bytes": {
+              "theory/repairs.bin": 18843
+            },
+            "mixed_residual_bits": 49.385323,
+            "mdl_bytes": 86228.173165,
+            "repairs": 1534,
+            "by_language": {
+              "en": {
+                "unanimous_texts": 6557,
+                "structurally_correct": 6215,
+                "overaccept": 163,
+                "underaccept": 179
+              },
+              "ja": {
+                "unanimous_texts": 8837,
+                "structurally_correct": 8047,
+                "overaccept": 737,
+                "underaccept": 53
+              },
+              "zh": {
+                "unanimous_texts": 5000,
+                "structurally_correct": 4598,
+                "overaccept": 198,
+                "underaccept": 204
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "selected": {
+    "exact": {
+      "stage": "lexicon_only",
+      "codec": "bz2",
+      "repair_encoding": "exact_dictionary",
+      "artifact": "incremental_exact.zip"
+    },
+    "fingerprint": {
+      "stage": "lexicon_only",
+      "codec": "bz2",
+      "repair_encoding": "fingerprint",
+      "artifact": "incremental_fingerprint.zip"
+    }
+  },
+  "selected_with_shared_realization": {
+    "exact": {
+      "stage": "syntax_lexicon",
+      "codec": "bz2",
+      "repair_encoding": "exact_dictionary",
+      "artifact": "shared_exact.zip"
+    },
+    "fingerprint": {
+      "stage": "syntax_lexicon",
+      "codec": "bz2",
+      "repair_encoding": "fingerprint",
+      "artifact": "shared_fingerprint.zip"
+    }
+  },
+  "english_lexicon_recoding": {
+    "encoding": "stem_blockers",
+    "reverse": true,
+    "sort_by_class": true,
+    "suffixes": false,
+    "codec": "bz2",
+    "parameters": [],
+    "decoded_word_forms": 22594,
+    "old_zip_member_bytes": 25659,
+    "new_zip_member_bytes": 24438
+  },
+  "checkpoint_sha256": {
+    "syntax": "5c43246acfd69ecf66f8b37ad2ca29c8c980ca325942e83a015ff092ac462304",
+    "morphology": "01bccd26c0303d5a3afe48d0a17844a47be4447f93ef641fdecf3df8ddf87d00",
+    "lexicon": "866321b60703d3dbab9763879d3e75955939ed4349618db1407e9c90628f5e99",
+    "lexicon_only": "bcd8d1a4928d968303115c64c547280fe195b071735dc00189b622197782dfca",
+    "syntax_lexicon": "e1cd719cc92aabadbb6f8e026116b20c3fc4b786ad010cac889d2e24fa22717d",
+    "tables": "2ff5120cdd8962a08d938fc5e298d2d127c0f1522755feab9bd34fb01ce558a8"
+  }
+}

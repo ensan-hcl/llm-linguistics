@@ -1,5 +1,6 @@
 import re
 
+from ..realization import realize
 from .frames import INTRANSITIVE, JA_CASE_BOUNDARY, Role
 from .nominal import PERSON, Nominal, overlaps
 from .text import japanese_clause_text
@@ -99,8 +100,11 @@ JA_HEADS = {noun: kind for kind, nouns in JA_NOMINAL_KINDS.items() for noun in n
 JA_COUNTER = "".join(JA_COUNTERS)
 JA_NUMBER = r"[0-9一二三四五六七八九十百千数]+"
 JA_NOUN = "|".join(sorted(JA_HEADS, key=lambda noun: (-len(noun), noun)))
+(JA_COUNTED_NP,) = realize(
+    JA_NUMBER, rf"(?P<counter>[{JA_COUNTER}])", "の", rf"(?P<head>{JA_NOUN})", joiner=""
+)
 JA_COUNTER_PHRASE = re.compile(
-    rf"{JA_NUMBER}(?P<counter>[{JA_COUNTER}])の(?P<head>{JA_NOUN})(?=[がはをにへとでのも、。！？]|しか|だけ|ほど|ばかり|$)"
+    JA_COUNTED_NP + r"(?=[がはをにへとでのも、。！？]|しか|だけ|ほど|ばかり|$)"
 )
 COUNTER_LINK = re.compile(
     rf"{JA_NUMBER}[{JA_COUNTER}杯つ個](?:な(?=[一-龯ァ-ヿー])|のの(?=[一-龯ァ-ヿー]))"
@@ -336,10 +340,11 @@ BAD_PROPERTY_FORM = re.compile(
     + rf"(?:{NA_STEM}|{PRODUCTIVE_NA_ADJECTIVE})"
     + rf"(?:(?:だ|の|なに){PROPERTY_MODIFIER_HEAD}|(?:い|くない)(?:です)?{PROPERTY_BOUNDARY}))"
 )
+I_PREDICATES = realize(
+    ("い", "かった", "くない", "くなかった"), ("です", "でしょう", "だろう", ""), joiner=""
+)
 PROPERTY_PREDICATE = re.compile(
-    BEFORE_PROPERTY
-    + LEXICAL_I_STEM
-    + r"(?:い|かった|くない|くなかった)(?:です|でしょう|だろう)?[よねか]?$"
+    BEFORE_PROPERTY + LEXICAL_I_STEM + stem_pattern(I_PREDICATES) + r"[よねか]?$"
 )
 OBJECT_BEFORE_PROPERTY = re.compile(r"[一-龯ァ-ヿー]を[ぁ-ん]{0,3}$")
 PROPERTY_LINKER = re.compile(r"(?:ても|たら|なら(?:ば)?|れば|ので|とき|時)[、,]?|[、。！？]")

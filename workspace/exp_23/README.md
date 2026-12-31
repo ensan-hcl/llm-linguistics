@@ -20,3 +20,15 @@ The incremental integration is checked against the frozen separate archive befor
 PYTHONPATH=src uv run python -m workspace.exp_23 compare --output /tmp/exp23
 PYTHONPATH=src uv run python -m workspace.exp_23 predict workspace/exp_23/archives/preserved.zip zh '老师把报告看完了。'
 ```
+
+## Lossless optimization stages
+
+The optimization starts with the frozen incremental integration archive. Each stage is compared with that archive before corrections on all 20,435 observed language–text pairs. It evaluates shared realization templates for syntax and morphology, a full English paradigm recoding, and an alternative representation with shared indexed chart tables. Japanese case, utterance, and polarity constraints remain active.
+
+The size report also compares packaging the same source in a single stream and reusing the lexical dictionary decoder for exact corrections. The untouched preserved analysis is evaluated with the same packaging choices. Selected archives replay both the original structural decisions and the original corrected decisions.
+
+[Optimization results](evaluation/optimization.json) · [Unrepaired stage checkpoints](archives/stages/) · [Selected archives](archives/)
+
+```sh
+PYTHONPATH=src uv run python -m workspace.exp_23 optimize workspace/exp_23/archives/stages/*.zip --output /tmp/exp23-optimized
+```

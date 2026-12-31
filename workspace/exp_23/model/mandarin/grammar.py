@@ -4,6 +4,7 @@ from functools import cache, lru_cache
 from llm_linguistics.chart import Rule, first_characters, index_lexicon, recognize
 
 from ..bilingual.polarity import License, is_licensed
+from ..realization import realize
 from .lexicon import (
     ADJECTIVES,
     CLASSIFIER,
@@ -40,6 +41,12 @@ LEXICON = {
     "PLACE": PLACES,
     **{f"N_{classifier}": nouns for classifier, nouns in CLASSIFIER.items()},
 }
+
+
+def echo_forms(stems, suffix="", *, joiner=" "):
+    return tuple(realize(word, "不", word, suffix, joiner=joiner)[0] for word in stems)
+
+
 LEXICAL_INDEX = index_lexicon(LEXICON)
 
 
@@ -50,7 +57,7 @@ def chart():
     def add(lhs: str, *alternatives: str) -> None:
         rules[lhs].extend(tuple(rhs.split()) for rhs in alternatives)
 
-    add("ROOT", "S", "S @FIN")
+    add("ROOT", *realize("S", ("", "@FIN")))
     add("S", "NP PRED", "TOPIC S")
     add("TOPIC", "@T", "在 @PLACE")
     add("NP", "@NAME", "@WH", "NBAR", "QP", "@DEM QP")
@@ -61,19 +68,20 @@ def chart():
     add("NP", "@PLACE 的 @N", "在 @PLACE 的 @N", "NP 和 NP")
     add("TOPIC", "NP ，", "NP")
     add("S", "PRED")
-    add("PRED", "@PV NP PRED", "@T @PV NP PRED")
+    add("PRED", *realize(("", "@T"), "@PV", "NP", "PRED"))
     add("PRED", "CORE", "@ADV PRED", "@NEG CORE", "@MOD CORE", "在 @PLACE CORE")
     add("CORE", "VT NP", "VI", "@A", "@DEG @A", "是 NP", "有 NP", "VT", "BA", "BEI", "REPORT")
-    add("VT", "@VT", "@VT @RES", "@VT ASP", "@VT @RES ASP")
-    add("VI", "@VI", "@VI ASP")
+    for aspect in ("", "ASP"):
+        add("VT", *realize("@VT", ("", "@RES"), aspect))
+    add("VI", *realize("@VI", ("", "ASP")))
     add("ASP", "了", "过", "着")
     add("BEI", "被 NP VT")
     add("REPORT", "@VCOMP S")
     add("ROOT", "NP @WHADV PRED")
     add(
         "ALTERNATIVE",
-        *[f"{word} 不 {word} NP" for word in TRANSITIVE],
-        *[f"{word} 不 {word}" for word in (*INTRANSITIVE, *ADJECTIVES)],
+        *echo_forms(TRANSITIVE, "NP"),
+        *echo_forms((*INTRANSITIVE, *ADJECTIVES)),
         "是不是 NP",
     )
     add("ROOT", "NP ALTERNATIVE", "ALTERNATIVE")
@@ -82,7 +90,7 @@ def chart():
     add("BA", "把 NP @VT @RES ASP", "把 NP @VT 在 @PLACE", "把 NP @VT 到 @PLACE")
     add("PRED", "正 在 @PLACE CORE", "在 CORE")
     add("CORE", "@VT 得 @DEG @A", "@VI 得 @DEG @A", "VT NP 得 @DEG @A")
-    add("CORE", "去 @PLACE CORE", "到 @PLACE CORE", "来 @PLACE CORE")
+    add("CORE", *realize(("去", "到", "来"), "@PLACE", "CORE"))
     add("NP", "@DEM @CL")
     add(
         "BA",
@@ -112,7 +120,7 @@ def chart():
     add(
         "ACTIVITY", *(word for word in INTRANSITIVE if word not in {"回来", "出发", "到达", "出现"})
     )
-    add("LOCATIVE_NOMINAL", "@PLACE 里", "@PLACE 里面", "@PLACE 外面")
+    add("LOCATIVE_NOMINAL", *realize("@PLACE", ("里", "里面", "外面")))
     add("NP", "LOCATIVE_NOMINAL NP", "LOCATIVE_NOMINAL 的 NP")
     add("PRED", "在 LOCATIVE_NOMINAL PRED")
     add("CORE", "等 NP", "等 得 DEGREE_STATE", "@VT NP 得 DEGREE_STATE")
@@ -124,7 +132,7 @@ def chart():
 
 ECHO_QUESTIONS = (
     "是不是",
-    *(f"{word}不{word}" for word in (*TRANSITIVE, *INTRANSITIVE, *ADJECTIVES)),
+    *echo_forms((*TRANSITIVE, *INTRANSITIVE, *ADJECTIVES), joiner=""),
 )
 
 
