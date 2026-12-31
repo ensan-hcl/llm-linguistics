@@ -44,3 +44,9 @@ def test_later_candidates_distinguish_ellipsis_location_and_duration() -> None:
     assert structural(("aspect-give", "bare-dem"), "老师给了司机那张照片。")
     assert structural(("event-location",), "记者在办公室休息。")
     assert not structural(("event-location",), "记者在办公室到达。")
+
+
+def test_relative_modifiers_and_duration_use_predicate_structure() -> None:
+    assert structural(("shared-clause-modifiers",), "护士看了画家已经看过的椅子。")
+    assert structural(("activity-duration",), "记者休息了三个小时。")
+    assert not structural(("activity-duration",), "记者到达了三个小时。")

@@ -51,8 +51,14 @@ GROUPS = {
         "bare-number",
         "classifier-ellipsis",
         "quantified-genitive",
+        "nominal-spatial-modifiers",
     ),
-    "relative": ("gap-relative", "relative-genitive", "relative-drop-de"),
+    "relative": (
+        "gap-relative",
+        "relative-genitive",
+        "relative-drop-de",
+        "shared-clause-modifiers",
+    ),
     "word-order": (
         "topic",
         "optional-subject",
@@ -77,7 +83,14 @@ GROUPS = {
         "bei-transitive",
         "ba-path-aspect",
     ),
-    "aspect": ("aspect-negation", "progressive", "result-object-order", "experiential", "durative"),
+    "aspect": (
+        "aspect-negation",
+        "progressive",
+        "result-object-order",
+        "experiential",
+        "durative",
+        "activity-duration",
+    ),
     "negation": ("neg-modal", "negative-predication", "negative-existence", "negative-movement"),
     "complement": (
         "degree-complement",
@@ -85,6 +98,7 @@ GROUPS = {
         "reported-questions",
         "complement-scope",
         "predicate-coordination",
+        "repeated-predicate",
     ),
     "adverbial": (
         "locative-final",
@@ -261,6 +275,37 @@ def chart(features: tuple[str, ...]):
             tuple(renamed.get(symbol, symbol) for symbol in alternative)
             for alternative in rules["CORE"]
         ]
+    if "shared-clause-modifiers" in flags:
+        modifier_heads = {"@ADV", "@NEG", "@MOD", "@PV", "@T", "在", "正"}
+        modifiers = [
+            alternative
+            for alternative in rules["PRED"]
+            if len(alternative) > 1
+            and alternative[0] in modifier_heads
+            and alternative[-1] in {"PRED", "CORE"}
+        ]
+        rules["PRED"] = [rhs for rhs in rules["PRED"] if rhs not in modifiers]
+        rules["CLAUSE_MODIFIER"].extend(dict.fromkeys(rhs[:-1] for rhs in modifiers))
+        add("PRED", "CLAUSE_MODIFIER PRED")
+        rules["REL"].clear()
+        add("REL", "NP PRED", "NP HEADLESS_PRED", "HEADLESS_PRED NP", "VI")
+        add("HEADLESS_PRED", "VT", "CLAUSE_MODIFIER HEADLESS_PRED")
+    if "activity-duration" in flags:
+        rules["CORE"] = [rhs for rhs in rules["CORE"] if rhs != ("@VI", "了", "@NUM", "个", "小时")]
+        add("CORE", "ACTIVITY 了 @NUM 个 小时")
+        add(
+            "ACTIVITY",
+            *(word for word in INTRANSITIVE if word not in {"回来", "出发", "到达", "出现"}),
+        )
+    if "nominal-spatial-modifiers" in flags:
+        add("LOCATIVE_NOMINAL", "@PLACE 里", "@PLACE 里面", "@PLACE 外面")
+        add("NP", "LOCATIVE_NOMINAL NP", "LOCATIVE_NOMINAL 的 NP")
+        add("PRED", "在 LOCATIVE_NOMINAL PRED")
+    if "repeated-predicate" in flags:
+        add("CORE", "等 NP", "等 得 DEGREE_STATE", "@VT NP 得 DEGREE_STATE")
+        add("DEGREE_STATE", "@DEG @A", "有点 着急", "很 认真")
+        add("PRED", "PRED ， V_FOLLOWUP")
+        add("V_FOLLOWUP", "等 得 DEGREE_STATE", "@VT 得 DEGREE_STATE")
     return dict(rules), first_characters(rules, LEXICON)
 
 
