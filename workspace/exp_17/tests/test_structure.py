@@ -106,6 +106,15 @@ def test_japanese_auxiliary_selects_a_converb(grammar: Grammar) -> None:
     assert not grammar.parse("水を飲むてから映画を見た。")
 
 
+def test_japanese_paradigms_distinguish_homographs_and_voice(grammar: Grammar) -> None:
+    assert grammar.parse("私は橋を渡った。")
+    assert grammar.parse("私は母に本を渡した。")
+    assert grammar.parse("母は手紙を書いた。")
+    assert not grammar.parse("母は手紙を書った。")
+    assert grammar.parse("弟は父に牛乳を飲ませられた。")
+    assert not grammar.parse("弟は父に牛乳を飲ませされた。")
+
+
 def test_japanese_orthography_preserves_clause_analysis(grammar: Grammar) -> None:
     assert grammar.parse("水を飲んでから, 映画を見た.")
     assert grammar.parse("本を３冊買った.")

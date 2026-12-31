@@ -1495,3 +1495,20 @@ no additional respondent judgments. On the saved observations,
 turning off polarity raises structural errors by 274 in English
 and 80 in Japanese. Relaxing object and case capacities adds
 140 and 80 respectively.
+
+### Japanese past and voice combinations
+
+Past forms share the endings licensed by each consonant class.
+An ambiguous written stem retains the union of its verb readings.
+For example, both `橋を渡った` and `荷物を渡した` are licensed.
+The first pass picked one conjugation for `渡` and `帰` and
+wrongly rejected four corpus readings.
+
+The voice projection checks the form selected by the next
+auxiliary. `飲ませられた` is licensed, while the same
+causative stem with `された` is rejected. Repeated causatives
+such as `歩かせさせた` remain available. The refined
+past and voice checks together remove 18 exact repairs and
+add none. There are 1,203 repairs and 1,240 structural
+errors. Matched MDL is 74,032.173 B and separate archive
+MDL is 83,178.173 B.

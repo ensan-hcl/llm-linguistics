@@ -455,7 +455,66 @@ RECIPIENT_TRANSFER = (
     r"(?:渡(?:す|した|さない)|届け(?:る|た|ない)|送(?:る|った|らない)|返(?:す|した|さない))"
 )
 
+
+GODAN_PAST_BASES = {
+    "った": "会買洗使拾走帰待入取切座立降売言思追渡",
+    "いた": "書描歩磨拭聴聞引咲開働",
+    "いだ": "急泳注騒漕稼",
+    "した": "返貸押消出渡話直帰",
+    "んだ": "読飲頼運住死飛遊",
+}
+ICHIDAN_PAST_BASES = (
+    "開け",
+    "閉め",
+    "見",
+    "食べ",
+    "入れ",
+    "教え",
+    "借り",
+    "捨て",
+    "植え",
+    "起き",
+    "寝",
+    "出",
+)
+PAST_INFLECTION_EDGE = r"(?=$|[、。！？一-龯ァ-ヿ]|よ|ね|か|ら|り|の|ので|けれど|です)"
+WRONG_PAST_ALLOMORPH = re.compile(
+    rf"{BEFORE_PROPERTY}(?:"
+    + "|".join(
+        stem
+        + stem_pattern(
+            tuple(ending for ending, stems in GODAN_PAST_BASES.items() if stem not in stems)
+        )
+        for stem in sorted(set("".join(GODAN_PAST_BASES.values())))
+    )
+    + rf"|{stem_pattern(ICHIDAN_PAST_BASES)}(?:った|いた|いだ|んだ)"
+    + rf"|[急泳注騒漕稼]いった){PAST_INFLECTION_EDGE}"
+)
+NEGATIVE_END_COLLISION = re.compile(
+    rf"{BEFORE_PROPERTY}(?:[会買洗使]い|[歩書聞咲]き|[読飲頼]み|[急泳]ぎ|[帰走入]り)"
+    r"(?:ない|なかった)(?=$|[、。！？一-龯ァ-ヿよねか]|ので|のに)"
+    r"|(?:ないた|れるなかっ)(?=$|[た、。！？一-龯ァ-ヿよねか]|ら|り)"
+)
+
+VOICE_CLOSURE = re.compile(
+    r"(?:(?:させ|[かがたなばまらわ]せ)され"
+    r"|(?:[っいし]た|[いん]だ)(?:られ|させ)"
+    r"|(?:組み立て|片付け|開け|閉め|植え|飲ませ|食べさせ)る(?:られ|させ))"
+    r"(?:る|た|て|たい|ない|ます|ました)"
+    r"|(?:られ|され)でし(?:た|ょう)"
+    r"|(?:られ|され)て(?:です|たる)(?=$|[、。！？])"
+)
+DERIVED_PREDICATE_FORM = re.compile(
+    r"(?:したい|てたい|でたい|られたい|させたい)(?:しま|終え|始め)"
+    r"|(?:し|見|寝|開け|閉め|食べ)いて(?=$|[、。！？一-龯ァ-ヿ])"
+    r"|(?:走|帰|切|転)りせ(?:る|た|て|たい|ない|ます|ました)"
+)
+
 CLAUSE_CONSTRAINTS = {
+    "WRONG_PAST_ALLOMORPH": WRONG_PAST_ALLOMORPH,
+    "NEGATIVE_END_COLLISION": NEGATIVE_END_COLLISION,
+    "VOICE_CLOSURE": VOICE_CLOSURE,
+    "DERIVED_PREDICATE_FORM": DERIVED_PREDICATE_FORM,
     "TEMPORAL_ALIGNMENT": re.compile(
         rf"{TIME_NOUN}へ(?=[^、。！？]{{0,11}}(?:結婚|開会|始ま|終わ|営業|出勤|会(?:った|う)))"
     ),
