@@ -1444,3 +1444,26 @@ The combined checkpoint removes 31 repairs and adds none.
 There are 1,224 exact repairs and 1,261 structural errors.
 Matched MDL is 73,902.173 B and separate archive MDL is
 82,343.173 B.
+
+### Productive English number and negative prefixation
+
+Singular nouns such as `diagnosis` and `business` no longer
+need an entry to override the bare plural-`s` heuristic.
+The open adjective and noun readings share 56 entries whose
+categories follow from the suffix. Negative prefixes and their
+onsets derive forms such as `unkind`, `impartial`, and
+`irrelevant`. The shared lexical-scope audit retains the
+adjective behind an observed comparison or prefixed adverb
+such as `uneasily`.
+
+This removes 461 explicit entries or adverb tags, reduces the
+separate archive by 1,050 B, and removes three exact repairs.
+The checkpoint has 1,221 repairs and a structural error count
+of 1,258. Matched MDL is 72,765.173 B and separate archive
+MDL is 81,293.173 B.
+
+The reproducible independence audit is now part of
+`verify --independent-queries`. On the clausal-position
+checkpoint it returned the same answers for all 15,367 texts
+after shuffling and in fresh single-query processes. The
+historical replay verified 50 rounds and 5,000 forecasts.

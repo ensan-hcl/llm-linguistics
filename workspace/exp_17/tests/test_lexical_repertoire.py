@@ -29,3 +29,14 @@ def test_restricting_repertoire_preserves_a_comparative_stem() -> None:
     restricted = restrict_lexicon(original, {"quieter"}, Repertoire.VERBS_AND_NOUNS)
     words, metadata = indexed_words(restricted)
     assert decoded_categories(words, metadata) == {"quiet": 1}
+
+
+def test_restricting_repertoire_preserves_a_prefixed_adverb_stem() -> None:
+    original = encode_indexed_words(
+        {"easy": 1, "kind": 1, "distant": 1},
+        {"tags": ["ADJ"], "morph": 0},
+    )
+
+    restricted = restrict_lexicon(original, {"uneasily", "unkindly"}, Repertoire.VERBS_AND_NOUNS)
+    words, metadata = indexed_words(restricted)
+    assert decoded_categories(words, metadata) == {"easy": 1, "kind": 1}

@@ -220,6 +220,15 @@ def is_productive_adjective(word: str) -> bool:
     )
 
 
+def adverb_stems(word: str) -> set[str]:
+    if not word.endswith("ly"):
+        return set()
+    stems = {word[:-2], word[:-2] + "le", word.removesuffix("ally")}
+    if word.endswith("ily"):
+        stems.add(word[:-3] + "y")
+    return {stem for stem in stems if stem.isalpha() and adverb_form(stem) == word}
+
+
 def comparative_stems(word: str) -> set[str]:
     if not word.endswith("er"):
         return set()
@@ -235,6 +244,20 @@ def comparative_stems(word: str) -> set[str]:
         if len(re.findall(r"[aeiouy]+", candidate.rstrip("e"))) <= 1
         or candidate.endswith(("y", "le", "ow", "er"))
         or candidate in {"quiet", "common", "polite", "pleasant"}
+    }
+
+
+SINGULAR_S_ENDINGS = ("ss", "sis", "itis", "us")
+NEGATIVE_ADJECTIVE_PREFIXES = {"un": "", "im": "bmp", "il": "l", "ir": "r", "in": ""}
+
+
+def negative_adjective_stems(word: str) -> set[str]:
+    return {
+        word[len(prefix) :]
+        for prefix, onsets in NEGATIVE_ADJECTIVE_PREFIXES.items()
+        if word.startswith(prefix)
+        and len(word) >= len(prefix) + 3
+        and (not onsets or word[len(prefix)] in onsets)
     }
 
 
@@ -266,16 +289,18 @@ class English:
         self.closed_words = closed_classes()
         self.rules = build_rules()
 
-    def is_productive_adverb(self, word: str) -> bool:
-        if not word.endswith("ly"):
-            return False
-        stems = (word[:-2], word[:-2] + "le", word.removesuffix("ally"))
+    def derives_negative_adjective(self, word: str) -> bool:
         return any(
-            is_productive_adjective(stem)
+            "ADJ" in self.open_words.get(stem, ()) or is_productive_adjective(stem)
+            for stem in negative_adjective_stems(word)
+        )
+
+    def is_productive_adverb(self, word: str) -> bool:
+        return any(
+            (is_productive_adjective(stem) or self.derives_negative_adjective(stem))
             and stem not in self.open_words
             and stem not in self.closed_words
-            and adverb_form(stem) == word
-            for stem in stems
+            for stem in adverb_stems(word)
         )
 
     def categories(self, token: str, position: int) -> set[str]:
@@ -310,10 +335,13 @@ class English:
         if not word[0].isalpha():
             return set()
         tags = set(self.open_words.get(word, ()))
-        if not tags and word not in self.names and is_productive_adjective(word):
-            tags.add("ADJ")
-            if word.endswith(ADJECTIVAL_OR_NOMINAL_SUFFIXES):
-                tags.add("N_SG")
+        if not tags and word not in self.names:
+            if is_productive_adjective(word):
+                tags.add("ADJ")
+                if word.endswith(ADJECTIVAL_OR_NOMINAL_SUFFIXES):
+                    tags.add("N_SG")
+            elif self.derives_negative_adjective(word):
+                tags.add("ADJ")
         if construction & {
             "TOUGH_ADJ",
             "CLAUSAL_PROPERTY",
@@ -336,7 +364,9 @@ class English:
         if token[0].isupper() and (position or not tags or word in self.names):
             tags.add("NAME")
         if not tags:
-            tags.add("N_PL" if word.endswith("s") else "N_SG")
+            tags.add(
+                "N_PL" if word.endswith("s") and not word.endswith(SINGULAR_S_ENDINGS) else "N_SG"
+            )
             if word.endswith("ly"):
                 tags.add("ADVERB")
             elif word.endswith(("ous", "ful", "less", "able", "ive", "ic")):
@@ -522,7 +552,10 @@ class English:
                 categories = (categories - {"ADJ"}) | {"STATE_ADJ"}
             if token.lower() in COMPARATIVE_IRREGULAR or any(
                 "ADJ" in self.open_words.get(stem, ())
-                or (stem not in self.open_words and is_productive_adjective(stem))
+                or (
+                    stem not in self.open_words
+                    and (is_productive_adjective(stem) or self.derives_negative_adjective(stem))
+                )
                 for stem in comparative_stems(token.lower())
             ):
                 categories = categories | {"COMPARATIVE_ADJ"}

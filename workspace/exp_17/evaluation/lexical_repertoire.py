@@ -3,7 +3,7 @@ from enum import StrEnum
 from io import BytesIO
 from zipfile import ZipFile
 
-from ..model.english import comparative_stems, tokens_for
+from ..model.english import adverb_stems, comparative_stems, negative_adjective_stems, tokens_for
 from ..model.english_lexicon import inflection_stems
 from ..model.storage import (
     DERIVATIONS,
@@ -53,7 +53,13 @@ def restrict_lexicon(payload: bytes, vocabulary: set[str], repertoire: Repertoir
     flags = {tag: 1 << index for index, tag in enumerate(tags)}
     spelling_flags = (metadata["morph"] | DOUBLED_CODA) << len(tags)
     relevant = {base for word in vocabulary for base in inflection_stems(word)}
-    relevant.update(stem for word in vocabulary for stem in comparative_stems(word))
+    modifier_stems = {
+        stem for word in vocabulary for stem in comparative_stems(word) | adverb_stems(word)
+    }
+    relevant.update(modifier_stems)
+    relevant.update(
+        stem for word in vocabulary | modifier_stems for stem in negative_adjective_stems(word)
+    )
     relevant.update(
         word
         for word, mask in decoded.items()

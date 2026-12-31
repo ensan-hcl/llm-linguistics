@@ -111,6 +111,12 @@ def test_derived_adjective_and_adverb_can_be_unlisted(grammar: Grammar) -> None:
     assert grammar.parse("The librarian did not greet anyone.")
     assert grammar.parse("The teacher read the fable.")
     assert grammar.parse("She saw a starfish.")
+    assert grammar.parse("The nurses were unkind.")
+
+
+def test_abstract_nouns_ending_in_s_keep_singular_agreement(grammar: Grammar) -> None:
+    assert grammar.parse("The diagnosis was clear.")
+    assert not grammar.parse("The diagnosis were clear.")
 
 
 def test_have_has_distinct_auxiliary_and_lexical_complements(grammar: Grammar) -> None:
