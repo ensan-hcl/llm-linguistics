@@ -150,6 +150,8 @@ EN_PREDICATES = {
             "cope",
             "interact",
             "collaborate",
+            "conspire",
+            "care",
             "grin",
             "chuckle",
             "struggle",
@@ -167,6 +169,7 @@ EN_PREDICATES = {
     **dict.fromkeys(("boast", "disagree", "rely", "depend", "consist", "apologize"), PREPOSITIONAL),
 }
 PASSIVE_OBLIQUES = {
+    "care": {"for", "about"},
     "flirt": {"with"},
     "retaliate": {"against"},
     "testify": {"to", "against", "about"},

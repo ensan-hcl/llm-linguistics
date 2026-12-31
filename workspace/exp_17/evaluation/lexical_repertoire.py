@@ -29,7 +29,12 @@ def surface_vocabulary(texts: Iterable[str]) -> set[str]:
         for text in texts
         if not is_japanese(text)
         for keep_contraction in (False, True)
-        for token in tokens_for(text, keep_contraction=keep_contraction)
+        for split_positive_clitics in (False, True)
+        for token in tokens_for(
+            text,
+            keep_contraction=keep_contraction,
+            split_positive_clitics=split_positive_clitics,
+        )
     }
 
 

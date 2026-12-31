@@ -3,6 +3,15 @@ from unicodedata import normalize
 
 ENGLISH_TOKEN = re.compile(r"[A-Za-z]+(?:[-'][A-Za-z]+)*|\d+|[^\w\s]")
 NEGATIVE_AUXILIARIES = {"ca": "can", "wo": "will", "sha": "shall"}
+
+POSITIVE_CLITIC_HOSTS = {
+    "m": {"i"},
+    "re": {"you", "we", "they", "there", "what", "who"},
+    "ve": {"i", "you", "we", "they"},
+    "ll": {"i", "you", "we", "they", "he", "she", "it", "there", "who", "what"},
+    "d": {"i", "you", "we", "they", "he", "she", "it", "there", "who", "what"},
+}
+
 JAPANESE_PUNCTUATION = str.maketrans(",?!", "、？！")
 JAPANESE = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]")
 
@@ -24,7 +33,9 @@ def japanese_clause_text(text: str) -> str:
     return japanese_analysis_text(text).rstrip("。！？」")
 
 
-def tokens_for(sentence: str, *, keep_contraction: bool = False) -> list[str]:
+def tokens_for(
+    sentence: str, *, keep_contraction: bool = False, split_positive_clitics: bool = False
+) -> list[str]:
     normalized = sentence.strip().rstrip(".?!").replace("’", "'")
     tokens = []
     for token in ENGLISH_TOKEN.findall(normalized):
@@ -37,5 +48,16 @@ def tokens_for(sentence: str, *, keep_contraction: bool = False) -> list[str]:
             negation = "n't" if keep_contraction else "not"
             tokens.extend((NEGATIVE_AUXILIARIES.get(stem, stem), negation))
         else:
-            tokens.append(token)
+            host, _, clitic = token.rpartition("'")
+            if (
+                split_positive_clitics
+                and host
+                and (
+                    (clitic.lower() == "s" and host.lower() != "let")
+                    or host.lower() in POSITIVE_CLITIC_HOSTS.get(clitic.lower(), ())
+                )
+            ):
+                tokens.extend((host, "'" + clitic.lower()))
+            else:
+                tokens.append(token)
     return tokens

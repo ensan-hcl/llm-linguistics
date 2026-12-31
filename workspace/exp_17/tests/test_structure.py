@@ -136,6 +136,20 @@ def test_abstract_nouns_ending_in_s_keep_singular_agreement(grammar: Grammar) ->
     assert not grammar.parse("The diagnosis were clear.")
 
 
+def test_genitive_possessor_and_nominal_head_have_their_own_number(grammar: Grammar) -> None:
+    assert grammar.parse("This student's teachers are ready.")
+    assert grammar.parse("These teachers' principal is ready.")
+    assert grammar.parse("These geese's wings are white.")
+    assert not grammar.parse("This students' principal is ready.")
+
+
+def test_positive_clitic_and_genitive_keep_their_own_projections(grammar: Grammar) -> None:
+    assert grammar.parse("The doctor's already checked the files.")
+    assert grammar.parse("The doctor's assistants are ready.")
+    assert grammar.parse("The patients were cared for.")
+    assert not grammar.parse("Who can the doctor care for the patient?")
+
+
 def test_have_has_distinct_auxiliary_and_lexical_complements(grammar: Grammar) -> None:
     assert grammar.parse("The interns have the labels.")
     assert grammar.parse("The interns have read the labels.")

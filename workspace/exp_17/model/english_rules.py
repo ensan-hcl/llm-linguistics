@@ -346,15 +346,21 @@ def build_rules(*, polarity: bool = False) -> dict[str, list[Rule]]:
         add_auxiliary_patterns(add, group)
     for noun, agreement in (("NP_SG", "third"), ("NP_PL", "plural")):
         add(noun, f"{noun} @REL_SUBJECT PRED_{agreement}", f"{noun} @REL_OBJECT GAP_CLAUSE")
-    add("NP_SG", "@GENITIVE SINGULAR", "@ECHO SINGULAR", "@ECHO MASS", "@NO @ONE")
+    add("NP_SG", "POSSESSIVE_DETERMINER SINGULAR", "@ECHO SINGULAR", "@ECHO MASS", "@NO @ONE")
     add("NP_PL", "@ECHO PLURAL")
-    add("NP_PL", "@GENITIVE PLURAL", "@DET_ANY @PL_NAME")
-    add("NP_SG", "@DET_ANY @GENITIVE SINGULAR", "@DET_SG @GENITIVE SINGULAR")
-    add("NP_PL", "@DET_ANY @GENITIVE PLURAL", "@DEFINITENESS_PL @GENITIVE PLURAL")
+    add(
+        "POSSESSIVE_DETERMINER",
+        "@GENITIVE",
+        "@DET_ANY @GENITIVE",
+        "@DET_SG @GENITIVE_SG",
+        "@DET_PL @GENITIVE_PL",
+        "@DEFINITENESS_PL @GENITIVE_PL",
+    )
+    add("NP_PL", "POSSESSIVE_DETERMINER PLURAL", "@DET_ANY @PL_NAME")
     add("NP_SG", "@ELLIPTIC_SG")
     add("NP_PL", "@ELLIPTIC_PL")
     add("OBJECT", "PROGRESSIVE")
-    add("IT_COPULA", "@IT @BE_third", "@IT_IS")
+    add("IT_COPULA", "@IT @BE_third")
     for binder in TYPED_BINDERS:
         agreement = binder.split("_", 1)[0]
         for reflexive in reflexive_forms(binder):

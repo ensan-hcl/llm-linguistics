@@ -230,6 +230,49 @@ def comparative_stems(word: str) -> set[str]:
     }
 
 
+IRREGULAR_PLURAL_NOUNS = {
+    "men",
+    "women",
+    "children",
+    "geese",
+    "mice",
+    "teeth",
+    "feet",
+    "people",
+    "oxen",
+    "police",
+}
+HUMAN_COMPOUND_STEMS = {
+    "chair",
+    "fire",
+    "police",
+    "fisher",
+    "business",
+    "handy",
+    "work",
+    "spokes",
+    "mail",
+    "crafts",
+    "repair",
+    "gentle",
+}
+NONPOSSESSIVE_CLITIC_HOSTS = {
+    "he",
+    "she",
+    "it",
+    "that",
+    "this",
+    "there",
+    "here",
+    "who",
+    "what",
+    "where",
+    "when",
+    "why",
+    "how",
+    "let",
+}
+
 SINGULAR_S_ENDINGS = ("ss", "sis", "itis", "us")
 NEGATIVE_ADJECTIVE_PREFIXES = {"un": "", "im": "bmp", "il": "l", "ir": "r", "in": ""}
 
@@ -290,10 +333,33 @@ class English:
     def scoped_rules(self) -> dict[str, list[Rule]]:
         return build_rules(polarity=True)
 
+    def is_human_compound_plural(self, word: str) -> bool:
+        if not word.endswith("men") or len(word) < 6 or word in self.names:
+            return False
+        stem = word[:-3]
+        return stem in HUMAN_COMPOUND_STEMS or "N_SG" in self.open_words.get(stem + "man", ())
+
+    def genitive_categories(self, spelling: str) -> set[str]:
+        word = spelling.lower()
+        if word.endswith("'s") and len(word) > 2:
+            possessor = word[:-2]
+            if possessor in NONPOSSESSIVE_CLITIC_HOSTS:
+                return set()
+        elif word.endswith("s'"):
+            possessor = word[:-1]
+        else:
+            return set()
+        plural_possessor = (
+            (word.endswith("s'") and possessor not in self.names)
+            or possessor in IRREGULAR_PLURAL_NOUNS
+            or self.is_human_compound_plural(possessor)
+        )
+        return {"GENITIVE", "GENITIVE_PL" if plural_possessor else "GENITIVE_SG"}
+
     def categories(self, token: str, position: int) -> set[str]:
         word = token.lower()
-        if word.endswith(("'s", "s'")) and word[:-2] not in {"it", "he", "she", "that", "what"}:
-            return {"GENITIVE"}
+        if genitive := self.genitive_categories(word):
+            return genitive
         construction = CONSTRUCTION_BY_WORD.get(word, set()) | BRIDGE_PARTICLES.get(word, set())
         construction |= COMPARATIVE_MARKERS.get(word, set())
         if word in DIRECTIONAL_PREPOSITIONS:
@@ -362,18 +428,7 @@ class English:
             tags.add("PL_NAME")
             if not position and word not in self.names and word not in self.open_words:
                 tags.add("N_PL")
-        if word in {
-            "men",
-            "women",
-            "children",
-            "geese",
-            "mice",
-            "teeth",
-            "feet",
-            "people",
-            "oxen",
-            "police",
-        }:
+        if word in IRREGULAR_PLURAL_NOUNS:
             tags.discard("N_SG")
             tags.add("N_PL")
         if (
@@ -390,6 +445,9 @@ class English:
             )
         ):
             tags.discard("N_SG")
+        if self.is_human_compound_plural(word):
+            tags.discard("N_SG")
+            tags.add("N_PL")
         if word in INVARIANT_NUMBER:
             tags.update(("N_SG", "N_PL"))
         return tags | construction
@@ -509,9 +567,31 @@ class English:
         return spans
 
     def chart_input(self, sentence: str) -> tuple[str, list[str], dict[str, set[str]]] | None:
-        tokens = tokens_for(sentence, keep_contraction=True)
+        tokens = tokens_for(sentence, keep_contraction=True, split_positive_clitics=True)
         labels = [self.categories(token, index) for index, token in enumerate(tokens)]
         structural_polarity = any(token.lower() == "ever" for token in tokens)
+        for index, token in enumerate(tokens[1:], 1):
+            if token != "'s" or not self.genitive_categories(tokens[index - 1] + "'s"):
+                continue
+            following_can_be_predicative = index + 1 < len(labels) and labels[index + 1] & {
+                "V_PART",
+                "V_ING",
+                "ADJ",
+                "ADVERB",
+                "PREVERBAL",
+                "NEG",
+                "DET_SG",
+                "DET_ANY",
+                "DET_PL",
+                "NAME",
+                "OBJ",
+                "LOC",
+                "PREP",
+                "THERE",
+            }
+            if not following_can_be_predicative:
+                labels[index] -= {"BE_third", "HAVE_third"}
+
         if not (self.demonstratives_agree(tokens, labels) and articles_agree(tokens)):
             return None
         if sentence.rstrip().endswith("?"):
@@ -579,6 +659,9 @@ class English:
             for category in categories:
                 lexicon[category].add(symbol)
         for index in range(len(tokens) - 1):
+            if tokens[index + 1] == "'s":
+                for category in self.genitive_categories(tokens[index] + "'s"):
+                    lexicon[category].add("".join(symbols[index : index + 2]))
             if (
                 tokens[index][0].isupper()
                 and tokens[index + 1][0].isupper()

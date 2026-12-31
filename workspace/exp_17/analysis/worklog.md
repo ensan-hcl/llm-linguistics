@@ -1512,3 +1512,27 @@ past and voice checks together remove 18 exact repairs and
 add none. There are 1,203 repairs and 1,240 structural
 errors. Matched MDL is 74,032.173 B and separate archive
 MDL is 83,178.173 B.
+
+### Possessor number and auxiliary clitics
+
+Number on a possessor no longer constrains the noun that it
+possesses. `This student's teachers are ready` and
+`These teachers' principal is ready` use the same determiner
+projection. A separate lexical reading treats `'s` as `is` or
+`has` when the following phrase can be predicative. A genitive
+can still span the possessor and clitic, as in `the doctor's
+assistants`.
+
+The English argument frame for `care` licenses its selected
+prepositional passive, as in `The patients were cared for`.
+It does not supply an additional direct-object gap in
+`Who can the doctor care for the patient?`
+
+The checkpoint removes 19 repairs and adds two, leaving
+1,186 exact repairs. The added repairs are for a tough
+construction with `run around` and a possessive gerund
+with `looking`. Matched MDL is 74,377.173 B and separate
+archive MDL is 83,638.173 B.
+
+The first round's dry run froze 100 forecasts and reproduced
+those forecasts when invoked again. It collected no judgments.

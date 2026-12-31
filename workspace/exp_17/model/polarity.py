@@ -226,6 +226,8 @@ def project_english_polarity(rules: dict[str, list[Rule]]) -> None:
                     branches.extend((determiner, *rhs[1:]) for determiner in determiners)
                     if plural:
                         branches.append(("@FEW", *rhs[1:]))
+                if rhs[0] == "POSSESSIVE_DETERMINER":
+                    branches.append(("@NO", "@GENITIVE", *rhs[1:]))
                 if rhs[0] == head:
                     branches.append((f"{head}_RESTRICTIVE", *rhs[1:]))
                 if rhs[0] == "@INDEFINITE":
