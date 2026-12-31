@@ -1202,3 +1202,26 @@ archive MDL is 80,770.173 B. The unrestricted suffix
 trial scored slightly shorter on the corpus. The
 adopted version constrains the productive `-er`
 alternation to eligible adjective stems.
+
+### Shared English predicate projections
+
+Active, passive, and extracted readings now consult one
+lookup of the verb's lexical frame and stem candidates.
+Lexical complement classes group words that share an
+inventory of alternatives. An irregular form can supply its
+own complementary inventory without duplicating the root's
+other grammatical categories.
+
+The refactor preserves all 15,367 decisions at each of the
+structural, surface-pattern, and executable layers. It
+reduces matched MDL by 159 B to 73,500.173 B. Separate
+archive MDL falls by 164 B to 80,606.173 B. There are
+1,398 exact repairs.
+
+The structural theory solves 319 of 396 English minimal
+contrasts and 558 of 921 Japanese contrasts, compared with
+195 and 199 respectively for exp16. With polarity checks
+removed, structural errors increase by 274 in English and
+81 in Japanese. Relaxing English object capacity adds 127;
+removing the Japanese external case check adds 63. These
+interventions are measured separately on the saved corpus.

@@ -15,7 +15,7 @@ from .english_lexicon import (
     vowel_onset,
 )
 from .english_rules import build_rules
-from .frames import extraction_categories, lexical_argument_projection, passive_projection
+from .frames import predicate_projections
 from .nominal import INANIMATE, OPEN, PERSON, REFERENT_KINDS, Nominal
 from .storage import adverb_form, plural
 from .text import ENGLISH_TOKEN
@@ -465,10 +465,8 @@ class English:
                 categories
                 | complement_projections(token.lower(), categories)
                 | self.nominal_categories(token, categories)
-                | extraction_categories(token.lower(), categories)
             )
-            categories |= lexical_argument_projection(token.lower(), categories)
-            categories |= passive_projection(token.lower(), categories)
+            categories |= predicate_projections(token.lower(), categories)
             if {"ADJ", "V_PAST"} <= categories and "V_PART" not in categories:
                 categories = (categories - {"ADJ"}) | {"STATE_ADJ"}
             if token.lower() in COMPARATIVE_IRREGULAR or any(

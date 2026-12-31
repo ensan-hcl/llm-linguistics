@@ -179,12 +179,6 @@ IRREGULAR = {
 }
 
 
-def lemma(word: str) -> str:
-    if word in IRREGULAR:
-        return IRREGULAR[word]
-    return next((stem for stem in inflection_stems(word) if stem in EN_PREDICATES), "")
-
-
 JA_ACCUSATIVE = re.compile(r"[一-龯ァ-ヿー]を(?:[一-龯ァ-ヿー]{1,9}(?:で|に|から))?$")
 JA_NOMINATIVE_PAIR = re.compile(
     r"[一-龯ァ-ヿー]{1,14}が(?:[一-龯ァ-ヿー]{1,10}(?:で|に|から))?"
@@ -265,42 +259,7 @@ def japanese_frames(text: str) -> bool:
     return True
 
 
-def lexical_argument_projection(word: str, categories: set[str]) -> set[str]:
-    forms = {tag[2:] for tag in categories if tag.startswith("V_")}
-    if not forms:
-        return set()
-    if any(f"DO_ACTION_{form}" in categories for form in forms):
-        return set()
-    frame = EN_PREDICATES.get(lemma(word), DEFAULT)
-    if not frame.licenses([Role.OBJECT]) or word in CLEAR_INTRANSITIVE_FORMS:
-        projections = {f"OBJECTLESS_{form}" for form in forms}
-        if word == "fell" and "BASE" in forms:
-            projections.remove("OBJECTLESS_BASE")
-            projections.add("TRANSITIVE_BASE")
-        return projections
-    if Role.OBJECT in frame.required:
-        return {f"TRANSITIVE_{form}" for form in forms}
-    return {f"ACTIVE_{form}" for form in forms}
-
-
 PASSIVE_MARKERS = frozenset(marker for markers in PASSIVE_OBLIQUES.values() for marker in markers)
-
-
-def passive_projection(word: str, categories: set[str]) -> set[str]:
-    if word in PASSIVE_MARKERS:
-        return {f"PASSIVE_MARKER_{word}"}
-    if "V_PART" not in categories:
-        return set()
-    roots = set(inflection_stems(word))
-    markers = {
-        marker for root in roots & PASSIVE_OBLIQUES.keys() for marker in PASSIVE_OBLIQUES[root]
-    }
-    roles = {f"PASSIVE_PART_{marker}" for marker in markers}
-    if not markers:
-        frame = EN_PREDICATES.get(lemma(word), DEFAULT)
-        if frame.licenses([Role.OBJECT]):
-            roles.add("PASSIVE_PART")
-    return roles
 
 
 def licenses_frames(text: str) -> bool:
@@ -346,22 +305,47 @@ MOTION_WITH_OBJECT = {"escape", "flee", "run", "turn", "walk"}
 IRREGULAR_NO_DIRECT_GAP = {"gone", "went", "lay", "lain"}
 
 
-def extraction_categories(word: str, tags: set[str]) -> set[str]:
-    verb_forms = {tag[2:] for tag in tags if tag.startswith("V_")}
-    if not verb_forms:
-        return set()
-    roots = set(inflection_stems(word))
-    frame = EN_PREDICATES.get(lemma(word), DEFAULT)
-    allows_direct_gap = (
-        word not in CLEAR_INTRANSITIVE_FORMS | IRREGULAR_NO_DIRECT_GAP
+def predicate_projections(word: str, categories: set[str]) -> set[str]:
+    forms = {tag[2:] for tag in categories if tag.startswith("V_")}
+    labels = {f"PASSIVE_MARKER_{word}"} if word in PASSIVE_MARKERS else set()
+    if not forms:
+        return labels
+
+    roots = tuple(inflection_stems(word))
+    stem = IRREGULAR.get(word) or next((root for root in roots if root in EN_PREDICATES), "")
+    frame = EN_PREDICATES.get(stem, DEFAULT)
+    possible_object = frame.licenses([Role.OBJECT])
+    clear_intransitive = word in CLEAR_INTRANSITIVE_FORMS
+    roots = set(roots)
+
+    # The active projection realizes the selected direct-object slot.
+    if not any(f"DO_ACTION_{form}" in categories for form in forms):
+        if not possible_object or clear_intransitive:
+            active = "OBJECTLESS"
+        elif Role.OBJECT in frame.required:
+            active = "TRANSITIVE"
+        else:
+            active = "ACTIVE"
+        labels.update(
+            f"{'TRANSITIVE' if word == 'fell' and form == 'BASE' else active}_{form}"
+            for form in forms
+        )
+
+    # Direct extraction opens the same slot; passive promotes it or a selected oblique.
+    if (
+        not clear_intransitive
+        and word not in IRREGULAR_NO_DIRECT_GAP
         and not roots & OBLIQUE_ONLY_GAPS
-        and (frame.licenses([Role.OBJECT]) or "swim" in roots)
-    )
-    labels = set()
-    if allows_direct_gap:
-        constrained = roots & MOTION_WITH_OBJECT or word in {"ran", "fled"}
-        prefix = "MOTION_GAP" if constrained else "OPEN"
-        labels.update(f"{prefix}_{form}" for form in verb_forms)
-    if "ING" in verb_forms and not (roots & ADJUNCT_OBJECT_REQUIRED) and frame.licenses([]):
+        and (possible_object or "swim" in roots)
+    ):
+        directional = roots & MOTION_WITH_OBJECT or word in {"ran", "fled"}
+        gap_family = "MOTION_GAP" if directional else "OPEN"
+        labels.update(f"{gap_family}_{form}" for form in forms)
+    if "ING" in forms and not roots & ADJUNCT_OBJECT_REQUIRED and frame.licenses([]):
         labels.add("COMPLETE_PROGRESSIVE")
+    if "PART" in forms and word not in PASSIVE_MARKERS:
+        markers = set().union(*(PASSIVE_OBLIQUES.get(root, ()) for root in roots))
+        labels.update(f"PASSIVE_PART_{marker}" for marker in markers)
+        if not markers and possible_object:
+            labels.add("PASSIVE_PART")
     return labels

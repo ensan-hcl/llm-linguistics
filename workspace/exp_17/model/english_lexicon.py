@@ -236,45 +236,6 @@ for label, forms in CONSTRUCTION_WORDS.items():
     for word in forms.split():
         CONSTRUCTION_BY_WORD[word].add(label)
 
-EXIST_RAISING = frozenset(
-    [
-        "appear",
-        "seem",
-        "happen",
-        "prove",
-        "turn",
-        "manage",
-        "tend",
-        "continue",
-        "remain",
-        "fail",
-        "look",
-        "threaten",
-    ]
-)
-EVALUATIVE_RAISING = {
-    "allow",
-    "ascertain",
-    "believe",
-    "consider",
-    "declare",
-    "discover",
-    "expect",
-    "find",
-    "judge",
-    "know",
-    "need",
-    "prefer",
-    "require",
-    "suppose",
-    "want",
-}
-EXIST_RAISING_OBJECT = (
-    EVALUATIVE_RAISING
-    | {"encourage", "report", "urge", "predict"}
-    | {"advise", "command", "compel", "order", "permit", "prompt"}
-)
-
 
 def inflection_stems(word: str) -> Iterator[str]:
     yield word
@@ -289,47 +250,6 @@ def inflection_stems(word: str) -> Iterator[str]:
                 yield stem[:-1]
 
 
-BRIDGE_STEMS = {
-    "believe",
-    "consider",
-    "decide",
-    "discover",
-    "expect",
-    "explain",
-    "figure",
-    "forget",
-    "guess",
-    "hear",
-    "imagine",
-    "know",
-    "learn",
-    "mention",
-    "notice",
-    "realize",
-    "recall",
-    "remember",
-    "report",
-    "reveal",
-    "say",
-    "see",
-    "suppose",
-    "tell",
-    "think",
-    "understand",
-}
-BRIDGE_IRREGULAR = {
-    "thought",
-    "forgot",
-    "forgotten",
-    "heard",
-    "said",
-    "saw",
-    "seen",
-    "told",
-    "understood",
-}
-
-
 BRIDGE_PARTICLES = {
     "out": {"OUT"},
     **dict.fromkeys(
@@ -339,148 +259,50 @@ BRIDGE_PARTICLES = {
 
 DIRECTIONAL_PREPOSITIONS = {"through", "around", "against", "across", "along", "over", "under"}
 
-DOUBLE_OBJECT_GOVERNORS = frozenset(
-    [
-        "award",
-        "ask",
-        "bake",
-        "bring",
-        "build",
-        "buy",
-        "call",
-        "cause",
-        "charge",
-        "choose",
-        "cook",
-        "cost",
-        "cut",
-        "deal",
-        "declare",
-        "elect",
-        "email",
-        "envy",
-        "feed",
-        "fetch",
-        "find",
-        "fine",
-        "forge",
-        "get",
-        "give",
-        "grant",
-        "hand",
-        "lend",
-        "leave",
-        "make",
-        "name",
-        "offer",
-        "owe",
-        "paint",
-        "pass",
-        "pay",
-        "promise",
-        "teach",
-        "read",
-        "refuse",
-        "remit",
-        "save",
-        "send",
-        "serve",
-        "show",
-        "sing",
-        "spare",
-        "tell",
-        "throw",
-        "tip",
-        "trade",
-        "vote",
-        "wish",
-        "write",
-        "allot",
-        "assign",
-        "permit",
-        "allow",
-        "entitle",
-        "advance",
-        "collect",
-        "deliver",
-        "draw",
-        "earn",
-        "forgive",
-        "impose",
-        "mail",
-        "order",
-        "reserve",
-        "take",
-        "wear",
-        "win",
-    ]
-)
-DOUBLE_OBJECT_IRREGULAR = frozenset(
-    [
-        "bought",
-        "brought",
-        "built",
-        "dealt",
-        "fed",
-        "found",
-        "gave",
-        "got",
-        "gotten",
-        "left",
-        "lent",
-        "made",
-        "read",
-        "sent",
-        "shown",
-        "showed",
-        "sung",
-        "taught",
-        "threw",
-        "thrown",
-        "told",
-        "wrote",
-        "written",
-        "given",
-        "paid",
-    ]
-)
+POLAR_ONLY = {"ask", "investigate", "wonder"}
+POLAR_PREDICATES = POLAR_ONLY | {"ascertain", "doubt", "inquire", "know"}
 
-
-SMALL_PREDICATION_GOVERNORS = frozenset(
-    [
-        "anticipate",
-        "catch",
-        "depict",
-        "envisage",
-        "feel",
-        "find",
+LEMMA_COMPLEMENT_GROUPS = {
+    ("BRIDGE",): (
+        "decide",
+        "explain",
+        "forget",
+        "guess",
+        "learn",
+        "mention",
+        "realize",
+        "recall",
+        "reveal",
+        "say",
+        "understand",
+    ),
+    ("BRIDGE", "BRIDGE_OUT"): ("figure",),
+    ("BRIDGE", "CONTENT", "RAISE_IT", "RAISE_OBJ"): ("know",),
+    ("BRIDGE", "DOUBLE"): ("tell",),
+    ("BRIDGE", "PERCEIVE"): (
         "hear",
         "imagine",
-        "keep",
-        "leave",
         "notice",
-        "observe",
-        "picture",
         "remember",
         "see",
-        "smell",
-        "spot",
-        "watch",
-    ]
-)
-SMALL_PREDICATION_IRREGULAR = {"felt", "found", "heard", "kept", "left", "saw", "seen"}
-
-
-CONTENT_EXTRA = frozenset(
-    [
+    ),
+    ("BRIDGE", "RAISE_IT", "RAISE_OBJ"): (
+        "believe",
+        "discover",
+        "expect",
+        "suppose",
+    ),
+    ("BRIDGE", "RAISE_IT", "RAISE_OBJ", "RESULT"): ("consider",),
+    ("BRIDGE", "RAISE_OBJ"): ("report",),
+    ("BRIDGE", "RESULT"): ("think",),
+    ("BRIDGE_OUT", "CONTENT", "DOUBLE", "PERCEIVE", "RAISE_IT", "RAISE_OBJ", "RESULT"): ("find",),
+    ("CONTENT",): (
         "admit",
         "agree",
         "announce",
         "appreciate",
-        "ascertain",
         "assert",
         "assume",
-        "ask",
         "boast",
         "claim",
         "complain",
@@ -489,90 +311,231 @@ CONTENT_EXTRA = frozenset(
         "deny",
         "doubt",
         "fear",
-        "feel",
-        "find",
-        "hope",
         "indicate",
         "infer",
         "investigate",
-        "judge",
-        "know",
-        "observe",
-        "predict",
-        "promise",
         "recognize",
         "regret",
         "request",
-        "require",
-        "show",
         "state",
         "suggest",
         "suspect",
-        "teach",
-        "wish",
         "wonder",
         "worry",
-    ]
-)
-CONTENT_IRREGULAR = {
-    "asked",
-    "felt",
-    "found",
-    "heard",
-    "knew",
-    "known",
-    "said",
-    "taught",
-    "thought",
-    "told",
+    ),
+    ("CONTENT", "CONTROL_INFINITIVE"): ("hope",),
+    ("CONTENT", "CONTROL_INFINITIVE", "DOUBLE"): ("promise",),
+    ("CONTENT", "DOUBLE"): (
+        "show",
+        "teach",
+        "wish",
+    ),
+    ("CONTENT", "DOUBLE", "RAISE_IT"): ("ask",),
+    ("CONTENT", "PERCEIVE"): (
+        "feel",
+        "observe",
+    ),
+    ("CONTENT", "RAISE_IT", "RAISE_OBJ"): (
+        "ascertain",
+        "predict",
+        "require",
+    ),
+    ("CONTENT", "RAISE_IT", "RAISE_OBJ", "RESULT"): ("judge",),
+    ("CONTROL_INFINITIVE",): (
+        "intend",
+        "plan",
+        "try",
+    ),
+    ("CONTROL_INFINITIVE", "DOUBLE"): ("choose",),
+    ("CONTROL_INFINITIVE", "RAISE_IT", "RAISE_OBJ"): (
+        "need",
+        "prefer",
+    ),
+    ("CONTROL_INFINITIVE", "RAISE_IT", "RAISE_OBJ", "RESULT"): ("want",),
+    ("DOUBLE",): (
+        "advance",
+        "allot",
+        "assign",
+        "award",
+        "bake",
+        "bring",
+        "build",
+        "buy",
+        "cause",
+        "charge",
+        "collect",
+        "cook",
+        "cost",
+        "deal",
+        "deliver",
+        "draw",
+        "earn",
+        "email",
+        "entitle",
+        "envy",
+        "feed",
+        "fetch",
+        "fine",
+        "forge",
+        "forgive",
+        "give",
+        "grant",
+        "hand",
+        "impose",
+        "lend",
+        "mail",
+        "offer",
+        "owe",
+        "pass",
+        "pay",
+        "read",
+        "refuse",
+        "remit",
+        "reserve",
+        "save",
+        "send",
+        "serve",
+        "sing",
+        "spare",
+        "take",
+        "throw",
+        "tip",
+        "trade",
+        "vote",
+        "wear",
+        "win",
+        "write",
+    ),
+    ("DOUBLE", "PERCEIVE", "RESULT"): ("leave",),
+    ("DOUBLE", "RAISE_IT", "RAISE_OBJ"): (
+        "allow",
+        "order",
+        "permit",
+    ),
+    ("DOUBLE", "RAISE_IT", "RAISE_OBJ", "RESULT"): ("declare",),
+    ("DOUBLE", "RESULT"): (
+        "call",
+        "cut",
+        "elect",
+        "get",
+        "make",
+        "name",
+        "paint",
+    ),
+    ("DO_ACTION",): ("do",),
+    ("PERCEIVE",): (
+        "anticipate",
+        "catch",
+        "depict",
+        "envisage",
+        "picture",
+        "smell",
+        "spot",
+        "watch",
+    ),
+    ("PERCEIVE", "RESULT"): ("keep",),
+    ("RAISE",): (
+        "appear",
+        "continue",
+        "fail",
+        "happen",
+        "look",
+        "manage",
+        "prove",
+        "remain",
+        "seem",
+        "tend",
+        "threaten",
+    ),
+    ("RAISE", "RAISE_OUT"): ("turn",),
+    ("RAISE_IT",): (
+        "induce",
+        "propose",
+    ),
+    ("RAISE_OBJ",): (
+        "advise",
+        "command",
+        "compel",
+        "encourage",
+        "prompt",
+        "urge",
+    ),
+    ("RESULT",): (
+        "deem",
+        "hold",
+        "pronounce",
+        "regard",
+        "render",
+        "wipe",
+    ),
 }
-POLAR_ONLY = {"ask", "investigate", "wonder"}
-POLAR_PREDICATES = POLAR_ONLY | {"ascertain", "doubt", "inquire", "know"}
+IRREGULAR_COMPLEMENT_GROUPS = {
+    ("BRIDGE",): (
+        "forgot",
+        "forgotten",
+        "understood",
+    ),
+    ("BRIDGE", "CONTENT"): ("said",),
+    ("BRIDGE", "CONTENT", "DOUBLE"): ("told",),
+    ("BRIDGE", "CONTENT", "PERCEIVE"): ("heard",),
+    ("BRIDGE", "CONTENT", "RESULT"): ("thought",),
+    ("BRIDGE", "PERCEIVE"): (
+        "saw",
+        "seen",
+    ),
+    ("BRIDGE_OUT", "CONTENT", "DOUBLE", "PERCEIVE", "RAISE_IT", "RAISE_OBJ", "RESULT"): ("found",),
+    ("CONTENT",): ("asked",),
+    ("CONTENT", "DOUBLE"): ("taught",),
+    ("CONTENT", "PERCEIVE"): ("felt",),
+    ("CONTENT", "RAISE_IT", "RAISE_OBJ"): (
+        "knew",
+        "known",
+    ),
+    ("CONTROL_INFINITIVE",): (
+        "chose",
+        "chosen",
+    ),
+    ("DOUBLE",): (
+        "bought",
+        "brought",
+        "built",
+        "dealt",
+        "fed",
+        "gave",
+        "given",
+        "lent",
+        "paid",
+        "read",
+        "sent",
+        "showed",
+        "shown",
+        "sung",
+        "threw",
+        "thrown",
+        "written",
+        "wrote",
+    ),
+    ("DOUBLE", "PERCEIVE", "RESULT"): ("left",),
+    ("DOUBLE", "RESULT"): (
+        "got",
+        "gotten",
+        "made",
+    ),
+    ("DO_ACTION",): (
+        "did",
+        "does",
+        "doing",
+        "done",
+    ),
+    ("PERCEIVE", "RESULT"): ("kept",),
+    ("RESULT",): ("held",),
+}
 
-
-COMPLEMENT_GOVERNORS = {
-    "RAISE": (EXIST_RAISING, frozenset()),
-    "RAISE_OBJ": (EXIST_RAISING_OBJECT, {"found", "known", "knew"}),
-    "RAISE_OUT": ({"turn"}, frozenset()),
-    "CONTROL_INFINITIVE": (
-        {"try", "hope", "plan", "intend", "want", "need", "prefer", "choose", "promise"},
-        {"chose", "chosen"},
-    ),
-    "DO_ACTION": ({"do"}, {"did", "done", "doing", "does"}),
-    "RAISE_IT": (
-        EVALUATIVE_RAISING | {"ask", "induce", "order", "permit", "propose", "predict"},
-        {"found", "known", "knew"},
-    ),
-    "BRIDGE": (BRIDGE_STEMS, BRIDGE_IRREGULAR),
-    "BRIDGE_OUT": ({"find", "figure"}, {"found"}),
-    "DOUBLE": (DOUBLE_OBJECT_GOVERNORS, DOUBLE_OBJECT_IRREGULAR),
-    "RESULT": (
-        {
-            "call",
-            "consider",
-            "cut",
-            "deem",
-            "declare",
-            "elect",
-            "find",
-            "get",
-            "hold",
-            "judge",
-            "keep",
-            "leave",
-            "make",
-            "name",
-            "paint",
-            "pronounce",
-            "render",
-            "regard",
-            "think",
-            "want",
-            "wipe",
-        },
-        {"found", "got", "gotten", "held", "kept", "left", "made", "thought"},
-    ),
-    "PERCEIVE": (SMALL_PREDICATION_GOVERNORS, SMALL_PREDICATION_IRREGULAR),
+LEMMA_COMPLEMENTS = {
+    word: families for families, words in LEMMA_COMPLEMENT_GROUPS.items() for word in words
+}
+IRREGULAR_COMPLEMENTS = {
+    word: families for families, words in IRREGULAR_COMPLEMENT_GROUPS.items() for word in words
 }
 
 
@@ -581,13 +544,13 @@ def complement_projections(word: str, categories: set[str]) -> set[str]:
     if not forms:
         return set()
     stems = set(inflection_stems(word))
-    frames = {
-        frame
-        for frame, (regular, irregular) in COMPLEMENT_GOVERNORS.items()
-        if stems & regular or word in irregular
-    }
-    if stems & CONTENT_EXTRA or word in CONTENT_IRREGULAR or "BRIDGE" in frames:
-        if not stems & POLAR_ONLY:
+    frames = set(IRREGULAR_COMPLEMENTS.get(word, ()))
+    for stem in stems:
+        frames.update(LEMMA_COMPLEMENTS.get(stem, ()))
+    if frames & {"CONTENT", "BRIDGE"}:
+        if stems & POLAR_ONLY:
+            frames.discard("CONTENT")
+        else:
             frames.add("CONTENT")
         if stems & POLAR_PREDICATES:
             frames.add("POLAR")
