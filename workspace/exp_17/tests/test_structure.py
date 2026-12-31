@@ -13,6 +13,13 @@ def test_reflexive_uses_its_clause_subject(grammar: Grammar) -> None:
     assert not grammar.parse("He knows that she respects himself.")
 
 
+def test_collective_reflexive_does_not_change_finite_agreement(grammar: Grammar) -> None:
+    assert grammar.parse("The committee has introduced themselves.")
+    assert grammar.parse("The committee described itself.")
+    assert not grammar.parse("The bank has described himself.")
+    assert not grammar.parse("He said Tamara admires himself.")
+
+
 def test_raising_preserves_existential_associate_number(grammar: Grammar) -> None:
     assert grammar.parse("There seem to be several reports on the table.")
     assert not grammar.parse("There seems to be several reports on the table.")

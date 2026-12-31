@@ -392,9 +392,10 @@ def reflexive_forms(binder: str) -> tuple[str, ...]:
     if not binder.startswith("third_"):
         return (f"@REFLEXIVE_{binder}",)
     kind = REFERENT_KINDS[binder.removeprefix("third_")]
-    return tuple(
-        f"@REFLEXIVE_{word}" for word, need in REFLEXIVE_KINDS.items() if overlaps(kind, need)
-    )
+    forms = [f"@REFLEXIVE_{word}" for word, need in REFLEXIVE_KINDS.items() if overlaps(kind, need)]
+    if kind == Nominal.COLLECTIVE:
+        forms.append("@REFLEXIVE_THEY")
+    return tuple(forms)
 
 
 def add_auxiliary_patterns(add: Callable[..., None], agreement: str) -> None:

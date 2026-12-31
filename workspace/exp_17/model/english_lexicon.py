@@ -168,6 +168,8 @@ def closed_classes() -> dict[str, set[str]]:
         for word in forms.split():
             words[word].add(f"REFLEXIVE_{group}")
             words[word].add(f"REFLEXIVE_{word}")
+    for word in ("themselves", "themself"):
+        words[word].add("REFLEXIVE_THEY")
     return dict(words)
 
 

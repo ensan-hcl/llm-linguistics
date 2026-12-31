@@ -1536,3 +1536,21 @@ archive MDL is 83,638.173 B.
 
 The first round's dry run froze 100 forecasts and reproduced
 those forecasts when invoked again. It collected no judgments.
+
+### Local referent readings and collective reflexives
+
+The noun projection distinguishes a collective referent from
+its singular grammatical agreement. `The committee has
+introduced themselves` keeps singular `has` and the collective
+reflexive. Ordinary artifacts still use the inanimate reflexive
+reading. Eighteen additional name spellings receive a local
+referent feature where their conventional reading is consistent
+with the observed reflexive contrasts. Names with conflicting
+positive evidence remain ambiguous.
+
+Allowing singular `themselves` freely for personal referents
+removed 12 repairs but added 33 on these observations. The
+collective-only projection removes three and adds none. With
+the lexical referent changes, the model removes 30 exact
+repairs, leaving 1,156. Matched MDL is 74,143.173 B and
+separate archive MDL is 83,485.173 B.
