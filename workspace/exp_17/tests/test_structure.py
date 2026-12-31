@@ -449,3 +449,18 @@ def test_japanese_honorific_selects_a_lexical_stem(grammar: Grammar) -> None:
     assert grammar.parse("先生が本をお読みになった。")
     assert grammar.parse("先生の弟が東京でお生まれになった。")
     assert not grammar.parse("先生が仕事をお頼まれになった。")
+
+
+def test_japanese_overt_actors_belong_to_local_clauses(grammar: Grammar) -> None:
+    assert grammar.parse("太郎が花子が生徒を叱ったと言った。")
+    assert grammar.parse("子どもが口が開いた。")
+    assert not grammar.parse("太郎が花子が生徒を叱った。")
+
+
+def test_japanese_path_source_and_boarding_roles_remain_distinct(grammar: Grammar) -> None:
+    assert grammar.parse("父は電車に乗った。")
+    assert grammar.parse("父は電車を降りた。")
+    assert grammar.parse("子どもは庭に入った。")
+    assert not grammar.parse("父は電車を乗った。")
+    assert not grammar.parse("子どもは庭を入った。")
+    assert not grammar.parse("雨を降った。")

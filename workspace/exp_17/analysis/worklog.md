@@ -1324,3 +1324,27 @@ The current archive has 1,333 exact repairs. Matched MDL is
 74,367.173 B and separate archive MDL is 81,932.173 B.
 The named table and honorific change preserve the set of
 exact repairs.
+
+### Clause bounds and overt participants in Japanese
+
+The broad chart trial derived finite predicates, clause
+nominals, and selected Japanese cases from a typed frame.
+The narrower chart variant removed 18 repairs and added
+one, at 85,943.173 B in the separate archive. Enlarging the
+lexicon from repeated observed forms initially treated
+potential `話せる` like an ordinary action and wrongly
+rejected its nominative theme. Retyping these forms
+restored those readings. The broader archive remained
+above the exp16 description length.
+
+The adopted rule checks overt nominatives within recognized
+finite event clauses. It retains the affected body-part
+reading in `子どもが口が開いた` and allows independent actors
+across quotation. The spatial projection also distinguishes
+`電車に乗る` from `電車を降りる`, and retains the objectless
+frame of weather and animate-existence predicates.
+
+Together these revisions remove 22 repairs and introduce
+none. There are 1,311 exact repairs and 1,352 structural
+errors. Matched MDL is 74,976.173 B, with 82,678.173 B
+in the separate archive.

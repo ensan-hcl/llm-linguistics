@@ -356,7 +356,26 @@ INVOLUNTARY_CAUSATIVE = (
 CAUSATIVE_NOMINAL = r"(?:[一-龯ァ-ヿー]{1,10}|僕|私|彼|君)"
 
 
+BOARDING_NOMINAL = r"(?:バス|電車|車|飛行機|船|列車|自転車|タクシー|地下鉄)"
+ANIMATE_ACTOR = stem_pattern(
+    (*JA_NOMINAL_KINDS[PERSON], *JA_NOMINAL_KINDS[Nominal.ANIMAL], "僕", "私")
+)
 CLAUSE_CONSTRAINTS = {
+    "ANIMATE_MOTION": re.compile(
+        rf"{ANIMATE_ACTOR}を(?:眠(?:った|る|らない|りました)|寝(?:た|る|ていた|ない)"
+        r"|歩(?:いた|く|かない)|走(?:った|る|らない)|入(?:った|る|らない))" + CASE_SELECTION_EDGE
+    ),
+    "ANIMATE_EXISTENTIAL": re.compile(
+        rf"{ANIMATE_ACTOR}を(?:い|居)(?:る|た|ない|なかった|ます|ました)" + CASE_SELECTION_EDGE
+    ),
+    "BOARDING_ROLE": re.compile(
+        rf"{BOARDING_NOMINAL}を(?:乗(?:った|る|らない|ります)|乗り込(?:んだ|む))"
+        + CASE_SELECTION_EDGE
+    ),
+    "GOAL_LOCUS": re.compile(
+        rf"(?:{ARRIVAL_GOAL}|廊下|通路|庭|部屋|家|村|町|東京|大阪|京都)を"
+        r"(?:入(?:った|る|らない|ります)|来(?:た|る|ない|ました))" + CASE_SELECTION_EDGE
+    ),
     "CAUSATIVE_SECOND_ACTOR": re.compile(
         rf"{CAUSATIVE_NOMINAL}が{CAUSATIVE_NOMINAL}[にを]{CAUSATIVE_NOMINAL}が(?![らりるれろっ])"
         r"[^、。！？]{0,18}?(?:させ|[かがたなばまらわ]せ)(?:る|た|て|たい|ない|ます|ました)"

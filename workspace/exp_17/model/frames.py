@@ -204,7 +204,7 @@ JA_NOMINATIVE_PAIR = re.compile(
 )
 JA_AFFECTED_HEADS = re.compile(r"(?:顔|目|眼|耳|足|腰|口|首|歯|手|髪|腕|背中|喉|財産)$")
 JA_EVENT_READINGS = (
-    r"(?:咲[くい]|積も[るっ]|見つか[るっ]|止ま[るっ]|届[くい]"
+    r"(?:咲[くい]|降[るっ]|積も[るっ]|見つか[るっ]|止ま[るっ]|届[くい]"
     r"|壊れ|死[ぬん]|眠[るっ]|起き|寝|会[ういっ]|結婚し)"
 )
 JA_PERCEPTION_READINGS = r"(?:見え|聞こえ|似(?:る|た|て))"
@@ -250,9 +250,36 @@ def licenses_japanese_governor(clause: str) -> bool:
     return True
 
 
+# Overt actors in a simple clause occupy one slot of an event frame.
+# Nonfinite, potential and adnominal segments are outside this pattern.
+JA_OVERT_HEAD = r"(?:[一-龯ァ-ヿー]{1,14}|子ども|ここ|そこ|あそこ)"
+JA_SHORT_ADJUNCT = rf"(?:{JA_OVERT_HEAD}(?:に|で|へ|から)|大勢|夕方に|すぐ|急いで|よく)"
+JA_OVERT_OBJECT = rf"(?:{JA_OVERT_HEAD}(?:の{JA_OVERT_HEAD})?を)"
+JA_SIMPLE_EVENT = (
+    r"(?:読(?:む|んだ|まなかった|んでい[るた])|使(?:う|った|わない|わなかった)"
+    r"|斬(?:る|った)|切(?:る|った|らない|らなかった)|運(?:ぶ|んだ|ばない)|届(?:ける|けた|けない)"
+    r"|叱(?:る|った|らない|られた)|愛し(?:てい[るた]|た)|聴(?:く|いた)|見る|見た"
+    r"|開(?:く|いた|かない|かぬ)|歩(?:く|いた|かない|いてい[るた])|走(?:る|った|ってい[るた])"
+    r"|行(?:く|った|かない|かなかった)|来(?:る|た|ない)|立(?:つ|った|ってい[るた])"
+    r"|住(?:む|んだ|んでい[るた])|働(?:く|いた|いてい[るた]))"
+)
+JA_DOUBLE_ACTOR = re.compile(
+    rf"{JA_OVERT_HEAD}が(?:{JA_SHORT_ADJUNCT}|{JA_OVERT_OBJECT}){{0,2}}"
+    rf"(?P<second>{JA_OVERT_HEAD})が(?:{JA_SHORT_ADJUNCT}|{JA_OVERT_OBJECT}){{0,3}}"
+    rf"{JA_SIMPLE_EVENT}(?:[よねか]|[。！？])?$"
+)
+
+
 def japanese_frames(text: str) -> bool:
     clauses = JA_CASE_BOUNDARY.split(text)
-    for clause in clauses:
+    clause_edges = [edge[0] for edge in JA_CASE_BOUNDARY.finditer(text)] + [""]
+    for clause, edge in zip(clauses, clause_edges, strict=True):
+        if (
+            edge != "と"
+            and (match := JA_DOUBLE_ACTOR.search(clause))
+            and not JA_AFFECTED_HEADS.search(match["second"])
+        ):
+            return False
         if not licenses_japanese_governor(clause):
             return False
         for hit in JA_OBJECTS.finditer(clause):
