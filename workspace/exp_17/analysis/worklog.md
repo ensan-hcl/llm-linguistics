@@ -1422,3 +1422,25 @@ Together these changes remove 32 exact repairs, with no new
 repair. The archive has 1,255 exact repairs and 1,296 structural
 errors. Matched MDL is 72,919.173 B and separate archive MDL is
 81,010.173 B.
+
+### Japanese participants and derived properties
+
+Classifier heads retain their referent type across a following
+restrictor such as `しか`. A floating count can skip local
+adjuncts and attach to the actor or the object. `三冊` cannot
+count people running to a station, and `三枚` can count sheets
+of paper. The participant rules also distinguish time and
+location from selected arguments. A recipient of `渡す` takes
+`に` instead of introducing a second actor.
+
+Property derivation separates an ordinary adjective from
+`渡りやすい`, which retains the path argument of `渡る`.
+An earlier uniform adjectival analysis interpreted that
+argument as an object of the adjective and wrongly rejected
+15 corpus examples. The revised inflection check still
+rejects doubled endings such as `開けやすいかった`.
+
+The combined checkpoint removes 31 repairs and adds none.
+There are 1,224 exact repairs and 1,261 structural errors.
+Matched MDL is 73,902.173 B and separate archive MDL is
+82,343.173 B.

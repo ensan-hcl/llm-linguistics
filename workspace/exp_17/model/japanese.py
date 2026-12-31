@@ -27,16 +27,40 @@ JA_NOMINAL_KINDS = {
     Nominal.ANIMAL: [
         "猫",
         "ネコ",
-        "犬",
-        "イヌ",
         "魚",
-        "馬",
-        "牛",
-        "鹿",
         "虫",
         "蝶",
         "ペット",
     ],
+    Nominal.ANIMAL | Nominal.LARGE_ANIMAL: [
+        "馬",
+        "牛",
+        "鹿",
+        "羊",
+        "犬",
+        "イヌ",
+        "象",
+        "ゾウ",
+        "熊",
+        "クマ",
+    ],
+    Nominal.MACHINE: [
+        "車",
+        "電車",
+        "自動車",
+        "バス",
+        "トラック",
+        "飛行機",
+        "オートバイ",
+        "自転車",
+        "パソコン",
+        "コンピューター",
+        "冷蔵庫",
+        "洗濯機",
+        "電話機",
+    ],
+    Nominal.FLAT_OBJECT: ["紙", "写真", "切符", "皿", "葉", "絵", "板", "地図"],
+    Nominal.ELONGATED: ["バナナ", "鉛筆", "ペン", "竹", "棒", "柱", "ボトル", "瓶"],
     Nominal.ANIMAL | Nominal.FEATHER_COUNTER: [
         "鳥",
         "ニワトリ",
@@ -62,28 +86,52 @@ JA_COUNTERS = {
     "匹": Nominal.ANIMAL,
     "冊": Nominal.VOLUME,
     "羽": Nominal.FEATHER_COUNTER,
+    "頭": Nominal.LARGE_ANIMAL,
+    "台": Nominal.MACHINE,
+    "枚": Nominal.FLAT_OBJECT,
+    "本": Nominal.ELONGATED,
 }
 JA_HEADS = {noun: kind for kind, nouns in JA_NOMINAL_KINDS.items() for noun in nouns}
 JA_COUNTER = "".join(JA_COUNTERS)
 JA_NUMBER = r"[0-9一二三四五六七八九十百千数]+"
 JA_NOUN = "|".join(sorted(JA_HEADS, key=lambda noun: (-len(noun), noun)))
 JA_COUNTER_PHRASE = re.compile(
-    rf"{JA_NUMBER}(?P<counter>[{JA_COUNTER}])の(?P<head>{JA_NOUN})(?=[がはをにへとでのも、。！？]|$)"
+    rf"{JA_NUMBER}(?P<counter>[{JA_COUNTER}])の(?P<head>{JA_NOUN})(?=[がはをにへとでのも、。！？]|しか|だけ|ほど|ばかり|$)"
+)
+COUNTER_LINK = re.compile(
+    rf"{JA_NUMBER}[{JA_COUNTER}杯つ個](?:な(?=[一-龯ァ-ヿー])|のの(?=[一-龯ァ-ヿー]))"
+    rf"|{JA_NUMBER}(?:台|枚|冊){JA_NUMBER}(?:台|枚|冊)"
 )
 JA_CASE_HEAD = re.compile(rf"(?P<head>{JA_NOUN})(?=[がをは])")
 JA_COUNTED_OBJECT = re.compile(r"読|借|買|返|売|眺|見|写|撮|飼|捕|数|重ね|積")
+FLOATING_CHOICE = r"(?:[一-龯ァ-ヿー]{1,6}[いな])?[一-龯ァ-ヿー]{1,8}"
+FLOATING_ADJUNCT = rf"(?:{FLOATING_CHOICE}(?:で|に|へ|から|の近くで)|すぐ|よく|一緒に)"
+ACTOR_COUNTER = re.compile(
+    rf"(?<!腹)(?P<number>{JA_NUMBER})(?P<counter>[{JA_COUNTER}杯])"
+    rf"(?=(?:{FLOATING_ADJUNCT}){{0,2}}"
+    r"(?:遊(?:ぶ|んだ|んでい[るた])|歩(?:く|いた|いてい[るた])|走(?:る|った|ってい[るた])"
+    r"|行(?:く|った|かない)|来(?:る|た|ない)|降(?:りる|りた)|乗(?:る|った))"
+    r"(?:$|[よねか、。！？]|のを))"
+)
 JA_FLOATING_COUNTER = re.compile(
-    rf"(?P<head>{JA_NOUN})(?P<case>[がをは])(?:[一-龯ァ-ヿー]{{1,8}}(?:で|に|へ|から))?"
+    rf"(?P<head>{JA_NOUN})(?P<case>[がをは])(?:{FLOATING_ADJUNCT}){{0,2}}"
     rf"(?P<number>{JA_NUMBER})(?P<counter>[{JA_COUNTER}])(?=[一-龯ァ-ヿ]|[、。！？]|$)"
 )
 
 
 def licenses_classifier(text: str) -> bool:
+    if COUNTER_LINK.search(text):
+        return False
     for match in JA_COUNTER_PHRASE.finditer(text):
         counter = JA_COUNTERS[match["counter"]]
         if counter != PERSON and not overlaps(JA_HEADS[match["head"]], counter):
             return False
     for clause in JA_CASE_BOUNDARY.split(text):
+        for match in ACTOR_COUNTER.finditer(clause):
+            if match["counter"] in "冊枚" or (
+                match["counter"] == "杯" and match["number"] not in {"一", "1"}
+            ):
+                return False
         for match in JA_FLOATING_COUNTER.finditer(clause):
             counter = JA_COUNTERS[match["counter"]]
             possible_heads = JA_CASE_HEAD.finditer(clause[: match.start("number")])
@@ -148,6 +196,25 @@ I_PROPERTIES = (
     "やさし",
     "嬉し",
     "悲し",
+    "ほし",
+    "だる",
+    "珍し",
+    "可愛",
+    "暗",
+    "硬",
+    "固",
+    "柔らか",
+    "酸っぱ",
+    "苦",
+    "甘",
+    "辛",
+    "渋",
+    "臭",
+    "細か",
+    "詳し",
+    "厳し",
+    "若",
+    "恥ずかし",
 )
 NA_LEXEMES = (
     "おだやか",
@@ -236,31 +303,39 @@ def stem_pattern(stems: tuple[str, ...]) -> str:
     return "(?:" + "|".join(sorted(stems, key=lambda stem: (-len(stem), stem))) + ")"
 
 
-I_STEM = stem_pattern(I_PROPERTIES)
+PRODUCTIVE_I_ADJECTIVE = (
+    r"(?:(?:[一-龯][ぁ-ん]{0,6}|し|やり|あり|いき)(?:やす|にく|づら|がた)|[一-龯ァ-ヿー]{1,8}っぽ)"
+)
+PRODUCTIVE_NA_ADJECTIVE = r"(?:[一-龯ァ-ヿー]{1,8}(?:的|風|調))"
+LEXICAL_I_STEM = stem_pattern(I_PROPERTIES)
+I_STEM = rf"(?:{LEXICAL_I_STEM}|{PRODUCTIVE_I_ADJECTIVE})"
 NA_STEM = stem_pattern(NA_PROPERTIES)
 BEFORE_PROPERTY = r"(?<![一-龯ァ-ヿー])"
 
 BAD_NA_INFLECTION = re.compile(
-    rf"{BEFORE_PROPERTY}{stem_pattern(NA_LEXEMES)}"
+    rf"{BEFORE_PROPERTY}(?:{stem_pattern(NA_LEXEMES)}|{PRODUCTIVE_NA_ADJECTIVE})"
     r"(?:だ(?=[一-龯ァ-ヿー])|かっ[たて](?=$|[、。！？一-龯ァ-ヿ]|です|ので|けれど|ながら|から))"
 )
 
 
 PROPERTY_COPULA = r"だ(?:った)?(?=$|[、。！？]|[よねか]|ので|から)"
-PROPERTY_BOUNDARY = r"(?=$|[、。！？])"
+PROPERTY_BOUNDARY = r"(?=$|[、。！？]|です|けれど|ので|のに|から|ば|とき|時)"
 PROPERTY_MODIFIER_HEAD = r"(?=[一-龯ァ-ヿー])"
 BAD_PROPERTY_FORM = re.compile(
     BEFORE_PROPERTY
     + r"(?:"
     + I_STEM
-    + rf"(?:(?:い|かった|くない){PROPERTY_COPULA}|い(?:かった|ない|なかった){PROPERTY_BOUNDARY}"
+    + rf"(?:(?:い|かった|くない){PROPERTY_COPULA}"
+    + rf"|(?:い(?:かった|なかった|ない|はない|くない){PROPERTY_BOUNDARY}|いくて)"
     + rf"|(?:い|く)な{PROPERTY_MODIFIER_HEAD}|(?:い|かった)の{PROPERTY_MODIFIER_HEAD})"
     + "|"
-    + NA_STEM
+    + rf"(?:{NA_STEM}|{PRODUCTIVE_NA_ADJECTIVE})"
     + rf"(?:(?:だ|の|なに){PROPERTY_MODIFIER_HEAD}|(?:い|くない)(?:です)?{PROPERTY_BOUNDARY}))"
 )
 PROPERTY_PREDICATE = re.compile(
-    BEFORE_PROPERTY + I_STEM + r"(?:い|かった|くない|くなかった)(?:です|でしょう|だろう)?[よねか]?$"
+    BEFORE_PROPERTY
+    + LEXICAL_I_STEM
+    + r"(?:い|かった|くない|くなかった)(?:です|でしょう|だろう)?[よねか]?$"
 )
 OBJECT_BEFORE_PROPERTY = re.compile(r"[一-龯ァ-ヿー]を[ぁ-ん]{0,3}$")
 PROPERTY_LINKER = re.compile(r"(?:ても|たら|なら(?:ば)?|れば|ので|とき|時)[、,]?|[、。！？]")
@@ -358,7 +433,8 @@ CAUSATIVE_NOMINAL = r"(?:[一-龯ァ-ヿー]{1,10}|僕|私|彼|君)"
 
 BOARDING_NOMINAL = r"(?:バス|電車|車|飛行機|船|列車|自転車|タクシー|地下鉄)"
 ANIMATE_ACTOR = stem_pattern(
-    (*JA_NOMINAL_KINDS[PERSON], *JA_NOMINAL_KINDS[Nominal.ANIMAL], "僕", "私")
+    tuple(word for word, kind in JA_HEADS.items() if overlaps(kind, PERSON | Nominal.ANIMAL))
+    + ("僕", "私")
 )
 
 FINITE_CLAUSE_END = r"(?:[一-龯][ぁ-ん]{0,6}(?:[るうくぐすつぬぶむた]|ない)|(?:した|する|しない))"
@@ -369,7 +445,45 @@ ADNOMINAL_PAST = (
     r"(?:起き|食べ|開け|閉め|借り)た)"
 )
 
+
+TIME_NOUN = r"(?:時|朝|昼|夕方|夜|午前|午後|晩|月|年|春|夏|秋|冬|曜日|翌日|週末|時刻|期限)"
+RESULT_OBLIQUE = r"(?:山|木|岩|森|星|雲|音|声|人|動物|顔|景色|光)"
+SURFACE_SUPPORT = r"(?:椅子|イス|ベンチ|席|台|床|ソファ|枝|縁|段|岩|板)"
+EXISTENTIAL_ACTIVITY = r"(?:会議|式|授業|事故|地震|行事|催し|祭り)"
+STUDIED_CONTENT = r"(?:言葉|日本語|英語|数学|漢字|歴史|物理|単語|文法|発音|答え|方法|宿題|歌|答)"
+RECIPIENT_TRANSFER = (
+    r"(?:渡(?:す|した|さない)|届け(?:る|た|ない)|送(?:る|った|らない)|返(?:す|した|さない))"
+)
+
 CLAUSE_CONSTRAINTS = {
+    "TEMPORAL_ALIGNMENT": re.compile(
+        rf"{TIME_NOUN}へ(?=[^、。！？]{{0,11}}(?:結婚|開会|始ま|終わ|営業|出勤|会(?:った|う)))"
+    ),
+    "ARGUMENT_OF_POSITION": re.compile(
+        rf"{SURFACE_SUPPORT}を(?:座(?:る|った|らない)|立(?:つ|った|たない))" + CASE_SELECTION_EDGE
+    ),
+    "PERCEIVED_AS": re.compile(
+        rf"{RESULT_OBLIQUE}へ(?:見え(?:る|た|ない)|聞こえ(?:る|た|ない)|似(?:る|た|ている))"
+        + CASE_SELECTION_EDGE
+    ),
+    "EVENT_AT_LOCATION": re.compile(
+        rf"{LOCATIVE_NOUN}へ{EXISTENTIAL_ACTIVITY}が(?:ある|あった|ない|起きた|始まった)"
+        + CASE_SELECTION_EDGE
+    ),
+    "CONTENT_ARGUMENT_CASE": re.compile(
+        rf"{STUDIED_CONTENT}に(?:勉強し(?:た|ます|ない)|学(?:ぶ|んだ|ばない)|教え(?:た|る|ない)|習(?:う|った|わない))"
+        + CASE_SELECTION_EDGE
+    ),
+    "PARTNER_ARGUMENT_CASE": re.compile(
+        rf"{ANIMATE_ACTOR}に(?:結婚|恋愛)し(?:た|ている|ます|ない)" + CASE_SELECTION_EDGE
+    ),
+    "RECIPIENT_ARGUMENT_CASE": re.compile(
+        rf"{ANIMATE_ACTOR}を[^、。！？]{{1,12}}を{RECIPIENT_TRANSFER}"
+        rf"|{ANIMATE_ACTOR}に(?:{ANIMATE_ACTOR})に[^、。！？]{{0,14}}を{RECIPIENT_TRANSFER}"
+    ),
+    "EVENTIVE_ACTOR_CASE": re.compile(
+        r"を(?:すぐ|たちまち|急に)?(?:咲いた|咲く|咲かない|音が?した)" + CASE_SELECTION_EDGE
+    ),
     "CONTENT_JUNCTION": re.compile(
         rf"{FINITE_CLAUSE_END}を(?=(?:と)?{CONTENT_GOVERNOR})"
         r"|かが(?=聞(?:く|いた|かなかった|かない|きます))"

@@ -48,6 +48,19 @@ def test_floating_classifier_respects_clause_boundaries(grammar: Grammar) -> Non
     assert not grammar.parse("学生が帰ったので本を三人買った。")
 
 
+def test_classifier_can_refer_to_an_actor_or_a_counted_object(grammar: Grammar) -> None:
+    assert grammar.parse("学生が新しい駅へ三人走った。")
+    assert not grammar.parse("学生が新しい駅へ三冊走った。")
+    assert grammar.parse("三枚の紙を机に置いた。")
+    assert not grammar.parse("三冊の紙を机に置いた。")
+
+
+def test_derived_japanese_property_retains_the_lower_object(grammar: Grammar) -> None:
+    assert grammar.parse("この小さな車は橋を渡りやすい。")
+    assert grammar.parse("昨日はこの窓が開けやすかった。")
+    assert not grammar.parse("昨日はこの窓が開けやすいかった。")
+
+
 def test_matrix_negation_can_license_a_matrix_argument(grammar: Grammar) -> None:
     assert grammar.parse("誰も花子が来ることを知らなかった。")
     assert not grammar.parse("私は誰も味方になってくれたことを忘れなかった。")

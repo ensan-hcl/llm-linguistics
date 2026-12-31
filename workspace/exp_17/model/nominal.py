@@ -8,6 +8,10 @@ class Nominal(IntFlag):
     VOLUME = 8
     OTHER = 16
     FEATHER_COUNTER = 32
+    MACHINE = 64
+    FLAT_OBJECT = 128
+    ELONGATED = 256
+    LARGE_ANIMAL = 512
 
 
 PERSON = Nominal.MALE | Nominal.FEMALE
