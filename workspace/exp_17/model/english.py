@@ -256,18 +256,31 @@ def comparative_stems(word: str) -> set[str]:
     }
 
 
-IRREGULAR_PLURAL_NOUNS = {
-    "men",
-    "women",
-    "children",
-    "geese",
-    "mice",
-    "teeth",
-    "feet",
-    "people",
-    "oxen",
-    "police",
+IRREGULAR_NOUN_FORMS = {
+    "man": "men",
+    "woman": "women",
+    "child": "children",
+    "goose": "geese",
+    "mouse": "mice",
+    "tooth": "teeth",
+    "foot": "feet",
+    "ox": "oxen",
+    "analysis": "analyses",
+    "hypothesis": "hypotheses",
+    "paralysis": "paralyses",
+    "parenthesis": "parentheses",
+    "oasis": "oases",
+    "fungus": "fungi",
+    "cactus": "cacti",
+    "criterion": "criteria",
+    "phenomenon": "phenomena",
+    "thesis": "theses",
+    "crisis": "crises",
+    "diagnosis": "diagnoses",
 }
+IRREGULAR_NOUN_NUMBER = dict.fromkeys(IRREGULAR_NOUN_FORMS, "N_SG") | dict.fromkeys(
+    (*IRREGULAR_NOUN_FORMS.values(), "people", "police"), "N_PL"
+)
 HUMAN_COMPOUND_STEMS = {
     "chair",
     "fire",
@@ -422,7 +435,7 @@ class English:
             return set()
         plural_possessor = (
             (word.endswith("s'") and possessor not in self.names)
-            or possessor in IRREGULAR_PLURAL_NOUNS
+            or IRREGULAR_NOUN_NUMBER.get(possessor) == "N_PL"
             or self.is_human_compound_plural(possessor)
         )
         return {"GENITIVE", "GENITIVE_PL" if plural_possessor else "GENITIVE_SG"}
@@ -499,9 +512,9 @@ class English:
             tags.add("PL_NAME")
             if not position and word not in self.names and word not in self.open_words:
                 tags.add("N_PL")
-        if word in IRREGULAR_PLURAL_NOUNS:
-            tags.discard("N_SG")
-            tags.add("N_PL")
+        if number := IRREGULAR_NOUN_NUMBER.get(word):
+            tags -= {"N_SG", "N_PL"}
+            tags.add(number)
         if (
             "N_PL" in tags
             and "N_SG" in tags

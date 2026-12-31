@@ -177,6 +177,14 @@ def test_abstract_nouns_ending_in_s_keep_singular_agreement(grammar: Grammar) ->
     assert not grammar.parse("The diagnosis were clear.")
 
 
+def test_irregular_number_reaches_agreement_and_genitives(grammar: Grammar) -> None:
+    assert grammar.parse("This fungus is growing.")
+    assert grammar.parse("These fungi are growing.")
+    assert not grammar.parse("This fungi is growing.")
+    assert grammar.parse("These fungi's spores are toxic.")
+    assert not grammar.parse("This fungi's spores are toxic.")
+
+
 def test_genitive_possessor_and_nominal_head_have_their_own_number(grammar: Grammar) -> None:
     assert grammar.parse("This student's teachers are ready.")
     assert grammar.parse("These teachers' principal is ready.")

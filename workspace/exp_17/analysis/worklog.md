@@ -1617,3 +1617,21 @@ trial without removing any further corpus repairs.
 These revisions remove nine repairs and introduce none.
 There are 1,127 structural errors and exact repairs. Matched
 MDL is 75,125.173 B and separate archive MDL is 84,860.173 B.
+
+### Irregular nominal number
+
+One inflection table gives `fungus` and `fungi` opposite
+number features. Agreement, demonstratives, and genitive
+possessors use those features. Four corpus repairs become
+unnecessary and none are added. Matched MDL is 75,271.173 B,
+separate archive MDL is 84,997.173 B, and 1,123 observations
+still need exact corrections (334 English and 789 Japanese).
+
+Adding a productive serving interpretation and liquid
+classifiers in the same trial recovered one further repair
+at 223 B of additional separate archive cost relative to
+the irregular-number-only trial. The irregular-number-only
+analysis was adopted. Raw LZMA settings and lexical sorting
+by language were also tried on the final repair keys. The
+best ordering saved 16 B, so the existing repair format
+and canonical encoder were kept.
