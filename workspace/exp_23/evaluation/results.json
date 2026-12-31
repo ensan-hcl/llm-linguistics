@@ -1,0 +1,484 @@
+{
+  "observations_sha256": "471b86db8cf082564d5686be1108f7cc976e78d46369026741351629a76a10fa",
+  "corpus": {
+    "en": {
+      "texts": 6558,
+      "judgments": 6704
+    },
+    "ja": {
+      "texts": 8877,
+      "judgments": 9923
+    },
+    "zh": {
+      "texts": 5000,
+      "judgments": 5000
+    }
+  },
+  "sources": {
+    "exp_1": {
+      "en": 24
+    },
+    "exp_2": {
+      "ja": 240
+    },
+    "exp_3": {
+      "ja": 216
+    },
+    "exp_4": {
+      "ja": 3503
+    },
+    "exp_7": {
+      "en": 716
+    },
+    "exp_9": {
+      "en": 750,
+      "ja": 750
+    },
+    "benchmarks/diagnostic_gate/runs": {
+      "en": 180,
+      "ja": 180
+    },
+    "exp_15/rounds": {
+      "en": 2500,
+      "ja": 2500
+    },
+    "exp_16/rounds": {
+      "en": 2500,
+      "ja": 2500
+    },
+    "exp_18/observations": {
+      "en": 16,
+      "ja": 16
+    },
+    "exp_19/observations": {
+      "en": 18,
+      "ja": 18
+    },
+    "exp_22/rounds": {
+      "zh": 5000
+    }
+  },
+  "models": {
+    "separate": {
+      "archive_sha256": "3782f23c85face2feb90de37facde2d6513051e4c43bf87009832b9e89f5a3bb",
+      "zip_bytes": 95433,
+      "unrepaired_zip_bytes": 74118,
+      "lexicon_and_weights_member_bytes": {
+        "theory/bilingual/en.bin": 25659,
+        "theory/mandarin/lexicon.py": 806
+      },
+      "repair_member_bytes": {
+        "theory/repairs.bin": 21203
+      },
+      "mixed_residual_bits": 49.385323,
+      "mdl_bytes": 95439.173165,
+      "repairs": 1534,
+      "by_language": {
+        "en": {
+          "unanimous_texts": 6557,
+          "structurally_correct": 6215,
+          "overaccept": 163,
+          "underaccept": 179
+        },
+        "ja": {
+          "unanimous_texts": 8837,
+          "structurally_correct": 8047,
+          "overaccept": 737,
+          "underaccept": 53
+        },
+        "zh": {
+          "unanimous_texts": 5000,
+          "structurally_correct": 4598,
+          "overaccept": 198,
+          "underaccept": 204
+        }
+      }
+    },
+    "separate_fingerprint": {
+      "archive_sha256": "11709084587aae650a448b320c52b629317f7b92423ad835097d0fa579b43769",
+      "zip_bytes": 78171,
+      "unrepaired_zip_bytes": 74118,
+      "lexicon_and_weights_member_bytes": {
+        "theory/bilingual/en.bin": 25659,
+        "theory/mandarin/lexicon.py": 806
+      },
+      "repair_member_bytes": {
+        "theory/filter.bin": 2380,
+        "theory/vetoes.json": 427
+      },
+      "mixed_residual_bits": 49.385323,
+      "mdl_bytes": 78177.173165,
+      "repairs": 1534,
+      "by_language": {
+        "en": {
+          "unanimous_texts": 6557,
+          "structurally_correct": 6215,
+          "overaccept": 163,
+          "underaccept": 179
+        },
+        "ja": {
+          "unanimous_texts": 8837,
+          "structurally_correct": 8047,
+          "overaccept": 737,
+          "underaccept": 53
+        },
+        "zh": {
+          "unanimous_texts": 5000,
+          "structurally_correct": 4598,
+          "overaccept": 198,
+          "underaccept": 204
+        }
+      },
+      "guard": {
+        "fingerprint_bits": 10,
+        "hash_seed": 4,
+        "veto_texts": 12
+      }
+    },
+    "unified": {
+      "archive_sha256": "460fd375d52a813bfddce6cbb07d90aa7de0a8c24dc73075c9cae1e04eb32e50",
+      "zip_bytes": 135455,
+      "unrepaired_zip_bytes": 41212,
+      "lexicon_and_weights_member_bytes": {
+        "theory/bilingual/en.bin": 25659,
+        "theory/mandarin/lexicon.py": 806
+      },
+      "repair_member_bytes": {
+        "theory/repairs.bin": 94131
+      },
+      "mixed_residual_bits": 48.408044,
+      "mdl_bytes": 135461.051005,
+      "repairs": 8619,
+      "by_language": {
+        "en": {
+          "unanimous_texts": 6557,
+          "structurally_correct": 4019,
+          "overaccept": 489,
+          "underaccept": 2049
+        },
+        "ja": {
+          "unanimous_texts": 8837,
+          "structurally_correct": 3390,
+          "overaccept": 287,
+          "underaccept": 5160
+        },
+        "zh": {
+          "unanimous_texts": 5000,
+          "structurally_correct": 4366,
+          "overaccept": 297,
+          "underaccept": 337
+        }
+      }
+    },
+    "unified_fingerprint": {
+      "archive_sha256": "c952cfc624e8fa204942573f133d8600df18ec1b6f7844fab26ce2f44765f477",
+      "zip_bytes": 53451,
+      "unrepaired_zip_bytes": 41212,
+      "lexicon_and_weights_member_bytes": {
+        "theory/bilingual/en.bin": 25659,
+        "theory/mandarin/lexicon.py": 806
+      },
+      "repair_member_bytes": {
+        "theory/filter.bin": 10106,
+        "theory/vetoes.json": 887
+      },
+      "mixed_residual_bits": 48.408044,
+      "mdl_bytes": 53457.051005,
+      "repairs": 8619,
+      "by_language": {
+        "en": {
+          "unanimous_texts": 6557,
+          "structurally_correct": 4019,
+          "overaccept": 489,
+          "underaccept": 2049
+        },
+        "ja": {
+          "unanimous_texts": 8837,
+          "structurally_correct": 3390,
+          "overaccept": 287,
+          "underaccept": 5160
+        },
+        "zh": {
+          "unanimous_texts": 5000,
+          "structurally_correct": 4366,
+          "overaccept": 297,
+          "underaccept": 337
+        }
+      },
+      "guard": {
+        "fingerprint_bits": 8,
+        "hash_seed": 15,
+        "veto_texts": 31
+      }
+    },
+    "coverage": {
+      "archive_sha256": "ca763bc1b7c633a6ed9294acdfdc5176c286a3b7d56b076225fead6f33afe479",
+      "zip_bytes": 120571,
+      "unrepaired_zip_bytes": 69006,
+      "lexicon_and_weights_member_bytes": {
+        "theory/bilingual/en.bin": 25659,
+        "theory/mandarin/lexicon.py": 806
+      },
+      "repair_member_bytes": {
+        "theory/repairs.bin": 51453
+      },
+      "mixed_residual_bits": 43.993006,
+      "mdl_bytes": 120576.499126,
+      "repairs": 4219,
+      "by_language": {
+        "en": {
+          "unanimous_texts": 6557,
+          "structurally_correct": 4019,
+          "overaccept": 489,
+          "underaccept": 2049
+        },
+        "ja": {
+          "unanimous_texts": 8837,
+          "structurally_correct": 7790,
+          "overaccept": 724,
+          "underaccept": 323
+        },
+        "zh": {
+          "unanimous_texts": 5000,
+          "structurally_correct": 4366,
+          "overaccept": 297,
+          "underaccept": 337
+        }
+      }
+    },
+    "coverage_fingerprint": {
+      "archive_sha256": "4ee3612c3b54ad42c06562ea7d54290f7a99a9be7d1d80a276389b09263f7da3",
+      "zip_bytes": 76740,
+      "unrepaired_zip_bytes": 69006,
+      "lexicon_and_weights_member_bytes": {
+        "theory/bilingual/en.bin": 25659,
+        "theory/mandarin/lexicon.py": 806
+      },
+      "repair_member_bytes": {
+        "theory/filter.bin": 4966,
+        "theory/vetoes.json": 1522
+      },
+      "mixed_residual_bits": 43.993006,
+      "mdl_bytes": 76745.499126,
+      "repairs": 4219,
+      "by_language": {
+        "en": {
+          "unanimous_texts": 6557,
+          "structurally_correct": 4019,
+          "overaccept": 489,
+          "underaccept": 2049
+        },
+        "ja": {
+          "unanimous_texts": 8837,
+          "structurally_correct": 7790,
+          "overaccept": 724,
+          "underaccept": 323
+        },
+        "zh": {
+          "unanimous_texts": 5000,
+          "structurally_correct": 4366,
+          "overaccept": 297,
+          "underaccept": 337
+        }
+      },
+      "guard": {
+        "fingerprint_bits": 8,
+        "hash_seed": 1,
+        "veto_texts": 57
+      }
+    },
+    "expanded": {
+      "archive_sha256": "f2000f3a4f4e52f63f7c54d22e8fd634f2ec708b69e1af0a8f3cea2e9b1d21b7",
+      "zip_bytes": 134702,
+      "unrepaired_zip_bytes": 40459,
+      "lexicon_and_weights_member_bytes": {
+        "theory/bilingual/en.bin": 25659,
+        "theory/mandarin/lexicon.py": 806
+      },
+      "repair_member_bytes": {
+        "theory/repairs.bin": 94131
+      },
+      "mixed_residual_bits": 48.408044,
+      "mdl_bytes": 134708.051005,
+      "repairs": 8619,
+      "by_language": {
+        "en": {
+          "unanimous_texts": 6557,
+          "structurally_correct": 4019,
+          "overaccept": 489,
+          "underaccept": 2049
+        },
+        "ja": {
+          "unanimous_texts": 8837,
+          "structurally_correct": 3390,
+          "overaccept": 287,
+          "underaccept": 5160
+        },
+        "zh": {
+          "unanimous_texts": 5000,
+          "structurally_correct": 4366,
+          "overaccept": 297,
+          "underaccept": 337
+        }
+      }
+    },
+    "classifier_exact": {
+      "archive_sha256": "734810f39b7bdd01803d6aed45a4fd28e90782dbefbbf28987c1290ba7544ac5",
+      "zip_bytes": 48601,
+      "unrepaired_zip_bytes": 8281,
+      "lexicon_and_weights_member_bytes": {
+        "theory/classifier/weights.bin": 5092
+      },
+      "repair_member_bytes": {
+        "theory/repairs.bin": 40208
+      },
+      "mixed_residual_bits": 42.215398,
+      "mdl_bytes": 48606.276925,
+      "repairs": 3147,
+      "by_language": {
+        "en": {
+          "unanimous_texts": 6557,
+          "structurally_correct": 5002,
+          "overaccept": 901,
+          "underaccept": 654
+        },
+        "ja": {
+          "unanimous_texts": 8837,
+          "structurally_correct": 7521,
+          "overaccept": 1188,
+          "underaccept": 128
+        },
+        "zh": {
+          "unanimous_texts": 5000,
+          "structurally_correct": 4724,
+          "overaccept": 157,
+          "underaccept": 119
+        }
+      },
+      "fit": [
+        {
+          "width": 512,
+          "validation_correct": 2962
+        },
+        {
+          "width": 1024,
+          "validation_correct": 3040
+        },
+        {
+          "width": 2048,
+          "validation_correct": 3080
+        }
+      ]
+    },
+    "classifier_fingerprint": {
+      "archive_sha256": "7e0c8c6fd329548adc2033639349fefac1c6f38778b41af301655da73b2606dd",
+      "zip_bytes": 14723,
+      "unrepaired_zip_bytes": 8281,
+      "lexicon_and_weights_member_bytes": {
+        "theory/classifier/weights.bin": 5092
+      },
+      "repair_member_bytes": {
+        "theory/filter.bin": 3710,
+        "theory/vetoes.json": 1486
+      },
+      "mixed_residual_bits": 42.215398,
+      "mdl_bytes": 14728.276925,
+      "repairs": 3147,
+      "by_language": {
+        "en": {
+          "unanimous_texts": 6557,
+          "structurally_correct": 5002,
+          "overaccept": 901,
+          "underaccept": 654
+        },
+        "ja": {
+          "unanimous_texts": 8837,
+          "structurally_correct": 7521,
+          "overaccept": 1188,
+          "underaccept": 128
+        },
+        "zh": {
+          "unanimous_texts": 5000,
+          "structurally_correct": 4724,
+          "overaccept": 157,
+          "underaccept": 119
+        }
+      },
+      "guard": {
+        "fingerprint_bits": 8,
+        "hash_seed": 10,
+        "veto_texts": 57
+      }
+    }
+  },
+  "separate_to_unified": {
+    "en": {
+      "fixed": 146,
+      "introduced": 2342,
+      "fixed_examples": [
+        "A doctor drives to this out in the open oasis.",
+        "A group of editors were near the garden.",
+        "A guy wasn't skated around those oases.",
+        "A lot of associations know who Christine wasn't thinking about a dancer.",
+        "A lot of bicycles cleaned.",
+        "A lot of women were figuring out what every waiter hadn't walked through a lot of public parks.",
+        "A pair of scissors were on the shelf.",
+        "A patient's dentists were exciting to run around the banks."
+      ],
+      "introduced_examples": [
+        "A archivist checked the old hinges.",
+        "A brochure that bores a lot of teenagers has won.",
+        "A brother of Rachelle has explored five black college campuses and Erin has explored four.",
+        "A cashier had concealed at least three movies.",
+        "A company is competed.",
+        "A cousin of these guys fails to break this skateboard.",
+        "A dancer that will admire those rabbits wakes up.",
+        "A dancer tours those blue oasis."
+      ]
+    },
+    "ja": {
+      "fixed": 630,
+      "introduced": 5287,
+      "fixed_examples": [
+        "2、3台の並んで走っていた数台のトラックがガードレールにぶつかった。",
+        "2切れのハムは夕食になるが、1切れのハムはならない。",
+        "5つ食べた昨日ハンバーガーを太郎が大きい。",
+        "あそこに手の挙げそうな人がいる。",
+        "あそこに筧先生の娘さんがある。",
+        "あとを父が母に手紙を書いた。",
+        "あなたは寒がっていますよ。",
+        "あのが人先生です。"
+      ],
+      "introduced_examples": [
+        "10時になった後で家を出た。",
+        "19日に閉会式が行われる。",
+        "1人の先生が大勢の生徒を引き連れて歩いている中を、太郎が歩いた。",
+        "1人の先生が引き連れて歩いている大勢の生徒の中を、太郎が歩いた。",
+        "1人の男がどの写真にも写っていた。",
+        "1年に365日ある。",
+        "1年の時に英語ができた学生も、4年になると、すっかりダメになっていた。",
+        "1年の時に英語ができた学生も、4年になると、すっかりダメになっている。"
+      ]
+    },
+    "zh": {
+      "fixed": 4,
+      "introduced": 236,
+      "fixed_examples": [
+        "什么小张在诊所看？",
+        "什么小赵在学校看？",
+        "司机把一个包裹放到邮局去了。",
+        "工人把桌子放在教室，然后回来了。"
+      ],
+      "introduced_examples": [
+        "什么医生在厨房看？",
+        "什么叔叔在仓库看？",
+        "什么客人在车站看？",
+        "他在图书馆看着过四份申请表。",
+        "他把两份报告放到仓库去了。",
+        "他把两份申请表放到图书馆去了。",
+        "他把五份文件放到车站去了。",
+        "他正在看着了书的办公室。"
+      ]
+    }
+  }
+}
