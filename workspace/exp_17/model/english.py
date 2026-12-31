@@ -486,6 +486,13 @@ class English:
             if {"N_SG", "N_MASS"} & categories:
                 categories = categories | {"COMPOUND_MODIFIER"}
 
+            if (
+                token.lower() in {"lot"}
+                and following == "of"
+                and position > 0
+                and tokens[position - 1].lower() == "a"
+            ):
+                categories -= {"N_SG", "N_SG_unknown", "COMPOUND_MODIFIER"}
             compound, bound = particle_projections(token.lower(), following, categories)
             if compound:
                 span = "".join(symbols[position : position + 2])

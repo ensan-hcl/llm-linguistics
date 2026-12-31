@@ -1285,3 +1285,24 @@ including dative actors for `転ばせる` and an embedded
 destination for `出頭させる`. The adopted version retains
 those readings. It has 1,345 exact repairs, a matched MDL
 of 74,585.173 B, and a separate archive MDL of 82,100.173 B.
+
+### Agreement with quantified restrictors and event nominals
+
+In the quantifier reading of `a lot of`, the restrictor
+supplies the number. `A lot of letters have` and `a lot of
+water has` use the same projection. A genitive event
+nominal such as `the teacher's cleaning` contributes a
+separate event reading and can serve as a subject or
+as the controller selected by `have`.
+
+This removes 12 repairs and adds none. The model has
+1,333 exact repairs. Matched MDL is 74,558.173 B and
+separate archive MDL is 82,064.173 B.
+
+A small set of constructed contrasts checked generalization
+at the preceding causative checkpoint. Both sides were absent
+from the saved corpus. Exp17 distinguished 21 of 23 English
+pairs and 18 of 24 Japanese pairs. Exp16 distinguished seven
+and zero respectively. The contrasts were designed to
+exercise these constructions. They are diagnostic probes,
+with no additional respondent judgments.

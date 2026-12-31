@@ -431,3 +431,10 @@ def test_japanese_causatives_select_local_case_and_inflection(grammar: Grammar) 
     assert grammar.parse("警察は新入生に受付に出頭させた。")
     assert not grammar.parse("太郎は花子に気絶させた。")
     assert not grammar.parse("母は妹に魚を焼きさせた。")
+
+
+def test_quantity_of_phrase_inherits_number_from_its_restrictor(grammar: Grammar) -> None:
+    assert grammar.parse("A lot of letters have reached the archive.")
+    assert grammar.parse("A lot of water has reached the floor.")
+    assert grammar.parse("A lot of the teacher's cleaning was finished.")
+    assert not grammar.parse("A lot of letters has reached the archive.")

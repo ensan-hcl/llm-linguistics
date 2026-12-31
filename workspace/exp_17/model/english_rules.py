@@ -14,7 +14,7 @@ LEXICAL_COMPLEMENTS = {
     "MAKE": "MAKE_COMPLEMENT",
     "DO_ACTION": "DO_TAIL",
     "OBJECTLESS": "AFTER_OBJECT",
-    "CONTROL": "OBJECT BARE",
+    "CONTROL": "CONTROLLED_ACTION",
     "TRANSITIVE": "OBJECT_TAIL",
     "POSSESS": "POSSESS_TAIL",
     "DOUBLE": "DOUBLE_TAIL",
@@ -160,6 +160,10 @@ def build_rules() -> dict[str, list[Rule]]:
     for group in AGREEMENT:
         subject = f"SUBJ_{group}"
         add(subject, f"CORRELATIVE {subject}")
+    add("NP_PL", "LOTS @DET_ANY PLURAL", "LOTS @DET_PL PLURAL")
+    add("NP_SG", "LOTS @DET_ANY MASS", "LOTS @GENITIVE MASS")
+    add("NOMINAL_CLAUSE", "LOTS NOMINAL_CLAUSE")
+    add("NP_PL", "LOTS @GENITIVE PLURAL")
     add("OBJECT", "NP_SG", "NP_PL", "@OBJ", "OBJECT PP", "OBJECT @COORD OBJECT")
     add("PP", "@PREP OBJECT", "@PREP @BARE_PLACE", "@BY @TRANSPORT")
     add("LOC_PP", "@LOC OBJECT", "@LOC @BARE_PLACE")
@@ -180,6 +184,7 @@ def build_rules() -> dict[str, list[Rule]]:
     add("PURPOSE_CLAUSE", "@IN @ORDER INFINITIVE")
     add("MAKE_THEME", "NP_SG", "@OBJ", "@ATTESTED_PLURAL")
     add("MAKE_ADJUNCTS", "", "PP MAKE_ADJUNCTS", "END_ADVERBS")
+    add("CONTROLLED_ACTION", "OBJECT BARE", "NOMINAL_CLAUSE BARE")
     add("CONTENT", "CLAUSE", "@DECLARATIVE_C CLAUSE", "EMBED", "OBJECT CONTENT")
     add("POLAR_CONTENT", "EMBED", "@POLAR_C CLAUSE", "OBJECT POLAR_CONTENT")
     add("OBJECT_TAIL", "OBJECT AFTER_OBJECT", "@ADVERB OBJECT_TAIL")
@@ -410,6 +415,7 @@ def bind_reflexives(rules: dict[str, list[Rule]]) -> None:
         "TAIL",
         "AFTER_OBJECT",
         "OBJECT_TAIL",
+        "CONTROLLED_ACTION",
         "PASSIVE_STATE",
         "DOUBLE_TAIL",
         "MAKE_COMPLEMENT",
