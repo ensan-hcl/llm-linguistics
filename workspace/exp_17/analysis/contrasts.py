@@ -8,8 +8,7 @@ from llm_linguistics.mdl import predict
 from ..evaluation.archive import pack_model
 from ..evaluation.replay import final_reference, structural_archive, without_repairs
 from ..experiment.observations import Counts, through_exp16
-from ..model.english import tokens_for
-from ..model.text import is_japanese
+from ..model.text import is_japanese, tokens_for
 
 
 class Contrast(NamedTuple):

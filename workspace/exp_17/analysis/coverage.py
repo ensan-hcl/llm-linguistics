@@ -10,13 +10,16 @@ from ..evaluation.replay import final_reference, structural_archive, without_rep
 from ..evaluation.scoring import consensus_errors
 from ..experiment.observations import through_exp16
 from ..model import Grammar
+from ..model.english_rules import AGREEMENT
+from ..model.nominal import REFERENT_KINDS
 from ..model.text import is_japanese
 from .trees import english_derivation
 
-AGREEMENT_SUFFIX = re.compile(
-    r"_(?:BOUND_)?(?:first|third|plural)(?:_male|_female|_unknown|_person|_animal|_inanimate)?$"
+AGREEMENT_SUFFIX = rf"_(?:BOUND_)?(?:{'|'.join(AGREEMENT)})"
+REFERENT_SUFFIX = rf"_(?:{'|'.join(REFERENT_KINDS)})"
+PROJECTION_FEATURES = re.compile(
+    rf"(?:{AGREEMENT_SUFFIX}(?:{REFERENT_SUFFIX})?|{REFERENT_SUFFIX})(?=_POLAR$|$)"
 )
-REFERENT_SUFFIX = re.compile(r"_(?:male|female|unknown|person|animal|inanimate)$")
 
 
 class ConditionCoverage(TypedDict):
@@ -73,7 +76,7 @@ def compare_coverage(*, structural: bool = False) -> dict:
 
 
 def rule_family(symbol: str) -> str:
-    return REFERENT_SUFFIX.sub("", AGREEMENT_SUFFIX.sub("", symbol))
+    return PROJECTION_FEATURES.sub("", symbol)
 
 
 def production_families(parsed: Derivation) -> set[str]:

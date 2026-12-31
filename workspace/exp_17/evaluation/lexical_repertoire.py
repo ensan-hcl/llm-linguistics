@@ -3,7 +3,7 @@ from enum import StrEnum
 from io import BytesIO
 from zipfile import ZipFile
 
-from ..model.english import adverb_stems, comparative_stems, negative_adjective_stems, tokens_for
+from ..model.english import adverb_stems, comparative_stems, negative_adjective_stems
 from ..model.english_lexicon import inflection_stems
 from ..model.storage import (
     DERIVATIONS,
@@ -12,7 +12,7 @@ from ..model.storage import (
     derived_forms,
     regular_forms,
 )
-from ..model.text import is_japanese
+from ..model.text import is_japanese, tokens_for
 from .archive import replace_member
 from .lexicon_encoding import encode_indexed_words, indexed_words
 
