@@ -1,0 +1,99 @@
+{
+  "cycles": 50,
+  "texts": 5000,
+  "accepted": 2608,
+  "prospective_correct": 4384,
+  "prospective_errors": {
+    "underaccept": 446,
+    "overaccept": 170
+  },
+  "sessions": 5000,
+  "hypotheses_tested": 2248,
+  "revisions_adopted": 22,
+  "feature_additions": {
+    "negative-movement": 1,
+    "durative": 1,
+    "degree-complement": 1,
+    "progressive": 1,
+    "ba-affected": 1,
+    "wh-no-ma": 1,
+    "adjunct-stack": 1,
+    "classifier-ellipsis": 1,
+    "aspect-give": 1,
+    "topic": 1,
+    "open-noun": 1,
+    "gap-relative": 1,
+    "class-agreement": 1,
+    "serial": 1,
+    "nominal-spatial-modifiers": 1,
+    "shared-clause-modifiers": 1,
+    "ba-path-aspect": 1,
+    "repeated-predicate": 1,
+    "activity-duration": 1,
+    "predicate-coordination": 1,
+    "polar-anot-a": 1
+  },
+  "feature_removals": {
+    "after-subject-time": 1,
+    "gap-relative": 1,
+    "negative-movement": 1,
+    "durative": 1
+  },
+  "seed_refit_repairs": 1914,
+  "seed_refit_bytes": 16168,
+  "final": {
+    "features": [
+      "activity-duration",
+      "adjunct-stack",
+      "aspect-give",
+      "ba-affected",
+      "ba-path-aspect",
+      "bare-dem",
+      "class-agreement",
+      "classifier-ellipsis",
+      "degree-complement",
+      "nominal-spatial-modifiers",
+      "open-noun",
+      "optional-subject",
+      "polar-anot-a",
+      "predicate-coordination",
+      "progressive",
+      "repeated-predicate",
+      "serial",
+      "shared-clause-modifiers",
+      "topic",
+      "wh-no-ma"
+    ],
+    "archive_bytes": 7845,
+    "structure_bytes": 4050,
+    "repair_bytes_increment": 3795,
+    "repairs": 402,
+    "feature_additions": [],
+    "feature_removals": []
+  },
+  "final_archive_sha256": "bdc7c5a36a29c6d1d6c3bd39a28da3f81309cb5a17239da037716a05412ab3dd",
+  "final_structural_errors_by_family": {
+    "overaccept": {
+      "complement": 7,
+      "nominal": 4,
+      "word-order": 61,
+      "question": 37,
+      "adverbial": 2,
+      "ba-bei": 8,
+      "relative": 32,
+      "aspect": 33,
+      "negation": 14
+    },
+    "underaccept": {
+      "negation": 37,
+      "adverbial": 17,
+      "nominal": 40,
+      "aspect": 22,
+      "word-order": 59,
+      "ba-bei": 22,
+      "relative": 3,
+      "complement": 2,
+      "question": 2
+    }
+  }
+}
