@@ -1,9 +1,12 @@
+from collections.abc import Sequence
+from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
 from pathlib import Path
+from random import Random
 from zipfile import ZipFile
 
 from llm_linguistics.data import read_json
-from llm_linguistics.mdl import predict
+from llm_linguistics.mdl import Example, predict
 
 from ..experiment.observations import (
     WORKSPACE,
@@ -66,7 +69,30 @@ def without_repairs(previous: bytes, current: bytes) -> tuple[bytes, bytes]:
     )
 
 
-def verify_model(probes: list[str], *, require_equivalence: bool = False) -> dict:
+def verify_independence(
+    archive: bytes, corpus: Sequence[Example], expected: Sequence[bool]
+) -> dict[str, int]:
+    ordered = list(zip(corpus, expected, strict=True))
+    Random(17).shuffle(ordered)
+    shuffled = predict(archive, [example for example, _ in ordered])
+    for (example, answer), prediction in zip(ordered, shuffled, strict=True):
+        if prediction != answer:
+            raise ValueError(f"Shuffling changed the prediction for {example[1]!r}.")
+
+    def verify_one(item: tuple[Example, bool]) -> None:
+        example, answer = item
+        if predict(archive, [example]) != [answer]:
+            raise ValueError(f"A single query changed the prediction for {example[1]!r}.")
+
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        for _ in pool.map(verify_one, ordered):
+            pass
+    return {"shuffled": len(ordered), "individual_processes": len(ordered)}
+
+
+def verify_model(
+    probes: list[str], *, require_equivalence: bool = False, independent_queries: bool = False
+) -> dict:
     history = through_exp16()
     previous, reference = final_reference(history)
     current = pack_model()
@@ -103,7 +129,7 @@ def verify_model(probes: list[str], *, require_equivalence: bool = False) -> dic
     current_cost = training_cost(len(current), history.counts, new_answers[:observed_texts])
     if previous_cost.mdl_bytes != reference["training_mdl_bytes"]:
         raise ValueError("The reference training MDL changed.")
-    return {
+    result = {
         "training_texts": history.size[0],
         "training_judgments": history.size[1],
         "extra_probes": len(corpus) - history.size[0],
@@ -115,6 +141,9 @@ def verify_model(probes: list[str], *, require_equivalence: bool = False) -> dic
         "refactored_repair_keys": len(repair_keys(current)),
         "refactored_sha256": digest(current),
     }
+    if independent_queries:
+        result["query_independence"] = verify_independence(current, corpus, new_answers)
+    return result
 
 
 def compare_packing(repertoire: Repertoire | None = None) -> dict:

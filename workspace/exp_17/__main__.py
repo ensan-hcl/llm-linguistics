@@ -21,6 +21,11 @@ def main() -> None:
     verify = commands.add_parser("verify")
     verify.add_argument("--probes", type=Path, help="Additional texts, one per line.")
     verify.add_argument("--require-equivalence", action="store_true")
+    verify.add_argument(
+        "--independent-queries",
+        action="store_true",
+        help="Repeat every query in a fresh process and compare with shuffled results.",
+    )
     inspect = commands.add_parser("inspect")
     inspect.add_argument("text")
     inspect.add_argument("--tree", action="store_true")
@@ -45,7 +50,11 @@ def main() -> None:
     if args.command == "verify":
         probes = args.probes.read_text(encoding="utf-8").splitlines() if args.probes else []
         result = {
-            "model": verify_model(probes, require_equivalence=args.require_equivalence),
+            "model": verify_model(
+                probes,
+                require_equivalence=args.require_equivalence,
+                independent_queries=args.independent_queries,
+            ),
             "historical_replay": verify_replay(),
         }
     elif args.command == "inspect":
