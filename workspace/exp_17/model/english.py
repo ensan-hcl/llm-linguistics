@@ -375,6 +375,12 @@ class English:
                     break
                 head += 1
             if (
+                head + 1 < len(labels)
+                and labels[head] & {"N_SG", "N_MASS"}
+                and number in labels[head + 1]
+            ):
+                head += 1
+            if (
                 index + 1 < head < len(labels)
                 and {"N_SG", "N_PL"} & labels[head]
                 and number not in labels[head]
@@ -429,10 +435,14 @@ class English:
             )
             span = index + length
             head = span
-            while head < len(labels) and labels[head] & {"ADJ", "V_PART"}:
+            while head < len(labels):
+                tags_at_head = labels[head]
+                if tags_at_head & {"N_SG", "N_PL", "N_MASS"}:
+                    has_antecedent = True
+                    break
+                if not tags_at_head & {"ADJ", "V_PART", "V_ING"}:
+                    break
                 head += 1
-            if head < len(labels) and labels[head] & {"N_SG", "N_PL", "N_MASS"}:
-                has_antecedent = True
             if not ellipsis_context or (
                 span == index + 1 and quantifier not in quantifiers and "CARD_PL" not in tags
             ):

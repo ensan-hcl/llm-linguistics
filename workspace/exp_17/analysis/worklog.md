@@ -1348,3 +1348,24 @@ Together these revisions remove 22 repairs and introduce
 none. There are 1,311 exact repairs and 1,352 structural
 errors. Matched MDL is 74,976.173 B, with 82,678.173 B
 in the separate archive.
+
+### Oblique clausal complements and nominal heads
+
+A preposition such as `about` can select a gerundial
+clause with its own actor. This preserves `thought about
+herself reading the letter` while leaving the ordinary
+direct object ahead of an oblique complement. The
+earlier ordering trial lacked this clause projection
+and introduced 32 repairs.
+
+The nominal projection leaves the final noun responsible
+for agreement in `these new newspaper articles`.
+Number and antecedent recovery also retain the noun
+reading of an ambiguous word such as `associate`.
+The lexicon supplies the irregular participle `proven`
+and recognizes the consonant onset in `a unicycle`.
+
+Together the changes remove 24 repairs and introduce
+none. The model has 1,287 exact repairs and 1,328
+structural errors. Matched MDL is 74,673.173 B and
+separate archive MDL is 82,435.173 B.

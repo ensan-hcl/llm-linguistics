@@ -43,7 +43,22 @@ def vowel_onset(word: str) -> bool | None:
     word = word.lower()
     if word.startswith(("honest", "honor", "hour", "heir")):
         return True
-    if word.startswith(("one", "once", "univ", "unit", "usual", "euro", "use")):
+    if word.startswith(
+        (
+            "one",
+            "once",
+            "univ",
+            "unit",
+            "unicyc",
+            "unicorn",
+            "uniform",
+            "union",
+            "unique",
+            "usual",
+            "euro",
+            "use",
+        )
+    ):
         return False
     return word[0] in "aeiou"
 
@@ -191,6 +206,7 @@ ACTION_OBJECTS = (
 
 
 CONSTRUCTION_WORDS = {
+    "GERUND_PREPOSITION": "about over on for without by after before",
     "IN": "in",
     "ORDER": "order",
     "CREATION_NOUN": (

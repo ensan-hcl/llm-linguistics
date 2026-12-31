@@ -464,3 +464,16 @@ def test_japanese_path_source_and_boarding_roles_remain_distinct(grammar: Gramma
     assert not grammar.parse("父は電車を乗った。")
     assert not grammar.parse("子どもは庭を入った。")
     assert not grammar.parse("雨を降った。")
+
+
+def test_preposition_can_select_a_gerund_with_its_actor(grammar: Grammar) -> None:
+    assert grammar.parse("The teacher thought about herself reading the letter.")
+    assert grammar.parse("The teacher thought about the students reading the letter.")
+    assert not grammar.parse("The teacher thought about herself reads the letter.")
+
+
+def test_nominal_modifier_does_not_displace_the_number_bearing_head(grammar: Grammar) -> None:
+    assert grammar.parse("The editor reviewed these new newspaper articles.")
+    assert not grammar.parse("The editor reviewed this new newspaper articles.")
+    assert grammar.parse("A unicycle rolls.")
+    assert not grammar.parse("An unicycle rolls.")

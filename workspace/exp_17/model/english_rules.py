@@ -168,9 +168,16 @@ def build_rules() -> dict[str, list[Rule]]:
     add("PP", "@PREP OBJECT", "@PREP @BARE_PLACE", "@BY @TRANSPORT")
     add("LOC_PP", "@LOC OBJECT", "@LOC @BARE_PLACE")
     add("END_ADVERBS", "@ADVERB", "@ADVERB END_ADVERBS", "@DEGREE")
-    for tail in ("TAIL", "AFTER_OBJECT"):
-        add(tail, "", f"PP {tail}", "END_ADVERBS", f"@TIME @TIME_UNIT {tail}")
-        add(tail, "@ADJUNCTION_C CLAUSE", "INFINITIVE")
+    add(
+        "AFTER_OBJECT",
+        "",
+        "PP AFTER_OBJECT",
+        "END_ADVERBS",
+        "@TIME @TIME_UNIT AFTER_OBJECT",
+        "@ADJUNCTION_C CLAUSE",
+        "INFINITIVE",
+    )
+    add("TAIL", "AFTER_OBJECT", "@TIME @TIME_UNIT TAIL")
     add(
         "MAKE_COMPLEMENT",
         "OBJECT BARE",
@@ -185,10 +192,13 @@ def build_rules() -> dict[str, list[Rule]]:
     add("MAKE_THEME", "NP_SG", "@OBJ", "@ATTESTED_PLURAL")
     add("MAKE_ADJUNCTS", "", "PP MAKE_ADJUNCTS", "END_ADVERBS")
     add("CONTROLLED_ACTION", "OBJECT BARE", "NOMINAL_CLAUSE BARE")
+    add("GERUNDIAL_CLAUSE", "OBJECT PROGRESSIVE", "NOMINAL_CLAUSE")
+    add("GERUNDIAL_OBLIQUE", "@GERUND_PREPOSITION GERUNDIAL_CLAUSE")
+    add("AFTER_OBJECT", "GERUNDIAL_OBLIQUE AFTER_OBJECT")
     add("CONTENT", "CLAUSE", "@DECLARATIVE_C CLAUSE", "EMBED", "OBJECT CONTENT")
     add("POLAR_CONTENT", "EMBED", "@POLAR_C CLAUSE", "OBJECT POLAR_CONTENT")
     add("OBJECT_TAIL", "OBJECT AFTER_OBJECT", "@ADVERB OBJECT_TAIL")
-    add("TAIL", "OBJECT AFTER_OBJECT", "@ADVERB OBJECT AFTER_OBJECT")
+    add("TAIL", "OBJECT_TAIL")
     add(
         "DEGREE_PROPERTY",
         "@COMPARATIVE_ADJ",
@@ -415,6 +425,8 @@ def bind_reflexives(rules: dict[str, list[Rule]]) -> None:
         "TAIL",
         "AFTER_OBJECT",
         "OBJECT_TAIL",
+        "GERUNDIAL_CLAUSE",
+        "GERUNDIAL_OBLIQUE",
         "CONTROLLED_ACTION",
         "PASSIVE_STATE",
         "DOUBLE_TAIL",
