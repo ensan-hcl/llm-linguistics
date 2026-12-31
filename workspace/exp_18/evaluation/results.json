@@ -1,0 +1,505 @@
+{
+  "saved_observations": {
+    "corpus_sha256": "cd889a483bc45fd9c58543bd12ab1b2b4339182d2975cc7393615db19d0e77d2",
+    "texts": 15367,
+    "judgments": 16559,
+    "exp17": {
+      "archive_sha256": "8eaa8d5c57f3bfa482e00414716b7e8e328d17541cd39aedd44ea3719b5f25da",
+      "mdl_bytes": {
+        "zip": 85034.173165,
+        "matched_full": 75271.173165,
+        "matched_verbs_nouns": 67219.173165
+      },
+      "exact_repairs": 1114,
+      "english_repairs": 334,
+      "japanese_repairs": 780,
+      "zip_components_bytes": {
+        "metadata": 36,
+        "source": 42229,
+        "lexicon": 25659,
+        "exact_repairs": 15398,
+        "container": 1706
+      }
+    },
+    "exp18": {
+      "archive_sha256": "30b2480f2efa8cb4a24043f4a09eb1c8e4b91a1b50f14900a2f4136dcb17e58b",
+      "mdl_bytes": {
+        "zip": 89414.173165,
+        "matched_full": 77671.173165,
+        "matched_verbs_nouns": 69619.173165
+      },
+      "exact_repairs": 1108,
+      "english_repairs": 331,
+      "japanese_repairs": 777,
+      "zip_components_bytes": {
+        "metadata": 36,
+        "source": 46373,
+        "lexicon": 25659,
+        "exact_repairs": 15352,
+        "container": 1988
+      }
+    },
+    "change_from_exp17": {
+      "fixed": 14,
+      "introduced": 8,
+      "net_reduction": 6,
+      "by_language": {
+        "en": {
+          "fixed": 3,
+          "introduced": 0
+        },
+        "ja": {
+          "fixed": 11,
+          "introduced": 8
+        }
+      },
+      "fixed_examples": [
+        "The doctors were so tired that they left.",
+        "The nurse was so tired that she left.",
+        "Which box did the editor put the labels in?",
+        "ジョンがあげたのは本をメアリーにだ。",
+        "ジョンがメアリーを殴ったのは頭をだ。",
+        "ジョンが話したのは、母親に仕事のことだ。",
+        "メアリーがジョンを歩かせたのは浜辺をだ。",
+        "メアリーが浜辺を歩かせたのはジョンをだ。",
+        "初めてそいつに会う人がけなすのは誰をですか？",
+        "古い窓が閉まってある。"
+      ],
+      "introduced_examples": [
+        "あげたのはメアリーがジョンにリンゴを3つだ。",
+        "初めてそいつに会った人がけなしたのは誰をですか？",
+        "初めて会う人がけなすのは誰をですか？",
+        "初めて会った人がけなしたのは誰をですか？",
+        "太郎があげたのはメアリーにバナナを2本とジェーンにリンゴを3個だ。",
+        "花子が何度もそいつに会っていたから泣き出した女性が好きだったのは誰をですか？",
+        "花子が何度も会っていたから泣き出した女性が好きだったのは誰をですか？",
+        "読んだ学生がうんざりしたのはどの論文をですか？"
+      ]
+    },
+    "construction_contributions": {
+      "resultative": {
+        "fixed": 5,
+        "introduced": 0,
+        "net_reduction": 5,
+        "by_language": {
+          "en": {
+            "fixed": 1,
+            "introduced": 0
+          },
+          "ja": {
+            "fixed": 4,
+            "introduced": 0
+          }
+        },
+        "fixed_examples": [
+          "Which box did the editor put the labels in?",
+          "古い窓が閉まってある。",
+          "空が明るいになるまで、祖父は庭の椅子に座って本を読んでいた。",
+          "窓が閉まってある。",
+          "資料に机の上に置いてある。"
+        ],
+        "introduced_examples": []
+      },
+      "cleft": {
+        "fixed": 7,
+        "introduced": 8,
+        "net_reduction": -1,
+        "by_language": {
+          "en": {
+            "fixed": 0,
+            "introduced": 0
+          },
+          "ja": {
+            "fixed": 7,
+            "introduced": 8
+          }
+        },
+        "fixed_examples": [
+          "ジョンがあげたのは本をメアリーにだ。",
+          "ジョンがメアリーを殴ったのは頭をだ。",
+          "ジョンが話したのは、母親に仕事のことだ。",
+          "メアリーがジョンを歩かせたのは浜辺をだ。",
+          "メアリーが浜辺を歩かせたのはジョンをだ。",
+          "初めてそいつに会う人がけなすのは誰をですか？",
+          "正男があの門を通したのはあの馬をだ。"
+        ],
+        "introduced_examples": [
+          "あげたのはメアリーがジョンにリンゴを3つだ。",
+          "初めてそいつに会った人がけなしたのは誰をですか？",
+          "初めて会う人がけなすのは誰をですか？",
+          "初めて会った人がけなしたのは誰をですか？",
+          "太郎があげたのはメアリーにバナナを2本とジェーンにリンゴを3個だ。",
+          "花子が何度もそいつに会っていたから泣き出した女性が好きだったのは誰をですか？",
+          "花子が何度も会っていたから泣き出した女性が好きだったのは誰をですか？",
+          "読んだ学生がうんざりしたのはどの論文をですか？"
+        ]
+      },
+      "degree_result": {
+        "fixed": 2,
+        "introduced": 0,
+        "net_reduction": 2,
+        "by_language": {
+          "en": {
+            "fixed": 2,
+            "introduced": 0
+          },
+          "ja": {
+            "fixed": 0,
+            "introduced": 0
+          }
+        },
+        "fixed_examples": [
+          "The doctors were so tired that they left.",
+          "The nurse was so tired that she left."
+        ],
+        "introduced_examples": []
+      }
+    }
+  },
+  "holdout": {
+    "texts": 32,
+    "terra_judgments": 32,
+    "models": {
+      "exp17": [
+        {
+          "language": "en",
+          "construction": "cleft",
+          "held_out_stem": false,
+          "pairs": 2,
+          "intended_contrasts": 2,
+          "observed_pairs": 2,
+          "terra_intended_contrasts": 2,
+          "terra_pair_agreement": 2,
+          "terra_item_agreement": 4
+        },
+        {
+          "language": "en",
+          "construction": "resultative",
+          "held_out_stem": false,
+          "pairs": 1,
+          "intended_contrasts": 1,
+          "observed_pairs": 1,
+          "terra_intended_contrasts": 1,
+          "terra_pair_agreement": 1,
+          "terra_item_agreement": 2
+        },
+        {
+          "language": "en",
+          "construction": "resultative",
+          "held_out_stem": true,
+          "pairs": 5,
+          "intended_contrasts": 0,
+          "observed_pairs": 5,
+          "terra_intended_contrasts": 4,
+          "terra_pair_agreement": 0,
+          "terra_item_agreement": 4
+        },
+        {
+          "language": "ja",
+          "construction": "cleft",
+          "held_out_stem": false,
+          "pairs": 2,
+          "intended_contrasts": 2,
+          "observed_pairs": 2,
+          "terra_intended_contrasts": 2,
+          "terra_pair_agreement": 2,
+          "terra_item_agreement": 4
+        },
+        {
+          "language": "ja",
+          "construction": "resultative",
+          "held_out_stem": false,
+          "pairs": 1,
+          "intended_contrasts": 0,
+          "observed_pairs": 1,
+          "terra_intended_contrasts": 1,
+          "terra_pair_agreement": 0,
+          "terra_item_agreement": 1
+        },
+        {
+          "language": "ja",
+          "construction": "resultative",
+          "held_out_stem": true,
+          "pairs": 5,
+          "intended_contrasts": 0,
+          "observed_pairs": 5,
+          "terra_intended_contrasts": 5,
+          "terra_pair_agreement": 0,
+          "terra_item_agreement": 5
+        }
+      ],
+      "exp18": [
+        {
+          "language": "en",
+          "construction": "cleft",
+          "held_out_stem": false,
+          "pairs": 2,
+          "intended_contrasts": 2,
+          "observed_pairs": 2,
+          "terra_intended_contrasts": 2,
+          "terra_pair_agreement": 2,
+          "terra_item_agreement": 4
+        },
+        {
+          "language": "en",
+          "construction": "resultative",
+          "held_out_stem": false,
+          "pairs": 1,
+          "intended_contrasts": 1,
+          "observed_pairs": 1,
+          "terra_intended_contrasts": 1,
+          "terra_pair_agreement": 1,
+          "terra_item_agreement": 2
+        },
+        {
+          "language": "en",
+          "construction": "resultative",
+          "held_out_stem": true,
+          "pairs": 5,
+          "intended_contrasts": 5,
+          "observed_pairs": 5,
+          "terra_intended_contrasts": 4,
+          "terra_pair_agreement": 4,
+          "terra_item_agreement": 9
+        },
+        {
+          "language": "ja",
+          "construction": "cleft",
+          "held_out_stem": false,
+          "pairs": 2,
+          "intended_contrasts": 2,
+          "observed_pairs": 2,
+          "terra_intended_contrasts": 2,
+          "terra_pair_agreement": 2,
+          "terra_item_agreement": 4
+        },
+        {
+          "language": "ja",
+          "construction": "resultative",
+          "held_out_stem": false,
+          "pairs": 1,
+          "intended_contrasts": 1,
+          "observed_pairs": 1,
+          "terra_intended_contrasts": 1,
+          "terra_pair_agreement": 1,
+          "terra_item_agreement": 2
+        },
+        {
+          "language": "ja",
+          "construction": "resultative",
+          "held_out_stem": true,
+          "pairs": 5,
+          "intended_contrasts": 4,
+          "observed_pairs": 5,
+          "terra_intended_contrasts": 5,
+          "terra_pair_agreement": 4,
+          "terra_item_agreement": 9
+        }
+      ],
+      "exp18_without_resultative": [
+        {
+          "language": "en",
+          "construction": "cleft",
+          "held_out_stem": false,
+          "pairs": 2,
+          "intended_contrasts": 2,
+          "observed_pairs": 2,
+          "terra_intended_contrasts": 2,
+          "terra_pair_agreement": 2,
+          "terra_item_agreement": 4
+        },
+        {
+          "language": "en",
+          "construction": "resultative",
+          "held_out_stem": false,
+          "pairs": 1,
+          "intended_contrasts": 1,
+          "observed_pairs": 1,
+          "terra_intended_contrasts": 1,
+          "terra_pair_agreement": 1,
+          "terra_item_agreement": 2
+        },
+        {
+          "language": "en",
+          "construction": "resultative",
+          "held_out_stem": true,
+          "pairs": 5,
+          "intended_contrasts": 0,
+          "observed_pairs": 5,
+          "terra_intended_contrasts": 4,
+          "terra_pair_agreement": 0,
+          "terra_item_agreement": 4
+        },
+        {
+          "language": "ja",
+          "construction": "cleft",
+          "held_out_stem": false,
+          "pairs": 2,
+          "intended_contrasts": 2,
+          "observed_pairs": 2,
+          "terra_intended_contrasts": 2,
+          "terra_pair_agreement": 2,
+          "terra_item_agreement": 4
+        },
+        {
+          "language": "ja",
+          "construction": "resultative",
+          "held_out_stem": false,
+          "pairs": 1,
+          "intended_contrasts": 0,
+          "observed_pairs": 1,
+          "terra_intended_contrasts": 1,
+          "terra_pair_agreement": 0,
+          "terra_item_agreement": 1
+        },
+        {
+          "language": "ja",
+          "construction": "resultative",
+          "held_out_stem": true,
+          "pairs": 5,
+          "intended_contrasts": 0,
+          "observed_pairs": 5,
+          "terra_intended_contrasts": 5,
+          "terra_pair_agreement": 0,
+          "terra_item_agreement": 5
+        }
+      ],
+      "exp18_without_cleft": [
+        {
+          "language": "en",
+          "construction": "cleft",
+          "held_out_stem": false,
+          "pairs": 2,
+          "intended_contrasts": 2,
+          "observed_pairs": 2,
+          "terra_intended_contrasts": 2,
+          "terra_pair_agreement": 2,
+          "terra_item_agreement": 4
+        },
+        {
+          "language": "en",
+          "construction": "resultative",
+          "held_out_stem": false,
+          "pairs": 1,
+          "intended_contrasts": 1,
+          "observed_pairs": 1,
+          "terra_intended_contrasts": 1,
+          "terra_pair_agreement": 1,
+          "terra_item_agreement": 2
+        },
+        {
+          "language": "en",
+          "construction": "resultative",
+          "held_out_stem": true,
+          "pairs": 5,
+          "intended_contrasts": 5,
+          "observed_pairs": 5,
+          "terra_intended_contrasts": 4,
+          "terra_pair_agreement": 4,
+          "terra_item_agreement": 9
+        },
+        {
+          "language": "ja",
+          "construction": "cleft",
+          "held_out_stem": false,
+          "pairs": 2,
+          "intended_contrasts": 2,
+          "observed_pairs": 2,
+          "terra_intended_contrasts": 2,
+          "terra_pair_agreement": 2,
+          "terra_item_agreement": 4
+        },
+        {
+          "language": "ja",
+          "construction": "resultative",
+          "held_out_stem": false,
+          "pairs": 1,
+          "intended_contrasts": 1,
+          "observed_pairs": 1,
+          "terra_intended_contrasts": 1,
+          "terra_pair_agreement": 1,
+          "terra_item_agreement": 2
+        },
+        {
+          "language": "ja",
+          "construction": "resultative",
+          "held_out_stem": true,
+          "pairs": 5,
+          "intended_contrasts": 4,
+          "observed_pairs": 5,
+          "terra_intended_contrasts": 5,
+          "terra_pair_agreement": 4,
+          "terra_item_agreement": 9
+        }
+      ],
+      "exp18_without_degree_result": [
+        {
+          "language": "en",
+          "construction": "cleft",
+          "held_out_stem": false,
+          "pairs": 2,
+          "intended_contrasts": 2,
+          "observed_pairs": 2,
+          "terra_intended_contrasts": 2,
+          "terra_pair_agreement": 2,
+          "terra_item_agreement": 4
+        },
+        {
+          "language": "en",
+          "construction": "resultative",
+          "held_out_stem": false,
+          "pairs": 1,
+          "intended_contrasts": 1,
+          "observed_pairs": 1,
+          "terra_intended_contrasts": 1,
+          "terra_pair_agreement": 1,
+          "terra_item_agreement": 2
+        },
+        {
+          "language": "en",
+          "construction": "resultative",
+          "held_out_stem": true,
+          "pairs": 5,
+          "intended_contrasts": 5,
+          "observed_pairs": 5,
+          "terra_intended_contrasts": 4,
+          "terra_pair_agreement": 4,
+          "terra_item_agreement": 9
+        },
+        {
+          "language": "ja",
+          "construction": "cleft",
+          "held_out_stem": false,
+          "pairs": 2,
+          "intended_contrasts": 2,
+          "observed_pairs": 2,
+          "terra_intended_contrasts": 2,
+          "terra_pair_agreement": 2,
+          "terra_item_agreement": 4
+        },
+        {
+          "language": "ja",
+          "construction": "resultative",
+          "held_out_stem": false,
+          "pairs": 1,
+          "intended_contrasts": 1,
+          "observed_pairs": 1,
+          "terra_intended_contrasts": 1,
+          "terra_pair_agreement": 1,
+          "terra_item_agreement": 2
+        },
+        {
+          "language": "ja",
+          "construction": "resultative",
+          "held_out_stem": true,
+          "pairs": 5,
+          "intended_contrasts": 4,
+          "observed_pairs": 5,
+          "terra_intended_contrasts": 5,
+          "terra_pair_agreement": 4,
+          "terra_item_agreement": 9
+        }
+      ]
+    }
+  }
+}
