@@ -1,0 +1,494 @@
+{
+  "observations_sha256": "471b86db8cf082564d5686be1108f7cc976e78d46369026741351629a76a10fa",
+  "corpus": {
+    "en": {
+      "texts": 6558,
+      "judgments": 6704
+    },
+    "ja": {
+      "texts": 8877,
+      "judgments": 9923
+    },
+    "zh": {
+      "texts": 5000,
+      "judgments": 5000
+    }
+  },
+  "replayed_texts_per_archive": 20435,
+  "repairs": {
+    "en": 342,
+    "ja": 790,
+    "zh": 402
+  },
+  "mixed_texts": 41,
+  "mixed_residual_bytes": 6.173165,
+  "exp23_reference_zip_bytes": {
+    "exact": 80139,
+    "fingerprint": 65203
+  },
+  "stages": {
+    "baseline": {
+      "prerepair_differences": 0,
+      "by_language": {
+        "en": 0,
+        "ja": 0,
+        "zh": 0
+      },
+      "difference_examples": [],
+      "zip_bytes_by_codec": {
+        "plain": {
+          "exact": 91529,
+          "fingerprint": 76579
+        },
+        "zip": {
+          "exact": 87911,
+          "fingerprint": 72986
+        },
+        "bz2": {
+          "exact": 80139,
+          "fingerprint": 65203
+        },
+        "xz": {
+          "exact": 82351,
+          "fingerprint": 67425
+        },
+        "bz2_stream": {
+          "exact": 80033,
+          "fingerprint": 65110
+        },
+        "xz_stream": {
+          "exact": 81945,
+          "fingerprint": 67015
+        }
+      },
+      "best": {
+        "exact": {
+          "codec": "bz2_stream",
+          "zip_bytes": 80033,
+          "mdl_bytes": 80039.173165,
+          "delta_from_exp23_bytes": -106,
+          "archive_sha256": "665571dae087a6a8d6e24738f4fde69876ec809f1e52ebb6fc6963664fd02a8d"
+        },
+        "fingerprint": {
+          "codec": "bz2_stream",
+          "zip_bytes": 65110,
+          "mdl_bytes": 65116.173165,
+          "delta_from_exp23_bytes": -93,
+          "archive_sha256": "baa0923fba01f95c30da4aec1fc96f23bb69f2c586d91425fd3216201aadf4b0"
+        }
+      }
+    },
+    "xbar": {
+      "prerepair_differences": 0,
+      "by_language": {
+        "en": 0,
+        "ja": 0,
+        "zh": 0
+      },
+      "difference_examples": [],
+      "zip_bytes_by_codec": {
+        "plain": {
+          "exact": 92137,
+          "fingerprint": 77187
+        },
+        "zip": {
+          "exact": 88294,
+          "fingerprint": 73367
+        },
+        "bz2": {
+          "exact": 80450,
+          "fingerprint": 65512
+        },
+        "xz": {
+          "exact": 82655,
+          "fingerprint": 67729
+        },
+        "bz2_stream": {
+          "exact": 80339,
+          "fingerprint": 65401
+        },
+        "xz_stream": {
+          "exact": 82265,
+          "fingerprint": 67339
+        }
+      },
+      "best": {
+        "exact": {
+          "codec": "bz2_stream",
+          "zip_bytes": 80339,
+          "mdl_bytes": 80345.173165,
+          "delta_from_exp23_bytes": 200,
+          "archive_sha256": "2b4f16a5ee349a9114abbff5984b0cd3c62d6005a86cce73873401874ad9ebb6"
+        },
+        "fingerprint": {
+          "codec": "bz2_stream",
+          "zip_bytes": 65401,
+          "mdl_bytes": 65407.173165,
+          "delta_from_exp23_bytes": 198,
+          "archive_sha256": "be29f3dbb01dd0e1ae75e9decb09531f4d21a85aff3dae0b4595a9871feca354"
+        }
+      }
+    },
+    "copy": {
+      "prerepair_differences": 0,
+      "by_language": {
+        "en": 0,
+        "ja": 0,
+        "zh": 0
+      },
+      "difference_examples": [],
+      "zip_bytes_by_codec": {
+        "plain": {
+          "exact": 92780,
+          "fingerprint": 77830
+        },
+        "zip": {
+          "exact": 88805,
+          "fingerprint": 73878
+        },
+        "bz2": {
+          "exact": 80863,
+          "fingerprint": 65923
+        },
+        "xz": {
+          "exact": 83111,
+          "fingerprint": 68185
+        },
+        "bz2_stream": {
+          "exact": 80740,
+          "fingerprint": 65836
+        },
+        "xz_stream": {
+          "exact": 82689,
+          "fingerprint": 67759
+        }
+      },
+      "best": {
+        "exact": {
+          "codec": "bz2_stream",
+          "zip_bytes": 80740,
+          "mdl_bytes": 80746.173165,
+          "delta_from_exp23_bytes": 601,
+          "archive_sha256": "965191a655fc21c96afec471b20938d9c56ecf2b03ff3691cff34fd8624357e7"
+        },
+        "fingerprint": {
+          "codec": "bz2_stream",
+          "zip_bytes": 65836,
+          "mdl_bytes": 65842.173165,
+          "delta_from_exp23_bytes": 633,
+          "archive_sha256": "5b745d0037daf5cbab43c602f866936419e1e209db8b0f90b84b777ac4456a5a"
+        }
+      }
+    },
+    "xbar_copy": {
+      "prerepair_differences": 0,
+      "by_language": {
+        "en": 0,
+        "ja": 0,
+        "zh": 0
+      },
+      "difference_examples": [],
+      "zip_bytes_by_codec": {
+        "plain": {
+          "exact": 93388,
+          "fingerprint": 78438
+        },
+        "zip": {
+          "exact": 89182,
+          "fingerprint": 74255
+        },
+        "bz2": {
+          "exact": 81147,
+          "fingerprint": 66203
+        },
+        "xz": {
+          "exact": 83411,
+          "fingerprint": 68481
+        },
+        "bz2_stream": {
+          "exact": 81047,
+          "fingerprint": 66083
+        },
+        "xz_stream": {
+          "exact": 83005,
+          "fingerprint": 68075
+        }
+      },
+      "best": {
+        "exact": {
+          "codec": "bz2_stream",
+          "zip_bytes": 81047,
+          "mdl_bytes": 81053.173165,
+          "delta_from_exp23_bytes": 908,
+          "archive_sha256": "eb90c5ed28ac0ddff13393acb5ddf90fef5895500b64c8bb000f52fba6079f60"
+        },
+        "fingerprint": {
+          "codec": "bz2_stream",
+          "zip_bytes": 66083,
+          "mdl_bytes": 66089.173165,
+          "delta_from_exp23_bytes": 880,
+          "archive_sha256": "85ade001f069a9edec1c63cae8c9239717d038f63a78eaf1ee941a09a3a22dcd"
+        }
+      }
+    },
+    "compact_xbar": {
+      "prerepair_differences": 0,
+      "by_language": {
+        "en": 0,
+        "ja": 0,
+        "zh": 0
+      },
+      "difference_examples": [],
+      "zip_bytes_by_codec": {
+        "plain": {
+          "exact": 91922,
+          "fingerprint": 76972
+        },
+        "zip": {
+          "exact": 88090,
+          "fingerprint": 73160
+        },
+        "bz2": {
+          "exact": 80298,
+          "fingerprint": 65371
+        },
+        "xz": {
+          "exact": 82499,
+          "fingerprint": 67573
+        },
+        "bz2_stream": {
+          "exact": 80181,
+          "fingerprint": 65281
+        },
+        "xz_stream": {
+          "exact": 82121,
+          "fingerprint": 67191
+        }
+      },
+      "best": {
+        "exact": {
+          "codec": "bz2_stream",
+          "zip_bytes": 80181,
+          "mdl_bytes": 80187.173165,
+          "delta_from_exp23_bytes": 42,
+          "archive_sha256": "21bd7f95d35e15889078a65328bdc07b2b2d78fa8cbee1ffe8e651e5e459aa98"
+        },
+        "fingerprint": {
+          "codec": "bz2_stream",
+          "zip_bytes": 65281,
+          "mdl_bytes": 65287.173165,
+          "delta_from_exp23_bytes": 78,
+          "archive_sha256": "c38b8618b6d90ab742df1ee53895ea5c8041ac5c915a2ec613598f835e7cc135"
+        }
+      }
+    },
+    "compact_copy": {
+      "prerepair_differences": 0,
+      "by_language": {
+        "en": 0,
+        "ja": 0,
+        "zh": 0
+      },
+      "difference_examples": [],
+      "zip_bytes_by_codec": {
+        "plain": {
+          "exact": 91891,
+          "fingerprint": 76941
+        },
+        "zip": {
+          "exact": 88105,
+          "fingerprint": 73179
+        },
+        "bz2": {
+          "exact": 80340,
+          "fingerprint": 65383
+        },
+        "xz": {
+          "exact": 82499,
+          "fingerprint": 67577
+        },
+        "bz2_stream": {
+          "exact": 80202,
+          "fingerprint": 65253
+        },
+        "xz_stream": {
+          "exact": 82089,
+          "fingerprint": 67159
+        }
+      },
+      "best": {
+        "exact": {
+          "codec": "bz2_stream",
+          "zip_bytes": 80202,
+          "mdl_bytes": 80208.173165,
+          "delta_from_exp23_bytes": 63,
+          "archive_sha256": "7decffac9e320d7b4f7da1bbb60b5426119bf12627942ef513298713508e5ef7"
+        },
+        "fingerprint": {
+          "codec": "bz2_stream",
+          "zip_bytes": 65253,
+          "mdl_bytes": 65259.173165,
+          "delta_from_exp23_bytes": 50,
+          "archive_sha256": "6b56fb99a0b32e801c0b4e3b511b043fb6ad4b8398d2dae0f8d3f14e50b0e808"
+        }
+      }
+    },
+    "compact_both": {
+      "prerepair_differences": 0,
+      "by_language": {
+        "en": 0,
+        "ja": 0,
+        "zh": 0
+      },
+      "difference_examples": [],
+      "zip_bytes_by_codec": {
+        "plain": {
+          "exact": 92280,
+          "fingerprint": 77330
+        },
+        "zip": {
+          "exact": 88278,
+          "fingerprint": 73351
+        },
+        "bz2": {
+          "exact": 80460,
+          "fingerprint": 65557
+        },
+        "xz": {
+          "exact": 82643,
+          "fingerprint": 67717
+        },
+        "bz2_stream": {
+          "exact": 80388,
+          "fingerprint": 65456
+        },
+        "xz_stream": {
+          "exact": 82209,
+          "fingerprint": 67279
+        }
+      },
+      "best": {
+        "exact": {
+          "codec": "bz2_stream",
+          "zip_bytes": 80388,
+          "mdl_bytes": 80394.173165,
+          "delta_from_exp23_bytes": 249,
+          "archive_sha256": "261966212c774db055aa143bf84a5b34ed99eaad7014be39f134e5751ed04cf1"
+        },
+        "fingerprint": {
+          "codec": "bz2_stream",
+          "zip_bytes": 65456,
+          "mdl_bytes": 65462.173165,
+          "delta_from_exp23_bytes": 253,
+          "archive_sha256": "0ae8be114028398a59f1a2591755b9ca251a2ae30994ed76c92ee320fa184d4e"
+        }
+      }
+    },
+    "extended_xbar": {
+      "prerepair_differences": 0,
+      "by_language": {
+        "en": 0,
+        "ja": 0,
+        "zh": 0
+      },
+      "difference_examples": [],
+      "zip_bytes_by_codec": {
+        "plain": {
+          "exact": 92042,
+          "fingerprint": 77092
+        },
+        "zip": {
+          "exact": 88201,
+          "fingerprint": 73274
+        },
+        "bz2": {
+          "exact": 80392,
+          "fingerprint": 65490
+        },
+        "xz": {
+          "exact": 82615,
+          "fingerprint": 67689
+        },
+        "bz2_stream": {
+          "exact": 80290,
+          "fingerprint": 65350
+        },
+        "xz_stream": {
+          "exact": 82185,
+          "fingerprint": 67255
+        }
+      },
+      "best": {
+        "exact": {
+          "codec": "bz2_stream",
+          "zip_bytes": 80290,
+          "mdl_bytes": 80296.173165,
+          "delta_from_exp23_bytes": 151,
+          "archive_sha256": "be9e03137e57d6bfb7bab131f36e151449a7b15f7901e8e97d184f64e155e277"
+        },
+        "fingerprint": {
+          "codec": "bz2_stream",
+          "zip_bytes": 65350,
+          "mdl_bytes": 65356.173165,
+          "delta_from_exp23_bytes": 147,
+          "archive_sha256": "07a0a5f0b305efb34a387a2dba9b1f7c457a7f2cf9bf27bc8b47ffb8c49a5bd6"
+        }
+      }
+    },
+    "extended_both": {
+      "prerepair_differences": 0,
+      "by_language": {
+        "en": 0,
+        "ja": 0,
+        "zh": 0
+      },
+      "difference_examples": [],
+      "zip_bytes_by_codec": {
+        "plain": {
+          "exact": 92394,
+          "fingerprint": 77444
+        },
+        "zip": {
+          "exact": 88385,
+          "fingerprint": 73457
+        },
+        "bz2": {
+          "exact": 80579,
+          "fingerprint": 65624
+        },
+        "xz": {
+          "exact": 82747,
+          "fingerprint": 67821
+        },
+        "bz2_stream": {
+          "exact": 80454,
+          "fingerprint": 65551
+        },
+        "xz_stream": {
+          "exact": 82361,
+          "fingerprint": 67431
+        }
+      },
+      "best": {
+        "exact": {
+          "codec": "bz2_stream",
+          "zip_bytes": 80454,
+          "mdl_bytes": 80460.173165,
+          "delta_from_exp23_bytes": 315,
+          "archive_sha256": "ee1ac7c5ce2a014269f958e096296c94d649188a330e72c6ea262b029a684b96"
+        },
+        "fingerprint": {
+          "codec": "bz2_stream",
+          "zip_bytes": 65551,
+          "mdl_bytes": 65557.173165,
+          "delta_from_exp23_bytes": 348,
+          "archive_sha256": "e8587d4c9af93232064b83675981428814905b8e72ad26111b2399d0f9a43859"
+        }
+      }
+    }
+  },
+  "selected": {
+    "exact": "baseline",
+    "fingerprint": "baseline"
+  }
+}
