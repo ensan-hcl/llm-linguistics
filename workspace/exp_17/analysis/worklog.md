@@ -1248,3 +1248,18 @@ ones. The adopted version has 1,365 exact repairs, a matched
 MDL of 74,070.173 B, and a separate archive MDL of
 81,390.173 B. An alternate English speech-message
 projection changed no observed decisions.
+
+### Repertoire comparison after comparative morphology
+
+The repertoire audit now retains adjective stems that can
+produce an observed comparative. For example, retaining
+`quieter` can require the stored category of `quiet`. The
+same selection policy applies to both archived theories, and
+the audit confirms equality of all executable decisions within
+each theory before and after restricting the repertoire.
+
+With the shared verb-and-noun scope, matched MDL is
+63,864.621 B for exp16 and 63,561.173 B for this exp17
+checkpoint. The respective separate archives measure
+71,674.621 B and 70,884.173 B. The checked-in lexicon keeps
+the complete inventory.

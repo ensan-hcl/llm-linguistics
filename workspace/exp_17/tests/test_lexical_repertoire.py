@@ -18,3 +18,14 @@ def test_restricting_repertoire_keeps_irregular_past_without_regularizing_it() -
     restricted = restrict_lexicon(original, {"buy"}, Repertoire.VERBS)
     words, metadata = indexed_words(restricted)
     assert decoded_categories(words, metadata) == {"buy": base, "bought": past | participle}
+
+
+def test_restricting_repertoire_preserves_a_comparative_stem() -> None:
+    original = encode_indexed_words(
+        {"quiet": 1, "distant": 1},
+        {"tags": ["ADJ"], "morph": 0},
+    )
+
+    restricted = restrict_lexicon(original, {"quieter"}, Repertoire.VERBS_AND_NOUNS)
+    words, metadata = indexed_words(restricted)
+    assert decoded_categories(words, metadata) == {"quiet": 1}
