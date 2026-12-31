@@ -1,0 +1,135 @@
+[
+  {
+    "cycle": 1,
+    "cumulative_texts": 100,
+    "new_judgments": 100,
+    "prefit_correct": 85,
+    "errors_by_family": {
+      "nominal": {
+        "underaccept": 2
+      },
+      "relative": {
+        "underaccept": 1
+      },
+      "word-order": {
+        "overaccept": 1
+      },
+      "question": {
+        "underaccept": 4
+      },
+      "ba-bei": {},
+      "aspect": {
+        "underaccept": 1
+      },
+      "negation": {
+        "underaccept": 4
+      },
+      "complement": {
+        "overaccept": 2
+      },
+      "adverbial": {}
+    },
+    "before": {
+      "features": [
+        "after-subject-time",
+        "bare-dem",
+        "optional-subject"
+      ],
+      "archive_bytes": 3347,
+      "structure_bytes": 3033,
+      "repair_bytes_increment": 314,
+      "repairs": 15,
+      "feature_additions": [],
+      "feature_removals": []
+    },
+    "adopted": [
+      "after-subject-time",
+      "bare-dem",
+      "optional-subject"
+    ],
+    "after": {
+      "features": [
+        "after-subject-time",
+        "bare-dem",
+        "optional-subject"
+      ],
+      "archive_bytes": 3347,
+      "structure_bytes": 3033,
+      "repair_bytes_increment": 314,
+      "repairs": 15,
+      "feature_additions": [],
+      "feature_removals": []
+    },
+    "removed_repairs": 0,
+    "added_repairs": 0,
+    "archive_sha256": "35eac20dca43b2d5a6245addee78ca702b7ec6e588238a83c2311708e83398ed"
+  },
+  {
+    "cycle": 2,
+    "cumulative_texts": 200,
+    "new_judgments": 100,
+    "prefit_correct": 84,
+    "errors_by_family": {
+      "nominal": {
+        "underaccept": 1
+      },
+      "relative": {},
+      "word-order": {
+        "overaccept": 1
+      },
+      "question": {
+        "underaccept": 8
+      },
+      "ba-bei": {},
+      "aspect": {},
+      "negation": {
+        "underaccept": 2
+      },
+      "complement": {
+        "underaccept": 2,
+        "overaccept": 1
+      },
+      "adverbial": {
+        "underaccept": 1
+      }
+    },
+    "before": {
+      "features": [
+        "after-subject-time",
+        "bare-dem",
+        "optional-subject"
+      ],
+      "archive_bytes": 3558,
+      "structure_bytes": 3033,
+      "repair_bytes_increment": 525,
+      "repairs": 31,
+      "feature_additions": [],
+      "feature_removals": []
+    },
+    "adopted": [
+      "after-subject-time",
+      "bare-dem",
+      "negative-movement",
+      "optional-subject"
+    ],
+    "after": {
+      "features": [
+        "after-subject-time",
+        "bare-dem",
+        "negative-movement",
+        "optional-subject"
+      ],
+      "archive_bytes": 3549,
+      "structure_bytes": 3058,
+      "repair_bytes_increment": 491,
+      "repairs": 28,
+      "feature_additions": [
+        "negative-movement"
+      ],
+      "feature_removals": []
+    },
+    "removed_repairs": 3,
+    "added_repairs": 0,
+    "archive_sha256": "54f65200c83ea23ba8f86620aa383a4c0f3868f03289f9954d5df7eaa28e98c1"
+  }
+]
